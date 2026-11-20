@@ -8,7 +8,15 @@ Write routes pass through `barrot_agent.inbound.gate` first. Text from ChatGPT
 is a FRONTIER_MODEL source: it may propose work, it may not approve it, and a
 denied request never reaches the GitHub service.
 
+Every data route is behind the trust boundary in `barrot_agent.gpt_api_auth`:
+API-key authentication (fail closed when unset), a body size cap, JSON
+validation and a per-client rate limit. `/health` and `/openapi.json` stay
+public so a tunnel and the GPT builder can reach them. TLS is optional here and
+required anywhere else: set GPT_API_TLS_CERT / GPT_API_TLS_KEY, or terminate TLS
+in a tunnel or reverse proxy in front of the port.
+
 Run with:
+    export GPT_ACTIONS_API_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
     python -m scripts.run_gpt_api
     # or
     python scripts/run_gpt_api.py
@@ -17,15 +25,26 @@ Run with:
 from __future__ import annotations
 
 import json
+import logging
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from barrot_agent.config import AppConfig
 from barrot_agent.github_service import make_service
+from barrot_agent.gpt_api_auth import (
+    MAX_BODY_BYTES,
+    SlidingWindowLimiter,
+    check_auth,
+    parse_body,
+    tls_context,
+)
 from barrot_agent.inbound.gate import Command, Severity, Source, Verdict, gate, render
 
 INBOUND_ORIGIN = "chatgpt/gpt-actions"
+INSECURE_OVERRIDE = "BARROT_ALLOW_INSECURE_GPT_API"
+LOGGER = logging.getLogger("barrot.gpt_api")
 
 
 def _inbound_check(*parts: str) -> Verdict:
@@ -117,26 +136,85 @@ def _build_app(config: AppConfig) -> type[BaseHTTPRequestHandler]:
 
     default_owner = config.github_default_owner or ""
     default_repo = config.github_default_repo or ""
+    expected_key = config.gpt_actions_api_key or ""
+    limiter = SlidingWindowLimiter(config.gpt_api_rate_limit)
+    schema = _openapi_schema(auth_required=bool(expected_key))
     # Build the service once; reuse it for every request in this process.
     svc = make_service(config.github_token or "")
 
     class _Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt: str, *args: Any) -> None:  # noqa: D102
-            pass  # silence access log
+            pass  # access log is emitted by _audit instead
 
-        def _send_json(self, status: int, payload: Any) -> None:
+        def _send_json(
+            self, status: int, payload: Any, headers: dict[str, str] | None = None
+        ) -> None:
             body = json.dumps(payload).encode()
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            for name, value in (headers or {}).items():
+                self.send_header(name, value)
             self.end_headers()
             self.wfile.write(body)
 
-        def _read_body(self) -> dict[str, Any]:
-            length = int(self.headers.get("Content-Length", 0))
-            if length == 0:
-                return {}
-            return json.loads(self.rfile.read(length).decode())
+        def _audit(self, method: str, path: str, status: int, **extra: Any) -> None:
+            """Log routing facts only: no bodies, no headers, no keys."""
+            detail = " ".join(f"{k}={v}" for k, v in extra.items() if v)
+            LOGGER.info(
+                "%s %s -> %s client=%s%s",
+                method,
+                path,
+                status,
+                self.client_address[0],
+                f" {detail}" if detail else "",
+            )
+
+        def _authorise(self) -> bool:
+            result = check_auth(self.headers, expected_key)
+            if result.ok:
+                return True
+            headers = (
+                {"WWW-Authenticate": 'Bearer realm="barrot-gpt-api"'}
+                if result.status == 401
+                else None
+            )
+            self._audit("AUTH", self._path_prefix(), result.status, reason=result.reason)
+            self._send_json(result.status, {"error": result.reason}, headers)
+            return False
+
+        def _rate_limited(self) -> bool:
+            allowed, retry_after = limiter.allow(self.client_address[0])
+            if allowed:
+                return False
+            headers = {"Retry-After": str(max(1, int(retry_after + 0.999)))}
+            self._audit("RATE", self._path_prefix(), 429, retry_after=retry_after)
+            self._send_json(
+                429,
+                {"error": "rate limit exceeded", "retry_after": retry_after},
+                headers,
+            )
+            return True
+
+        def _read_raw_body(self) -> tuple[bytes, tuple[int, dict[str, Any]] | None]:
+            header = self.headers.get("Content-Length")
+            if header is None:
+                return b"", (411, {"error": "Content-Length is required"})
+            try:
+                length = int(header)
+            except ValueError:
+                return b"", (400, {"error": "invalid Content-Length"})
+            if length < 0:
+                return b"", (400, {"error": "invalid Content-Length"})
+            if length > MAX_BODY_BYTES:
+                self.close_connection = True
+                return b"", (
+                    413,
+                    {"error": f"body exceeds {MAX_BODY_BYTES} bytes"},
+                )
+            return self.rfile.read(length), None
 
         def _params(self) -> dict[str, str]:
             parsed = urlparse(self.path)
@@ -154,12 +232,18 @@ def _build_app(config: AppConfig) -> type[BaseHTTPRequestHandler]:
             path = self._path_prefix()
             params = self._params()
 
+            # Public: needed by the tunnel health check and the GPT builder.
             if path == "/health":
                 self._send_json(200, {"status": "ok"})
                 return
 
             if path == "/openapi.json":
-                self._send_json(200, _OPENAPI_SCHEMA)
+                self._send_json(200, schema)
+                return
+
+            if not self._authorise():
+                return
+            if self._rate_limited():
                 return
 
             # GET /issues?owner=&repo=&state=&page=&per_page=
@@ -177,8 +261,10 @@ def _build_app(config: AppConfig) -> type[BaseHTTPRequestHandler]:
                         per_page=int(params.get("per_page", 30)),
                         page=int(params.get("page", 1)),
                     )
+                    self._audit("GET", path, 200)
                     self._send_json(200, result)
                 except Exception as exc:  # noqa: BLE001
+                    self._audit("GET", path, 502)
                     self._send_json(502, {"error": str(exc)})
                 return
 
@@ -193,21 +279,47 @@ def _build_app(config: AppConfig) -> type[BaseHTTPRequestHandler]:
                         return
                     try:
                         result = svc.get_issue(owner, repo, int(parts[2]))
+                        self._audit("GET", path, 200)
                         self._send_json(200, result)
                     except Exception as exc:  # noqa: BLE001
+                        self._audit("GET", path, 502)
                         self._send_json(502, {"error": str(exc)})
                     return
 
             self._send_json(404, {"error": "not found"})
 
         def do_POST(self) -> None:  # noqa: N802
+            path = self._path_prefix()
+            if not self._authorise():
+                return
+            if self._rate_limited():
+                return
+            raw, error = self._read_raw_body()
+            if error is not None:
+                status, payload = error
+                self._audit("POST", path, status)
+                self._send_json(status, payload)
+                return
+            parsed = parse_body(raw, self.headers.get("Content-Type", ""))
+            if parsed.status != 200 or parsed.body is None:
+                self._audit("POST", path, parsed.status, reason=parsed.reason)
+                self._send_json(parsed.status, {"error": parsed.reason})
+                return
             status, payload = handle_post(
-                self._path_prefix(),
+                path,
                 self._params(),
-                self._read_body(),
+                parsed.body,
                 svc,
                 default_owner,
                 default_repo,
+            )
+            self._audit(
+                "POST",
+                path,
+                status,
+                source=payload.get("source"),
+                severity=payload.get("severity"),
+                codes=",".join(payload.get("codes", [])),
             )
             self._send_json(status, payload)
 
@@ -326,15 +438,71 @@ _OPENAPI_SCHEMA: dict[str, Any] = {
 }
 
 
+def _openapi_schema(auth_required: bool) -> dict[str, Any]:
+    """Return the schema as GPT Actions sees it.
+
+    When an API key is configured the schema advertises bearer auth, so the GPT
+    builder asks for the key instead of silently calling an unauthenticated
+    route. A deep copy keeps the module-level base immutable.
+    """
+    schema = json.loads(json.dumps(_OPENAPI_SCHEMA))
+    for operation in (
+        schema["paths"]["/issues"]["post"],
+        schema["paths"]["/issues/{number}/comments"]["post"],
+    ):
+        operation["responses"].update(
+            {
+                "401": {"description": "Missing or invalid API key"},
+                "413": {"description": "Request body too large"},
+                "415": {"description": "Content-Type must be application/json"},
+                "429": {"description": "Rate limit exceeded"},
+                "503": {"description": "Server has no API key configured; data routes disabled"},
+            }
+        )
+    if auth_required:
+        schema["components"] = {
+            "securitySchemes": {
+                "bearerAuth": {
+                    "type": "http",
+                    "scheme": "bearer",
+                    "description": "API key from GPT_ACTIONS_API_KEY",
+                }
+            }
+        }
+        schema["security"] = [{"bearerAuth": []}]
+    return schema
+
+
 def run_server(config: AppConfig | None = None) -> None:
-    """Start the GPT Actions HTTP server."""
+    """Start the GPT Actions HTTP server.
+
+    Fails closed: with no API key the process refuses to start unless the
+    explicit override is set. An unauthenticated write path is worse than a
+    server that does not run.
+    """
     cfg = config or AppConfig()
+    override = os.getenv(INSECURE_OVERRIDE, "").lower() in {"1", "true", "yes"}
+    if not cfg.gpt_actions_api_key and not override:
+        raise SystemExit(
+            "refusing to start: GPT_ACTIONS_API_KEY is not set. "
+            "Set it, or set BARROT_ALLOW_INSECURE_GPT_API=1 for local-only testing."
+        )
     host = cfg.gpt_api_host
     port = cfg.gpt_api_port
     handler = _build_app(cfg)
     server = HTTPServer((host, port), handler)
-    print(f"B-Agent GPT Actions API listening on http://{host}:{port}")
-    print(f"OpenAPI schema: http://{host}:{port}/openapi.json")
+    context = tls_context(cfg.gpt_api_tls_cert, cfg.gpt_api_tls_key)
+    scheme = "http"
+    if context is not None:
+        server.socket = context.wrap_socket(server.socket, server_side=True)
+        scheme = "https"
+    else:
+        print(
+            "WARNING: serving plain HTTP. Put a TLS-terminating tunnel or reverse "
+            "proxy in front of this port before registering it with GPT Actions."
+        )
+    print(f"B-Agent GPT Actions API listening on {scheme}://{host}:{port}")
+    print(f"OpenAPI schema: {scheme}://{host}:{port}/openapi.json")
     server.serve_forever()
 
 

@@ -212,6 +212,12 @@ class AppConfig(_SettingsBase):
     gpt_api_host: str = "127.0.0.1"
     gpt_api_port: int = 8502
 
+    # GPT Actions trust boundary (see barrot_agent/gpt_api_auth.py)
+    gpt_actions_api_key: Optional[str] = None
+    gpt_api_tls_cert: Optional[str] = None
+    gpt_api_tls_key: Optional[str] = None
+    gpt_api_rate_limit: int = 60
+
     # Logging
     log_level: str = "INFO"
     log_file: Optional[str] = None
