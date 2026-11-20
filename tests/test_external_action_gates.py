@@ -45,16 +45,24 @@ def test_model_upload_requires_approval_and_validated_destination() -> None:
     assert "--trust-remote-code" not in content
 
 
-def test_self_upgrade_requires_explicit_approval_and_main_base() -> None:
+def test_self_upgrade_requires_explicit_approval_and_proves_main_untouched() -> None:
     content = _read("barrot-self-upgrade.yml")
+    runs = "\n".join(
+        line for line in content.splitlines() if not line.lstrip().startswith("#")
+    )
     assert "confirm_external_change" in content
     assert "default: NO" in content
     assert "inputs.confirm_external_change == 'YES'" in content
-    assert "github.ref == 'refs/heads/main'" in content
+    # Dispatch is allowed from a working branch; safety is proven, not assumed:
+    # main must be unchanged before/after, and the main-writing flag is never run.
+    assert "github.ref == 'refs/heads/main'" not in runs
+    assert "git ls-remote origin refs/heads/main" in content
+    assert "Record origin/main before the run" in content
+    assert "Verify the run did not write main" in content
     assert "ref: ${{ github.ref_name }}" in content
     assert "python3 scripts/barrot_self_upgrade.py" in content
-    assert "--persist-audit-report" not in content
-    assert "gh pr merge" not in content
+    assert "--persist-audit-report" not in runs
+    assert "gh pr merge" not in runs
 
 
 def test_factory_restart_requires_explicit_approval() -> None:

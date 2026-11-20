@@ -141,6 +141,7 @@
     "termux_runner.py",
     "trace_domains.py",
     "transmute.py",
+    "upgrade_audit.py",
     "vader_check.py",
     "verdict_gate.py",
     "verify_artifacts.py",
@@ -159,7 +160,7 @@
     "xrp_cycle.py",
     "xrp_loop.py"
   ],
-  "current_capabilities": 149,
+  "current_capabilities": 150,
   "evidence": {
     "a2a_server.py": {
       "fingerprint": "67c784e1362b543ddb43c6f6a45ce53e8a3494174d6d3cc036b16c750c5d571b",
@@ -953,6 +954,12 @@
       "path": "/root/barrot/Barrot-Agent/scripts/transmute.py",
       "size": 15144
     },
+    "upgrade_audit.py": {
+      "fingerprint": "fc73a68473f89fddaf78ccc2bd0f5678637fc10978744a0575702f716f713731",
+      "has_workflow": false,
+      "path": "/root/barrot/Barrot-Agent/scripts/upgrade_audit.py",
+      "size": 11487
+    },
     "vader_check.py": {
       "fingerprint": "3fe245639123940fd500972fade310cfb2f6b2fd7518364021f8b3996475ccbf",
       "has_workflow": false,
@@ -1061,9 +1068,9 @@
     "failure": null,
     "input_fingerprint": "263dc756f2c3a9f4b77c4d65d13529fed0e9f265caa1ca2bcbaae56b2a6d40a1",
     "operation": "capability_audit",
-    "output_fingerprint": "45cdf251a1c654de783694bab3d0e37a5fb6bd74e1030a1df26868552922cbb9",
+    "output_fingerprint": "cec21e673f389dfcca65f572acfb7a82f86118ff8d88a06e78f97d4ee9b864e1",
     "provider": "",
-    "record_id": "b7cf2e01df53ce22c4eb51804f600eae35c639c63d04f8a187f9b05f43f3ccb5",
+    "record_id": "ed58e6e88b2053e4bc03bbfd308b23ef30d329d0637f9a5ed25c7c771d2e32b9",
     "request": {},
     "response": {
       "gap_count": 13
@@ -1140,5 +1147,5 @@
   ],
   "status": "VERIFIED",
   "target_capabilities": 15,
-  "timestamp": "2026-11-19T22:48:52Z"
+  "timestamp": "2026-11-20T17:54:59Z"
 }

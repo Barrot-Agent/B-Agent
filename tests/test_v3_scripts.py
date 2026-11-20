@@ -417,15 +417,21 @@ def test_persist_audit_report_is_idempotent_when_main_already_matches(tmp_path: 
     assert ("push", "origin", "HEAD:main") not in git_in_calls
 
 
-def test_self_upgrade_workflow_requires_approval_and_restores_main() -> None:
+def test_self_upgrade_workflow_requires_approval_and_proves_main_untouched() -> None:
     workflow = SELF_UPGRADE_WORKFLOW.read_text(encoding="utf-8")
+    runs = "\n".join(
+        line for line in workflow.splitlines() if not line.lstrip().startswith("#")
+    )
 
     assert 'ref: ${{ github.ref_name }}' in workflow
     assert "confirm_external_change" in workflow
     assert "inputs.confirm_external_change == 'YES'" in workflow
-    assert "github.ref == 'refs/heads/main'" in workflow
+    assert "github.ref == 'refs/heads/main'" not in runs
+    assert "git ls-remote origin refs/heads/main" in workflow
+    assert "Record origin/main before the run" in workflow
+    assert "Verify the run did not write main" in workflow
     assert "python3 scripts/barrot_self_upgrade.py" in workflow
-    assert "--persist-audit-report" not in workflow
+    assert "--persist-audit-report" not in runs
     assert 'git push origin "HEAD:${GITHUB_REF_NAME}"' not in workflow
     assert 'git ls-remote --heads origin "${GITHUB_REF_NAME}"' not in workflow
     assert "git checkout main" not in workflow

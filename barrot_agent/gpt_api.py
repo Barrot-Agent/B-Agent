@@ -4,6 +4,10 @@ HTTP API server for GPT Actions / custom GPT integration.
 Exposes GitHub operations as JSON REST endpoints that can be described via an
 OpenAPI schema and wired up to a custom GPT or other HTTP-based integration.
 
+Write routes pass through `barrot_agent.inbound.gate` first. Text from ChatGPT
+is a FRONTIER_MODEL source: it may propose work, it may not approve it, and a
+denied request never reaches the GitHub service.
+
 Run with:
     python -m scripts.run_gpt_api
     # or
@@ -13,13 +17,99 @@ Run with:
 from __future__ import annotations
 
 import json
-import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from barrot_agent.config import AppConfig
 from barrot_agent.github_service import make_service
+from barrot_agent.inbound.gate import Command, Severity, Source, Verdict, gate, render
+
+INBOUND_ORIGIN = "chatgpt/gpt-actions"
+
+
+def _inbound_check(*parts: str) -> Verdict:
+    """Gate text arriving through GPT Actions.
+
+    ChatGPT is a FRONTIER_MODEL source: it can propose work, it cannot approve
+    it. The gate never executes anything, so the worst case here is a refusal.
+    """
+    text = "\n".join(part.strip() for part in parts if part and part.strip())
+    return gate(Command(text=text, source=Source.FRONTIER_MODEL, received_from=INBOUND_ORIGIN))
+
+
+def _inbound_refusal(verdict: Verdict) -> tuple[int, dict[str, Any]] | None:
+    """Return the HTTP response that blocks a request, or None when allowed."""
+    if verdict.allowed:
+        return None
+    error = (
+        "inbound command denied"
+        if verdict.severity is Severity.DENY
+        else "inbound command needs operator approval"
+    )
+    return 403, {
+        "error": error,
+        "source": verdict.source.value,
+        "severity": verdict.severity.value,
+        "allowed": verdict.allowed,
+        "executed": verdict.executed,
+        "approval_needed": verdict.approval_needed,
+        "codes": sorted({hit.code for hit in verdict.hits}),
+        "reasons": verdict.reasons,
+        "plan": verdict.plan,
+        "detail": render(verdict),
+    }
+
+
+def handle_post(
+    path: str,
+    params: dict[str, str],
+    body: dict[str, Any],
+    svc: Any,
+    default_owner: str = "",
+    default_repo: str = "",
+) -> tuple[int, dict[str, Any]]:
+    """Route a POST without sockets, so the gate ordering is testable.
+
+    Every write route passes the inbound gate *before* the GitHub call. A
+    refusal returns 403 and the service is never touched.
+    """
+
+    # POST /issues  - create issue
+    if path == "/issues":
+        owner = body.get("owner") or params.get("owner", default_owner)
+        repo = body.get("repo") or params.get("repo", default_repo)
+        title = body.get("title", "")
+        issue_body = body.get("body", "")
+        labels = body.get("labels")
+        if not owner or not repo or not title:
+            return 400, {"error": "owner, repo and title are required"}
+        refusal = _inbound_refusal(_inbound_check(str(title), str(issue_body)))
+        if refusal is not None:
+            return refusal
+        try:
+            return 201, svc.create_issue(owner, repo, title, issue_body, labels)
+        except Exception as exc:  # noqa: BLE001
+            return 502, {"error": str(exc)}
+
+    # POST /issues/{number}/comments  - add comment
+    if path.startswith("/issues/") and path.endswith("/comments"):
+        parts = path.split("/")
+        if len(parts) == 4 and parts[2].isdigit():
+            owner = body.get("owner") or params.get("owner", default_owner)
+            repo = body.get("repo") or params.get("repo", default_repo)
+            comment_body = body.get("body", "")
+            if not owner or not repo or not comment_body:
+                return 400, {"error": "owner, repo and body are required"}
+            refusal = _inbound_refusal(_inbound_check(str(comment_body)))
+            if refusal is not None:
+                return refusal
+            try:
+                return 201, svc.add_comment(owner, repo, int(parts[2]), comment_body)
+            except Exception as exc:  # noqa: BLE001
+                return 502, {"error": str(exc)}
+
+    return 404, {"error": "not found"}
 
 
 def _build_app(config: AppConfig) -> type[BaseHTTPRequestHandler]:
@@ -111,45 +201,15 @@ def _build_app(config: AppConfig) -> type[BaseHTTPRequestHandler]:
             self._send_json(404, {"error": "not found"})
 
         def do_POST(self) -> None:  # noqa: N802
-            path = self._path_prefix()
-            params = self._params()
-            body = self._read_body()
-
-            # POST /issues  — create issue
-            if path == "/issues":
-                owner = body.get("owner") or params.get("owner", default_owner)
-                repo = body.get("repo") or params.get("repo", default_repo)
-                title = body.get("title", "")
-                issue_body = body.get("body", "")
-                labels = body.get("labels")
-                if not owner or not repo or not title:
-                    self._send_json(400, {"error": "owner, repo and title are required"})
-                    return
-                try:
-                    result = svc.create_issue(owner, repo, title, issue_body, labels)
-                    self._send_json(201, result)
-                except Exception as exc:  # noqa: BLE001
-                    self._send_json(502, {"error": str(exc)})
-                return
-
-            # POST /issues/{number}/comments  — add comment
-            if path.startswith("/issues/") and path.endswith("/comments"):
-                parts = path.split("/")
-                if len(parts) == 4 and parts[2].isdigit():
-                    owner = body.get("owner") or params.get("owner", default_owner)
-                    repo = body.get("repo") or params.get("repo", default_repo)
-                    comment_body = body.get("body", "")
-                    if not owner or not repo or not comment_body:
-                        self._send_json(400, {"error": "owner, repo and body are required"})
-                        return
-                    try:
-                        result = svc.add_comment(owner, repo, int(parts[2]), comment_body)
-                        self._send_json(201, result)
-                    except Exception as exc:  # noqa: BLE001
-                        self._send_json(502, {"error": str(exc)})
-                    return
-
-            self._send_json(404, {"error": "not found"})
+            status, payload = handle_post(
+                self._path_prefix(),
+                self._params(),
+                self._read_body(),
+                svc,
+                default_owner,
+                default_repo,
+            )
+            self._send_json(status, payload)
 
     return _Handler
 
@@ -205,7 +265,10 @@ _OPENAPI_SCHEMA: dict[str, Any] = {
                         }
                     },
                 },
-                "responses": {"201": {"description": "Created issue"}},
+                "responses": {
+                    "201": {"description": "Created issue"},
+                    "403": {"description": "Inbound gate denied or requires operator approval"},
+                },
             },
         },
         "/issues/{number}": {
@@ -253,7 +316,10 @@ _OPENAPI_SCHEMA: dict[str, Any] = {
                         }
                     },
                 },
-                "responses": {"201": {"description": "Created comment"}},
+                "responses": {
+                    "201": {"description": "Created comment"},
+                    "403": {"description": "Inbound gate denied or requires operator approval"},
+                },
             }
         },
     },
