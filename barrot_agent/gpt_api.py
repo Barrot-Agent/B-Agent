@@ -489,6 +489,11 @@ def run_server(config: AppConfig | None = None) -> None:
         )
     host = cfg.gpt_api_host
     port = cfg.gpt_api_port
+    if not logging.getLogger().handlers:
+        logging.basicConfig(
+            level=getattr(logging, str(cfg.log_level).upper(), logging.INFO),
+            format="%(asctime)s %(levelname)s %(name)s %(message)s",
+        )
     handler = _build_app(cfg)
     server = HTTPServer((host, port), handler)
     context = tls_context(cfg.gpt_api_tls_cert, cfg.gpt_api_tls_key)

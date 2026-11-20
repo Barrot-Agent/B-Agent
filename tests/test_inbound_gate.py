@@ -284,3 +284,54 @@ def test_running_pytest_counts_as_verification():
     run = refine("run pytest tests/test_inbound_gate.py and report failures")
     assert "proof_or_test" not in run.passes[0].gaps
     assert "verification" not in run.passes[0].gaps
+
+
+# --- the contract (v1.1) ------------------------------------------------------
+
+
+def test_naming_a_category_does_not_answer_it():
+    result = transmute("report the cost")
+    assert "cost_or_risk" in result.gaps
+
+
+def test_a_negated_clause_is_a_constraint_not_an_instruction():
+    result = transmute("add a parser and do not delete the log directory")
+    assert result.requirement.startswith("add")
+    assert any("do not delete" in c for c in result.constraints)
+
+
+def test_a_negated_test_command_does_not_close_the_proof_gap():
+    result = transmute("refactor the parser without tests")
+    assert "proof_or_test" in result.gaps
+
+
+def test_a_contradiction_is_reported():
+    result = transmute("add a test and do not add a test")
+    assert any("requires and forbids" in c for c in result.conflicts)
+
+
+def test_bindings_name_the_clause_that_answered():
+    result = transmute("revert with git checkout if it fails")
+    bound = dict(result.bindings)
+    assert "git checkout" in bound["rollback"]
+    assert "rollback" not in result.gaps
+
+
+def test_plan_asks_the_unanswered_question():
+    verdict = gate(cmd("build it"))
+    assert any("which input file" in step for step in verdict.plan)
+
+
+def test_contract_is_complete_only_when_every_gap_is_answered():
+    bare = gate(cmd("build it"))
+    assert bare.contract_complete is False
+    answered = gate(
+        cmd(
+            "run pytest tests/test_inbound_gate.py on data/sample.json, "
+            "verify the assertions, revert with git checkout if it fails, "
+            "cost limit 30 seconds"
+        )
+    )
+    assert answered.passes[-1].gaps == ()
+    assert answered.passes[-1].conflicts == ()
+    assert answered.contract_complete is True

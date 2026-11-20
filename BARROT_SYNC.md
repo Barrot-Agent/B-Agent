@@ -1218,3 +1218,70 @@
 - Next step: wire `inbound.gate()` in front of the actual inbound command path
   (GPT relay / feedback loop reader), then dispatch the self-upgrade workflow
   once and confirm origin/main is unchanged.
+
+## 2026-11-20 — GPT ACTIONS TRUST BOUNDARY + COMMAND CONTRACT v1.1
+
+### What I did
+- Closed the in-flight GPT Actions work: write routes already passed
+  `inbound.gate`; two tests asserted the removed `github.ref == main` string
+  against the whole YAML (it survives in a comment) and were red. They now
+  assert against the non-comment body. Commit e6edb5ac6.
+- Built the missing trust boundary in `barrot_agent/gpt_api_auth.py` and wired
+  it into `barrot_agent/gpt_api.py`:
+  * API key via `Authorization: Bearer` or `X-API-Key`, compared with
+    `hmac.compare_digest`; unset key fails CLOSED (503) and `run_server`
+    refuses to start. `BARROT_ALLOW_INSECURE_GPT_API=1` is the explicit local
+    override.
+  * 64 KiB body cap (413, connection closed), Content-Length required (411),
+    application/json required (415), invalid JSON / non-object (400).
+  * per-client sliding-window rate limit (default 60/60s, 429 + Retry-After).
+  * ordering is auth -> rate -> body -> gate -> GitHub; static test locks it.
+  * `/health` and `/openapi.json` remain public so a tunnel and the GPT builder
+    can reach them. The schema advertises bearer auth when configured.
+  * optional in-process TLS (`GPT_API_TLS_CERT/KEY`, TLS 1.2+); otherwise the
+    server warns that TLS must be terminated in front of the port.
+  * audit log lines contain method, path, status, client, verdict code - no
+    bodies, no headers, no keys. `run_server` now configures logging.
+- Fixed the entry point: `python scripts/run_gpt_api.py` was broken because
+  `scripts/barrot_agent.py` shadows the package. Repo root is now first on
+  sys.path. Both `python scripts/run_gpt_api.py` and `-m scripts.run_gpt_api`
+  are verified.
+- Transmuted `barrot_agent/inbound/gate.py` (contract v1.1). Two variants built,
+  both passed the 47-test contract; `scripts/transmute.py` scored baseline
+  451 lines / 2860ms = 996689, V2 603 lines / 2867ms = 996530, V3 627 lines /
+  2803ms = 996570 -> V3 applied (+contract completeness, gap closed/opened
+  ledger). The contract now:
+  * splits clauses (but NOT on periods - the first split broke filenames);
+  * reads negated clauses as constraints, not instructions;
+  * counts a gap as answered only by an answering clause: "report the cost"
+    still leaves cost_or_risk open; "without tests" does not close the proof gap;
+  * emits bindings, questions, acceptance evidence, ambiguity and contradiction;
+  * `contract_complete` is true only with zero gaps, zero conflicts, converged.
+- Docs: `docs/GPT_ACTIONS_SECURITY.md` (enforcement table, start commands, the
+  named missing public leg). `.env.example` carries the new variables.
+
+### What works now
+- Live loopback smoke (real server, fake GitHub token): `/health` 200,
+  `/openapi.json` 200 + bearerAuth, `/issues` without key 401, wrong key 401,
+  gate-denied write 403 with `SECRET_READ` and no GitHub call, wrong content
+  type 415. Audit lines observed for 401/403/415.
+- TLS helper verified against a real self-signed certificate: minimum TLS 1.2.
+- Tests: 161 passed across gate, gpt-api security/inbound, upgrade audit, v3
+  scripts, external action gates, config. flake8 clean on every changed file.
+- Transmute log appended: `results/transmute_log.json`.
+
+### What is broken / blocked
+- The public leg does not exist here: no `cloudflared`, no `ngrok`, no public
+  host, no TLS certificate for a public name. GPT Actions cannot reach the port
+  until Sean supplies a tunnel or a public host. This is the only missing piece
+  of "secure connection"; it is not assumed.
+- Body signing is impossible with GPT Actions: ChatGPT cannot compute an HMAC.
+  Integrity depends on TLS, by design and documented.
+- `gh pr merge`/CI not exercised; commits are local. No GitHub dispatch run.
+- Pre-existing flake8 violations remain in `tests/test_external_action_gates.py`
+  (4 lines, present at HEAD, unrelated to this change).
+
+### Next step
+- Sean: provide a tunnel binary + outbound access (or a public host/cert).
+  Then register its https URL in the GPT schema and store the same API key in
+  the GPT Action auth setting. Nothing else is missing on the server side.

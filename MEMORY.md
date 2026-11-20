@@ -668,3 +668,23 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   pass `--persist-audit-report`; a test enforces that.
 - Not wired yet: nothing calls the inbound gate in production. Wiring it in
   front of the real inbound path is the next step, not a finished claim.
+
+## 2026-11-20 — GPT ACTIONS SECURITY + COMMAND CONTRACT
+- GPT Actions transport facts (must not be weakened):
+  * auth = `Authorization: Bearer` or `X-API-Key`, constant-time compare.
+  * unset key = 503 and the server refuses to start. Local override is
+    `BARROT_ALLOW_INSECURE_GPT_API=1`, never a default.
+  * request order is fixed: auth -> rate -> body -> inbound gate -> GitHub.
+  * body cap 64 KiB, JSON object only, Content-Length required.
+  * public paths: `/health`, `/openapi.json`. Everything else is authenticated.
+  * TLS is optional in-process (cert+key env vars) and mandatory at the edge.
+    ChatGPT cannot sign bodies, so TLS is the integrity boundary.
+- The public leg is MISSING: no tunnel binary, no public host, no cert in this
+  container. Do not claim the connection is complete until one exists.
+- Gate contract v1.1: a gap is answered only by an answering clause, not by
+  naming itself ("report the cost" leaves cost open). Negated clauses are
+  constraints. Clause splitting must not split on periods (filenames).
+  `contract_complete` means zero gaps AND zero conflicts AND converged - it is
+  information completeness, not permission and not truth.
+- `python scripts/run_gpt_api.py` needed a repo-root sys.path fix because
+  `scripts/barrot_agent.py` shadows the package.
