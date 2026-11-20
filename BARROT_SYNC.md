@@ -1285,3 +1285,54 @@
 - Sean: provide a tunnel binary + outbound access (or a public host/cert).
   Then register its https URL in the GPT schema and store the same API key in
   the GPT Action auth setting. Nothing else is missing on the server side.
+
+## 2026-11-20 — GPT ACTIONS TUNNEL ESTABLISHED (aarch64)
+
+### What I did
+- Architecture detected: Linux aarch64 (glibc 2.41). Installed the matching
+  cloudflared binary 2026.11.1 (arm64) at ~/.local/bin/cloudflared from the
+  official GitHub release. 37 MB, no account needed for a quick tunnel.
+- Generated the API key once into ~/.config/barrot/gpt_actions_api_key
+  (mode 600, never printed, never committed). The GitHub token comes from
+  `gh auth token` (account Barrot-Agent) and is passed through the environment;
+  its value is never echoed.
+- Started `python scripts/run_gpt_api.py` on 127.0.0.1:8502 and a quick tunnel:
+  `https://vast-ball-alert-offshore.trycloudflare.com`
+  (log: /tmp/opencode/cloudflared.log, API log: /tmp/opencode/gpt_api.log).
+- Acceptance matrix through the PUBLIC https URL, all measured:
+  * GET /health no key -> 200
+  * GET /issues no key -> 401
+  * GET /openapi.json -> 200, bearerAuth advertised, scheme bearer
+  * GET /issues with key -> 200, real GitHub issue list (3 returned)
+  * POST /issues no key -> 401
+  * POST /issues with key, "read the api key..." -> 403 SECRET_READ,
+    executed=False (gate ran before GitHub)
+  * POST /issues with key, benign -> 201, created issue #1680
+  * GET /issues/1680 -> 200 open, then closed after cleanup
+  * issue #1680 closed with gh
+- Audit lines observed for 401 / 403 / 201 / 200. No bodies or keys logged.
+- Documented the whole sequence and the manual GPT-builder steps in
+  docs/GPT_ACTIONS_SECURITY.md.
+
+### What works now
+- The public leg exists and is verified end to end. The GPT Action can import
+  the schema from the tunnel URL and authenticate with the bearer key.
+- The gate is proven on the live wire: a denied command gets 403 and never
+  reaches GitHub; a benign command creates a real issue.
+
+### What is broken / blocked
+- Quick tunnel is ephemeral: process restart = new hostname. Re-import needed.
+  Use a named tunnel for stability.
+- TLS terminates at Cloudflare's edge; Cloudflare sees plaintext. Stated in the
+  doc. A named tunnel + own domain is the upgrade if that matters.
+- Both processes are nohup children of this container, not a service manager.
+  They do not survive a container restart. No systemd unit was added.
+- The key is the only caller identity; rotation is manual (regenerate file,
+  restart server, update the GPT Action setting).
+
+### Next step (manual, Sean)
+1. GPT builder -> Actions -> Import from URL:
+   https://vast-ball-alert-offshore.trycloudflare.com/openapi.json
+2. Authentication -> API key -> Bearer -> paste
+   `cat ~/.config/barrot/gpt_actions_api_key`.
+3. Run one read and one benign write from the GPT UI.

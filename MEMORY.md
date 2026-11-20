@@ -688,3 +688,18 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   information completeness, not permission and not truth.
 - `python scripts/run_gpt_api.py` needed a repo-root sys.path fix because
   `scripts/barrot_agent.py` shadows the package.
+
+## 2026-11-20 — GPT ACTIONS TUNNEL (live)
+- Container is Linux aarch64. cloudflared 2026.11.1 arm64 at
+  ~/.local/bin/cloudflared.
+- API key lives at ~/.config/barrot/gpt_actions_api_key (mode 600). Never print
+  it, never commit it. GitHub token for the server comes from `gh auth token`
+  (account Barrot-Agent) and is passed through the environment only.
+- Current quick-tunnel URL (ephemeral; new hostname on restart):
+  https://vast-ball-alert-offshore.trycloudflare.com
+  Schema: /openapi.json. GPT Action auth = API key, Bearer.
+- Verified through the public URL: health 200; unauth read 401; unauth write
+  401; gate-denied write 403 SECRET_READ executed=False; benign write 201
+  (issue #1680, closed after); authenticated read 200 with real GitHub data.
+- Quick tunnel limits: no uptime guarantee, Cloudflare terminates TLS and can
+  see plaintext, no service manager (nohup only). Named tunnel is the upgrade.
