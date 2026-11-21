@@ -72,6 +72,7 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_TOKEN }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
         run: |
           python3 - << 'SCRIPT'
@@ -83,7 +84,7 @@ jobs:
           api = HfApi(token=token)
           repo = "Scribedpengenius/Barrot-Omega"
           # resolve name collisions: variables and secrets must not share names
-          for name in ("DATABRICKS_HOST", "DATABRICKS_WAREHOUSE_ID", "GROQ_API_KEY", "DATABRICKS_TOKEN"):
+          for name in ("DATABRICKS_HOST", "DATABRICKS_WAREHOUSE_ID", "GROQ_API_KEY", "GEMINI_API_KEY", "DATABRICKS_TOKEN"):
               try:
                   api.delete_space_variable(repo, name)
                   print("removed colliding variable:", name)
@@ -91,6 +92,7 @@ jobs:
                   pass
           vals = {
               "GROQ_API_KEY": os.environ.get("GROQ_API_KEY", ""),
+              "GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY", ""),
               "DATABRICKS_TOKEN": os.environ.get("DATABRICKS_TOKEN", ""),
               "DATABRICKS_HOST": "dbc-82d64fee-1c2e.cloud.databricks.com",
               "DATABRICKS_WAREHOUSE_ID": "c85b8f4fea8cd527",

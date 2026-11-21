@@ -24,6 +24,7 @@ SECRETS REQUIRED (HuggingFace Space → Settings → Secrets):
   DATABRICKS_HOST        — dbc-82d64fee-1c2e.cloud.databricks.com
   DATABRICKS_TOKEN       — your Databricks PAT
   DATABRICKS_WAREHOUSE_ID— c85b8f4fea8cd527
+  GEMINI_API_KEY         — primary sentiment classifier (gemini-4-hydrogen)
   GROQ_API_KEY           — fallback sentiment classifier
 """
 
@@ -40,6 +41,12 @@ try:
     HRM_AVAILABLE = True
 except ImportError:
     HRM_AVAILABLE = False
+
+# ── RSS sentiment classifier (ships alongside app.py on the Space) ──
+try:
+    from sentiment import classify_xrp_sentiment
+except ImportError:
+    from barrot_agent.analysis.news_sentiment import classify_xrp_sentiment
 
 # ══════════════════════════════════════════════════════════════════
 # CONSTANTS
@@ -266,7 +273,7 @@ PROVIDERS = {
     "gemini": {
         "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "key_env": "GEMINI_API_KEY",
-        "model": "gemini-2.0-flash",
+        "model": "gemini-4-hydrogen",
         "tools": True,
     },
     "selfhosted": {
@@ -474,43 +481,53 @@ def get_xrp_price():
 
 
 def get_sentiment_signal():
-    groq_key = os.getenv("GROQ_API_KEY", "")
-    if not groq_key:
-        return 0, 0.0, "No GROQ key"
+    """RSS sentiment as (signal, confidence, reasoning).
+
+    ``signal`` is None when no classifier produced a usable score. Callers
+    must drop the sentiment channel in that case instead of treating the
+    failure as a neutral vote.
+    """
+    result = classify_xrp_sentiment()
+    return result.signal, result.confidence, result.reasoning
+
+
+PRICE_MOVE_THRESHOLD_PCT = 1.0
+
+
+def get_price_signal():
+    """CoinGecko 24h momentum as the MRP price channel.
+
+    Returns (signal, change_24h, price). ``signal`` is None when the API did
+    not return a usable price/change pair; 0 is only used for a real measured
+    move inside the threshold band.
+    """
     try:
         r = requests.get(
-            "https://cryptonews.com/news/xrp-news/feed/",
-            timeout=6,
-            headers={"User-Agent": "BarrotOmega/1.0"},
-        )
-        import re
-
-        titles = re.findall(r"<title><!\[CDATA\[(.*?)\]\]></title>", r.text)[:5]
-        if not titles:
-            return 0, 0.0, "No headlines"
-        prompt = (
-            'Return ONLY JSON {"score":<-1.0 to 1.0>,"reasoning":"<one sentence>"}. '
-            "Headlines:\n" + "\n".join(f"- {t}" for t in titles)
-        )
-        resp = requests.post(
-            "https://api.groq.com/openai/v1/chat/completions",
-            headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
-            json={
-                "model": "openai/gpt-oss-120b",
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.1,
+            "https://api.coingecko.com/api/v3/simple/price",
+            params={
+                "ids": "ripple",
+                "vs_currencies": "usd",
+                "include_24hr_change": "true",
             },
-            timeout=10,
+            timeout=6,
         )
-        data = resp.json()
-        print("=== SENTIMENT GROQ RAW ===", json.dumps(data, indent=2))
-        parsed = json.loads(data["choices"][0]["message"]["content"].strip())
-        score = float(parsed.get("score", 0))
-        apex = score * ANCHOR
-        sig = 1 if apex > 0.2 else (-1 if apex < -0.2 else 0)
-        return sig, round(apex, 4), parsed.get("reasoning", "")
-    except Exception as e:
-        return 0, 0.0, str(e)
+        data = r.json().get("ripple", {}) or {}
+        price = float(data.get("usd") or 0)
+        raw_change = data.get("usd_24h_change")
+        change = float(raw_change) if raw_change is not None else None
+    except Exception:
+        return None, 0.0, 0.0
+
+    if price <= 0 or change is None or not math.isfinite(change):
+        return None, 0.0, price
+
+    if change >= PRICE_MOVE_THRESHOLD_PCT:
+        signal = 1
+    elif change <= -PRICE_MOVE_THRESHOLD_PCT:
+        signal = -1
+    else:
+        signal = 0
+    return signal, round(change, 2), price
 
 
 # ══════════════════════════════════════════════════════════════════
@@ -659,34 +676,51 @@ def main():
     with tab2:
         st.markdown("### 📡 XRP Liquidity Signal Dashboard")
         st.caption(
-            "Blended ternary signal from order book, sentiment, and on-chain inputs"
+            "Blended ternary signal from order book, 24h price momentum, and RSS sentiment"
         )
 
         if st.button("⚡ RUN SIGNAL CHECK"):
             with st.spinner("Computing signal..."):
-                price = get_xrp_price()
                 ob_sig, imb, bid, ask = get_orderbook_signal()
-                sent_sig, apex, reasoning = get_sentiment_signal()
-                oc_sig = 0  # onchain requires async; show as neutral
+                price_sig, change_24h, price = get_price_signal()
+                if price <= 0:
+                    price = get_xrp_price()
+                sentiment = classify_xrp_sentiment()
+                sent_sig = sentiment.signal
+                apex = sentiment.confidence
+
+                # Only real, measured channels enter the resolver. An
+                # unavailable channel is dropped, never passed as neutral.
+                channels = {"orderbook": ob_sig}
+                if price_sig is not None:
+                    channels["price"] = price_sig
+                if sent_sig is not None:
+                    channels["sentiment"] = sent_sig
+
                 if HRM_AVAILABLE:
-                    hrm = hrm_resolve(
-                        {"orderbook": ob_sig, "onchain": oc_sig, "sentiment": sent_sig}
-                    )
+                    hrm = hrm_resolve(channels)
                     ternary_signal = hrm.state
                     conf = hrm.confidence
                     absolved = hrm.absolution_fired
                 else:
-                    ternary_signal = Ternary.resolve(ob_sig, oc_sig, sent_sig)
+                    ternary_signal = Ternary.resolve(*channels.values())
                     conf = None
-                    absolved = False
-                    if ob_sig == oc_sig == sent_sig == Ternary.SELL:
-                        ternary_signal, absolved = Ternary.NULL, True
+                    absolved = len(channels) > 1 and all(
+                        v == Ternary.SELL for v in channels.values()
+                    )
+                    if absolved:
+                        ternary_signal = Ternary.NULL
 
             # Display
             col1, col2, col3, col4 = st.columns(4)
             with col1:
+                change_txt = (
+                    f"{change_24h:+.2f}% 24h"
+                    if change_24h is not None
+                    else "24h n/a"
+                )
                 st.markdown(
-                    f"<div class='metric-card'><div style='color:#00ffcc88'>XRP PRICE</div><div style='font-size:1.8em;color:#00ffcc'>${price:.4f}</div></div>",
+                    f"<div class='metric-card'><div style='color:#00ffcc88'>XRP PRICE</div><div style='font-size:1.8em;color:#00ffcc'>${price:.4f}</div><div style='font-size:0.8em'>{change_txt}</div></div>",
                     unsafe_allow_html=True,
                 )
             with col2:
@@ -697,12 +731,18 @@ def main():
                     unsafe_allow_html=True,
                 )
             with col3:
-                lbl = Ternary.label(sent_sig)
-                ico = Ternary.color(sent_sig)
-                st.markdown(
-                    f"<div class='metric-card'><div style='color:#00ffcc88'>SENTIMENT</div><div class='signal-{'buy' if sent_sig==1 else 'sell' if sent_sig==-1 else 'null'}'>{ico} {lbl}</div><div style='font-size:0.8em'>conf={apex}</div></div>",
-                    unsafe_allow_html=True,
-                )
+                if sent_sig is None:
+                    st.markdown(
+                        "<div class='metric-card'><div style='color:#00ffcc88'>SENTIMENT</div><div class='signal-null'>N/A</div><div style='font-size:0.8em'>classifier unavailable</div></div>",
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    lbl = Ternary.label(sent_sig)
+                    ico = Ternary.color(sent_sig)
+                    st.markdown(
+                        f"<div class='metric-card'><div style='color:#00ffcc88'>SENTIMENT</div><div class='signal-{'buy' if sent_sig==1 else 'sell' if sent_sig==-1 else 'null'}'>{ico} {lbl}</div><div style='font-size:0.8em'>conf={apex}</div></div>",
+                        unsafe_allow_html=True,
+                    )
             with col4:
                 lbl = Ternary.label(ternary_signal)
                 ico = Ternary.color(ternary_signal)
@@ -713,8 +753,12 @@ def main():
 
             if absolved:
                 st.warning("⚡ Override engaged — unanimous SELL downgraded to NULL")
-            if reasoning:
-                st.caption(f"Sentiment reasoning: {reasoning}")
+            if sentiment.error:
+                st.warning(f"Sentiment channel unavailable — {sentiment.error}")
+            elif sentiment.reasoning:
+                st.caption(
+                    f"Sentiment reasoning ({sentiment.provider}): {sentiment.reasoning}"
+                )
 
             st.caption(
                 f"Perception timestamp: {datetime.datetime.utcnow().isoformat()}Z · Anchor: {ANCHOR}"
@@ -764,7 +808,7 @@ curl -X POST https://scribedpengenius-barrot-omega.hf.space/query \\
 **Response:**
 ```json
 {
-  "response": "Barrot blends order-book, sentiment, and on-chain signals into a single ternary output...",
+  "response": "Barrot blends order-book, price-momentum, and RSS-sentiment signals into a single ternary output...",
   "anchor": 0.707,
   "session_id": "a3f9b2c1"
 }

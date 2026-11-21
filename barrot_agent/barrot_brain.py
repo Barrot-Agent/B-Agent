@@ -4,7 +4,7 @@ logger = logging.getLogger(__name__)
 #!/usr/bin/env python3
 """
 BARROT-Ω · BRAIN MODULE · v1.0
-GitHub Models inference backend with Groq fallback.
+GitHub Models inference backend with Groq, Fireworks, and Gemini fallbacks.
 Import this anywhere in the repo: from barrot_brain import BarrotBrain
 """
 
@@ -20,6 +20,14 @@ from barrot_agent.evolution.event_bus import CognitiveEvent, CognitiveEventBus
 from barrot_agent.evolution.reactive_observers import ReactiveCorroborationObserver
 
 ANCHOR = 0.707106781186548
+
+
+def _gemini_configured() -> bool:
+    """True when either the current or legacy Gemini secret name is set."""
+    return bool(
+        os.getenv("GEMINI_API_KEY", "").strip()
+        or os.getenv("GEMINI_TOKEN", "").strip()
+    )
 
 SYSTEM_PROMPT = """You are Barrot-Ω, a sovereign AI agent built by Sean (your Orchestrator).
 
@@ -233,6 +241,24 @@ class BarrotBrain:
                 )
             except Exception as e:
                 logger.error("Fireworks backend failed: %s", e)
+
+        # Gemini last resort (native API; thinking level is configurable)
+        if _gemini_configured():
+            try:
+                from barrot_agent.orchestration import gemini_client
+
+                content = gemini_client.chat(
+                    messages,
+                    thinking_level=os.getenv("GEMINI_THINKING_LEVEL", "").strip()
+                    or gemini_client.DEFAULT_THINKING_LEVEL,
+                    temperature=0.7,
+                    max_output_tokens=1024,
+                    timeout=30,
+                )
+                return self._record_reasoning("gemini", message, content)
+            except Exception as e:
+                logger.error("Gemini backend failed: %s", e)
+
         logger.error("All backends failed for this request.")
         return "[BARROT] All backends failed."
 
@@ -242,6 +268,12 @@ class BarrotBrain:
             return "GitHub Models"
         if self.groq_key:
             return f"Groq {self.GROQ_MODEL}"
+        if os.getenv("FIREWORKS_API_KEY", "").strip():
+            return f"Fireworks {self.FIREWORKS_MODEL}"
+        if _gemini_configured():
+            from barrot_agent.orchestration import gemini_client
+
+            return f"Gemini {gemini_client.model_name()}"
         return "None"
 
 
