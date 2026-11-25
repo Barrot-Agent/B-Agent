@@ -703,3 +703,80 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   (issue #1680, closed after); authenticated read 200 with real GitHub data.
 - Quick tunnel limits: no uptime guarantee, Cloudflare terminates TLS and can
   see plaintext, no service manager (nohup only). Named tunnel is the upgrade.
+
+## 2026-11-20 — TRANSMUTE SCAN + AUDIT PRECISION (this session)
+- `TRANSMUTE_SCAN_2026-11-20.md` is the repo-wide scan: inventory, ranked
+  targets, the four protocols with metrics, data sets, blockers, next actions.
+  Re-run `python3 scripts/upgrade_audit.py --limit 20 --write` before quoting
+  its numbers; they drift.
+- Inventory at scan time: 646 py files, 130,794 lines, 149 test files, 239
+  modules under `barrot_agent/`, 76 untested, 16 unguarded outbound network
+  importers, 13 capability gaps.
+- Earlier counts differ by scope, not by error: 52 was a text grep over
+  `barrot_agent/` + `scripts/`; 120 came from a `git ls-files` glob that misses
+  top-level modules.
+- Two audit defects found and fixed while producing the scan: `_plan()` totals
+  were computed from the truncated top-N list, so `--limit` changed the plan
+  counts; and `urllib.parse` / `http.server` were counted as egress, which
+  ranked `gpt_api.py` as a network offender when it only builds URLs and serves
+  HTTP. Egress is now a dotted-module allowlist of outbound surfaces.
+- Gate defects fixed: gaps are measured against the original request, never
+  against the trace that names them (otherwise "rollback" in the gap list
+  answered the rollback gap). `capped` and `clamped` are separate flags.
+  `UNBOUNDED_RECURSION` is a DENY rule, not a prose note.
+- Data set verified this session: Kaggle `jiscecseaiml/vulnerability-fix-dataset`
+  — 35,000 vulnerable→fixed snippets, 58,418,414 bytes, Apache 2.0, updated
+  2025-02-04. It cannot supply a Chromium fix SHA; it can train a diff classifier.
+- Negative result, do not repeat: Kaggle search `browser vulnerability` returns
+  fraud/IoT/red-team data, no browser-engine patch corpus.
+- Self-upgrade CI is dispatchable from any branch (commit `e6edb5ac6`). The only
+  main-writing path is `scripts/barrot_self_upgrade.py --persist-audit-report`
+  (line 368, `push origin HEAD:main`); the workflow never passes that flag and
+  now fails the job if `origin/main` moves.
+- Still credential-blocked and not fixable from inside the repo:
+  `GROQ_API_KEY`, `gh` auth, `GITHUB_APP_ID`/`PRIVATE_KEY`/`INSTALLATION_ID`.
+  The offline audit needs none of them.
+- Gemini has no ingress. Only GPT Actions has an authenticated route.
+
+## MCP stack - verified 2026-11-25 (do not re-learn)
+- Live servers in opencode.json (shape `mcp.servers`, correct for OpenCode V2):
+  * github  -> https://api.githubcopilot.com/mcp/ , header Bearer {env:GITHUB_MCP_TOKEN},
+               `oauth: false`. Verified: 49 tools, get_me = Barrot-Agent.
+               The token lives in ~/.config/opencode/service.json env. That file is
+               IGNORED by `opencode --standalone` (how this host launches), so the
+               running server has no token and github returns HTTP 400
+               "Authorization header is badly formatted". A managed
+               `opencode serve --service` process started by the `opencode` CLI DOES
+               load service.json and DOES connect (49 tools). Fix direction: export
+               GITHUB_MCP_TOKEN in the launcher, or stop using --standalone.
+  * docling -> /root/.local/bin/docling-mcp-server --transport stdio
+               Persistent uv tool env, 5.9G, 21 tools, ~46s startup.
+               Install: UV_LINK_MODE=copy uv tool install "docling-mcp[local]".
+               UV_LINK_MODE=copy is mandatory here: hardlinks are EPERM in this proot.
+               The old `uvx --from docling-mcp[local]` re-resolved on every start and
+               died on ENOSPC at 96% disk. Never go back to uvx for docling.
+  * searxng -> /usr/bin/mcp-searxng (npm i -g mcp-searxng@2.12.0), 4 tools.
+               No npx at startup. Needs the local instance:
+               `bash scripts/start_searxng.sh --daemon` (uses setsid so it survives
+               an OpenCode restart).
+  * barrot  -> python3 scripts/barrot_mcp_server.py, 7 tools (custom).
+- Environment rules learned the hard way:
+  * `opencode --standalone` does not read service.json.
+  * Running `opencode mcp list` while the TUI runs spawns a second server; two
+    servers in one session make the tool catalog flap. Avoid the CLI here.
+  * This proot container forbids hardlinks: always UV_LINK_MODE=copy for uv.
+  * Full disk (96%) was silently breaking docling for weeks. Check `df -h /` first.
+
+## RSI - measured state 2026-11-25 (do not inflate)
+- EXISTS: scripts/transmute.py (22 logged runs; score = test_rate*weight - wall_ms
+  - lines; winner applied, losers deleted, git revert on regression),
+  scripts/witness_loop.py (claim -> witness -> tamper-evident durable ledger),
+  refinement/semantics.py (independent judge that must pass 3 calibration cases
+  before it may vote "improved"; the deterministic core can veto it).
+- MISSING: target selection is a stub. scripts/barrot_target_select.py keyword-
+  matches a 1-entry registry (.barrot/target_registry.json = autonomous_math) and
+  nothing calls it. No capability scorecard, no benchmark suite, no measured
+  weakness signal. Therefore the loop can improve a file it is pointed at, but it
+  cannot choose the file, and it cannot prove Barrot got better overall.
+- Correct label today: assisted self-modification with human target selection.
+  Not RSI. AGI is a model/training property and is not reachable by wiring MCPs.

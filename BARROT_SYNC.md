@@ -1336,3 +1336,108 @@
 2. Authentication -> API key -> Bearer -> paste
    `cat ~/.config/barrot/gpt_actions_api_key`.
 3. Run one read and one benign write from the GPT UI.
+
+## 2026-11-20 — repo-wide transmute scan, audit precision, gate defects
+
+### What I did
+- Wrote `TRANSMUTE_SCAN_2026-11-20.md`: measured inventory, ranked transmute
+  targets, four protocols with metrics and falsifiers, data sets, blockers,
+  ordered next actions.
+- Ran the offline audit across the tree and committed its JSON to
+  `results/upgrade_audit.json`.
+- Fixed two defects in `scripts/upgrade_audit.py` found by using it: plan totals
+  were computed from the truncated `--limit` listing, and `urllib.parse` /
+  `http.server` were counted as outbound egress.
+- Fixed two defects in `barrot_agent/inbound/gate.py`: gaps were re-measured
+  against the trace that names them (so "rollback" answered the rollback gap),
+  and unbounded recursion could reach ALLOW because the conflict was prose only.
+- Verified Kaggle `jiscecseaiml/vulnerability-fix-dataset` metadata through the
+  guard (35,000 pairs, 58.4 MB, Apache 2.0).
+
+### What works now
+- `python3 scripts/upgrade_audit.py --write` runs offline with no credentials,
+  emits inventory + ranked targets + a plan, writes nothing but the report.
+- Gate: 38 tests green, flake8 clean. `refine()` converges on pass 2 by
+  construction; `capped` and `clamped` report different facts.
+- 23 audit tests green, including that plan totals are independent of `--limit`
+  and that `urllib.parse` is not egress.
+- Self-upgrade workflow is dispatchable from a branch and proves `origin/main`
+  did not move.
+
+### What is broken / blocked
+- `GROQ_API_KEY`, `gh` auth and GitHub App credentials are still absent; only
+  Sean can supply them. The offline audit is the credential-free path.
+- Chrome patch diff still needs one fix SHA. Kaggle does not have it; no
+  browser-engine patch corpus exists on that search.
+- 16 modules still bypass `network_guard`; 76 modules have no test naming them.
+
+### Next step
+- Route `dependency_micro_ingestion.py`, `formal_benchmarks.py` and
+  `mcp_databricks.py` through `network_guard`, then re-run the audit and confirm
+  the egress count drops by 3.
+
+## Session 2026-11-25 - MCP RECONFIGURE (github / docling / searxng) + RSI assessment
+- What I did: re-verified all three live servers against the real protocol, fixed
+  the two that were lying, and measured what the third actually needs. Nothing
+  guessed - every claim below is a log line, an HTTP status, or a tool count.
+- Root causes found (all three were broken, not "configured"):
+  * searxng: `npx -y mcp-searxng` resolved through npx on every connect and timed
+    out at 100s (log 13:37:26 "Request timed out").
+  * docling: NEVER connected in this container. Every attempt died on ENOSPC
+    while unpacking torch/docling-parse (logs 13:38:00, 07:32:59, 2026-11-23).
+    Disk was 96% full (104G/109G). Config claimed a capability that never worked.
+  * github: 400 "Authorization header is badly formatted" (13:35:57). Cause is
+    NOT the token: the token in ~/.config/opencode/service.json is valid
+    (49 tools over raw protocol). Cause is that the host launches OpenCode as
+    `opencode --standalone`, which does NOT read service.json, so
+    {env:GITHUB_MCP_TOKEN} resolves empty in that process tree.
+- Fixes applied (all verified):
+  * `npm i -g mcp-searxng@2.12.0`; opencode.json searxng -> ["/usr/bin/mcp-searxng"],
+    startup 90s -> 20s. No network needed to start.
+  * `uv cache prune`: disk 4.4G free -> 22G+ free. Applies to docling.
+  * `UV_LINK_MODE=copy uv tool install "docling-mcp[local]"` -> persistent tool env
+    at /root/.local/share/uv/tools/docling-mcp (5.9G), binary
+    /root/.local/bin/docling-mcp-server. UV_LINK_MODE=copy is REQUIRED: hardlinks
+    from the uv cache are EPERM inside this proot container.
+  * opencode.json docling -> ["/root/.local/bin/docling-mcp-server","--transport",
+    "stdio"], no longer `uvx --from ...` (ephemeral, re-resolved on every start).
+  * scripts/start_searxng.sh: `nohup ... &` -> `nohup setsid ... &`. Before this,
+    SearXNG died whenever the OpenCode server restarted.
+  * mcp_config.json + data/mcp_config.json mirrors updated to match.
+- Verification (measured, this session):
+  * github: HTTP 200 initialize, serverInfo github-mcp-server, 49 tools; live call
+    get_me -> Barrot-Agent (id 238745440).
+  * searxng: 4 tools; web_search returned ranked results, web_url_read returned
+    25,582 chars, searxng_instance_info -> available:true for 127.0.0.1:8888.
+  * docling: initialize + tools/list = 21 tools (convert_document_into_docling_document,
+    export_docling_document_to_markdown, ...), startup ~46s.
+  * barrot (4th, untouched): 7 tools; check_capability -> a2a_server.py fingerprint.
+  * tests/test_mcp_sync.py: 17 passed after the config edits.
+- New environment facts (do not re-learn):
+  * `opencode --standalone` ignores ~/.config/opencode/service.json. Any MCP env
+    var must be in the launching process env, not only in service.json.
+  * Running the `opencode` CLI while the TUI runs spawns a SECOND server
+    (`opencode serve --service`, pid 26548) that DOES have the token. Two servers
+    attached to one session make the tool catalog flap (github appears/disappears).
+    Do not run `opencode mcp list` in this setup while working.
+  * Hardlinks are forbidden (EPERM) in this proot container: always
+    UV_LINK_MODE=copy for uv installs.
+- Still open: docling's first real document conversion will download OCR/layout
+  models (hundreds of MB) - not yet exercised, so "converts a PDF" is UNPROVEN.
+  Only the server handshake and tool list are proven.
+- Next step: convert one real PDF through docling_mcp and record the wall time;
+  decide whether the ~46s startup is acceptable in the agent's tool budget.
+
+## Session 2026-11-25 - RSI/AGI assessment (analysis, no code)
+- Measured what exists: scripts/transmute.py (22 logged runs, scoring =
+  test_rate*weight - wall_ms - lines, auto-apply winner, git revert on loss),
+  scripts/witness_loop.py (claim -> witness -> durable tamper-evident ledger),
+  refinement/semantics.py (independent judge + 3-case calibration gate).
+- Measured what does NOT exist: scripts/barrot_target_select.py is a keyword
+  matcher over a 1-entry registry (.barrot/target_registry.json) and NOTHING
+  calls it. There is no capability scorecard, no benchmark suite, and no
+  measured weakness signal to select the next target from.
+- Consequence: the loop can improve a file it is pointed at. It cannot decide
+  what to improve, and it cannot tell whether Barrot got better overall
+  (tests prove non-regression, not improvement). That is assisted
+  self-modification, not RSI. Stated plainly so no later session inflates it.
