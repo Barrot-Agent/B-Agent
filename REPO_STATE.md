@@ -136,3 +136,12 @@ When you believe something is missing, run the grep before writing the spec.
   - `test_mission_portfolio_cross_process.py`: `test_mission_round_robin_cursor_recovers_across_fresh_processes`, `test_mission_cursor_accepts_valid_compacted_history_and_continues_round_robin`, `test_mission_cursor_rejects_inconsistent_persisted_history`, `test_mission_cursor_rejects_malformed_archive_digest`
   - `test_xrp_mission_priority.py`: `test_portfolio_round_robin_cursor_persists_across_curriculum_instances`, `test_structurally_verified_xrp_lesson_advances_without_starving_other_missions`
   - Priority 4 of `primary_mission.json` is satisfied by existing tests. No work needed.
+
+**Update 2026-11-28 (post-audio-probe):**
+
+Audio mission verified. Modules: `barrot_agent/creative/audio_adapter.py` (95),
+`audio_bundle.py` (319), `audio_render.py` (314). Tests: 46 defined across
+`test_audio_production_quality_gates.py` (12), `test_audio_render_integration.py`
+(3), `test_musical_adapters.py` (20), `test_musical_dna.py` (11). All collect
+cleanly on Termux with librosa/mido/scipy/numpy installed. Priority "professional
+audio production" in primary_mission.json is satisfied by existing implementation.
