@@ -15,6 +15,7 @@ from barrot_agent.evolution.forecast_ledger import (
 
 from barrot_agent.evolution.xrp_public_ingestion import (
     DIGEST_ONLY_RAW_SOURCE_REASONS,
+    DISABLED_AUTOMATED_SOURCE_IDS,
     ENDPOINTS,
     SCHEDULED_ENDPOINTS,
     WEEKLY_ENDPOINTS,
@@ -29,20 +30,21 @@ def test_feature_store_contract_endpoint_counts_match_registry() -> None:
         encoding="utf-8"
     )
     assert len(ENDPOINTS) == 56
-    assert len(SCHEDULED_ENDPOINTS) == 51
+    assert len(SCHEDULED_ENDPOINTS) == 48
     assert len(WEEKLY_ENDPOINTS) == 3
-    assert len(ENDPOINTS) == len(SCHEDULED_ENDPOINTS) + len(WEEKLY_ENDPOINTS) + 2
-    assert "56 public endpoint records: 51 hourly scheduled sources, three weekly scheduled CFTC sources" in contract
-    assert "Thus 54 sources are scheduled (51 hourly plus three weekly) and two public-node endpoints are excluded from the default schedule." in contract
+    assert len(ENDPOINTS) == len(SCHEDULED_ENDPOINTS) + len(WEEKLY_ENDPOINTS) + 2 + len(DISABLED_AUTOMATED_SOURCE_IDS)
+    assert "56 public endpoint records: 48 hourly scheduled sources, three weekly scheduled CFTC sources" in contract
+    assert "Thus 51 sources are scheduled (48 hourly plus three weekly); two public-node endpoints and three license-restricted XRP Insights sources are excluded from the default schedule." in contract
     assert "40 endpoint records: 36 hourly scheduled sources" not in contract
     assert "two free non-commercial XRPL public-node endpoints excluded by default" in contract
 
 
-def test_exchange_wallet_balance_source_is_scheduled_digest_only() -> None:
+def test_exchange_wallet_balance_source_is_registered_but_disabled_pending_permission() -> None:
     all_sources = {source_id for source_id, _ in ENDPOINTS}
     scheduled_sources = {source_id for source_id, _ in SCHEDULED_ENDPOINTS}
     assert "xrp_exchange_balances_json" in all_sources
-    assert "xrp_exchange_balances_json" in scheduled_sources
+    assert "xrp_exchange_balances_json" not in scheduled_sources
+    assert "xrp_exchange_balances_json" in DISABLED_AUTOMATED_SOURCE_IDS
     assert "xrp_exchange_balances_json" in DIGEST_ONLY_RAW_SOURCE_REASONS
     assert "SHA-256 receipt only" in DIGEST_ONLY_RAW_SOURCE_REASONS["xrp_exchange_balances_json"]
 
