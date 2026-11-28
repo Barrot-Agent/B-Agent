@@ -145,3 +145,21 @@ Audio mission verified. Modules: `barrot_agent/creative/audio_adapter.py` (95),
 (3), `test_musical_adapters.py` (20), `test_musical_dna.py` (11). All collect
 cleanly on Termux with librosa/mido/scipy/numpy installed. Priority "professional
 audio production" in primary_mission.json is satisfied by existing implementation.
+
+**Correction 2026-11-28 (XRP pipeline — fifth revision):**
+
+The XRP pipeline is not blocked. `xrp_public_ingestion.py` (339KB) is a
+full orchestrator: it collects market data, populates
+`feature_store.sqlite3` (12.6MB in a 7-day backfill run), runs
+`walk_forward`, produces `walk_forward.json`, generates receipt chains
+(`receipt_manifest.json`, `receipt_chain_manifest.json`,
+`cross_run_receipt_chain.json`), writes a drift report, and emits a
+snapshot. A single invocation with `--coinbase-backfill-days 7
+--receipt-chain-continuity-status BOOTSTRAP` completed in 28.8 seconds
+and produced ~20MB of output.
+
+The three "missing middle stages" from §4 (candidate model, shadow
+window runner, receipt collector) do not exist as *separate named
+modules*. They exist inside xrp_public_ingestion.py's call graph.
+The correct next step is to read walk_forward.json to see what was
+evaluated, not to build new stages.
