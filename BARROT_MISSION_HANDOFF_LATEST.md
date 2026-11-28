@@ -4056,3 +4056,19 @@ PR #1718 remains the single active audio integration. The full-song artifact is 
 6. Continue audio rights verification, native DAW/interchange export and level-matched listening; obtain explicit user acceptance before any quality claim.
 7. Execute signed continuity transfer between genuinely independent hosts/devices and verify stale/conflict reconciliation.
 8. Validate the Barrot-only assessment offer and Sellbird compliance configuration before prospect discovery; keep all sending paused.
+
+
+### Run 31 addendum — verified branch capture and current exact heads
+
+The restricted-source remediation has now been verified end-to-end on the existing #1716 branch. XRP Public Market Ingestion run **46198658771**, executed on ancestor head `85269b0d048356148fdcb3690c990ed888f78c05`, completed successfully:
+- Raw receipt artifact contains `disabled_sources.json` with all three disabled source IDs.
+- `summary.json` contains all three source-policy records.
+- Receipt manifest contains **zero** receipts for the three restricted sources.
+- Research-only observation artifact contains **zero** observations from those sources.
+- Feature-store SQLite contains **zero** source-snapshot rows and **zero** feature records from those sources.
+
+The current #1716 head `521316c4c9c31157e0112b0eab74ba58f7999c32` includes the same suppression/artifact changes plus the final forecast-contract wording correction. It is 25 commits ahead, zero behind, with 28 changed files. Its exact-head CI, full suite, dependency audit and gated readiness are still in progress. The previous head `3c53188851046db1afd98e4fa1c2b40cd49f37c3` had one documentation-string failure; the current head adds the exact inventory arithmetic required by the test. Do not claim the current head passes until its own checks complete.
+
+The current #1715 handoff branch head at this addendum's capture was `b96bc32ae0da1f491b9a3a01f35d24fa54ea67ba`, 58 commits ahead, zero behind. Its exact-head full suite passed **4,734 tests, 1 skipped, 11 warnings, 21 subtests, 74.44% coverage**; dependency audit, money audit, conflict integrity, merge-tree verification and gated readiness all passed. There are still zero independent reviews. Branch-protection details remain inaccessible (HTTP 403), and a main push triggers automatic Pages deployment. Therefore no merge was performed.
+
+Main remains at `afe0c00141f8c369ddfefdc4b31d848060ae59f1`; it has not yet received the restricted-source suppression. The next scheduled main ingestion may still fetch those sources until the ready successor is merged through the required gates. Historical artifacts remain preserved.
