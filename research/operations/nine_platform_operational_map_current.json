@@ -1,7 +1,7 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-11-28T22:51:44Z",
+  "captured_at_utc": "2026-11-28T23:29:28.147Z",
   "capture_basis": "GitHub repository/PR/CI metadata; exact main ingestion artifacts; Coinbase, Morpho and SBI VC Trade primary pages; no private account data.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
@@ -893,7 +893,14 @@
           "Run 29: fetched the current main ref and complete recursive tree (3,168 entries; not truncated).",
           "Run 29: inspected all 12 open PRs, current integration changed paths, old-PR ancestry and overlap classifications.",
           "Run 29: verified current main XRP ingestion run 46185127583 and descriptive Cross Analysis run 46188583129.",
-          "Run 29: repository metadata reports admin=true, main branch reports protected=true, but branch-protection detail read returns HTTP 403; no merge performed."
+          "Run 29: repository metadata reports admin=true, main branch reports protected=true, but branch-protection detail read returns HTTP 403; no merge performed.",
+          "Run 32 (2026-11-28T23:29:28.147Z): re-fetched main SHA afe0c00141f8c369ddfefdc4b31d848060ae59f1 and complete 3,168-entry tree; inventoried all 12 open PRs and compared ancestry/overlaps.",
+          "Run 32: verified latest main XRP ingestion #46200377022; downloaded raw, receipt-index, event and feature-store artifacts; checked 21/21 raw hashes and SQLite integrity.",
+          "Run 32: verified receipt-chain sequence 199 PASS, no external anchor and no raw-artifact feature-store rebuild.",
+          "Run 32: inspected current market depth, provider failures, event receipt linkage and forecast/drift gates; no directional forecast.",
+          "Run 32: fixed two documentation-contract test assertions on existing #1716 branch; exact-head full suite remains in progress.",
+          "Run 32: inspected full-song audio QC artifact #15271443715; no blind listening or artistic-improvement claim.",
+          "Run 32: re-audited Sellbird v0.5.0 release, Codex/ChatGPT-plan path, ChatGPT desktop-pane test status, default sending config and five open safety PRs; no install or outreach."
         ],
         "external_model_data_transfer": false,
         "persistent_agent_connection": false
@@ -943,7 +950,9 @@
         "https://github.com/Barrot-Agent/B-Agent/pull/1715",
         "https://github.com/Barrot-Agent/B-Agent/actions/runs/46062126528"
       ],
-      "permission_interpretation": "Repository metadata reports admin=true for the connected Barrot-Agent principal, but the GitHub connector cannot read the branch-protection endpoint (HTTP 403). Do not equate the repository role snapshot with verified access to branch-protection settings or independent PR approval."
+      "permission_interpretation": "Repository metadata reports admin=true for the connected Barrot-Agent principal, but the GitHub connector cannot read the branch-protection endpoint (HTTP 403). Do not equate the repository role snapshot with verified access to branch-protection settings or independent PR approval.",
+      "external_model_data_transfer": false,
+      "persistent_agent_connection": false
     },
     "Claude": {
       "capability_status": "NOT_ASSESSED_THIS_SESSION",
@@ -1262,22 +1271,20 @@
     }
   },
   "next_actions": [
-    "Finish exact-head full suite and dependency audit on PR #1716 head 521316c4; the source suppression artifact itself is already verified on branch capture run 46198658771.",
-    "Keep main ingestion identified as pre-fix until PR #1716 is merged; do not bypass reviews, branch protection or Pages deployment side effects.",
-    "If all gates pass, obtain required approval, merge only the ready successor, fetch main, verify merge commit/files and run main CI; then close only exact superseded duplicates.",
-    "Replace restricted XRP Insights feeds with issuer-level primary receipts; do not re-enable automation without written permission.",
-    "Repair SEC EDGAR monitored-contact User-Agent using a real monitored address.",
-    "Implement event-to-raw-receipt linkage and generic raw-artifact feature-store reconstruction.",
-    "Continue audio blind listening, rights verification and editable DAW interchange.",
-    "Demonstrate independent-host continuity recovery and stale/conflicting-record handling.",
-    "Validate the Barrot-only Sellbird pilot and safeguards; keep outbound paused."
+    "Finish exact-head full-suite and gated checks on PR #1716; do not merge without verified approvals and explicit Pages deployment authorization.",
+    "Keep PRs #1715, #1717 and #1718 open pending independent review and branch-protection/deployment resolution.",
+    "Implement raw-artifact replay and exact event-to-receipt linkage without backdating knowledge or violating source terms.",
+    "Improve lawful provider coverage; resolve SEC contact configuration only with a real monitored project address; do not bypass Binance/Bybit restrictions.",
+    "Complete level-matched blind audio listening, user acceptance, sample-rights audit and native DAW project generation.",
+    "Execute independent-host continuity with explicit key registration and encrypted transport.",
+    "Validate the Barrot-only pilot offer, ICP and price before prospecting; keep Sellbird sending paused."
   ],
   "xrp_research_branch": {
     "pr": 1716,
-    "head_sha": "cec128418a195bfd703a985ea6f9aa170a49b5e8",
+    "head_sha": "32327ab97e998abd6d3033726edb43c7c5c5304d",
     "compare_to_main": {
       "status": "ahead",
-      "ahead_by": 23,
+      "ahead_by": 28,
       "behind_by": 0,
       "merge_base": "afe0c00141f8c369ddfefdc4b31d848060ae59f1"
     },
@@ -1286,19 +1293,21 @@
     "deletions": 270,
     "exact_head_full_suite": {
       "status": "IN_PROGRESS",
-      "ci_run_id": 46198749447,
+      "ci_run_id": 46201256719,
       "core_tests": "SUCCESS",
-      "previous_head31ff625_failed": 20,
-      "reason": "stale endpoint-count contracts; current head updates active count and exclusions"
+      "pages_validation": "SUCCESS",
+      "previous_head_521316_failed": 1,
+      "previous_head_7be3e410_failed": 1,
+      "fixes": "documentation assertion count and active schedule wording updated on existing branch"
     },
     "exact_head_security_and_integrity": {
-      "dependency_audit_run_id": 46198749407,
+      "dependency_audit_run_id": 46201256685,
       "dependency_audit": "SUCCESS",
-      "money_audit_run_id": 46198749390,
+      "money_audit_run_id": 46201256658,
       "money_audit": "SUCCESS",
-      "conflict_integrity_run_id": 46198749363,
+      "conflict_integrity_run_id": 46201256696,
       "conflict_integrity": "SUCCESS",
-      "gated_merge_run_id": 46198749448,
+      "gated_merge_run_id": 46201256704,
       "gated_merge": "IN_PROGRESS"
     },
     "reviews": 0,
@@ -1744,7 +1753,7 @@
         "delta_reconciliation": "CLOSE_MATCH_TO_TRM_ROUNDED_40.5M_NOT_WALLET_LEVEL_PROOF"
       }
     },
-    "ahead_by": 18,
+    "ahead_by": 28,
     "behind_by": 0,
     "restricted_source_remediation": {
       "disabled_source_ids": [
@@ -1762,7 +1771,25 @@
       "artifact_verification": "PENDING_CURRENT_HEAD_CAPTURE"
     },
     "research_append": "Coinbase cbXRP/Morpho collateral and SBI VC Trade/Ripple/Circle rails",
-    "merge_status": "NOT_MERGED; ZERO_REVIEWS; BRANCH_PROTECTION_DETAILS_HTTP_403; MAIN_PAGES_DEPLOYMENT_SIDE_EFFECT"
+    "merge_status": "NOT_MERGED; EXACT_HEAD_FULL_SUITE_PENDING; ZERO_REVIEWS; BRANCH_PROTECTION_APPROVAL_UNKNOWN; PAGES_DEPLOYMENT_APPROVAL_REQUIRED",
+    "run32_evidence": {
+      "current_head_sha": "32327ab97e998abd6d3033726edb43c7c5c5304d",
+      "ahead_by": 28,
+      "behind_by": 0,
+      "exact_head_full_suite_run": 46201256719,
+      "status": "IN_PROGRESS",
+      "previous_test_failures": [
+        "endpoint-count occurrence assertion too strict",
+        "registry-vs-active-schedule wording assertion obsolete"
+      ],
+      "fixes_committed_on_existing_branch": [
+        "occurrence count tolerates explanatory repeats",
+        "contract assertions distinguish full registry, main schedule and PR active schedule"
+      ],
+      "source_suppression_capture_run": 46198658771,
+      "source_suppression_status": "VERIFIED_ON_BRANCH; NOT_ON_MAIN",
+      "research_scope_status": "primary-source relationships, SBIC identity, exact phrases and creator attribution remain in open branch; not merged"
+    }
   },
   "audio_production": {
     "status": "FULL_SONG_TECHNICAL_BUNDLE_VERIFIED; MUSICAL_ACCEPTANCE_NOT_VERIFIED",
@@ -2201,8 +2228,7 @@
       "skipped": 1,
       "warnings": 11,
       "subtests": 21,
-      "coverage_percent": 74.44,
-      "conclusion": "success"
+      "coverage_percent": 74.44
     },
     "latest_audio_render_run": 46166904570,
     "run30_evidence": {
@@ -2220,6 +2246,37 @@
       "blind_listening": "NOT_VERIFIED",
       "user_acceptance": "NOT_VERIFIED",
       "native_daw_project": false
+    },
+    "run32_evidence": {
+      "qc_artifact_id": 15271443715,
+      "duration_seconds": 175.545,
+      "bars": 80,
+      "bpm": 110,
+      "key": "D minor",
+      "time_signature": "4/4",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "aligned_stems": 9,
+      "midi_tracks": 11,
+      "section_markers": 10,
+      "clipped_samples": 0,
+      "sample_peak_dbfs": -6.025,
+      "true_peak_dbtp": -6,
+      "integrated_lufs": -22.443,
+      "lra_lu": 7.839,
+      "stereo_correlation": 0.734,
+      "mono_fold_loss_db": 0.621,
+      "reconstruction_correlation": 0.999979,
+      "reconstruction_relative_rms": 0.00651,
+      "routed_keys_lufs": -23.43,
+      "baseline_lufs": -22.443,
+      "level_match_gain_required_db": 0.987074,
+      "level_match_gain_applied": false,
+      "listening_evaluation": "NOT_PERFORMED",
+      "user_acceptance": "NOT_RECORDED",
+      "artistic_improvement_claimed": false,
+      "native_daw_project": "NOT_AVAILABLE",
+      "soundfont_rights": "CALLER_SUPPLIED_UNVERIFIED; alternate FreePats CC0 claim not independently reviewed"
     }
   },
   "continuity": {
@@ -2336,11 +2393,11 @@
       "independent_host_transfer": "NOT_EXECUTED",
       "network_sync": "NOT_VERIFIED"
     },
-    "latest_ingestion_run": 46190270363,
-    "cross_run_sequence": 197,
+    "latest_ingestion_run": 46200377022,
+    "cross_run_sequence": 199,
     "receipt_chain_status": "PASS",
-    "checkpoint_restore_source_run": 46185127583,
-    "cache_write_status": "READ_ONLY_BUDGET_EXHAUSTED",
+    "checkpoint_restore_source_run": 46195386683,
+    "cache_write_status": "READ_ONLY_BUDGET_EXHAUSTED; per-run artifacts uploaded",
     "generic_raw_artifact_replay": "NOT_IMPLEMENTED",
     "external_anchor": "NOT_ANCHORED",
     "independent_host_transfer": "NOT_VERIFIED",
@@ -2352,6 +2409,20 @@
       "artifact_checkpoint_uploaded": true,
       "cache_save": false,
       "independent_host": "NOT_VERIFIED"
+    },
+    "run32_evidence": {
+      "project_state_ledger": "ON_MAIN; merged PR #1703",
+      "mission_manifest": "THREE ACTIVE PRIORITY-1 MISSIONS; root and packaged copies identical",
+      "main_runtime_prompt": "STILL_XRP_ONLY; correction is on PR #1715",
+      "round_robin": "VERIFIED_ACROSS_FOUR_FRESH_PROCESSES_SHARING_ONE_WORKSPACE",
+      "signed_transfer_envelopes": "ED25519_AND_REPLAY_GUARD_TESTED",
+      "independent_host_transfer": "NOT_EXECUTED",
+      "network_sync": "NOT_VERIFIED",
+      "key_exchange": "NOT_VERIFIED",
+      "encrypted_transport": "NOT_VERIFIED",
+      "latest_receipt_chain_sequence": 199,
+      "latest_receipt_chain_status": "PASS",
+      "raw_artifact_replay": "NOT_IMPLEMENTED"
     }
   },
   "commercial": {
@@ -2863,7 +2934,53 @@
         "blocker": "No verified buyer need/contact; Barrot event receipt linkage and independent-host continuity remain incomplete.",
         "next_step": "Manual fit validation only; no contact or outreach without explicit campaign approval."
       }
-    ]
+    ],
+    "sellbird_codex_path": "DOCUMENTED_CHATGPT_PLAN_VIA_CODEX_CLI_0.159.3_ON_MACOS_OR_LINUX; ACCOUNT_AUTH_NOT_TESTED; CHATGPT_DESKTOP_PANE_UNTESTED; ANDROID_TERMUX_UNVERIFIED",
+    "run32_evidence": {
+      "scope": "BARROT_TECHNOLOGY_ONLY",
+      "sellbird_release": "v0.5.0",
+      "commit": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
+      "license": "AGPL-3.0-only",
+      "installation": "NOT_INSTALLED",
+      "mailbox_authentication": "NOT_CONFIGURED",
+      "dynamic_security_test": "NOT_RUN",
+      "upstream_open_safety_prs": [
+        315,
+        302,
+        306,
+        298,
+        288
+      ],
+      "agent_paths": [
+        "Claude Code",
+        "Claude desktop",
+        "Codex CLI"
+      ],
+      "chatgpt_plan_path": "DOCUMENTED_VIA_CODEX_CLI; desktop pane untested; account authentication not tested",
+      "android_termux_compatibility": "NOT_VERIFIED",
+      "default_sending": {
+        "email_enabled": true,
+        "manual_approval": true,
+        "max_daily_sends": 50,
+        "send_to_risky": false,
+        "linkedin_enabled": false,
+        "precleared": false,
+        "postal_address_blank": true,
+        "dnc_list_empty": true,
+        "warmup_start_date_blank": true,
+        "send_window_unconfigured": true
+      },
+      "offer_hypothesis": "Supervised read-only public-source provenance assessment for Barrot-related digital-asset research teams; not validated",
+      "pricing": "UNVALIDATED; conflicting $500-$750 and $750-$1,500 notes",
+      "candidate_leads": 1,
+      "qualified_prospects": 0,
+      "outreach_approved": 0,
+      "sent": 0,
+      "replies": 0,
+      "meetings": 0,
+      "proposals": 0,
+      "revenue_collected_usd": 0
+    }
   },
   "runtime_context_integration": {
     "status": "EXECUTED_ON_PR_1715_HEAD; PRE-RUN9_EXACT_HEAD_CHECKS_PASSED; RUN9_HANDOFF_UPDATE_REQUIRES_FRESH_CHECKS",
@@ -3085,6 +3202,16 @@
       "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-10-26.html",
       "https://www.coinbase.com/blog/ripple-rlusd-launch-on-coinbase",
       "https://xrpl.org/docs/concepts/tokens/fungible-tokens/freezing-tokens"
+    ],
+    "run32_sources": [
+      "https://github.com/Barrot-Agent/B-Agent/actions/runs/46200377022",
+      "https://github.com/Barrot-Agent/B-Agent/actions/runs/46201256719",
+      "https://github.com/Barrot-Agent/B-Agent/actions/runs/46166904570",
+      "https://github.com/Barrot-Agent/B-Agent/pull/1715",
+      "https://github.com/Barrot-Agent/B-Agent/pull/1716",
+      "https://github.com/Barrot-Agent/B-Agent/pull/1717",
+      "https://github.com/Barrot-Agent/B-Agent/pull/1718",
+      "https://github.com/ethanplusai/sellbird/releases/tag/v0.5.0"
     ]
   },
   "open_pr_inventory": [
@@ -3158,9 +3285,9 @@
       "number": 1716,
       "title": "XRP event provenance + RLUSD research — consolidated successor to #1705",
       "branch": "integration/xrp-event-provenance-successor-20261128",
-      "head_sha": "521316c4c9c31157e0112b0eab74ba58f7999c32",
+      "head_sha": "32327ab97e998abd6d3033726edb43c7c5c5304d",
       "base_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
-      "ahead_by": 25,
+      "ahead_by": 28,
       "behind_by": 0,
       "changed_files": 28,
       "additions": 4816,
@@ -3176,18 +3303,19 @@
       ],
       "event_capture": "current head not yet captured; earlier run 46100516367 captured 7/13 pages, with four marker mismatches and two HTTP 403 responses",
       "exact_checks": {
-        "ci": 46199674207,
-        "dependency_audit": 46199674165,
-        "money_audit": 46199674230,
-        "conflict_integrity": 46199674291,
-        "gated_merge": 46199674187,
-        "all": "CI_DEPENDENCY_AUDIT_AND_GATED_MERGE_IN_PROGRESS"
+        "ci": 46201256719,
+        "dependency_audit": 46201256685,
+        "money_audit": 46201256658,
+        "conflict_integrity": 46201256696,
+        "gated_merge": 46201256704,
+        "all": "CORE_TESTS_AND_NONFULL_GATES_SUCCESS; FULL_SUITE_IN_PROGRESS"
       },
       "full_suite": {
         "status": "IN_PROGRESS",
-        "run_id": 46199674207,
-        "previous_head3c531888_failed": 1,
-        "reason": "forecast-contract inventory arithmetic wording; corrected on current head"
+        "run_id": 46201256719,
+        "previous_head_521316_failed": 1,
+        "previous_head_7be3e410_failed": 1,
+        "test_only_fixes": "endpoint-count occurrence and registry-vs-active-schedule wording"
       },
       "capture_verification": {
         "run_id": 46198658771,
@@ -3201,9 +3329,9 @@
       "number": 1715,
       "title": "docs: refresh three-mission handoff and platform map for 2026-11-27",
       "branch": "integration/mission-handoff-refresh-20261127-run14",
-      "head_sha": "b96bc32ae0da1f491b9a3a01f35d24fa54ea67ba",
+      "head_sha": "508ad62f6819c2cdce7c965173f6ec52b5277d60",
       "base_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
-      "ahead_by": 58,
+      "ahead_by": 59,
       "behind_by": 0,
       "changed_files": 5,
       "additions": 8643,
@@ -3213,12 +3341,12 @@
       "classification": "ACTIVE_MISSION_HANDOFF_RUNTIME_SUCCESSOR",
       "reviews": 0,
       "exact_checks": {
-        "ci": 46199172968,
-        "dependency_audit": 46199172970,
-        "money_audit": 46199172934,
-        "conflict_integrity": 46199172958,
-        "gated_merge": 46199173024,
-        "all": "SUCCESS_ON_EXACT_HEAD_B96BC32"
+        "ci": 46199763758,
+        "dependency_audit": 46199763743,
+        "money_audit": 46199763801,
+        "conflict_integrity": 46199763783,
+        "gated_merge": 46199763757,
+        "all": "SUCCESS_ON_PRE_UPDATE_HEAD_508AD"
       },
       "full_suite": {
         "passed": 4734,
@@ -3228,7 +3356,7 @@
         "subtests": 21,
         "coverage_percent": 74.44
       },
-      "head_scope": "RUN31_HANDOFF_COMMITTED; EXACT_HEAD_CHECKS_SUCCESS; MERGE_NOT_AUTHORIZED_WITHOUT_REQUIRED_APPROVALS_AND_PAGES_SIDE_EFFECT_RESOLUTION",
+      "head_scope": "PRE_RUN32_APPEND_HEAD; NEW_HEAD_REQUIRES_FRESH_CHECKS",
       "merge_status": "NOT_MERGED_ZERO_REVIEWS_BRANCH_PROTECTION_UNKNOWN_PAGES_SIDE_EFFECT"
     },
     {
@@ -3273,7 +3401,7 @@
       "overlap_paths_with_1716": [
         "tests/test_workflow_action_pins.py"
       ],
-      "overlap_note": "reconcile shared test path before any integration"
+      "overlap_note": "reconcile shared test path before integration"
     },
     {
       "number": 1708,
@@ -3354,7 +3482,7 @@
   "recursive_tree_entries": 3168,
   "tree_truncated": false,
   "open_pr_count": 12,
-  "open_pr_inventory_captured_at_utc": "2026-11-28T22:14:01.679Z",
+  "open_pr_inventory_captured_at_utc": "2026-11-28T23:29:28.147Z",
   "current_main_evidence": {
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
     "recursive_tree_entries": 3168,
@@ -3374,51 +3502,59 @@
         "enforcement": "disabled"
       }
     ],
-    "latest_xrp_public_ingestion_run": 46195386683,
-    "latest_cross_analysis_run": 46193722979,
+    "latest_xrp_public_ingestion_run": 46200377022,
+    "latest_cross_analysis_run": 46198726975,
     "latest_xrp_public_ingestion": {
-      "run_id": 46195386683,
-      "data_cutoff_utc": "2026-11-28T22:11:49.552Z",
-      "feature_store_snapshots": 198,
-      "feature_history_records": 46986,
-      "source_snapshot_links": 2333,
+      "run_id": 46200377022,
+      "data_cutoff_utc": "2026-11-28T23:11:52.499914Z",
+      "adapter_version": "xrp-public-market-v3.34",
+      "parser_version": "xrp-public-market-v3.32",
+      "feature_store_snapshots": 199,
+      "feature_history_records": 47092,
       "input_records": 2230,
-      "eligible_records": 123,
-      "excluded_records": 367,
+      "eligible_records": 106,
+      "excluded_records": 384,
       "delta_records": 490,
+      "source_groups": 11,
       "receipts": 37,
       "retained_raw_payloads": 21,
       "digest_only_receipts": 16,
-      "model_eligible_source_groups": 12,
+      "raw_hash_matches": 21,
+      "raw_hash_mismatches": 0,
       "raw_only_sources": 26,
       "research_only_observations": 6,
       "source_failures": 18,
       "sqlite_integrity": "ok",
-      "cross_run_sequence": 198,
+      "cross_run_sequence": 199,
       "receipt_chain_verification": "PASS",
       "cross_run_continuity": "CONTINUED",
-      "checkpoint_restore_source_run_id": 46190270363,
+      "checkpoint_restore_source_run_id": 46195386683,
+      "cache_save": "FAILED_READ_ONLY_BUDGET; artifacts uploaded",
       "generic_raw_artifact_rebuild_implemented": false,
       "external_anchor": "NOT_ANCHORED",
-      "walk_forward_origins_1h": 752,
+      "walk_forward_origins_1h": 756,
       "walk_forward_status": "PARTIAL_OR_BLOCKED",
       "scenario_count": 117,
       "drift_evaluated_features": 0,
       "drift_total_features": 206,
       "drift_status": "INSUFFICIENT_DATA",
       "forecast_status": "NOT_ISSUED",
-      "quote_basis": {
-        "venue": "OKX",
-        "mid_usd": 0.937812571,
-        "spread_bps": 1.165243,
-        "independence_groups": 1,
-        "scope": "same-venue top-of-book only"
-      },
+      "forecast_model_eligible": false,
       "event_count": 150,
       "event_raw_hashes": 0,
       "verified_event_receipt_links": 0,
       "event_url_matches": 11,
       "event_capture_time_matches": 0,
+      "event_receipt_status": "INCOMPLETE",
+      "quote_basis": {
+        "venue": "OKX",
+        "mid_usd": 0.9391111345,
+        "spread_bps": 1.163770676,
+        "age_seconds": 9.432914,
+        "snapshot_skew_seconds": 0.298,
+        "independence_groups": 1,
+        "scope": "same-venue top-of-book only"
+      },
       "source_failure_categories": {
         "HTTP_451": 8,
         "HTTP_403": 5,
@@ -3428,13 +3564,15 @@
       }
     },
     "latest_cross_analysis": {
-      "run_id": 46193722979,
+      "run_id": 46198726975,
       "created_at_utc": "2026-11-28T21:51:52Z",
       "xrp_sentiment_age_hours": 728.481,
       "btc_sentiment_age_hours": 728.228,
       "status": "STALE_RESEARCH_ONLY"
     },
     "market_structure_snapshot": {
+      "run_id": 46200377022,
+      "data_cutoff_utc": "2026-11-28T23:11:52.499914Z",
       "venues": [
         "Coinbase",
         "Bitstamp",
@@ -3445,51 +3583,81 @@
       "usd_or_usdt_venues": 4,
       "jpy_venues": 1,
       "usd_midpoint_range": [
-        0.937812571,
-        0.937985
+        0.9391111345,
+        0.939355
       ],
-      "cross_venue_midpoint_dispersion_bps": 1.84,
+      "cross_venue_midpoint_dispersion_bps": 2.597,
       "base_volume_24h_xrp": {
-        "Coinbase": 29369000,
-        "Bitstamp": 3258000,
-        "Kraken": 10646000,
-        "OKX": 11522000,
-        "Bitbank_JPY": 2510000
+        "Coinbase": 29815000,
+        "Bitstamp": 3230000,
+        "Kraken": 10354000,
+        "OKX": 11274000,
+        "Bitbank_JPY": 2361452.5969
       },
-      "depth_10bps_xrp": {
+      "depth_10bps": {
         "Coinbase": {
-          "bid": 492422,
-          "ask": 201049,
-          "imbalance": 0.42
+          "bid_usd": 464229,
+          "ask_usd": 361974,
+          "imbalance": 0.124
         },
         "Bitstamp": {
-          "bid": 491417,
-          "ask": 449971,
-          "imbalance": 0.044
+          "bid_usd": 457201,
+          "ask_usd": 456266,
+          "imbalance": 0.001
         },
         "Kraken": {
-          "bid": 413071,
-          "ask": 562782,
-          "imbalance": -0.153
+          "bid_usd": 546720,
+          "ask_usd": 498460,
+          "imbalance": 0.046
         },
         "OKX": {
-          "bid": 153456,
-          "ask": 121683,
-          "imbalance": 0.115
-        },
-        "Bitbank_JPY": {
-          "bid": 19987000,
-          "ask": 9225000,
-          "imbalance": 0.368
+          "bid_usdt": 163647,
+          "ask_usdt": 226012,
+          "imbalance": -0.16
         }
       },
-      "bitbank_taker_flow": {
-        "sample_trades": 60,
-        "window_seconds": 599.877,
-        "net_taker_flow_xrp": 1174.395,
-        "status": "RESEARCH_ONLY_VARIABLE_WINDOW"
+      "depth_50bps": {
+        "Coinbase": {
+          "bid_usd": 2003000,
+          "ask_usd": 1323000,
+          "imbalance": 0.205
+        },
+        "Bitstamp": {
+          "bid_usd": 1049000,
+          "ask_usd": 943700,
+          "imbalance": 0.053
+        },
+        "OKX": {
+          "bid_usdt": 862755,
+          "ask_usdt": 743869,
+          "imbalance": 0.074
+        }
       },
-      "aggregation": "venue-specific unsynchronized snapshots; do not call consolidated depth"
+      "depth_100bps": {
+        "Coinbase": {
+          "bid_usd": 4475000,
+          "ask_usd": 2887000,
+          "imbalance": 0.216
+        },
+        "Bitstamp": {
+          "bid_usd": 1063000,
+          "ask_usd": 984700,
+          "imbalance": 0.038
+        },
+        "OKX": {
+          "bid_usdt": 978401,
+          "ask_usdt": 854152,
+          "imbalance": 0.068
+        }
+      },
+      "spreads_bps": {
+        "Coinbase": 1.065,
+        "Bitstamp": 0.1065,
+        "Kraken": 0.1065,
+        "OKX": 1.16377
+      },
+      "bitbank_depth_status": "NOT_ADMITTED; circuit-break context was older than the 60-second synchronization limit",
+      "aggregation": "venue-specific unsynchronized snapshots; JPY not converted; do not call consolidated depth"
     },
     "restricted_source_compliance": {
       "source_ids": [
@@ -3497,22 +3665,19 @@
         "xrp_etf_flows_csv",
         "xrp_exchange_balances_json"
       ],
-      "current_main_status": "MAIN_RUN_46195386683_STILL_FETCHED_RESTRICTED_SOURCES_AND_EMITTED_ONE_NUMERIC_RESEARCH_ONLY_AGGREGATE",
+      "current_main_status": "RUN_46200377022_STILL_FETCHED_RESTRICTED_SOURCES",
+      "main_receipt_count": 3,
       "model_eligible": false,
-      "successor_pr": 1716,
-      "successor_head": "cec128418a195bfd703a985ea6f9aa170a49b5e8",
-      "successor_status": "DISABLED_AUTOMATED_FETCH; PARSER_EMITS_NO_NUMERIC_VALUES; SUMMARY_AND_RAW_ARTIFACT_MANIFEST_ADDED; EXACT_HEAD_FULL_SUITE_PENDING",
-      "historical_artifact": "PRESERVED; NOT_DELETED",
       "written_permission_required": true,
+      "successor_pr": 1716,
+      "successor_head": "32327ab97e998abd6d3033726edb43c7c5c5304d",
+      "successor_status": "AUTOMATED_FETCH_DISABLED; NUMERIC_PARSER_DISABLED; EXACT_HEAD_FULL_SUITE_PENDING",
       "branch_capture_verification": {
         "run_id": 46198658771,
         "head_sha": "85269b0d048356148fdcb3690c990ed888f78c05",
-        "raw_artifact_contains_disabled_sources_json": true,
-        "summary_contains_three_disabled_source_records": true,
-        "receipt_manifest_restricted_source_count": 0,
-        "research_only_restricted_source_count": 0,
-        "feature_store_source_snapshot_restricted_count": 0,
-        "feature_store_feature_record_restricted_count": 0,
+        "restricted_receipts": 0,
+        "restricted_research_observations": 0,
+        "restricted_feature_records": 0,
         "status": "VERIFIED_ON_EXISTING_XRP_BRANCH_CAPTURE"
       }
     },
@@ -3549,7 +3714,12 @@
       },
       "data_quality": "loan/liquidity/market-size fields do not reconcile arithmetically with reported utilization",
       "indexer_lag_blocks": 4898,
-      "model_eligible": false
+      "model_eligible": false,
+      "latest_ingestion_run": 46200377022,
+      "current_morpho_status": "BLOCKED_INDEXER_BLOCK_MISMATCH",
+      "current_market_data_model_eligible": false,
+      "current_coinbase_cbxrp_proof_of_reserves": "RAW_ONLY_NOT_NORMALIZED",
+      "note": "Prior manual snapshot values are historical context only; current run does not admit these fields as normalized features."
     },
     "sbi_vc_trade": {
       "rlusd_listing_announcement_date": "2026-06-24",
@@ -3574,12 +3744,15 @@
         "USDC": "Ethereum",
         "RLUSD": "NOT_LISTED_IN_INSPECTED_NETWORK_TABLE"
       },
-      "chain_split": "CONFLICTING_DATED_OBSERVATIONS; NO_CURRENT_SPLIT_INFERRED"
+      "chain_split": "CONFLICTING_DATED_OBSERVATIONS; NO_CURRENT_SPLIT_INFERRED",
+      "latest_ingestion_run": 46200377022,
+      "current_lending_page_status": "RAW_ONLY_NOT_NORMALIZED",
+      "current_rlusd_collateral_eligibility": "NOT_VERIFIED"
     }
   },
   "current_handoff_pr": 1715,
-  "current_handoff_pr_head": "b96bc32ae0da1f491b9a3a01f35d24fa54ea67ba",
-  "current_handoff_pr_ahead_by": 58,
+  "current_handoff_pr_head": "508ad62f6819c2cdce7c965173f6ec52b5277d60",
+  "current_handoff_pr_ahead_by": 59,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
   "current_handoff_pr_full_suite_passed": 4734,
@@ -3589,13 +3762,13 @@
   "current_handoff_pr_full_suite_subtests": 21,
   "current_handoff_pr_coverage_percent": 74.44,
   "current_handoff_pr_exact_checks": {
-    "ci_run_id": 46199172968,
-    "dependency_audit_run_id": 46199172970,
-    "money_audit_run_id": 46199172934,
-    "conflict_integrity_run_id": 46199172958,
-    "gated_merge_run_id": 46199173024,
+    "ci_run_id": 46199763758,
+    "dependency_audit_run_id": 46199763743,
+    "money_audit_run_id": 46199763801,
+    "conflict_integrity_run_id": 46199763783,
+    "gated_merge_run_id": 46199763757,
     "pages_validation": "SUCCESS_VALIDATION_ONLY",
-    "all_conclusions": "SUCCESS_ON_EXACT_HEAD_B96BC32"
+    "all_conclusions": "SUCCESS_ON_PRE_UPDATE_HEAD_508AD"
   },
   "current_handoff_pr_run13_update_status": "CREATED_ON_EXISTING_BRANCH; NEW_EXACT_HEAD_CHECKS_PENDING",
   "current_handoff_pr_merge_status": "NOT_MERGED; ZERO_INDEPENDENT_REVIEWS; BRANCH_PROTECTION_DETAILS_HTTP_403; REQUIRED_APPROVALS_UNKNOWN; AUTOMATIC_PAGES_DEPLOYMENT_REQUIRES_SPECIFIC_APPROVAL",
@@ -5035,5 +5208,33 @@
       "merge_status": "NOT_MERGED; BRANCH_PROTECTION_HTTP_403; PAGES_SIDE_EFFECT"
     }
   },
-  "run31_addendum_captured_at_utc": "2026-11-28T23:02:31Z"
+  "run31_addendum_captured_at_utc": "2026-11-28T23:02:31Z",
+  "current_handoff_pr_run32_update_status": "RUN32_HANDOFF_AND_MAP_COMMITTED_ON_EXISTING_BRANCH; PRE_UPDATE_HEAD_508AD_PASSED; NEW_HEAD_EXACT_CHECKS_PENDING",
+  "run32_evidence": {
+    "captured_at_utc": "2026-11-28T23:29:28.147Z",
+    "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
+    "tree_entries": 3168,
+    "open_prs": 12,
+    "latest_ingestion_run": 46200377022,
+    "receipt_chain_sequence": 199,
+    "receipt_chain": "PASS",
+    "raw_hashes": "21/21",
+    "sqlite_integrity": "ok",
+    "event_receipt_links": "0/150",
+    "walk_forward_rows": 756,
+    "walk_forward_status": "PARTIAL_OR_BLOCKED",
+    "drift": "0/206",
+    "forecast": "NOT_ISSUED",
+    "current_xrp_pr": 1716,
+    "current_xrp_head": "32327ab97e998abd6d3033726edb43c7c5c5304d",
+    "current_xrp_full_suite": "IN_PROGRESS",
+    "current_handoff_pr": 1715,
+    "pre_update_handoff_head": "508ad62f6819c2cdce7c965173f6ec52b5277d60",
+    "pre_update_handoff_suite": "4734_PASSED_1_SKIPPED",
+    "audio_pr": 1718,
+    "audio_listening": "NOT_PERFORMED",
+    "sellbird": "v0.5.0_SOURCE_AUDITED_NOT_INSTALLED",
+    "prospecting": "NOT_EXECUTED",
+    "outbound": "PAUSED"
+  }
 }
