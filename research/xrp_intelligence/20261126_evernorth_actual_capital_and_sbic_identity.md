@@ -629,7 +629,7 @@ Primary references:
 - The same T54 announcement described Evernorth as backed by Ripple, SBI, Pantera Capital, Kraken and GSR. SBI's later official filings and presentation independently establish its investment/ownership relationship with Evernorth. The resulting T54–Evernorth–SBI/Ripple connection is therefore a relevant network link, but the operational T54 integration remains **ANNOUNCED / NOT_VERIFIED_LIVE**.
 
 **T54 ↔ Mastercard / Coinbase / RippleX**
-- Mastercard's 10 June 2026 Agent Pay for Machines press release lists T54 Labs, Coinbase and RippleX among more than 30 initial participants/supporters. Mastercard quotes T54 on its role in transaction-level risk assessment, Know Your Agent verification and lifecycle traceability.
+- Mastercard's 10 June 2026 Agent Pay for Machines press release lists T54 Labs, Coinbase and Ripple among more than 30 initial participants/supporters; the release separately quotes RippleX SVP Markus Infanger. Mastercard quotes T54 on its role in transaction-level risk assessment, Know Your Agent verification and lifecycle traceability.
 - This is evidence of participation in the same open partner ecosystem, not proof of a direct Coinbase–T54, Coinbase–RippleX or T54–Coinbase integration. Keep those pairwise edges separate.
 - T54's 3 November 2026 Cline collaboration explores agent purchases of compute/model usage through Mastercard Agent Pay for Machines and x402, including RLUSD on XRPL alongside other stablecoin options. It is exploratory; product availability and settlement implementation were not confirmed.
 - T54's 4 November 2026 Altair announcement describes daily invoice settlement for AI model-token consumption in RLUSD through an x402 resource on XRPL. The payment unit is a daily invoice, not an on-chain payment for every model request. This is a concrete integration announcement, but no independent settlement-volume audit was found.
@@ -653,3 +653,65 @@ T54 is a **research/technology-partner candidate**, not a qualified paying prosp
 Potential collaboration question for future, user-approved discovery: whether T54 needs an independent, read-only provenance/continuity evaluation for research and agent-payment evidence across multiple sources. No contact was sent, no buyer need was validated, and no outreach is authorized.
 
 No T54, x402, RLUSD, ETF or secondary-dashboard observation in this section is admitted to the XRP feature store. No directional forecast is issued.
+
+
+## 14. Binance hot-wallet incident, RLUSD freeze and reserve-control reconciliation
+
+### 14.1 Incident timeline and attribution
+
+TRM Labs' 30 October 2026 incident analysis reports that five Binance XRP hot-wallet addresses transferred **233,461,943 XRP** to an attacker-controlled address between **20:05 and 20:09 UTC on 29 October**. TRM valued the XRP at approximately **$296 million** at the time and said the funds remained at the initial attacker address as of **00:30 UTC on 30 October**. This is an exchange hot-wallet/custody compromise, not an XRPL protocol exploit and not evidence that the XRP was sold into the market.
+
+TRM separately reports **88.5 million RLUSD** stolen in the incident. Approximately **48 million RLUSD** was sold through decentralized exchanges before Ripple froze approximately **40.5 million RLUSD** at **22:01 UTC on 29 October**. TRM also says Ripple froze RLUSD in the compromised Binance hot wallet, but does not disclose that additional amount. Binance co-CEO Yi He's public statement that Ripple helped stop approximately **$200 million** is an unitemized incident-level figure; it must not be equated with the 40.5 million RLUSD freeze.
+
+TRM reports other issuer/protocol interventions in the same incident: Circle froze approximately **$823 million USDC**, Tether froze approximately **$1.77 billion USDT**, WLFI froze approximately **$27.8 million USD1**, and the Arbitrum Security Council froze **8,426 ETH** and **74.6 million ARB**. These are separate actions by separate issuers/governance systems, not evidence of a Ripple–Circle partnership. TRM assesses the activity as TraderTraitor, associated with North Korea; the FBI's 31 October 2026 alert independently attributes the campaign to North Korean actors.
+
+A later 2 November secondary report says the stolen XRP was split across six new wallets. That is a later observation than TRM's initial-address snapshot, but it is not a verified current balance or movement record for 28 November. Current attacker-wallet disposition remains **UNVERIFIED**. Do not claim the XRP is still in one wallet, has been sold, or has returned to exchanges.
+
+Primary/analyst references:
+- [TRM Labs incident analysis, 30 October 2026](https://www.trmlabs.com/post/binance-6-3-billion-hack-tradertraitor-north-korea).
+- [FBI public alert, 31 October 2026](https://www.ic3.gov/PSA/2026/PSA261031).
+- [Secondary report of the 2 November wallet split](https://www.99bitcoins.com/news/cryptocurrency/binance-hack-stolen-xrp-split-into-six-wallets/).
+
+### 14.2 RLUSD reserve attestation reconciliation
+
+Ripple's October 2026 RLUSD reserve report is an **independent accountant's attestation**, not a continuous audit. It identifies the issuer as Standard Custody & Trust Company, LLC, doing business as Ripple Custody & Trust Co. The report provides point-in-time observations for 13 October and 30 October:
+
+| Measure | 13 Oct 2026 | 30 Oct 2026 |
+|---|---:|---:|
+| Outstanding RLUSD units | 2,395,845,163 | 2,431,297,558 |
+| Reserve assets | $2,524,280,492 | $2,563,810,766 |
+| Frozen RLUSD units | 304,308 | 40,845,373 |
+
+The frozen-unit increase is **40,541,065 RLUSD**. That is within 41,065 units of TRM's rounded **40.5 million RLUSD** attacker-wallet freeze. The arithmetic is strongly consistent with the incident freeze being the principal driver of the attestation's increase, but the attestation reports aggregate frozen units and does not identify the affected wallets or freeze reasons. Do not describe the aggregate delta as a wallet-level proof.
+
+At 30 October, reserve assets comprised approximately:
+- **$1.7912 billion** US Treasury bills;
+- **$379.27 million** government money-market funds;
+- **$393.34 million** cash deposits at US-regulated financial institutions.
+
+Total reserves were approximately **105.45%** of outstanding units. Frozen units represented approximately **1.68%** of outstanding RLUSD. The report says reserves are held with BNY as primary custodian; this is separate from Ripple National Trust Bank's later approved roles.
+
+Ripple's official transparency page subsequently reported, as of **19 November 2026**, approximately **$2.8192 billion** circulating RLUSD and **$2.9635 billion** reserve assets, or approximately **105.1%** coverage. This November point is issuer-published transparency data; the October independent-accountant report remains the latest attestation identified in this sweep. The increase from the 30 October attested outstanding balance is material and requires a date-aligned, chain-by-chain issuance/redeem reconciliation before attributing it to any one distribution partner.
+
+### 14.3 Freeze controls versus native XRP
+
+Ripple's RLUSD terms, updated 16 November 2026, describe issuer freeze/blacklist and burn controls. The October report's frozen-unit line and the Binance incident demonstrate that RLUSD is a centrally administered issued token with compliance intervention capability.
+
+Native XRP is different: XRPL's official documentation describes issuer freeze controls for issued tokens; native XRP has no issuer and cannot be frozen by Ripple through an issuer freeze flag. Custodians and exchanges can still restrict access to XRP held in their own accounts. This distinction matters for collateral, counterparty and custody risk: RLUSD can be immobilized at issuer level, while native XRP is exposed to account-control, exchange-custody and law-enforcement seizure processes rather than an issuer freeze.
+
+### 14.4 Regulatory, custody and distribution developments
+
+- **26 October 2026 — Ripple National Trust Bank:** Ripple announced final OCC approval for its national trust bank. The stated roles include managing segregated reserves, acting as collateral trustee and providing fiduciary digital-asset custody. BNY remains the primary reserve custodian in the October attestation. Final approval is not proof that every proposed bank service is already operational.
+- **28 October 2026 — Coinbase:** Ripple and Coinbase announced RLUSD distribution/trading and management across Coinbase Prime, Coinbase Exchange and the retail app. Coinbase Global Exchange collateral support was described as forthcoming, not already live. Keep distribution, custody and derivatives collateral as separate capabilities.
+- **27 October 2026 — Robinhood:** Ripple announced RLUSD availability on Robinhood Chain and Bitstamp by Robinhood, with retail-app availability described as a later step.
+- **26 October 2026 — Ripple Prime:** Ripple announced RLUSD being used as collateral within Ripple Prime. This is an issuer statement; independent utilization/volume evidence was not located.
+- Ripple's current official RLUSD documentation lists multiple supported networks, including XRPL, Ethereum, Base, Ink, Optimism, Robinhood Chain, Unichain and the XRPL EVM sidechain. Do not assume that total RLUSD supply is equivalent to XRP Ledger supply or that a two-chain third-party dashboard covers every supported network.
+
+### 14.5 Relationship interpretation and model treatment
+
+- Ripple–Coinbase: direct RLUSD distribution relationship announced 28 October; collateral support on Coinbase Global Exchange was still forthcoming in the announcement.
+- Ripple–Circle: no strategic partnership established by this incident. Both issuers froze their own stablecoins in response to the same illicit-funds event; this is parallel compliance action.
+- Ripple–SBI–Evernorth: SBI's Evernorth investment/ownership remains independently supported by SBI and SEC records. The T54–Evernorth collaboration is a separate announced intention; it does not prove SBI operates or endorses T54.
+- The 233.46 million XRP Binance outflow is a custody/security event, not a market sell signal. The stolen XRP's current location and any later exchange deposits remain unverified.
+- The RLUSD freeze and reserve report are useful for stablecoin issuer-control, collateral and custody risk research. The reported freeze delta is not a predictor of XRP price.
+- No Binance incident, frozen-token balance, RLUSD supply observation or corporate announcement is admitted as a directional XRP feature without timestamped raw receipts, independent-source reconciliation and leakage-safe evaluation. No directional forecast is issued.
