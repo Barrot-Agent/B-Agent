@@ -714,7 +714,7 @@ def test_fetcher_rejects_non_allowlisted_hosts_without_network():
 
 def test_public_ingestion_builds_verified_point_in_time_snapshot_and_preserves_backfill_receipt(tmp_path):
     captured = datetime(2026, 11, 4, 12, 30, tzinfo=timezone.utc)
-    summary = run_ingestion(tmp_path / "run", fetcher=_fake_fetcher(captured), now=captured)
+    summary = run_ingestion(str(tmp_path / "run"), fetcher=_fake_fetcher(captured), now=captured)
 
     assert summary["snapshot_status"] == "verified", (
         summary,

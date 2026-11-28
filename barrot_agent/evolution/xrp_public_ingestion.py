@@ -7302,7 +7302,7 @@ def run_ingestion(
         for source_id, policy in sorted(DISABLED_AUTOMATED_SOURCE_POLICIES.items())
     ]
     _write_json(
-        output_dir / "disabled_sources.json",
+        output / "disabled_sources.json",
         {
             "schema_version": 1,
             "artifact_type": "xrp_ingestion_disabled_sources",
