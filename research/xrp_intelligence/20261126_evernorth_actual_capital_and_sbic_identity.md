@@ -579,31 +579,13 @@ Both channel IDs differ from the currently researched `UCqUPJMQdkCN6lsLVDnichPA`
 
 ## 12. 2026-11-28 secondary ETF-flow evidence and additional namesake-channel candidate
 
-### 12.1 Issuer-holdings-derived ETF flows — research-only
+### 12.1 Third-party ETF/supply dashboard — licensing and admission decision
 
-The XRP Insights daily ETF dataset reports the following settled observations for the **27 November 2026** US session:
+The XRP Insights public dashboard and JSON data were inspected as a research lead. Its own terms restrict use to personal research and education, require attribution, prohibit commercial redistribution without written permission, and prohibit automated bots/scrapers that impact the service. Because Barrot is intended to support a commercial product, **no numerical values, downloaded dataset, or copied data series are retained in this public repository**. No automated collection was performed and no model feature was admitted.
 
-- Six spot XRP funds plus BITW: **+4,580,000 XRP** net holdings change, approximately **+$4.31m** at the dataset's XRP reference price.
-- Week 23–27 November: **+8,641,417 XRP** across four settled trading days, approximately **+$8.3m**.
-- Previous week 16–20 November: **−12,980,000 XRP**, approximately **−$12.44m**.
-- Combined 27 November holdings: **1,184,763,915 XRP** and approximately **$746.97m** net assets. The six spot funds alone are reported at approximately **1.16bn XRP / $725.5m**; the remainder includes BITW's XRP sleeve.
+The publisher describes ETF flow as day-over-day changes in issuer-reported XRP holdings, not issuer-reported cash creations/redemptions. Its methodology also has known limitations: a Grayscale capture gap, BITW index-sleeve changes that can reflect rebalancing, reconstructed historical rows, and no immutable raw issuer-page bytes or synchronized per-fund capture timestamps in the public aggregate. Its supply dashboard mixes category-specific timestamps and source types. These limitations make the dashboard unsuitable as a primary-source receipt even apart from the license restriction.
 
-Primary dataset locator and publisher methodology:
-- [XRP Insights daily ETF holdings and flows data](https://xrp-insights.com/data).
-- [JSON metadata](https://xrp-insights.com/data/xrp-etf-flows.json), generated **2026-11-28T18:45:55.385Z**, data-as-of **2026-11-27**, latest row **2026-11-27**, no provisional row.
-- [Daily ETF tracker](https://xrp-insights.com/), with per-fund holdings and the same aggregate totals.
-
-**This is not an issuer-reported cash-flow series.** XRP Insights says it reads XRP holdings and net assets from issuer pages and calculates each fund's daily flow as the day-over-day change in reported XRP holdings. The following limitations materially affect interpretation:
-
-1. Grayscale GXRP flows are excluded across the history because its issuer page blocked automated reads from 2 September to 28 September 2026; the catch-up holdings change is not assigned to one day. GXRP holdings and AUM remain in totals.
-2. BITW is a diversified index fund. Changes in its XRP sleeve can reflect index rebalancing as well as creations/redemptions; the publisher explicitly counts holdings changes as flow.
-3. Several historical rows were reconstructed from third-party daily flow estimates between issuer-reported anchor dates (23–27 March, 31 March–29 April, and 12 May 2026). Those daily splits are estimates.
-4. Issuers publish holdings after NAV calculation, sometimes with a one-day lag. The publisher re-settles rows as issuer pages update. The 27 November row is marked settled, but the source does not provide immutable raw issuer-page bytes, per-fund capture timestamps or independent timestamp anchors in the public dataset.
-5. USD flow is XRP quantity multiplied by the publisher's stored XRP price reference; the page says this may be a snapshot or NAV-implied value, not necessarily an official market close.
-
-The publisher's terms allow free use and citation with attribution but require written permission for commercial redistribution of the dataset itself. Do not copy the full dataset into a commercial product or treat it as a primary-source receipt. Legal review is required before any model ingestion or redistribution. The Barrot main ingestion still records its separate ETF aggregator as raw-only until row vintages, source receipts and issuer-level reconciliation are verified. This observation remains **RESEARCH_ONLY / MODEL_INELIGIBLE**.
-
-An InvestIn.News timeline page reports a **$4.97m net outflow on 20 November 2026** and says its updates are short AI rewrites of credited outlet flashes. It does not independently confirm the 27 November observation. Treat it as a separate secondary publisher, not a second confirmation of the XRP Insights series: [InvestIn.News XRP ETF timeline](https://investin.news/newsfeeds/story/us-spot-xrp-etf-inflows-eed6).
+**Decision:** do not scrape, ingest, redistribute or use this dashboard's numerical series in a commercial model without written permission and a source-level legal review. Prefer direct issuer holdings pages and direct ledger/block reads with immutable raw receipts. The Barrot ingestion's existing ETF aggregate remains raw-only/model-ineligible pending that reconciliation.
 
 ### 12.2 Additional same-name YouTube candidate — excluded from verified inventory
 
@@ -619,3 +601,55 @@ The video result does not expose a channel ID, and no reciprocal first-party lin
 The current sweep did not produce a new credible primary-source match for **“ASK Coin”**, literal **“actual capital”**, or **“SBIC, ChatGPT SBIC.”** The SBI presentation's label **“Actual XRP”** remains a separate supply-category term, not evidence that the phrase “actual capital” was used. The SEC cash/in-kind/debt/warrant/ELOC reconciliation in Sections 3–6 remains the supported treatment of actual capital categories.
 
 No ETF flow, video claim or exact-phrase search result in this section is admitted to the point-in-time XRP feature store. No directional forecast is issued.
+
+
+## 13. t54, x402 and the agentic-payment rail
+
+### 13.1 Protocol mechanics — primary XRPL documentation
+
+The XRPL's official x402 documentation describes a merchant, payer agent and facilitator flow: the merchant returns HTTP 402 payment requirements; the buyer signs a presigned XRPL `Payment`; the facilitator verifies the transaction and returns a signed receipt; the merchant releases the resource after receipt verification. The official docs list T54's hosted mainnet facilitator as a production option. T54's own facilitator documentation describes invoice binding using Memos/InvoiceID, replay protection, pre-submit guardrails and optional validated-ledger waiting.
+
+The critical attribution constraint is explicit in the official XRPL docs: an x402 `SourceTag` is selected by the **merchant** to identify the paid endpoint/revenue stream. It is not payer-agent attribution. Do not use SourceTag alone to identify the paying agent or infer agent-level spend. Agent attribution requires the paying account and transaction-level evidence, subject to privacy and authorization.
+
+Primary references:
+- [XRPL official x402 payment flow](https://xrpl.org/es-es/docs/agents/agentic-payments-x402).
+- [XRPL official SourceTag / agent attribution documentation](https://xrpl.org/docs/agents/track-agent-behavior).
+- [T54 hosted XRPL x402 facilitator](https://xrpl-x402.t54.ai/).
+- [T54 facilitator documentation](https://docs.t54.ai/docs/xrpl/x402-facilitator).
+
+### 13.2 Corporate and institutional relationship graph
+
+**T54 ↔ Ripple**
+- T54 announced a $5 million seed round on 25 February 2026, led by Anagram, PL Capital and Franklin Templeton, with strategic participation from Ripple. The release quotes RippleX SVP Markus Infanger supporting T54's agent identity/risk work. This is recipient-side corporate disclosure plus an attributed Ripple executive statement; no separate Ripple-issued investment announcement was located in this sweep.
+- T54's website describes Ripple as a customer since June 2025 and lists Trustline and Claw Credit as products used. This customer relationship is self-reported by T54.
+- T54's 2 October 2026 announcement says its x402 support was contributed to Ripple's XRPL AI Starter Kit. The official XRPL developer documentation independently lists T54's hosted facilitator. This supports a technical contribution/availability relationship, not a claim that Ripple operates the facilitator.
+
+**T54 ↔ Evernorth ↔ Ripple/SBI**
+- T54 announced a strategic collaboration with Evernorth on 20 January 2026. T54 said Evernorth intended to integrate its agentic-economy infrastructure and trust layer into autonomous XRPL treasury operations. This is an announced intention; no production integration, transaction volume or completed deployment is established by that announcement.
+- The same T54 announcement described Evernorth as backed by Ripple, SBI, Pantera Capital, Kraken and GSR. SBI's later official filings and presentation independently establish its investment/ownership relationship with Evernorth. The resulting T54–Evernorth–SBI/Ripple connection is therefore a relevant network link, but the operational T54 integration remains **ANNOUNCED / NOT_VERIFIED_LIVE**.
+
+**T54 ↔ Mastercard / Coinbase / RippleX**
+- Mastercard's 10 June 2026 Agent Pay for Machines press release lists T54 Labs, Coinbase and RippleX among more than 30 initial participants/supporters. Mastercard quotes T54 on its role in transaction-level risk assessment, Know Your Agent verification and lifecycle traceability.
+- This is evidence of participation in the same open partner ecosystem, not proof of a direct Coinbase–T54, Coinbase–RippleX or T54–Coinbase integration. Keep those pairwise edges separate.
+- T54's 3 November 2026 Cline collaboration explores agent purchases of compute/model usage through Mastercard Agent Pay for Machines and x402, including RLUSD on XRPL alongside other stablecoin options. It is exploratory; product availability and settlement implementation were not confirmed.
+- T54's 4 November 2026 Altair announcement describes daily invoice settlement for AI model-token consumption in RLUSD through an x402 resource on XRPL. The payment unit is a daily invoice, not an on-chain payment for every model request. This is a concrete integration announcement, but no independent settlement-volume audit was found.
+- T54's October announcements with Arco Financial and Hecto Financial are MOUs/exploratory collaborations, not proof of production integrations.
+
+**Circle**
+- These T54/XRPL/Mastercard sources do not establish a direct Circle–T54 or Circle–Ripple relationship. Do not infer one from general stablecoin competition or shared payment-ecosystem participation. The existing Coinbase–Ripple RLUSD distribution relationship remains a separate edge in the institutional graph.
+
+### 13.3 Usage claims and economic materiality
+
+T54's 2 October 2026 blog reports more than 10 million x402 payments by 1 October and a seven-day average above 500,000 payments/day, attributing the count to XRPL AI Hub. This is a T54 company claim, not an independently audited raw-ledger series. T54's website also publishes Trustline screening/KYA counters; those are separate product metrics and must not be conflated with x402 settlements.
+
+A third-party XRP Insights dashboard currently exposes additional x402 counters and token-level settled-value fields, but its terms restrict use to personal research/education and prohibit commercial redistribution without written permission. Its underlying transaction export and independent raw-ledger receipts were not obtained. No dashboard values are retained here. The next valid measurement is a complete authorized transaction export reconciled transaction-by-transaction to validated XRPL ledgers, with asset/issuer, amount, destination, invoice binding, settlement status and time. Do not treat transaction count as economic value or as XRP demand without that reconciliation.
+
+T54's published merchant directory includes **AskSurf** as an AI service. That is a service/merchant name, not evidence of an **ASK Coin** token. The exact “ASK Coin” search remains unresolved.
+
+### 13.4 Barrot relevance and commercial qualification
+
+T54 is a **research/technology-partner candidate**, not a qualified paying prospect. Its focus on agent identity, transaction risk, receipts and lifecycle traceability overlaps with Barrot's evidence provenance and long-horizon continuity goals. However, Barrot's current XRP event timeline has zero verified raw-receipt links, its external receipt chain is not anchored, and independent-host continuity is not verified. Barrot must not be presented as a production trust/risk layer or as a replacement for T54's Trustline controls.
+
+Potential collaboration question for future, user-approved discovery: whether T54 needs an independent, read-only provenance/continuity evaluation for research and agent-payment evidence across multiple sources. No contact was sent, no buyer need was validated, and no outreach is authorized.
+
+No T54, x402, RLUSD, ETF or secondary-dashboard observation in this section is admitted to the XRP feature store. No directional forecast is issued.
