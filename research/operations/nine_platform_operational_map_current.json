@@ -1,8 +1,8 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-11-28T22:14:01.679Z",
-  "capture_basis": "Run 11 integration-first refresh: GitHub API repository/tree/PR/branch/check inspection; exact-head workflow artifacts; main XRP ingestion and Cross Analysis artifacts; SEC/SBI primary sources; XRP Insights derived issuer-holdings dataset; public YouTube search; Sellbird source/config/license/test audit.",
+  "captured_at_utc": "2026-11-28T22:21:06.264Z",
+  "capture_basis": "Run 11 integration-first refresh: GitHub API repository/tree/PR/branch/check inspection; exact-head workflow artifacts; main XRP ingestion and Cross Analysis artifacts; SEC/SBI primary sources; XRP Insights derived issuer-holdings dataset; public YouTube search; Sellbird source/config/license/test audit.; Run 11 license correction and T54 x402 relationship reconciliation.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -1262,6 +1262,7 @@
     }
   },
   "next_actions": [
+    "Keep the XRP Insights dashboard excluded from the public repo and commercial model unless written permission is obtained; prioritize issuer-level raw receipts.",
     "Monitor exact-head full-suite, dependency, money-audit, conflict-integrity and readiness checks on updated PRs #1715 and #1716.",
     "Do not merge until required approvals/branch-protection requirements are confirmed and the automatic Pages deployment side effect is explicitly authorized.",
     "Repair SEC EDGAR monitored-contact User-Agent configuration without inventing or exposing an address.",
@@ -1269,11 +1270,12 @@
     "Refresh timestamped sentiment and reconcile ETF flows at issuer level before model admission.",
     "Complete audio blind listening, rights verification and native DAW-project/interchange work.",
     "Demonstrate independent-host continuity recovery and stale/conflicting-record detection.",
-    "Validate the Barrot-only read-only provenance assessment and Sellbird safeguards before prospecting; keep outbound paused."
+    "Validate the Barrot-only read-only provenance assessment and Sellbird safeguards before prospecting; keep outbound paused.",
+    "Evaluate T54 Labs only as a research/technology-partner candidate; do not contact or count it as a qualified paying prospect."
   ],
   "xrp_research_branch": {
     "pr": 1716,
-    "head_sha": "156f6bc1ed0fd8b2ede9ae9e0db124af22e09c25",
+    "head_sha": "ee1d6c224994b20174fc895f029ff738cd1e5dbe",
     "compare_to_main": {
       "status": "ahead",
       "ahead_by": 16,
@@ -1281,25 +1283,20 @@
       "merge_base": "afe0c00141f8c369ddfefdc4b31d848060ae59f1"
     },
     "changed_paths": 20,
-    "additions": 4514,
+    "additions": 4548,
     "deletions": 129,
     "exact_head_full_suite": {
       "status": "IN_PROGRESS",
-      "parent_head": "c5dc4fade37d0d74edf1d15b65c02dcda620884c",
-      "parent_run_id": 46174586066,
-      "parent_passed": 4759,
-      "parent_failed": 0,
-      "parent_skipped": 1,
-      "parent_warnings": 11,
-      "parent_subtests": 21,
-      "parent_coverage_percent": 74.51
+      "run_id": 46196090622,
+      "previous_head_passed": 4759,
+      "previous_head_skipped": 1
     },
     "exact_head_security_and_integrity": {
       "status": "IN_PROGRESS",
-      "pip_audit_run_id": 46195381557,
-      "money_audit_run_id": 46195381513,
-      "conflict_integrity_run_id": 46195381536,
-      "gated_merge_run_id": 46195381599
+      "pip_audit_run_id": 46196090580,
+      "money_audit_run_id": 46196090601,
+      "conflict_integrity_run_id": 46196090678,
+      "gated_merge_run_id": 46196090598
     },
     "reviews": 0,
     "source_pr_1705": {
@@ -1715,20 +1712,22 @@
     "branch": "integration/xrp-event-provenance-successor-20261128",
     "run30_evidence": {
       "updated_file": "research/xrp_intelligence/20261126_evernorth_actual_capital_and_sbic_identity.md",
-      "commit": "156f6bc1ed0fd8b2ede9ae9e0db124af22e09c25",
-      "added": "27-Nov issuer-holdings-derived ETF flow series with methodology/license caveats; separate unlinked Kamilah namesake candidate; exact phrase status unchanged",
+      "commit": "ee1d6c224994b20174fc895f029ff738cd1e5dbe",
+      "added": "XRP Insights dashboard excluded from public repo/model due terms; T54/Ripple/Evernorth/Mastercard/x402 relationships reconciled; SourceTag not payer attribution; unlinked Kamilah namesake preserved",
       "model_eligible": false,
       "forecast": "NOT_ISSUED",
       "new_head_checks": {
-        "ci_run_id": 46195381486,
-        "dependency_audit_run_id": 46195381557,
-        "money_audit_run_id": 46195381513,
-        "conflict_integrity_run_id": 46195381536,
-        "gated_merge_run_id": 46195381599,
+        "ci_run_id": 46196090622,
+        "dependency_audit_run_id": 46196090580,
+        "money_audit_run_id": 46196090601,
+        "conflict_integrity_run_id": 46196090678,
+        "gated_merge_run_id": 46196090598,
         "status": "IN_PROGRESS"
       },
       "merge_status": "NOT_MERGED; ZERO_REVIEWS; REQUIRED_APPROVALS_UNKNOWN; PAGES_DEPLOYMENT_SIDE_EFFECT"
-    }
+    },
+    "ahead_by": 17,
+    "behind_by": 0
   },
   "audio_production": {
     "status": "FULL_SONG_TECHNICAL_BUNDLE_VERIFIED; MUSICAL_ACCEPTANCE_NOT_VERIFIED",
@@ -2803,8 +2802,33 @@
         "CTO/VP Data",
         "Risk/Compliance lead"
       ],
-      "pricing": "UNVALIDATED; existing $500-$750 and $750-$1,500 notes conflict; no quote approved"
-    }
+      "pricing": "UNVALIDATED; existing $500-$750 and $750-$1,500 notes conflict; no quote approved",
+      "xrp_insights_source_review": {
+        "url": "https://xrp-insights.com/data",
+        "terms": "PERSONAL_RESEARCH_AND_EDUCATION_ONLY; COMMERCIAL_REDISTRIBUTION_REQUIRES_WRITTEN_PERMISSION; AUTOMATED_BOTS_OR_SCRAPERS_THAT_IMPACT_SERVICE_PROHIBITED",
+        "numeric_values_retained_in_public_repo": false,
+        "automated_collection": false,
+        "model_ingestion": false,
+        "status": "EXCLUDED_FROM_PUBLIC_REPO_AND_COMMERCIAL_MODEL"
+      },
+      "t54_candidate": {
+        "organization": "T54 Labs",
+        "status": "UNQUALIFIED_RESEARCH_TECHNOLOGY_PARTNER",
+        "qualified_paying_prospect": false,
+        "outreach": "NONE"
+      }
+    },
+    "candidate_research_count": 1,
+    "candidate_leads": [
+      {
+        "organization": "T54 Labs",
+        "candidate_type": "RESEARCH_TECHNOLOGY_PARTNER",
+        "status": "UNQUALIFIED_NO_OUTREACH",
+        "fit": "Agent identity, transaction-risk evidence, x402 receipts and Evernorth/Ripple/SBI ecosystem overlap.",
+        "blocker": "No verified buyer need/contact; Barrot event receipt linkage and independent-host continuity remain incomplete.",
+        "next_step": "Manual fit validation only; no contact or outreach without explicit campaign approval."
+      }
+    ]
   },
   "runtime_context_integration": {
     "status": "EXECUTED_ON_PR_1715_HEAD; PRE-RUN9_EXACT_HEAD_CHECKS_PASSED; RUN9_HANDOFF_UPDATE_REQUIRES_FRESH_CHECKS",
@@ -3009,6 +3033,15 @@
       "https://xrp-insights.com/data/xrp-etf-flows.json",
       "https://www.youtube.com/watch?v=TfFx0g2IgGg",
       "https://github.com/ethanplusai/sellbird"
+    ],
+    "run30_t54_sources": [
+      "https://www.t54.ai/blog/t54-labs-raises-5m-seed-round",
+      "https://www.t54.ai/blog/t54-announces-strategic-collaboration-with-evernorth",
+      "https://www.t54.ai/blog/xrpl-surpasses-10-million-x402-payments",
+      "https://xrpl.org/es-es/docs/agents/agentic-payments-x402",
+      "https://xrpl.org/docs/agents/track-agent-behavior",
+      "https://www.mastercard.com/us/en/news-and-trends/press/2026/june/mastercard-launches-agent-pay-for-machines.html",
+      "https://www.t54.ai/blog/altair-brings-ai-model-token-invoice-settlement-to-xrpl-ai-hub"
     ]
   },
   "open_pr_inventory": [
@@ -3082,12 +3115,12 @@
       "number": 1716,
       "title": "XRP event provenance + RLUSD research — consolidated successor to #1705",
       "branch": "integration/xrp-event-provenance-successor-20261128",
-      "head_sha": "156f6bc1ed0fd8b2ede9ae9e0db124af22e09c25",
+      "head_sha": "ee1d6c224994b20174fc895f029ff738cd1e5dbe",
       "base_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
-      "ahead_by": 16,
+      "ahead_by": 17,
       "behind_by": 0,
       "changed_files": 20,
-      "additions": 4514,
+      "additions": 4548,
       "deletions": 129,
       "draft": false,
       "mergeable": true,
@@ -3100,48 +3133,45 @@
       ],
       "event_capture": "current head not yet captured; earlier run 46100516367 captured 7/13 pages, with four marker mismatches and two HTTP 403 responses",
       "exact_checks": {
-        "ci": 46195381486,
-        "dependency_audit": 46195381557,
-        "money_audit": 46195381513,
-        "conflict_integrity": 46195381536,
-        "gated_merge": 46195381599,
+        "ci": 46196090622,
+        "dependency_audit": 46196090580,
+        "money_audit": 46196090601,
+        "conflict_integrity": 46196090678,
+        "gated_merge": 46196090598,
         "all": "IN_PROGRESS_ON_CURRENT_HEAD"
       },
       "full_suite": {
         "status": "IN_PROGRESS",
-        "parent_run_id": 46174586066,
-        "parent_passed": 4759,
-        "parent_failed": 0,
-        "parent_skipped": 1,
-        "parent_coverage_percent": 74.51
+        "run_id": 46196090622,
+        "previous_head_passed": 4759,
+        "previous_head_skipped": 1
       }
     },
     {
       "number": 1715,
       "title": "docs: refresh three-mission handoff and platform map for 2026-11-27",
       "branch": "integration/mission-handoff-refresh-20261127-run14",
-      "head_sha": "2a7051ff0883f5ac6133ba686d6f3837c5a5395d",
+      "head_sha": "de4fbf8ec0497aaff5854c65cad2ccdaf0c9a9ca",
       "base_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
-      "ahead_by": 53,
+      "ahead_by": 54,
       "behind_by": 0,
       "changed_files": 5,
-      "additions": 7507,
-      "deletions": 92,
+      "additions": 8156,
+      "deletions": 95,
       "draft": false,
       "mergeable": true,
       "classification": "ACTIVE_MISSION_HANDOFF_RUNTIME_SUCCESSOR",
       "reviews": 0,
       "exact_checks": {
-        "ci": 46190695551,
-        "dependency_audit": 46190695529,
-        "money_audit": 46190695589,
-        "conflict_integrity": 46190695574,
-        "gated_merge": 46190695562,
-        "pages_validation": "SUCCESS_VALIDATION_ONLY",
-        "all": "SUCCESS_ON_PRE_RUN30_HANDOFF_APPEND_HEAD"
+        "ci": 46195628946,
+        "dependency_audit": 46195628860,
+        "money_audit": 46195628831,
+        "conflict_integrity": 46195628842,
+        "gated_merge": 46195629010,
+        "all": "SUCCESS_ON_PRE_CORRECTION_HEAD"
       },
       "full_suite": {
-        "run_id": 46190695551,
+        "run_id": 46195628946,
         "passed": 4734,
         "failed": 0,
         "skipped": 1,
@@ -3149,7 +3179,7 @@
         "subtests": 21,
         "coverage_percent": 74.44
       },
-      "head_scope": "PRE_RUN30_HANDOFF_APPEND_HEAD; new append creates a successor head; fresh exact checks pending"
+      "head_scope": "PRE_COMPLIANCE_CORRECTION_HEAD; fresh exact checks pending"
     },
     {
       "number": 1711,
@@ -3350,8 +3380,8 @@
     }
   },
   "current_handoff_pr": 1715,
-  "current_handoff_pr_head": "2a7051ff0883f5ac6133ba686d6f3837c5a5395d",
-  "current_handoff_pr_ahead_by": 53,
+  "current_handoff_pr_head": "de4fbf8ec0497aaff5854c65cad2ccdaf0c9a9ca",
+  "current_handoff_pr_ahead_by": 54,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
   "current_handoff_pr_full_suite_passed": 4734,
@@ -3361,13 +3391,13 @@
   "current_handoff_pr_full_suite_subtests": 21,
   "current_handoff_pr_coverage_percent": 74.44,
   "current_handoff_pr_exact_checks": {
-    "ci_run_id": 46190695551,
-    "dependency_audit_run_id": 46190695529,
-    "money_audit_run_id": 46190695589,
-    "conflict_integrity_run_id": 46190695574,
-    "gated_merge_run_id": 46190695562,
+    "ci_run_id": 46195628946,
+    "dependency_audit_run_id": 46195628860,
+    "money_audit_run_id": 46195628831,
+    "conflict_integrity_run_id": 46195628842,
+    "gated_merge_run_id": 46195629010,
     "pages_validation": "SUCCESS_VALIDATION_ONLY",
-    "all_conclusions": "SUCCESS_ON_PRE_UPDATE_HEAD"
+    "all_conclusions": "SUCCESS_ON_PRE_CORRECTION_HEAD"
   },
   "current_handoff_pr_run13_update_status": "CREATED_ON_EXISTING_BRANCH; NEW_EXACT_HEAD_CHECKS_PENDING",
   "current_handoff_pr_merge_status": "NOT_MERGED; ZERO_INDEPENDENT_REVIEWS; BRANCH_PROTECTION_DETAILS_HTTP_403; REQUIRED_APPROVALS_UNKNOWN; AUTOMATIC_PAGES_DEPLOYMENT_REQUIRES_SPECIFIC_APPROVAL",
@@ -4087,8 +4117,8 @@
       "scope": "BARROT_TECHNOLOGY_ONLY"
     }
   },
-  "current_handoff_pr_head_scope": "PRE_RUN30_HANDOFF_APPEND_HEAD; the current append creates the next head; resolve its SHA from GitHub after commit and require fresh exact-head checks",
-  "current_handoff_pr_full_suite_result": "PRE_UPDATE_HEAD_PASSED_4734; NEW_HANDOFF_APPEND_HEAD_PENDING_EXACT_CI",
+  "current_handoff_pr_head_scope": "PRE_COMPLIANCE_CORRECTION_HEAD; current correction creates the next head; fresh exact-head checks pending",
+  "current_handoff_pr_full_suite_result": "PRE_CORRECTION_HEAD_PASSED_4734; NEW_COMPLIANCE_CORRECTION_HEAD_PENDING_EXACT_CI",
   "current_handoff_pr_run19_update_status": "CHECKPOINT_AND_MAP_REFRESH_COMMITTED_ON_EXISTING_BRANCH; EXACT_HEAD_CHECKS_PENDING",
   "run19_evidence": {
     "captured_at_utc": "2026-11-28T14:01:31Z",
@@ -4477,18 +4507,18 @@
       "merge_performed": false
     }
   },
-  "current_handoff_pr_run30_update_status": "HANDOFF_AND_MAP_APPENDED_ON_EXISTING_BRANCH; PRE_UPDATE_HEAD_CHECKS_PASSED; NEW_HEAD_CHECKS_PENDING",
+  "current_handoff_pr_run30_update_status": "RUN30_HANDOFF/MAP APPENDED; RESTRICTED DASHBOARD NUMERICS REMOVED; T54 RELATIONSHIPS ADDED; NEW_HEAD_CI_PENDING",
   "run30_evidence": {
     "captured_at_utc": "2026-11-28T22:14:01.679Z",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
     "tree_entries": 3168,
     "tree_truncated": false,
     "open_pr_count": 12,
-    "handoff_pr_parent_head": "2a7051ff0883f5ac6133ba686d6f3837c5a5395d",
-    "handoff_pr_parent_ahead_by": 53,
+    "handoff_pr_parent_head": "de4fbf8ec0497aaff5854c65cad2ccdaf0c9a9ca",
+    "handoff_pr_parent_ahead_by": 54,
     "handoff_pr_parent_behind_by": 0,
     "handoff_pr_parent_full_suite": {
-      "run_id": 46190695551,
+      "run_id": 46195628946,
       "passed": 4734,
       "failed": 0,
       "skipped": 1,
@@ -4497,10 +4527,10 @@
       "coverage_percent": 74.44
     },
     "handoff_pr_parent_gates": {
-      "dependency_audit": 46190695529,
-      "money_audit": 46190695589,
-      "conflict_integrity": 46190695574,
-      "gated_merge": 46190695562,
+      "dependency_audit": 46195628860,
+      "money_audit": 46195628831,
+      "conflict_integrity": 46195628842,
+      "gated_merge": 46195629010,
       "pages_validation": "SUCCESS_VALIDATION_ONLY",
       "all": "SUCCESS"
     },
@@ -4519,14 +4549,6 @@
     "xrp_research_ahead_by": 16,
     "xrp_research_behind_by": 0,
     "xrp_research_new_head_checks": "IN_PROGRESS",
-    "xrp_secondary_etf_flow": {
-      "date": "2026-11-27",
-      "flow_xrp": 4580000,
-      "flow_usd_approx": 4310000,
-      "week_flow_xrp": 8641417,
-      "previous_week_flow_xrp": -12980000,
-      "status": "RESEARCH_ONLY_MODEL_INELIGIBLE"
-    },
     "xrp_new_youtube_candidate": {
       "channel_id": "UCXm6KAr1WHF6UN7g5b2W7wg",
       "video_id": "TfFx0g2IgGg",
@@ -4557,22 +4579,37 @@
     "revenue_collected_usd": 0,
     "no_merge": true,
     "no_deployment": true,
-    "no_real_money_actions": true
+    "no_real_money_actions": true,
+    "xrp_insights_source_review": {
+      "url": "https://xrp-insights.com/data",
+      "terms": "PERSONAL_RESEARCH_AND_EDUCATION_ONLY; COMMERCIAL_REDISTRIBUTION_REQUIRES_WRITTEN_PERMISSION; AUTOMATED_BOTS_OR_SCRAPERS_THAT_IMPACT_SERVICE_PROHIBITED",
+      "numeric_values_retained_in_public_repo": false,
+      "automated_collection": false,
+      "model_ingestion": false,
+      "status": "EXCLUDED_FROM_PUBLIC_REPO_AND_COMMERCIAL_MODEL"
+    },
+    "xrp_t54_relationships": {
+      "t54_seed_round_ripple_participation": "T54_RECIPIENT_ANNOUNCEMENT; NOT_SEPARATELY_CONFIRMED_BY_RIPPLE_RELEASE",
+      "evernorth_collaboration": "ANNOUNCED_INTENT; PRODUCTION_INTEGRATION_NOT_VERIFIED",
+      "mastercard_participation": "OFFICIAL_PARTNER_LIST_INCLUDES_T54_COINBASE_RIPPLEX; NOT_PAIRWISE_PARTNERSHIP_EVIDENCE",
+      "x402_protocol": "XRPL_OFFICIAL_DOCS_CONFIRM_PAYER_SIGNED_PAYMENT_AND_MERCHANT_ENDPOINT_SOURCETAG",
+      "candidate_status": "RESEARCH_TECHNOLOGY_PARTNER_ONLY; NOT_QUALIFIED_CUSTOMER; NO_OUTREACH"
+    }
   },
   "current_xrp_research_pr": 1716,
-  "current_xrp_research_pr_head": "156f6bc1ed0fd8b2ede9ae9e0db124af22e09c25",
-  "current_xrp_research_pr_ahead_by": 16,
+  "current_xrp_research_pr_head": "ee1d6c224994b20174fc895f029ff738cd1e5dbe",
+  "current_xrp_research_pr_ahead_by": 17,
   "current_xrp_research_pr_behind_by": 0,
   "current_xrp_research_pr_changed_files": 20,
-  "current_xrp_research_pr_additions": 4514,
+  "current_xrp_research_pr_additions": 4548,
   "current_xrp_research_pr_deletions": 129,
   "current_xrp_research_pr_reviews": 0,
   "current_xrp_research_pr_exact_checks": {
-    "ci_run_id": 46195381486,
-    "dependency_audit_run_id": 46195381557,
-    "money_audit_run_id": 46195381513,
-    "conflict_integrity_run_id": 46195381536,
-    "gated_merge_run_id": 46195381599,
+    "ci_run_id": 46196090622,
+    "dependency_audit_run_id": 46196090580,
+    "money_audit_run_id": 46196090601,
+    "conflict_integrity_run_id": 46196090678,
+    "gated_merge_run_id": 46196090598,
     "all": "IN_PROGRESS"
   },
   "current_xrp_research_pr_merge_status": "NOT_MERGED; NEW_HEAD_CHECKS_IN_PROGRESS; ZERO_REVIEWS; REQUIRED_APPROVALS_UNKNOWN; PAGES_DEPLOYMENT_SIDE_EFFECT",
