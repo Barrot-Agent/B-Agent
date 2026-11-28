@@ -33,7 +33,12 @@ def test_feature_store_contract_endpoint_counts_match_registry() -> None:
     assert len(SCHEDULED_ENDPOINTS) == 48
     assert len(WEEKLY_ENDPOINTS) == 3
     assert len(ENDPOINTS) == len(SCHEDULED_ENDPOINTS) + len(WEEKLY_ENDPOINTS) + 2 + len(DISABLED_AUTOMATED_SOURCE_IDS)
-    assert "56 public endpoint records: 48 hourly scheduled sources, three weekly scheduled CFTC sources" in contract
+    # The complete registry includes three license-restricted sources and
+    # two excluded non-commercial XRPL nodes. The active PR schedule excludes
+    # those five records, leaving 48 hourly plus three weekly sources.
+    assert "56 public endpoint records: 51 hourly scheduled sources, three weekly scheduled CFTC sources" in contract
+    assert "active PR #1716 schedule is therefore 48 hourly plus three weekly CFTC sources" in contract
+    assert "Main remains on the pre-fix 51-hourly schedule until PR #1716 is merged." in contract
     assert "Thus 51 sources are scheduled (48 hourly plus three weekly); two public-node endpoints and three license-restricted XRP Insights sources are excluded from the default schedule." in contract
     assert "40 endpoint records: 36 hourly scheduled sources" not in contract
     assert "two free non-commercial XRPL public-node endpoints excluded by default" in contract
