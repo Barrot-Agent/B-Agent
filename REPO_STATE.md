@@ -113,3 +113,26 @@ If nothing imports it and no test collects, the module is likely orphaned — ad
 Five times an observer — a model, a report, or an operator — concluded "this module is broken or missing" and was about to rebuild it. In every case, probing the source showed the module already existed, worked, and was tested. The failure mode is that the repo outpaces its own documentation.
 
 When you believe something is missing, run the grep before writing the spec.
+
+---
+
+## 10. Recent updates
+
+**2026-11-28** — Session updates:
+
+- **TASK_003 complete:** `readiness_evaluator.py` (648 lines, 13 tests). Signs walk-forward results into `register_readiness_report` input. Production keypair deferred.
+- **TASK_004 complete:** `tests/test_autonomous_state.py` (6 tests). Proves `AutonomousTaskStore` survives a fresh process. Priority 2 of `primary_mission.json` (`continuity_cross_run_recovery`) is now **demonstrated**, not inferred.
+- **TASK_005 not built — correctly.** Precondition found `MissionRegistry` and `LearningCurriculum` already implement `durable_round_robin_v1` scheduling with blocked-mission skipping. Building a second scheduler would have duplicated working code.
+- **Decision 2026-11-27:** Production Ed25519 evaluator keypair = **one key reused across all attestations**, stored at `~/.barrot-secrets/evaluator_ed25519.key` with `chmod 600`. Rotate only on compromise. Not yet created — key generation is deferred until something calls `produce_signed_readiness_report` in production.
+- **Jev / System One research note** added at `docs/research/jev-system-one.md`.
+
+**Open gaps proven this session:**
+- No test file exists for `MissionRegistry` or `LearningCurriculum`. The round-robin fairness claim ("never starve") is unproven.
+- Two MMILedger paths disagree (`.barrot/mmi/execution_ledger.jsonl` vs `.barrot/mmi_execution_ledger.jsonl`). Not urgent.
+
+**Correction 2026-11-28:**
+
+- §10's "Open gaps" line about fairness being unproven was wrong. Five tests already cover it:
+  - `test_mission_portfolio_cross_process.py`: `test_mission_round_robin_cursor_recovers_across_fresh_processes`, `test_mission_cursor_accepts_valid_compacted_history_and_continues_round_robin`, `test_mission_cursor_rejects_inconsistent_persisted_history`, `test_mission_cursor_rejects_malformed_archive_digest`
+  - `test_xrp_mission_priority.py`: `test_portfolio_round_robin_cursor_persists_across_curriculum_instances`, `test_structurally_verified_xrp_lesson_advances_without_starving_other_missions`
+  - Priority 4 of `primary_mission.json` is satisfied by existing tests. No work needed.
