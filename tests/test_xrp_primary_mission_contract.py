@@ -39,7 +39,7 @@ def test_feature_store_contract_endpoint_counts_match_registry() -> None:
     assert "56 public endpoint records: 51 hourly scheduled sources, three weekly scheduled CFTC sources" in contract
     assert "active PR #1716 schedule is therefore 48 hourly plus three weekly CFTC sources" in contract
     assert "Main remains on the pre-fix 51-hourly schedule until PR #1716 is merged." in contract
-    assert "the active PR #1716 schedule is therefore 48 hourly plus three weekly CFTC sources; two non-commercial nodes and three license-restricted sources are excluded" in contract.lower()
+    assert "the active pr #1716 schedule is therefore 48 hourly plus three weekly cftc sources; two non-commercial nodes and three license-restricted sources are excluded" in contract.lower()
     assert "40 endpoint records: 36 hourly scheduled sources" not in contract
     assert "two free non-commercial XRPL public-node endpoints excluded by default" in contract
 
