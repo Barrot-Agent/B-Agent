@@ -575,3 +575,47 @@ Both channel IDs differ from the currently researched `UCqUPJMQdkCN6lsLVDnichPA`
 **“ASK Coin.”** The current exact-phrase web sweep produced no credible primary-source match. Keep it unresolved; do not infer a token, issuer or relationship from similarly named results.
 
 **“Actual capital.”** Retain the SEC filing reconciliation in Section 9: distinguish cash proceeds, XRP contributed in kind, PIK debt, warrant proceeds, transaction expenses and optional equity facilities. These are different economic categories and must not be collapsed into one “capital” number.
+
+
+## 12. 2026-11-28 secondary ETF-flow evidence and additional namesake-channel candidate
+
+### 12.1 Issuer-holdings-derived ETF flows — research-only
+
+The XRP Insights daily ETF dataset reports the following settled observations for the **27 November 2026** US session:
+
+- Six spot XRP funds plus BITW: **+4,580,000 XRP** net holdings change, approximately **+$4.31m** at the dataset's XRP reference price.
+- Week 23–27 November: **+8,641,417 XRP** across four settled trading days, approximately **+$8.3m**.
+- Previous week 16–20 November: **−12,980,000 XRP**, approximately **−$12.44m**.
+- Combined 27 November holdings: **1,184,763,915 XRP** and approximately **$746.97m** net assets. The six spot funds alone are reported at approximately **1.16bn XRP / $725.5m**; the remainder includes BITW's XRP sleeve.
+
+Primary dataset locator and publisher methodology:
+- [XRP Insights daily ETF holdings and flows data](https://xrp-insights.com/data).
+- [JSON metadata](https://xrp-insights.com/data/xrp-etf-flows.json), generated **2026-11-28T18:45:55.385Z**, data-as-of **2026-11-27**, latest row **2026-11-27**, no provisional row.
+- [Daily ETF tracker](https://xrp-insights.com/), with per-fund holdings and the same aggregate totals.
+
+**This is not an issuer-reported cash-flow series.** XRP Insights says it reads XRP holdings and net assets from issuer pages and calculates each fund's daily flow as the day-over-day change in reported XRP holdings. The following limitations materially affect interpretation:
+
+1. Grayscale GXRP flows are excluded across the history because its issuer page blocked automated reads from 2 September to 28 September 2026; the catch-up holdings change is not assigned to one day. GXRP holdings and AUM remain in totals.
+2. BITW is a diversified index fund. Changes in its XRP sleeve can reflect index rebalancing as well as creations/redemptions; the publisher explicitly counts holdings changes as flow.
+3. Several historical rows were reconstructed from third-party daily flow estimates between issuer-reported anchor dates (23–27 March, 31 March–29 April, and 12 May 2026). Those daily splits are estimates.
+4. Issuers publish holdings after NAV calculation, sometimes with a one-day lag. The publisher re-settles rows as issuer pages update. The 27 November row is marked settled, but the source does not provide immutable raw issuer-page bytes, per-fund capture timestamps or independent timestamp anchors in the public dataset.
+5. USD flow is XRP quantity multiplied by the publisher's stored XRP price reference; the page says this may be a snapshot or NAV-implied value, not necessarily an official market close.
+
+The publisher's terms allow free use and citation with attribution but require written permission for commercial redistribution of the dataset itself. Do not copy the full dataset into a commercial product or treat it as a primary-source receipt. Legal review is required before any model ingestion or redistribution. The Barrot main ingestion still records its separate ETF aggregator as raw-only until row vintages, source receipts and issuer-level reconciliation are verified. This observation remains **RESEARCH_ONLY / MODEL_INELIGIBLE**.
+
+An InvestIn.News timeline page reports a **$4.97m net outflow on 20 November 2026** and says its updates are short AI rewrites of credited outlet flashes. It does not independently confirm the 27 November observation. Treat it as a separate secondary publisher, not a second confirmation of the XRP Insights series: [InvestIn.News XRP ETF timeline](https://investin.news/newsfeeds/story/us-spot-xrp-etf-inflows-eed6).
+
+### 12.2 Additional same-name YouTube candidate — excluded from verified inventory
+
+A public YouTube search surfaced a separate-looking channel result titled **“Kamilah Stevenson | XRP & Stocks”**, channel ID **UCXm6KAr1WHF6UN7g5b2W7wg**, with cached search metadata showing approximately **2 subscribers** and **14 videos**. A separate YouTube video search result lists **“I Moved My XRP Off The Exchanges”**, video ID **TfFx0g2IgGg**, published **20 May 2026**, with the author byline **“Kamilah Stevenson.”**
+
+- [Candidate channel locator](https://www.youtube.com/channel/UCXm6KAr1WHF6UN7g5b2W7wg).
+- [Video result](https://www.youtube.com/watch?v=TfFx0g2IgGg).
+
+The video result does not expose a channel ID, and no reciprocal first-party link or other evidence connects this candidate to the previously researched **@drkamilahstevenson / UCqUPJMQdkCN6lsLVDnichPA** channel. The two channel IDs are different. The candidate is therefore recorded as **UNLINKED_NAMESAKE / ATTRIBUTION_UNVERIFIED** and is **not** added to the verified public-video inventory. Do not attribute its views, statements or videos to the previously researched Dr. Kamilah Stevenson persona.
+
+### 12.3 Exact-phrase status
+
+The current sweep did not produce a new credible primary-source match for **“ASK Coin”**, literal **“actual capital”**, or **“SBIC, ChatGPT SBIC.”** The SBI presentation's label **“Actual XRP”** remains a separate supply-category term, not evidence that the phrase “actual capital” was used. The SEC cash/in-kind/debt/warrant/ELOC reconciliation in Sections 3–6 remains the supported treatment of actual capital categories.
+
+No ETF flow, video claim or exact-phrase search result in this section is admitted to the point-in-time XRP feature store. No directional forecast is issued.
