@@ -715,3 +715,60 @@ Native XRP is different: XRPL's official documentation describes issuer freeze c
 - The 233.46 million XRP Binance outflow is a custody/security event, not a market sell signal. The stolen XRP's current location and any later exchange deposits remain unverified.
 - The RLUSD freeze and reserve report are useful for stablecoin issuer-control, collateral and custody risk research. The reported freeze delta is not a predictor of XRP price.
 - No Binance incident, frozen-token balance, RLUSD supply observation or corporate announcement is admitted as a directional XRP feature without timestamped raw receipts, independent-source reconciliation and leakage-safe evaluation. No directional forecast is issued.
+
+
+## 15. Coinbase cbXRP, Morpho collateral and SBI VC Trade rails
+
+### 15.1 Coinbase cbXRP custody and proof-of-reserves
+
+Coinbase's official cbXRP proof-of-reserves page describes cbXRP as a Base-network representation backed 1:1 by XRP held in Coinbase custody. A 28 November 2026 page snapshot reported **163,276,140.49 cbXRP supply** against **163,837,555.02 XRP reserves**, a displayed surplus of **561,414.53 XRP** (approximately **100.344%** coverage). A second locale snapshot reported different total supply/reserve balances but essentially the same surplus. Treat these as dynamic page snapshots, not a synchronous independent audit or proof that every cbXRP unit is freely redeemable at every instant. cbXRP is not native XRP on XRPL: it introduces Coinbase custody, wrapper/redemption and Base smart-contract dependencies.
+
+Primary source: [Coinbase cbXRP proof of reserves](https://www.coinbase.com/en-gb/cbxrp/proof-of-reserves). The scheduled Barrot receipt is digest-only; the numeric page snapshot above was manually inspected and is not admitted to the feature store.
+
+### 15.2 Coinbase USDC borrowing through Morpho
+
+Coinbase's help material describes crypto-backed USDC borrowing with collateral transferred on-chain to Morpho; Coinbase provides the customer interface, while the loan and collateral market are Morpho protocol activity. Coinbase's published limits include up to **$100,000 USDC against XRP** for eligible customers, with U.S. availability excluding New York. This is not equivalent to Coinbase making a balance-sheet loan or holding the collateral as a conventional bank lender.
+
+The public Morpho Base market page for **USDC / cbXRP** reports **62.5% LLTV**, approximately **$48.64 million outstanding loans**, **$22.68 million displayed liquidity**, a reported utilization of **84.19%**, borrow rate around **6.61%**, lend rate around **6.44%**, and liquidation penalty **12.67%**. The page's displayed loan/liquidity/market-size fields do not reconcile arithmetically with its utilization field at the same apparent snapshot; preserve this as a data-quality discrepancy rather than deriving a replacement value. The page also records liquidations on 25 November 2026, including approximately **3,158 USDC repaid / 3,996 cbXRP seized** and **3,133 USDC repaid / 3,943 cbXRP seized**, with no bad debt reported in the inspected page. These are market-level observations, not proof that all positions were opened through Coinbase.
+
+The same market page reports differing oracle marks: Morpho market price around **$0.935**, Chainlink around **$0.940144**, and DefiLlama around **$0.937**. That roughly 0.5–0.9% spread is material for collateral/liquidation analysis. The Morpho API capture in Barrot's latest main ingestion was blocked from admission because the indexer tip was approximately **4,898 blocks behind** the market-state block and the required block-time reconciliation was not verified. The public app snapshot remains manual research only; no borrower identity is inferred.
+
+USDC in this market is Circle-issued. That is an asset-level usage relationship between Circle's stablecoin and a Morpho market, not evidence of a Circle–Coinbase strategic partnership. The cbXRP collateral route is distinct from Ripple's RLUSD distribution relationships.
+
+Primary references:
+- [Coinbase crypto-backed borrowing help](https://help.coinbase.com/en/coinbase/trading-and-funding/borrow/borrow-on-coinbase).
+- [Morpho Base USDC/cbXRP market](https://app.morpho.org/base/market/0xd4a903dc6d949519060c7707f9604fdc9772c046e05c2e3a8fce0bd7196e4109).
+
+### 15.3 SBI VC Trade: direct Ripple RLUSD distribution, XRP collateral and lending
+
+SBI VC Trade is a consolidated SBI Holdings subsidiary and a separate operating legal entity; do not label its products as services operated directly by SBI Holdings. On **24 June 2026**, SBI VC Trade and Ripple Labs announced RLUSD trading in the VCTRADE service as Japan's first Type-4 electronic payment instrument. The announcement says deposits and withdrawals are fee-free and explicitly excludes the BITPOINT service. This is direct SBI VC Trade–Ripple distribution evidence, not merely an indirect ecosystem association.
+
+SBI VC Trade's RLUSD information page reported **$1.8665 billion circulating supply** and **$1.9813 billion reserves** as of **27 August 2026**; its reserve composition page used **31 July 2026** asset dates. Ripple's later official transparency page reported **$2.8192 billion circulating supply** and **$2.9635 billion reserves** as of **19 November 2026**. These dated issuer/distributor snapshots indicate material supply growth, but the August SBI page and November Ripple page are not same-date independent measurements.
+
+SBI VC Trade's own custody-balance-growth rankings placed RLUSD **#1 in September 2026**, with JPYSC #2 and TON #3. This is a relative ranking of balance growth, not an absolute balance, net inflow or proof of XRP purchases. A July SBI VC Trade article cited approximately **$1.58 billion** RLUSD supply and said XRPL supply had overtaken Ethereum in June. That historical statement conflicts with a restricted third-party November two-chain dashboard snapshot that showed Ethereum larger than XRPL. The latter source is not admitted for commercial/model use, and Ripple's official documentation lists additional supported networks beyond XRPL and Ethereum. Do not infer a current chain split from either isolated observation; obtain dated chain-level mint/burn receipts across all supported networks.
+
+SBI VC Trade separately states that XRP can be used as leverage collateral with a **50% valuation haircut**; its October 2026 trading disclosure says crypto collateral is valued at 50%, while electronic payment instruments are valued at 100%. The electronic-payment haircut is a general rule, not proof that every listed stablecoin is currently accepted as collateral. Token-specific eligibility must be verified. The leverage product is separate from spot RLUSD distribution.
+
+The SBI VC Trade **lending** service is also separate: customers lend crypto assets to SBI VC Trade for a rental fee, with no early cancellation and counterparty/return and market-price risks. Its current supported-asset list includes XRP, USDC and JPYSC but not RLUSD. The USDC lending product is a direct SBI VC Trade distribution/lending channel for Circle-issued USDC; its March 2026 announcement described an initial 12-week 10% annualized campaign and an approximately 5% annualized ordinary rate as planned, not guaranteed. A separate 10% USDC course shown on the lending page is explicitly an April 30, 2026 historical offer.
+
+SBI VC Trade's transfer/network page lists XRP on XRPL and USDC on Ethereum; RLUSD's network-specific deposit/withdrawal support was not present in the inspected network table despite the RLUSD listing announcement. Do not assume the RLUSD listing itself proves XRPL settlement or an XRPL payment rail. Confirm the token-specific custody and network terms before admitting chain-level flows.
+
+Primary references:
+- [SBI VC Trade RLUSD listing announcement, 24 June 2026](https://www.sbivc.co.jp/newsview/bsqs09vn_yzv).
+- [SBI VC Trade RLUSD page and 27 August reserve snapshot](https://home.sbivc.co.jp/rlusd).
+- [SBI VC Trade September 2026 custody-balance-growth ranking](https://www.sbivc.co.jp/columns/content/2pxt8odwr).
+- [SBI VC Trade July 2026 RLUSD analysis](https://www.sbivc.co.jp/columns/content/hn3klagt3).
+- [SBI VC Trade leverage/collateral terms](https://www.sbivc.co.jp/assets/docs/comparison20261028_manual-ex_tt.pdf).
+- [SBI VC Trade lending service](https://www.sbivc.co.jp/services/lending).
+- [SBI VC Trade USDC lending announcement, 18 March 2026](https://www.sbivc.co.jp/newsview/jaqycajmbpt).
+
+### 15.4 Relationship interpretation
+
+- Ripple–SBI VC Trade: direct RLUSD listing/distribution partnership announced 24 June 2026.
+- SBI VC Trade–Circle: direct USDC distribution and lending channel; USDC is Circle-issued.
+- Coinbase–Morpho: Coinbase provides an interface to permissionless Morpho borrowing; cbXRP is collateral and USDC is the loan asset.
+- Circle–Morpho: USDC is used as the loan asset in the cbXRP market; this is protocol-level use, not a strategic partnership claim.
+- Coinbase–Ripple: separate RLUSD distribution relationship announced in October 2026; not the same as cbXRP issuance.
+- SBI VC Trade XRP collateral and lending products are distinct from its RLUSD spot listing and from SBI Holdings' corporate investments.
+
+No price forecast is issued from these adoption, custody, lending or collateral observations. They are candidate event/liquidity features only after timestamped raw receipts, market-state reconciliation and leakage-safe evaluation.
