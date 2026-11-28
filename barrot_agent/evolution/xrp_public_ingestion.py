@@ -334,11 +334,28 @@ WEEKLY_SOURCE_IDS = frozenset(source_id for source_id, _url in WEEKLY_ENDPOINTS)
 # CFTC currently lists these delayed 2026 release dates. Its announced semiweekly plan has no confirmed effective date yet.
 CFTC_DELAYED_RELEASE_DATES_2026 = frozenset({"2026-11-16", "2026-11-30", "2026-12-28"})
 CFTC_SEMIWEEKLY_EFFECTIVE_DATE: str | None = None
+DISABLED_AUTOMATED_SOURCE_POLICIES = {
+    "xrp_etf_flows_aggregator": {
+        "reason": "XRP Insights terms restrict use to personal research/education and require written permission for commercial redistribution; scheduled automated collection is disabled pending permission.",
+        "terms_url": "https://xrp-insights.com/terms",
+    },
+    "xrp_etf_flows_csv": {
+        "reason": "XRP Insights terms restrict use to personal research/education and require written permission for commercial redistribution; scheduled automated collection is disabled pending permission.",
+        "terms_url": "https://xrp-insights.com/terms",
+    },
+    "xrp_exchange_balances_json": {
+        "reason": "XRP Insights terms restrict use to personal research/education and require written permission for commercial redistribution; scheduled automated collection is disabled pending permission.",
+        "terms_url": "https://xrp-insights.com/terms",
+    },
+}
+DISABLED_AUTOMATED_SOURCE_IDS = frozenset(DISABLED_AUTOMATED_SOURCE_POLICIES)
+
 SCHEDULED_ENDPOINTS = tuple(
     (source_id, url)
     for source_id, url in ENDPOINTS
     if source_id not in NONCOMMERCIAL_XRPL_NODE_SOURCE_IDS
     and source_id not in WEEKLY_SOURCE_IDS
+    and source_id not in DISABLED_AUTOMATED_SOURCE_IDS
 )
 
 # Capture a bounded set of exact, curated first-party disclosures once daily.
@@ -3719,7 +3736,7 @@ def _raw_only_xrp_insights_etf_csv(
     metadata_payload: Any = None,
     **_kwargs,
 ):
-    """Validate the licensed CSV in memory and emit one attributed, hash-linked aggregate."""
+    """Validate a licensed CSV in memory but never persist its numeric values."""
     if not isinstance(payload, Mapping) or not isinstance(payload.get("csv_text"), str):
         raise XRPIngestionError("XRP Insights ETF CSV response must contain csv_text")
     if not isinstance(metadata_payload, Mapping):
@@ -3876,54 +3893,17 @@ def _raw_only_xrp_insights_etf_csv(
     if not latest_rows:
         raise XRPIngestionError("XRP Insights latest settled date has no settled fund rows")
 
-    direct_rows = [row for row in latest_rows if row["ticker"] in direct_spot_tickers]
-    direct_flow_rows = [row for row in direct_rows if row["flow_status"] == "computed"]
-    index_rows = [row for row in latest_rows if row["ticker"] == "BITW"]
-    index_flow_rows = [row for row in index_rows if row["flow_status"] == "computed"]
-    mixed_rows = [row for row in latest_rows if row["ticker"] == "XRPR"]
-    mixed_flow_rows = [row for row in mixed_rows if row["flow_status"] == "computed"]
-
-    def _sum(rows_to_sum, field):
-        return round(sum(row[field] or 0.0 for row in rows_to_sum), 8)
-
-    license_info = metadata.get("license", metadata_payload.get("license", {}))
-    summary = {
-        "data_as_of": latest_date,
-        "latest_row_date": metadata.get("latest_row_date"),
-        "provisional_row_date": metadata.get("provisional_row_date"),
-        "row_count": len(rows),
-        "fund_count": len(fund_registry),
-        "latest_date_fund_row_count": len(latest_rows),
-        "latest_date_direct_spot_holdings_xrp": _sum(direct_rows, "xrp_holdings"),
-        "latest_date_direct_spot_flow_xrp": _sum(direct_flow_rows, "xrp_flow"),
-        "latest_date_direct_spot_flow_usd": _sum(direct_flow_rows, "flow_usd"),
-        "latest_date_direct_spot_flow_fund_count": len(direct_flow_rows),
-        "latest_date_direct_spot_excluded_flow_fund_count": sum(
-            1 for row in direct_rows if row["flow_status"] == "excluded"
-        ),
-        "latest_date_index_sleeve_holdings_xrp": _sum(index_rows, "xrp_holdings"),
-        "latest_date_index_sleeve_flow_xrp": _sum(index_flow_rows, "xrp_flow"),
-        "latest_date_index_sleeve_flow_usd": _sum(index_flow_rows, "flow_usd"),
-        "latest_date_mixed_indirect_holdings_xrp": _sum(mixed_rows, "xrp_holdings"),
-        "latest_date_mixed_indirect_flow_xrp": _sum(mixed_flow_rows, "xrp_flow"),
-        "latest_date_mixed_indirect_flow_usd": _sum(mixed_flow_rows, "flow_usd"),
-        "flow_status_counts": flow_status_counts,
-        "row_status_counts": row_status_counts,
-        "reconstructed_row_count": row_status_counts["reconstructed"],
-        "flow_method": "holdings_delta_not_issuer_ap_cash_flow",
-        "source_attribution": metadata.get("citation", metadata_payload.get("citation", "XRP Insights (xrp-insights.com)")),
-        "license_name": license_info.get("name"),
-        "license_url": license_info.get("url"),
-        "license_compliance": "hash_only_receipt; no full CSV payload or row-level dataset is persisted to public artifacts",
-        "research_eligible": True,
-        "research_eligibility_reason": "attributed aggregate only; holdings delta is not issuer AP cash flow and primary issuer reconciliation remains required",
-        "model_eligible": False,
-    }
-    reason = (
-        "research_only_aggregate;hash_only_receipt_due_to_publisher_terms;"
-        "no_full_csv_or_row_level_dataset_persisted;primary_issuer_ap_cash_flow_reconciliation_pending"
+    # The publisher permits personal research/citation but requires written
+    # permission for commercial redistribution. This public repository supports
+    # a commercial product, so no numeric aggregate, holdings value, flow value,
+    # row count or fund count may be persisted.
+    return (
+        [],
+        None,
+        False,
+        "publisher_terms_require_written_permission_for_commercial_redistribution;"
+        "scheduled_automated_collection_disabled;numeric_values_not_persisted",
     )
-    return [summary], None, False, reason
 
 
 def _raw_only_xrpr_issuer_page(payload: Any, *, captured: datetime, **_kwargs):
@@ -6894,20 +6874,39 @@ def run_ingestion(
                 )
             records.extend(parsed_records)
         elif source_id == "xrp_etf_flows_csv":
-            metadata = (xrp_insights_metadata_payload or {}).get("metadata", {})
-            for observation in parsed_records:
-                research_only_observations.append(
-                    {
-                        **observation,
-                        "source_id": source_id,
-                        "source_uri": url,
-                        "raw_content_sha256": receipt["raw_content_sha256"],
-                        "receipt_id": receipt["receipt_id"],
-                        "raw_bytes_retained": receipt["raw_bytes_retained"],
-                        "captured_at_utc": source_captured_s,
-                        "metadata_generated_at_utc": metadata.get("generated_at"),
-                    }
-                )
+            metadata_payload = xrp_insights_metadata_payload or {}
+            metadata = metadata_payload.get("metadata", metadata_payload)
+            license_info = metadata.get("license", metadata_payload.get("license", {}))
+            research_only_observations.append(
+                {
+                    "observation_type": "restricted_source_license_receipt",
+                    "source_id": source_id,
+                    "source_uri": url,
+                    "publisher": metadata.get("publisher"),
+                    "dataset": metadata.get("dataset"),
+                    "citation": metadata.get("citation"),
+                    "data_as_of": metadata.get("data_as_of"),
+                    "metadata_generated_at_utc": metadata.get("generated_at"),
+                    "license_name": license_info.get("name"),
+                    "license_url": license_info.get("url"),
+                    "license_compliance": (
+                        "no_numeric_values_or_aggregates_persisted;"
+                        "written_permission_required_for_commercial_redistribution"
+                    ),
+                    "raw_content_sha256": receipt["raw_content_sha256"],
+                    "receipt_id": receipt["receipt_id"],
+                    "raw_bytes_retained": receipt["raw_bytes_retained"],
+                    "captured_at_utc": source_captured_s,
+                    "data_values_persisted": False,
+                    "research_eligible": False,
+                    "model_eligible": False,
+                    "status": "EXCLUDED_PENDING_WRITTEN_PERMISSION",
+                    "reason": (
+                        "publisher_terms_require_written_permission_for_commercial_redistribution;"
+                        "scheduled_automated_collection_disabled;numeric_values_not_persisted"
+                    ),
+                }
+            )
         elif source_id == "cftc_contract_status_index":
             status = parse_cftc_contract_status(payload.get("html_text", ""))
             research_only_observations.append(
@@ -7288,6 +7287,30 @@ def run_ingestion(
         or not isinstance(item.get("source_id"), str)
         or not item["source_id"].strip()
     )
+    endpoint_url_by_id = dict(ENDPOINTS)
+    disabled_source_records = [
+        {
+            "source_id": source_id,
+            "source_uri": endpoint_url_by_id.get(source_id),
+            "status": "DISABLED_AUTOMATED_INGESTION",
+            "reason": policy["reason"],
+            "terms_url": policy["terms_url"],
+            "data_collected": False,
+            "numeric_values_persisted": False,
+            "model_eligible": False,
+        }
+        for source_id, policy in sorted(DISABLED_AUTOMATED_SOURCE_POLICIES.items())
+    ]
+    _write_json(
+        output_dir / "disabled_sources.json",
+        {
+            "schema_version": 1,
+            "artifact_type": "xrp_ingestion_disabled_sources",
+            "captured_at_utc": captured_s,
+            "source_count": len(disabled_source_records),
+            "sources": disabled_source_records,
+        },
+    )
     summary = {
         "schema_version": 1,
         "artifact_type": "xrp_public_market_ingestion_run",
@@ -7299,6 +7322,9 @@ def run_ingestion(
         "feature_store_cutoff_utc": store_cutoff_s,
         "evaluation_as_of_utc": evaluation_as_of_s,
         "source_receipt_count": len(receipts),
+        "disabled_source_count": len(disabled_source_records),
+        "disabled_source_ids": sorted(DISABLED_AUTOMATED_SOURCE_IDS),
+        "disabled_sources_path": "disabled_sources.json",
         "event_source_capture": event_source_capture,
         "event_timeline_data_cutoff_utc": captured_s,
         "coinbase_backfill": coinbase_backfill,
@@ -7325,6 +7351,8 @@ def run_ingestion(
         "morpho_cbxrp_normalization": morpho_cbxrp_normalization,
         "collection_policy": {
             "noncommercial_xrpl_nodes_included": include_noncommercial_xrpl_nodes,
+            "disabled_automated_source_ids": sorted(DISABLED_AUTOMATED_SOURCE_IDS),
+            "disabled_automated_source_policy": "license_restricted_sources_not_requested_until_written_permission_is_obtained",
             "default_scheduled_endpoints_exclude_noncommercial_xrpl_nodes": True,
             "excluded_noncommercial_xrpl_node_source_ids": (
                 [] if include_noncommercial_xrpl_nodes else sorted(NONCOMMERCIAL_XRPL_NODE_SOURCE_IDS)
