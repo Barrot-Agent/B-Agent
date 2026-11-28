@@ -3901,7 +3901,7 @@ def _raw_only_xrp_insights_etf_csv(
         [],
         None,
         False,
-        "publisher_terms_require_written_permission_for_commercial_redistribution;"
+        "written_permission_required_for_commercial_redistribution;"
         "scheduled_automated_collection_disabled;numeric_values_not_persisted",
     )
 
@@ -6902,7 +6902,7 @@ def run_ingestion(
                     "model_eligible": False,
                     "status": "EXCLUDED_PENDING_WRITTEN_PERMISSION",
                     "reason": (
-                        "publisher_terms_require_written_permission_for_commercial_redistribution;"
+                        "written_permission_required_for_commercial_redistribution;"
                         "scheduled_automated_collection_disabled;numeric_values_not_persisted"
                     ),
                 }
@@ -7324,6 +7324,7 @@ def run_ingestion(
         "source_receipt_count": len(receipts),
         "disabled_source_count": len(disabled_source_records),
         "disabled_source_ids": sorted(DISABLED_AUTOMATED_SOURCE_IDS),
+        "disabled_sources": disabled_source_records,
         "disabled_sources_path": "disabled_sources.json",
         "event_source_capture": event_source_capture,
         "event_timeline_data_cutoff_utc": captured_s,

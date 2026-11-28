@@ -106,4 +106,5 @@ def test_raw_receipt_artifact_includes_run_summary_and_raw_only_identity_index()
     )
     paths = upload["with"]["path"].splitlines()
     assert "artifacts/xrp_ingestion/raw_only_sources.json" in paths
+    assert "artifacts/xrp_ingestion/disabled_sources.json" in paths
     assert "artifacts/xrp_ingestion/summary.json" in paths

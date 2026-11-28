@@ -901,6 +901,8 @@ def test_public_ingestion_builds_verified_point_in_time_snapshot_and_preserves_b
     assert set(disabled_by_id) == restricted_source_ids
     assert summary["disabled_source_count"] == 3
     assert set(summary["disabled_source_ids"]) == restricted_source_ids
+    assert {item["source_id"] for item in summary["disabled_sources"]} == restricted_source_ids
+    assert all(item["numeric_values_persisted"] is False for item in summary["disabled_sources"])
     assert all(item["status"] == "DISABLED_AUTOMATED_INGESTION" for item in disabled_by_id.values())
     assert all(item["data_collected"] is False for item in disabled_by_id.values())
     assert all(item["numeric_values_persisted"] is False for item in disabled_by_id.values())
@@ -1635,7 +1637,7 @@ def test_xrp_insights_etf_aggregator_is_captured_raw_only_and_never_promoted_to_
         )
 
 
-def test_xrp_exchange_balance_dataset_is_registered_hash_only_and_raw_only():
+def test_xrp_exchange_balance_dataset_is_registered_but_disabled_pending_permission():
     captured = datetime(2026, 11, 5, 9, 0, tzinfo=timezone.utc)
     source_id = "xrp_exchange_balances_json"
     url = dict(ENDPOINTS)[source_id]
@@ -1650,7 +1652,8 @@ def test_xrp_exchange_balance_dataset_is_registered_hash_only_and_raw_only():
     )
 
     assert url == "https://xrp-insights.com/exchange-balances/data.json"
-    assert source_id in dict(SCHEDULED_ENDPOINTS)
+    assert source_id not in dict(SCHEDULED_ENDPOINTS)
+    assert source_id in xrp_ingestion.DISABLED_AUTOMATED_SOURCE_IDS
     assert "xrp-insights.com" in ALLOWED_HOSTS
     assert records == []
     assert source_as_of is None
@@ -1792,7 +1795,7 @@ def test_stablecoin_transparency_pages_are_registered_and_retained_raw_only(sour
     assert dict(ENDPOINTS)[source_id] == url
     assert source_id in dict(SCHEDULED_ENDPOINTS)
     assert len(ENDPOINTS) == 56
-    assert len(SCHEDULED_ENDPOINTS) == 51
+    assert len(SCHEDULED_ENDPOINTS) == 48
     assert records == []
     assert source_as_of is None
     assert eligible is False
@@ -2447,7 +2450,8 @@ def test_raw_receipt_archive_can_record_digest_without_retaining_restricted_payl
 def test_scheduled_endpoint_set_excludes_noncommercial_xrpl_nodes():
     scheduled_ids = {source_id for source_id, _url in SCHEDULED_ENDPOINTS}
     assert not scheduled_ids.intersection(XRPL_NODE_SOURCES)
-    assert len(SCHEDULED_ENDPOINTS) == len(ENDPOINTS) - len(XRPL_NODE_SOURCES) - len(WEEKLY_ENDPOINTS)
+    assert not scheduled_ids.intersection(xrp_ingestion.DISABLED_AUTOMATED_SOURCE_IDS)
+    assert len(SCHEDULED_ENDPOINTS) == len(ENDPOINTS) - len(XRPL_NODE_SOURCES) - len(WEEKLY_ENDPOINTS) - len(xrp_ingestion.DISABLED_AUTOMATED_SOURCE_IDS)
 
 
 def test_explicit_noncommercial_xrpl_research_capture_is_never_model_eligible(tmp_path):
@@ -3455,7 +3459,7 @@ def test_cbxrp_collateral_sources_are_scheduled_digest_only_and_never_model_admi
     assert eligible is False
     assert "raw_only" in reason
     assert len(ENDPOINTS) == 56
-    assert len(SCHEDULED_ENDPOINTS) == 51
+    assert len(SCHEDULED_ENDPOINTS) == 48
 
 
 def test_morpho_market_history_preserves_provider_event_time_and_collateral_total_without_feature_admission():
@@ -3548,7 +3552,7 @@ def test_sbi_vc_trade_lending_page_is_scheduled_digest_only_and_not_a_feature_so
     assert source_id in dict(SCHEDULED_ENDPOINTS)
     assert source_id in xrp_ingestion.DIGEST_ONLY_RAW_SOURCE_REASONS
     assert len(ENDPOINTS) == 56
-    assert len(SCHEDULED_ENDPOINTS) == 51
+    assert len(SCHEDULED_ENDPOINTS) == 48
 
 
 def test_sbi_vc_trade_lending_page_parser_is_raw_only_and_rejects_wrong_publisher():
