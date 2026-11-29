@@ -792,3 +792,49 @@ No merge, PR closure, force-push, branch rewrite, reset, clean, stash, deploymen
 3. **Continuity:** keep the local ledger and round-robin tests; design a controlled independent-host transport/key-registration test without claiming network sync.
 4. **Commercial:** reconcile the candidate-count and pricing conflicts, validate the Barrot-only pilot scope and proof, then consider free discovery. Keep Sellbird installation and all outbound sending paused until license, mailbox, deliverability, compliance and campaign approvals are satisfied.
 5. **Governance:** no merge until independent approval requirements are known and satisfied, exact-head full-suite/security checks pass, and the automatic Pages deployment side effect is explicitly authorized.
+
+
+---
+
+## Run 41 correction — XRP branch event capture and primary-source research (2026-11-29T09:46:22Z)
+
+### A. PR #1716 event-capture evidence corrected
+
+The earlier Run 41 map field `branch_ingestion_run=NOT_FOUND` was incomplete. A successful XRP Public Market Ingestion push run exists on an ancestor of the current #1716 head:
+
+- Run [#46198658771](https://github.com/Barrot-Agent/B-Agent/actions/runs/46198658771), successful, executed on `85269b0d048356148fdcb3690c990ed888f78c05`.
+- Current #1716 head is `133311a8044e842168407ea5bd42140c5c595342`. Git comparison shows nine commits ahead of the executed capture; those commits changed feature-drift code, research documents and tests, but did **not** change the ingestion workflow, `xrp_public_ingestion.py`, or `event_registry_current.json`. Therefore the capture code/registry are the same as the current #1716 head, but this is still not an exact-head workflow run.
+- Event artifact [#15285360146](https://github.com/Barrot-Agent/B-Agent/actions/runs/46198658771/artifacts/15285360146) reports 160 events; 13 curated primary sources requested; 7 fetched and linked; 11 digest-only receipts created; 4 marker mismatches; 2 fetch failures; 7 unique verified links; 0 ambiguous and 0 future receipts. The 7 linked events are SBI Remit ODL corridor expansion, Circle USDC on XRPL, Ripple XRP holdings, Ripple and Coinbase RLUSD availability, Ripple National Trust Bank OCC effectiveness, Coinbase National Trust Bank OCC effectiveness, and DBS/Circle USDC institutional access.
+- All seven linked event receipts are digest-only: **zero original response bytes retained**. The event timeline is therefore **incomplete**: 7/160 linked, 153 missing, `receipt_complete=false`, `model_eligible=false`, forecast `NOT_ISSUED`. The 4 marker mismatches must be reconciled against exact publisher page text; do not weaken marker checks speculatively.
+- Raw artifact [#15284518034](https://github.com/Barrot-Agent/B-Agent/actions/runs/46198658771/artifacts/15284518034) contains 45 receipts (21 retained, 24 digest-only). The event capture's 11 digest-only receipts are part of this larger receipt set. The event timeline SHA-256 is `0480f9347caeb9fed1eeaa8dd8cdb6278a95a7fb7815827354b6304a02a7fdd2`; the event registry SHA-256 is `fdd1031b5ea78872c7ca4bafd8edcd100c8c1bab9cb32480bc3e497249846d64`.
+- Main's newer run #46246339292 still reports 0/150 event receipt links. The #1716 ancestor capture is progress, not completeness. Re-run on the exact current #1716 head after marker/source corrections.
+
+### B. Primary-source research reconciliation
+
+The #1716 research artifacts contain a 33-source primary/counterparty evidence network. These conclusions remain research-only and model-ineligible:
+
+- **Japan SBIC:** SBIC East Japan is Tokyo Small and Medium Business Investment & Consultation Co., Ltd.; SBIC Central Japan is Nagoya's corresponding company; SBIC West Japan is Osaka's. They are three separate regional statutory investment-development companies established in November 1963 and identify one another as sister companies. They are not SBI Holdings. SBI Holdings' historical use of “SBIC” referred to the separate SBI CAPITAL Co., Ltd.; its 2007 ownership and 2011 wholly-owned reporting do not establish that entity's current 2026 status. Evernorth's SBI subscribers are four different SBI-controlled entities named in its SEC filings.
+- **“SBIC, ChatGPT SBIC”:** Tokyo SBIC East's official 12–13 June 2025 training notice includes ChatGPT and Microsoft Copilot in an investee-company generative-AI course. This is training use, not an OpenAI/ChatGPT partnership. The public search also surfaced other unrelated “SBIC” names; they are not merged.
+- **“ASK Coin”:** no primary-source XRP/Ripple/SBI match was established. Permission's ASK token on Base and Polygon is a candidate referent only; no relationship to XRP or SBI is established.
+- **“actual capital”:** the exact phrase appears in an AI-assisted AInvest secondary article as rhetoric about RLUSD, not as an audited financing or capital-flow label. The SEC transaction ledger separates actual cash, XRP contributed in kind, PIK debt, exercised-warrant proceeds and optional ELOC capacity. An ELOC limit is not cash raised.
+- **Kamilah/Camilla Stevenson:** the public channel `@drkamilahstevenson`, channel ID `UCqUPJMQdkCN6lsLVDnichPA`, has a strong public-persona association, but civil/legal identity is not verified. Two video author-byline records are admitted at channel level; the visible 56 listing slots are not a unique or exhaustive inventory. Two same-name channel IDs remain separate, unresolved identities. Creator commentary is not admitted as market data.
+- **SBI/Circle:** SBI Holdings and SBI Shinsei Bank each disclosed a $25m Circle share purchase at the 2025 NYSE listing ($50m combined); SBI Circle Holdings was established as a JV; SBI VC Trade began USDC distribution in Japan. SBI's Arc presale/validator participation is on Circle's separate EVM-compatible Arc network, not XRPL; ARC is not XRP.
+- **SBI/Ripple:** historical Ripple investment and SBI Ripple Asia JV are documented. A roughly 9% stake is a historical SBI disclosure; the current post-2025 ownership percentage has not been independently recalculated. SBI's RLUSD launch notice was Ethereum-only; JPYSC's initial availability was limited to SBI VC Trade accounts. Neither establishes XRP collateral or measured XRP settlement.
+- **Circle/Coinbase:** Circle's Q3 2026 filing reports $331.3m of Coinbase-agreement distribution costs in Q3 and $986.6m for nine months. Coinbase's earnings release reports an average $22bn USDC balance in Coinbase products. These are USDC distribution economics and platform balances, not XRP liquidity or Coinbase net profit.
+- **Coinbase/Ripple:** RLUSD was announced on Coinbase Prime, Exchange and retail, with deposits/withdrawals on XRPL, Base and Ethereum. Coinbase Global Exchange collateral functionality was described as future, not live at launch.
+- **Ripple/BNY and Standard Chartered:** BNY announced live custody support for XRP and RLUSD and primary reserve custody for RLUSD; direct mint/redeem and tokenized trade-finance use cases remain future/approval-dependent. Standard Chartered announced live institutional RLUSD custody on XRPL; the LMAX collateral-mirroring integration is planned and conditional. Standard Chartered also has a separate Circle/USDC institutional access relationship. No direct Circle-Ripple partnership was established.
+- **Adjacent rails and disconfirming evidence:** Circle/DBS USDC mint/redeem, SBI/SMFG exploratory stablecoin work, SBI/BlackRock JPYSC/tokenized-MMF MOU, SBI's Erebor investment, SBI/Startale Open Standard co-membership with Coinbase and the Cambodia stablecoin-remittance MOU do not establish XRP settlement or demand. Open Standard membership is not a bilateral SBI-Coinbase partnership.
+- Ripple's reported $900m annualized product-revenue run rate and $16tn 2025 product transaction figure are company-reported cross-product metrics, not XRP-only volume or token demand.
+- Evernorth's SEC capital ledger distinguishes $214.05m Advance Funding cash received in 2025 (used to buy 84.366m XRP), 600,000 XRP in kind, $10.5m delayed cash plus 200,000 XRP, approximately $272.6m gross cash at the October 9, 2026 closing, approximately 388.911m XRP contributed in kind, a $30m PIK note (filings differ by one day on issuance and disclose $29m net after a $1m fee), $35.3m cash warrant exercises, and an optional ELOC for up to 5,218,935 shares. These amounts must not be added together as if they were the same type of capital or current XRP holdings.
+
+Research artifacts:
+- `research/xrp_intelligence/20261126_evernorth_actual_capital_and_sbic_identity.md`
+- `research/xrp_intelligence/20261127T161715Z-sbi-circle-coinbase-ripple-primary-source-network-update.json`
+- `research/xrp_intelligence/20261127T120000Z-kamilah-youtube-channel-metadata-and-video-inventory.json`
+
+### C. Correction status
+
+- **DESIGNED:** exact-source marker reconciliation, digest-only receipt handling, and event-to-receipt linkage remain fail-closed.
+- **EXECUTED:** inspected branch ingestion run #46198658771, downloaded event/raw artifacts, compared its code/registry ancestry with current #1716, and reviewed the primary-source research artifacts plus fresh exact-phrase search results.
+- **VERIFIED:** 7/160 event links on the #1716 ancestor capture; seven digest-only event receipts; 4 marker mismatches; 2 failed captures; primary-source identity/relationship distinctions above.
+- **NOT VERIFIED:** complete event coverage, retained publisher bytes for the seven digest-only sources, exact-head branch ingestion run, current SBI Ripple ownership, realized XRP flows/collateral, creator legal identity, or any directional forecast.

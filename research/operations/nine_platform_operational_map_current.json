@@ -1,8 +1,8 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-11-29T09:23:20Z",
-  "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending.",
+  "captured_at_utc": "2026-11-29T09:46:22Z",
+  "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -1879,7 +1879,39 @@
       "walk_forward_status": "PARTIAL_OR_BLOCKED",
       "forecast": "NOT_ISSUED",
       "source_failures": 18,
-      "raw_artifact_feature_store_rebuild": false
+      "raw_artifact_feature_store_rebuild": false,
+      "branch_event_capture": {
+        "run_id": 46198658771,
+        "run_head_sha": "85269b0d048356148fdcb3690c990ed888f78c05",
+        "current_pr_head": "133311a8044e842168407ea5bd42140c5c595342",
+        "commits_after_run": 9,
+        "ingestion_workflow_parser_and_event_registry_changed_after_run": false,
+        "event_count": 160,
+        "requested_primary_sources": 13,
+        "captured_primary_sources": 7,
+        "digest_only_receipts_created": 11,
+        "marker_mismatches": 4,
+        "failed_captures": 2,
+        "linked_events": 7,
+        "raw_bytes_retained_for_linked_events": 0,
+        "receipt_complete": false,
+        "exact_head_run": false,
+        "artifacts": {
+          "events": 15285360146,
+          "raw": 15284518034,
+          "feature_store": 15285035893,
+          "receipt_index": 15284339346
+        }
+      },
+      "primary_source_research": {
+        "source_count": 33,
+        "sbic_identity": "THREE_SEPARATE_REGIONAL_STATUTORY_COMPANIES; NOT_SBI_HOLDINGS",
+        "ask_coin": "NO_PRIMARY_XRP_SBI_MATCH",
+        "actual_capital": "SECONDARY_PHRASE_HIT_ONLY; SEC_LEDGER_SEPARATES_CASH_IN_KIND_DEBT_WARRANTS_ELOC",
+        "kamilah_channel": "PUBLIC_CHANNEL_ASSOCIATION_STRONG; LEGAL_IDENTITY_UNVERIFIED",
+        "corporate_relationships": "SBI_CIRCLE; SBI_RIPPLE; COINBASE_CIRCLE; COINBASE_RIPPLE; RIPPLE_BNY; STANDARD_CHARTERED; CIRCLE_DBS; ADJACENT_NON_XRP_RAILS",
+        "model_eligible": false
+      }
     }
   },
   "audio_production": {
@@ -3645,7 +3677,7 @@
   "recursive_tree_entries": 3168,
   "tree_truncated": false,
   "open_pr_count": 13,
-  "open_pr_inventory_captured_at_utc": "2026-11-29T09:23:20Z",
+  "open_pr_inventory_captured_at_utc": "2026-11-29T09:46:22Z",
   "current_main_evidence": {
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
     "recursive_tree_entries": 3168,
@@ -3938,8 +3970,8 @@
     "forecast_issuance_enabled": false
   },
   "current_handoff_pr": 1715,
-  "current_handoff_pr_head": "0bf46663e6a2a9527db1008875109e5ab5f251ae",
-  "current_handoff_pr_ahead_by": 74,
+  "current_handoff_pr_head": "8c3541d784e37ee56c1b8bc647e130ce76a3970d",
+  "current_handoff_pr_ahead_by": 75,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
   "current_handoff_pr_full_suite_passed": 4734,
@@ -3949,12 +3981,12 @@
   "current_handoff_pr_full_suite_subtests": 21,
   "current_handoff_pr_coverage_percent": 74.44,
   "current_handoff_pr_exact_checks": {
-    "ci_run_id": 46242217186,
-    "dependency_audit_run_id": 46242217245,
-    "money_audit_run_id": 46242217222,
-    "conflict_integrity_run_id": 46242217187,
-    "gated_merge_run_id": 46242217306,
-    "all_conclusions": "SUCCESS_ON_PRE_RUN41_HEAD; NEW_RUN41_COMMIT_REQUIRES_FRESH_CHECKS"
+    "status": "PENDING_CORRECTION_HEAD",
+    "pre_correction_ci_run_id": 46248545895,
+    "pre_correction_conflict_run_id": 46248545887,
+    "pre_correction_dependency_run_id": 46248545901,
+    "pre_correction_gated_merge_run_id": 46248545908,
+    "pre_correction_money_audit_run_id": 46248545955
   },
   "current_handoff_pr_run13_update_status": "CREATED_ON_EXISTING_BRANCH; NEW_EXACT_HEAD_CHECKS_PENDING",
   "current_handoff_pr_merge_status": "NOT_MERGED; ZERO_INDEPENDENT_REVIEWS; MAIN_PROTECTED; DETAIL_ENDPOINT_HTTP_403; AUTOMATIC_PAGES_DEPLOYMENT_SIDE_EFFECT_NOT_AUTHORIZED",
@@ -4675,7 +4707,7 @@
     }
   },
   "current_handoff_pr_head_scope": "PRE_RESERVE_INCIDENT_HANDOFF_UPDATE_HEAD; current update creates next head; exact-head CI pending",
-  "current_handoff_pr_full_suite_result": "4734_PASSED; 1_SKIPPED; 11_WARNINGS; 21_SUBTESTS; 74.44_PERCENT_COVERAGE; EXACT_HEAD_B96BC32",
+  "current_handoff_pr_full_suite_result": "PRE_CORRECTION_HEAD_8C3541: FULL_REPOSITORY_TEST_SUITE_IN_PROGRESS; PRIOR_HEAD_0BF46663: 4734_PASSED; CORRECTION_COMMIT_REQUIRES_FRESH_EXACT_HEAD_CHECKS",
   "current_handoff_pr_run19_update_status": "CHECKPOINT_AND_MAP_REFRESH_COMMITTED_ON_EXISTING_BRANCH; EXACT_HEAD_CHECKS_PENDING",
   "run19_evidence": {
     "captured_at_utc": "2026-11-28T14:01:31Z",
@@ -5500,14 +5532,37 @@
         "subtests": 21,
         "coverage_percent": 74.49
       },
-      "branch_ingestion_run": "NOT_FOUND"
+      "branch_ingestion_run": {
+        "run_id": 46198658771,
+        "run_head_sha": "85269b0d048356148fdcb3690c990ed888f78c05",
+        "run_conclusion": "SUCCESS",
+        "current_pr_head": "133311a8044e842168407ea5bd42140c5c595342",
+        "commits_after_run": 9,
+        "ingestion_workflow_parser_and_event_registry_changed_after_run": false,
+        "event_count": 160,
+        "requested_primary_sources": 13,
+        "captured_primary_sources": 7,
+        "digest_only_receipts_created": 11,
+        "marker_mismatches": 4,
+        "failed_captures": 2,
+        "linked_events": 7,
+        "raw_bytes_retained_for_linked_events": 0,
+        "receipt_complete": false,
+        "exact_head_run": false,
+        "artifacts": {
+          "events": 15285360146,
+          "raw": 15284518034,
+          "feature_store": 15285035893,
+          "receipt_index": 15284339346
+        }
+      }
     },
     {
       "number": 1715,
       "title": "docs: refresh three-mission handoff and platform map for 2026-11-27",
-      "head_sha": "0bf46663e6a2a9527db1008875109e5ab5f251ae",
+      "head_sha": "8c3541d784e37ee56c1b8bc647e130ce76a3970d",
       "base_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
-      "ahead_by": 74,
+      "ahead_by": 75,
       "behind_by": 0,
       "changed_files": 6,
       "draft": false,
@@ -5521,7 +5576,15 @@
         "subtests": 21,
         "coverage_percent": 74.44
       },
-      "pre_update_exact_checks": "ALL_SUCCESS; NEW_RUN41_COMMIT_REQUIRES_FRESH_CHECKS"
+      "pre_update_exact_checks": "ALL_SUCCESS; NEW_RUN41_COMMIT_REQUIRES_FRESH_CHECKS",
+      "latest_run": {
+        "ci": 46248545895,
+        "conflict_integrity": 46248545887,
+        "dependency_audit": 46248545901,
+        "gated_merge": 46248545908,
+        "money_audit": 46248545955,
+        "status": "IN_PROGRESS_ON_PRE_CORRECTION_HEAD"
+      }
     },
     {
       "number": 1711,
@@ -5682,7 +5745,7 @@
   },
   "current_handoff_pr_head_before_run41": "0bf46663e6a2a9527db1008875109e5ab5f251ae",
   "current_handoff_pr_run41_update_status": "SINGLE_APPEND_ONLY_HANDOFF_AND_MAP_COMMIT_ON_EXISTING_BRANCH; PRE_UPDATE_HEAD_RECORDED; NEW_EXACT_HEAD_CHECKS_PENDING",
-  "current_handoff_pr_head_snapshot_note": "The map and handoff record the pre-update head; the commit containing this Run 41 addendum is its fast-forward child. Resolve the new branch head from PR #1715.",
+  "current_handoff_pr_head_snapshot_note": "The map records pre-correction head 8c3541d784e37ee56c1b8bc647e130ce76a3970d; the correction commit containing this addendum is its fast-forward child. Resolve the current branch head from PR #1715.",
   "run41_evidence": {
     "captured_at_utc": "2026-11-29T09:23:20Z",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -5792,6 +5855,42 @@
     "no_merge": true,
     "no_deployment": true,
     "no_outbound": true,
-    "no_forecast": true
-  }
+    "no_forecast": true,
+    "branch_event_capture": {
+      "run_id": 46198658771,
+      "run_head_sha": "85269b0d048356148fdcb3690c990ed888f78c05",
+      "current_pr_head": "133311a8044e842168407ea5bd42140c5c595342",
+      "commits_after_run": 9,
+      "ingestion_workflow_parser_and_event_registry_changed_after_run": false,
+      "event_count": 160,
+      "requested_primary_sources": 13,
+      "captured_primary_sources": 7,
+      "digest_only_receipts_created": 11,
+      "marker_mismatches": 4,
+      "failed_captures": 2,
+      "linked_events": 7,
+      "raw_bytes_retained_for_linked_events": 0,
+      "receipt_complete": false,
+      "exact_head_run": false,
+      "artifacts": {
+        "events": 15285360146,
+        "raw": 15284518034,
+        "feature_store": 15285035893,
+        "receipt_index": 15284339346
+      }
+    },
+    "primary_source_research": {
+      "source_count": 33,
+      "sbic_identity": "THREE_SEPARATE_REGIONAL_STATUTORY_COMPANIES; NOT_SBI_HOLDINGS",
+      "sbic_chatgpt": "TOKYO_SBIC_EAST_TRAINING_COURSE; NO_OPENAI_PARTNERSHIP",
+      "ask_coin": "NO_PRIMARY_XRP_SBI_MATCH; PERMISSION_ASK_ONLY_CANDIDATE",
+      "actual_capital": "SECONDARY_AINVEST_PHRASE_HIT; NO_PRIMARY_TRANSACTION_LABEL",
+      "kamilah_channel": "STRONG_PUBLIC_PERSONA_ASSOCIATION; LEGAL_IDENTITY_UNVERIFIED; TWO_VIDEO_BYLINES",
+      "coinbase_circle_ripple_sbi": "PRIMARY_SOURCE_RELATIONSHIP_GRAPH; NO_XRP_FLOW_OR_COLLATERAL_INFERENCE",
+      "model_eligible": false,
+      "directional_forecast_issued": false
+    }
+  },
+  "current_handoff_pr_head_before_run41_correction": "8c3541d784e37ee56c1b8bc647e130ce76a3970d",
+  "current_handoff_pr_run41_correction_status": "APPEND_ONLY_CORRECTION_COMMIT_ON_EXISTING_BRANCH; EXACT_HEAD_CHECKS_PENDING"
 }
