@@ -235,3 +235,59 @@ Members-only videos were excluded. The inventory is a curated XRP/Japan/institut
 24. Coinbase Q3 2026 results (2026-10-29): https://investor.coinbase.com/news/news-details/2026/Coinbase-Q3-2026-Earnings-Show-All-time-high-Coinbase-One-Subscribers-and-Prediction-Markets-Surpassing-200-Million-in-Annualized-Revenue/default.aspx
 25. Prescribewealth official brand site: https://prescribewealth.com/
 26. Main YouTube channel: https://www.youtube.com/channel/UCqUPJMQdkCN6lsLVDnichPA
+
+### 7.10 — 2026-11-29 primary-source follow-up: SBIC, ASK, SBI Solana and Kamilah attribution
+
+#### Japan's three SBIC entities — resolved from first-party corporate profiles
+
+- **SBIC East Japan** is Tokyo Small and Medium Business Investment & Consultation Co., Ltd. (Tokyo), corporate number `9011001030621`; established 1963-11-15; stated capital JPY 6.6734 billion; operating area 18 prefectures east of Shizuoka/Nagano/Niigata. Its official profile lists local governments, chambers of commerce, financial institutions and operating companies among shareholders, and explicitly lists Nagoya and Osaka as sister companies.
+- **SBIC Central Japan** is Nagoya Small and Medium Business Investment & Consultation Co., Ltd.; established 1963-11-18; stated capital JPY 4.3803 billion; operating area Aichi, Gifu, Mie, Toyama and Ishikawa. Its official profile lists Tokyo and Osaka as sister companies.
+- **SBIC West Japan** is Osaka Small and Medium Business Investment & Consultation Co., Ltd.; established 1963-11-20; stated capital JPY 6.822 billion; operating area 24 prefectures west of Fukui/Shiga/Nara/Wakayama. Its official profile describes it as a policy-implementation institution under the Small and Medium Business Investment & Consultation Companies Act and lists Tokyo and Nagoya as sister companies.
+- These are three separate statutory investment companies with regional mandates and reciprocal sister-company references. They are not the same legal entity as SBI Holdings. The primary profiles examined do not establish an SBI Holdings ownership or control link; do not infer one from the shared letters “SBI.”
+
+#### SBIC and ChatGPT — a real training event, not an OpenAI partnership
+
+- SBIC East's official page records a two-day “Introduction to Generative AI and Machine Learning for Manufacturing” course on 2025-06-12/13. It included ChatGPT use, Copilot, prompt/business use, information-leakage risk and RAG. The stated fee was JPY 35,000 for investee companies; general companies were ineligible. The instructor was from VOST. This establishes that a regional SBIC offered ChatGPT training to its investee companies. It does not establish an OpenAI partnership, investment, product integration or the literal phrase `SBIC, ChatGPT SBIC`.
+
+#### “ASK Coin” — possible ticker collision, not an XRP asset
+
+- The official Permission site/docs identify `$ASK` as the native token of the Permission ecosystem. The documentation gives LayerZero OFT deployments on Base (`0xBB146326778227A8498b105a18f84E0987A684b4`) and Polygon (`0xaA3717090CDDc9B227e49d0D84A28aC0a996e6Ff`), with a stated 100 billion token supply and utility spanning rewards, consent and agent-to-agent coordination. The consumer site describes family rewards and gift-card redemption.
+- This is a plausible lexical match for “ASK Coin,” but the intended referent is not confirmed. The official network/contract documentation names Base and Polygon, not XRPL; no XRP, Ripple or SBIC relationship was established. Keep it as a separate candidate and do not map it to XRP.
+
+#### “Actual capital” — do not confuse asset bases with venture capital
+
+- SBI Holdings, SMFG, Solana Foundation and SBI Solana Global announced on 2026-11-25 that SBI R3 Japan had commenced full-scale operations under the SBI Solana Global name after transition to a three-party joint-venture structure. The official release lists stablecoin payment rails (including AI-agent micropayments), financial-asset tokenization, real-world-asset tokenization and on-chain asset management.
+- The official release and the company's official site identify the partners and business lines but disclose no ownership percentages, paid-in capital, capital contributions or venture funding amount. A secondary report notes that the widely repeated USD 2.3 trillion figure is the combined asset base of SBI and SMFG, not cash invested in the venture. Do not treat group assets, AUM, market capitalization or a partner's balance sheet as actual JV capital.
+- SBI Solana Global is an SBI Holdings/SMFG/Solana initiative, not one of the three regional SBIC companies. Its launch material describes Solana infrastructure and does not disclose an XRP/XRPL integration. This is evidence of SBI Holdings' parallel network strategy, not an exclusive switch away from Ripple/XRP.
+
+#### Kamilah Stevenson — channel-level attribution and claim controls
+
+- The main channel `@drkamilahstevenson` is attributable at the creator-brand level: its own channel identity/link points to the PrescribeWealth brand, and the first-party `learn.kamilahstevenson.com` site identifies Dr. Kamilah Stevenson. This is sufficient to inventory the channel's public uploads as self-attributed Kamilah content, but it is not independent verification of civil identity or professional credentials. Keep “Camilla Stevenson” separate; no evidence establishes that spelling as the same person.
+- Directly resolved public video: [“Japan's Top Financial CEO Just Publicly DEMANDED The US Senate Act On XRP”](https://www.youtube.com/watch?v=Vvp6832R49A), channel byline Kamilah Stevenson, published 2026-05-31, 82,995 views, 4,600 likes, 11:31 at retrieval. Its description identifies the person as the CEO of **SBI Holdings**, not SBIC East/Central/West. The description's “demanded the Senate” framing is not verified by a primary SBI statement. Secondary reporting around the same period describes Kitao reposting or amplifying third-party social posts; that is not equivalent to a direct formal demand to the Senate. Treat the title as creator framing, not a verified corporate statement.
+- The channel index also lists the public Short “SBI Used XRP To Send Money From Japan To The Philippines” (about 3.9K views at retrieval; exact Short ID not exposed in the indexed result). The underlying operational claim is independently supported by SBI's 2023-09-06 first-party release: SBI Remit, SBI VC Trade, SBI Ripple Asia and Ripple described XRP as the bridge asset for bank-account remittances from Japan to the Philippines, Vietnam and Indonesia, with SBI VC Trade sending XRP in real time and Tranglo handling payout. This is SBI Holdings-group/Ripple activity, not regional SBIC activity.
+- A 2026-11-27 DailyCoin article attributes a further video, “Ripple Keeps WINNING... So Why Isn't XRP $10?”, to Dr. Kamilah Stevenson and embeds YouTube ID `aSKZCQcoxhA`; YouTube metadata could not be fetched, so it is not added to the verified channel inventory. The article summarizes a useful counter-hypothesis: Ripple corporate growth, stablecoin/custody adoption and payment throughput do not automatically create sustained XRP inventory demand; a bridge asset can be bought, transferred and sold rapidly. The article's 1.19 billion ETF and 473 million Evernorth figures are speaker-supplied in that article and are not independently validated here.
+- The channel's existing curated public inventory in §7.7 remains a non-exhaustive sample. Similar-name channels (`@KamilahStevenson-e7b`, `@KamilahStevensonms`, `@KamilahStevensonXrpStocks`, “Prime Kamilah Stevenson”) were not cross-linked to the first-party brand and remain excluded. The exact searches for `ASK Coin`, `actual capital` and `SBIC` within the verified channel's indexed public material returned no direct match.
+
+#### Prediction-engine implications
+
+- Maintain separate variables for (1) Ripple corporate revenue/partnerships, (2) XRPL or Ripple product adoption, (3) XRP payment throughput, (4) market-maker/settlement inventory, (5) ETF/treasury direct holdings, (6) net exchange flows and (7) long-duration XRP held as collateral. The rapid-recycling payment hypothesis is a required counter-hypothesis, not a settled conclusion.
+- Model SBI Holdings' XRP/Ripple relationships and SBI Solana Global's Solana strategy as parallel exposures. Do not infer exclusivity, XRP demand or capital deployment from a partner announcement.
+- The CLARITY Act subsequently failed to advance in the Senate on 2026-09-15 (49–50 cloture vote; 60 required). The May 31 Kamilah video predates that event. Its regulatory framing must not be carried forward as current legislative status.
+
+#### Added source register (retrieved 2026-11-29)
+
+27. SBIC East official company profile: https://www.sbic.co.jp/company/profile/
+28. SBIC Central official company profile: https://www.sbic-cj.co.jp/company/about/
+29. SBIC West official company profile: https://www.sbic-wj.co.jp/profiles/profile/
+30. SBIC East official generative-AI/ChatGPT training page (2025-06-12/13): https://www.sbic.co.jp/training/20250612co/
+31. SBI Group/SBI Remit first-party XRP remittance expansion release (2023-09-06): https://www.sbigroup.co.jp/english/news/pdf/2023/0906_c_en.pdf
+32. SBI Holdings/SMFG/Solana Foundation/SBI Solana Global first-party launch release (2026-11-25): https://www.sbigroup.co.jp/english/news/pdf/2026/1125_a_en.pdf
+33. SBI Solana Global official company site: https://sbisolana.co.jp/en/
+34. Permission official ASK token documentation: https://docs.permission.ai/ask-token
+35. Permission official consumer site: https://www.permission.ai/
+36. Kamilah Stevenson main public YouTube channel: https://www.youtube.com/channel/UCqUPJMQdkCN6lsLVDnichPA
+37. Kamilah Stevenson first-party brand site: https://learn.kamilahstevenson.com/
+38. Kamilah Stevenson/SBI Holdings video (2026-05-31): https://www.youtube.com/watch?v=Vvp6832R49A
+39. DailyCoin secondary article on XRP throughput vs price (2026-11-27): https://dailycoin.com/analyst-ripples-growth-doesnt-guarantee-10-xrp/
+40. Reuters report on Senate CLARITY Act vote (2026-09-15): https://www.reuters.com/legal/government/us-senate-vote-advancing-landmark-crypto-bill-2026-09-15/
+41. Coindaro secondary report distinguishing SBI/SMFG asset base from SBI Solana Global capital (2026-11-25): https://www.coindaro.com/sbi-solana-global-smfg-solana-joint-venture/
