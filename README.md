@@ -132,6 +132,11 @@ export TELEGRAM_AUTHORIZED_CHAT_ID=...   # from the bot's getUpdates response
 python -m barrot_agent.telegram
 ```
 
+Both values can also live in `.env` (gitignored). The bot reads that file
+without writing to `os.environ`, so other processes are unaffected. Do not
+export the token globally: `network_guard` aborts a guarded call when a live
+credential is present in the environment.
+
 Commands: `/status`, `/help`, `/run <command>`, `/confirm <token>`,
 `/cancel <token>`.
 

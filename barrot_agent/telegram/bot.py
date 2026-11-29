@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
+from barrot_agent.config import read_env_file
 from barrot_agent.inbound.gate import RULES, PolicyHit, Severity, scan, worst
 from barrot_agent.orchestration.executor import BarrotExecutor, ExecutionError
 
@@ -92,6 +93,19 @@ def mask_chat(chat_id: Any) -> str:
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _setting(name: str, env_file: Path) -> str:
+    """Process environment wins; then the repo's .env file.
+
+    Read-only: the value is returned, never written into os.environ, so a
+    credential in .env cannot leak into unrelated processes (network_guard
+    aborts when a live credential is present in the environment).
+    """
+    value = os.getenv(name)
+    if value is not None:
+        return value.strip()
+    return read_env_file(env_file).get(name, "").strip()
 
 
 class Executor(Protocol):
@@ -578,26 +592,34 @@ class TelegramBridge:
 
 
 def main() -> int:
-    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    chat = os.getenv("TELEGRAM_AUTHORIZED_CHAT_ID", "").strip()
-    if not token or not chat:
-        print(
-            "TELEGRAM_BOT_TOKEN and TELEGRAM_AUTHORIZED_CHAT_ID are required",
-            file=sys.stderr,
+    env_file = Path(os.getenv("BARROT_ENV_FILE", ".env"))
+    token = _setting("TELEGRAM_BOT_TOKEN", env_file)
+    chat = _setting("TELEGRAM_AUTHORIZED_CHAT_ID", env_file)
+    missing = [
+        name
+        for name, value in (
+            ("TELEGRAM_BOT_TOKEN", token),
+            ("TELEGRAM_AUTHORIZED_CHAT_ID", chat),
         )
+        if not value
+    ]
+    if missing:
+        print("missing: " + ", ".join(missing), file=sys.stderr)
         return 2
 
     commander = TelegramCommander(
         chat,
-        workspace=os.getenv("BARROT_WORKSPACE", "."),
-        log_path=os.getenv("BARROT_TELEGRAM_LOG", "data/telegram/command_log.jsonl"),
-        ttl=float(os.getenv("BARROT_TELEGRAM_CONFIRM_TTL", DEFAULT_TTL)),
-        timeout=int(os.getenv("BARROT_TELEGRAM_TIMEOUT", DEFAULT_TIMEOUT)),
+        workspace=_setting("BARROT_WORKSPACE", env_file) or ".",
+        log_path=_setting("BARROT_TELEGRAM_LOG", env_file)
+        or "data/telegram/command_log.jsonl",
+        ttl=float(_setting("BARROT_TELEGRAM_CONFIRM_TTL", env_file) or DEFAULT_TTL),
+        timeout=int(_setting("BARROT_TELEGRAM_TIMEOUT", env_file) or DEFAULT_TIMEOUT),
     )
     bridge = TelegramBridge(
         TelegramClient(token),
         commander,
-        state_path=os.getenv("BARROT_TELEGRAM_STATE", "data/telegram/state.json"),
+        state_path=_setting("BARROT_TELEGRAM_STATE", env_file)
+        or "data/telegram/state.json",
     )
     print("telegram: bridge online", file=sys.stderr)
     bridge.run_forever()

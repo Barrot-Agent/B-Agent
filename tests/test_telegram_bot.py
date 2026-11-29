@@ -16,6 +16,7 @@ No socket, no token, no network: the transport and executor are fakes.
 from __future__ import annotations
 
 import json
+import os
 
 import pytest
 
@@ -26,6 +27,8 @@ from barrot_agent.telegram.bot import (
     TelegramBridge,
     TelegramClient,
     TelegramCommander,
+    _setting,
+    main,
     mask_chat,
     redact,
 )
@@ -97,6 +100,54 @@ def issue(commander: TelegramCommander, command: str) -> str:
     reply = commander.handle(update(f"/run {command}"))
     assert reply and reply.startswith("CONFIRM "), reply
     return reply.split()[1]
+
+
+# --- configuration ------------------------------------------------------------
+
+
+def test_setting_prefers_the_process_environment(tmp_path, monkeypatch):
+    env_file = tmp_path / ".env"
+    env_file.write_text("TELEGRAM_AUTHORIZED_CHAT_ID=from-file\n", encoding="utf-8")
+    monkeypatch.setenv("TELEGRAM_AUTHORIZED_CHAT_ID", "from-env")
+    assert _setting("TELEGRAM_AUTHORIZED_CHAT_ID", env_file) == "from-env"
+
+
+def test_setting_reads_the_env_file(tmp_path, monkeypatch):
+    env_file = tmp_path / ".env"
+    env_file.write_text('TELEGRAM_AUTHORIZED_CHAT_ID="1234567890"\n', encoding="utf-8")
+    monkeypatch.delenv("TELEGRAM_AUTHORIZED_CHAT_ID", raising=False)
+    assert _setting("TELEGRAM_AUTHORIZED_CHAT_ID", env_file) == "1234567890"
+
+
+def test_setting_missing_file_returns_empty(tmp_path, monkeypatch):
+    monkeypatch.delenv("TELEGRAM_AUTHORIZED_CHAT_ID", raising=False)
+    assert _setting("TELEGRAM_AUTHORIZED_CHAT_ID", tmp_path / "missing") == ""
+
+
+def test_env_file_token_never_enters_the_environment(tmp_path, monkeypatch):
+    from barrot_agent.network_guard import detect_live_keys
+
+    token = "123456789:" + "A" * 35
+    env_file = tmp_path / ".env"
+    env_file.write_text(f"TELEGRAM_BOT_TOKEN={token}\n", encoding="utf-8")
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+
+    assert _setting("TELEGRAM_BOT_TOKEN", env_file) == token
+    assert "TELEGRAM_BOT_TOKEN" not in os.environ
+    assert "TELEGRAM_BOT_TOKEN" not in detect_live_keys()
+
+
+def test_main_exits_2_when_the_token_is_missing(tmp_path, monkeypatch, capsys):
+    env_file = tmp_path / ".env"
+    env_file.write_text("TELEGRAM_AUTHORIZED_CHAT_ID=1234567890\n", encoding="utf-8")
+    monkeypatch.setenv("BARROT_ENV_FILE", str(env_file))
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("TELEGRAM_AUTHORIZED_CHAT_ID", raising=False)
+    assert main() == 2
+    error = capsys.readouterr().err
+    assert "TELEGRAM_BOT_TOKEN" in error
+    assert "TELEGRAM_AUTHORIZED_CHAT_ID" not in error
+    assert "1234567890" not in error
 
 
 # --- identity -----------------------------------------------------------------

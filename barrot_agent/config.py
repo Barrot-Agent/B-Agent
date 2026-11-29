@@ -52,6 +52,15 @@ def _parse_env_file(path: Path) -> dict[str, str]:
     return out
 
 
+def read_env_file(path: str | Path) -> dict[str, str]:
+    """Public dotenv reader for entry points outside this module.
+
+    Reads only; it never writes to os.environ, so a .env file cannot leak a
+    credential into every process that imports the repository.
+    """
+    return _parse_env_file(Path(path))
+
+
 def _coerce(raw: str, annotation: Any, bounds: dict[str, float]) -> Any:
     """Coerce an env-file/env-var string to the annotated type."""
     origin = get_origin(annotation)
