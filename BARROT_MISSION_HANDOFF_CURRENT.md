@@ -1,3 +1,15 @@
+# RUN 37 CORRECTION — 2026-11-29T04:49:46Z — #1716 full-suite result
+
+This correction supersedes the Run 37 statement that #1716 full-suite/readiness checks were still in progress. Main remains unchanged.
+
+- **#1716 exact head:** `133311a8044e842168407ea5bd42140c5c595342`, 30 ahead / 0 behind. Full repository suite [46225958189](https://github.com/Barrot-Agent/B-Agent/actions/runs/46225958189), job 141230960176: **4,761 passed, 1 skipped, 11 warnings, 21 subtests; 74.51% coverage**. Exact-head `Tests`, `pip-audit`, audit, money audit, merge-tree verification, conflict-integrity and gated-readiness checks all passed. The backfill replay was correctly skipped because this PR changes drift monitoring, not ingestion.
+- The `xrp-feature-drift-v2` sparse-window coverage correction is now **EXECUTED and VERIFIED on the #1716 branch**. It remains **unmerged**; mainline ingestion still uses v1 until an authorized merge occurs. The next mainline run must not be described as using v2 before that.
+- #1716 has no submitted review. Main is protected, detailed branch-protection settings/approval count remain inaccessible, and a merge would trigger an unapproved Pages deployment. Therefore no merge or source-PR closure.
+- The #1715 handoff head before this correction was `478ca20fcf2a8fd9325049f854eb2b95ca1fe37f`; this correction changes that head and triggers a fresh exact-head check set. Do not transfer the prior #1715 checks to the new head.
+
+**Updated status:** #1716 = technically green, governance-blocked; #1715 = handoff update committed, new-head CI pending; #1718 audio and #1717 optional-dependency audit retain their previously verified exact-head results.
+
+
 # RUN 37 — 2026-11-29T04:49:02Z — current ingestion and drift-gate correction
 
 This addendum supersedes Run 36 where newer evidence exists. Main remains unchanged. No new branch or PR was created. The existing XRP integration branch #1716 received one bounded correction to the drift monitor; its exact-head full repository suite is still running.
