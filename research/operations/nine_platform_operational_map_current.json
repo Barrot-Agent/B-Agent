@@ -1163,7 +1163,9 @@
         "external_transfer_occurred": false
       },
       "planned_role": "Scalable point-in-time feature processing and reproducible analytical workloads",
-      "task_assignment_status": "PROBE_SKIPPED; workflow requires manual workflow_dispatch opt-in; no authentication/data flow verified."
+      "task_assignment_status": "DESIGNED_NOT_EXECUTED",
+      "task_assignment_note": "PROBE_SKIPPED; workflow requires manual workflow_dispatch opt-in; no authentication/data flow verified.",
+      "probe_execution_status": "SKIPPED_MANUAL_WORKFLOW_DISPATCH_OPT_IN"
     }
   },
   "coordination": {
