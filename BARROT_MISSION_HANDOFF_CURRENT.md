@@ -1510,3 +1510,52 @@ Sellbird is still the exact upstream `ethanplusai/sellbird` repository, main com
 3. Keep #1718 as the single audio workstream; perform level-matched listening and record explicit acceptance/rejection before claiming quality improvement.
 4. Advance continuity only with a controlled independent-host transfer and authenticated encrypted transport; do not revive diverged #1719 by rewriting history.
 5. Keep Sellbird outbound paused; validate the Barrot offer and buyer need before installing or configuring sending.
+
+
+## 2026-11-29T17:34Z — current-head checkpoint
+
+### Shared foundation and mission balance
+
+- Current main: `afe0c00141f8c369ddfefdc4b31d848060ae59f1`; recursive tree: 3,168 entries; `main` is protected. Branch-protection details still return HTTP 403. Main manifest declares exactly three active priority-1 missions—XRP intelligence/prediction, professional audio, and long-horizon continuity—on the preserved Barrot V3 execution/orchestration/safety/verification foundation.
+- #1715 remains the single mission/runtime-context integration; #1716 the single XRP successor; #1718 the single audio integration. No new branch or PR was created.
+
+### XRP — current evidence and forecast gate
+
+- Main scheduled ingestion [46288153595](https://github.com/Barrot-Agent/B-Agent/actions/runs/46288153595) succeeded at 17:10 UTC on the current main SHA. The latest handoff snapshot is a market observation, not a forecast: OKX normalized top-of-book midpoint $0.9477920325, 1.1540 bps spread, 0.594 s component skew and 11.28 s maximum age; independent venue midpoints recorded Coinbase $0.94800, Bitstamp $0.94794 and Kraken $0.947895. Venue volumes are not summed as unique flow.
+- Evaluation remains blocked/partial: 828 walk-forward baseline rows; no validated candidate/shadow cohort; feature drift diagnostics show 112 DRIFT, 6 WARNING, 83 INSUFFICIENT_DATA and 5 DIMENSION_MISMATCH among 206 features. These are distribution diagnostics, not proof of predictive edge or concept drift. Forecast status remains `NOT_ISSUED`; no paper trade or real-money action.
+- #1716 current head `b56915205c1eb6aef9529aa14652271957ecbbef`, 36 ahead / 0 behind, 33 paths. Exact-head CI [46289894354](https://github.com/Barrot-Agent/B-Agent/actions/runs/46289894354) passed **4,763 passed, 1 skipped, 11 warnings, 21 subtests; 74.52% coverage**. Dependency audit [46289894352](https://github.com/Barrot-Agent/B-Agent/actions/runs/46289894352), money audit [46289894396](https://github.com/Barrot-Agent/B-Agent/actions/runs/46289894396), conflict integrity [46289894358](https://github.com/Barrot-Agent/B-Agent/actions/runs/46289894358) and gated readiness [46289894442](https://github.com/Barrot-Agent/B-Agent/actions/runs/46289894442) passed.
+- New #1716 primary-source reconciliation records Evernorth $35.3m gross warrant proceeds (not all XRP purchases), $29m net convertible-note cash (debt), $272.6m gross closing cash before expenses, 388.91m XRP in-kind, and a $76.8m illustrative Cantor ELOC capacity (not actual proceeds). It reconciles Circle/SBI Japan 50/50 ownership and no significant operating results through 2026-09-30; SBI's approximately 9% Ripple holding is dated June 2025. Arc is a separate L1; no direct Circle–Ripple or Coinbase–SBI bilateral relationship is established by the reviewed evidence. **Capture limitation:** the new research artifact used public web text retrieval; raw HTTP bytes and immutable source hashes were not preserved, and it is not ingested into the receipt store or feature store. Keep it research-only.
+- The 160-event registry still contains events without byte-exact receipts; 13-page capture is bounded, not complete discovery. Japan's regional SBIC entities remain separate from SBI Holdings. ASK Coin has no verified XRPL link. The candidate Kamilah channel remains identity-unverified; do not inventory its videos as person-confirmed. No directional forecast.
+
+### Audio — technical evidence, not listening acceptance
+
+- #1718 head `b9206ef98bf2efd93f56f2d2a9e66e0a35becf33`, 24 ahead / 0 behind, 10 paths. Full-song render [46277597675](https://github.com/Barrot-Agent/B-Agent/actions/runs/46277597675) and exact-head full repository suite passed; the run uploaded baseline/routed bundles and QC artifacts ([baseline bundle](https://github.com/Barrot-Agent/B-Agent/actions/runs/46277597675/artifacts/15317185664), [routed bundle](https://github.com/Barrot-Agent/B-Agent/actions/runs/46277597675/artifacts/15316927599), [level-matched comparison](https://github.com/Barrot-Agent/B-Agent/actions/runs/46277597675/artifacts/15317175775), [QC](https://github.com/Barrot-Agent/B-Agent/actions/runs/46277597675/artifacts/15317021977)).
+- Independently inspected QC: 80 bars / 175.545 s, 110 BPM, D minor, 4/4, 44.1 kHz, nine sample-aligned stems, MIDI and section markers, zero clipped samples, sample peak about -6.03 dBFS and true peak about -6.00 dBTP. Stem-sum correlation 0.9999788; relative RMS error 0.00651; exact reconstruction is not guaranteed. Routed keys variant uses identical note events/markers and is level-matchable by +0.987 dB.
+- **Not verified:** listening was not performed; no artistic-quality improvement or user acceptance is claimed. Native DAW project is absent. FluidR3 asset rights remain caller-supplied/unverified; FreePats source page states CC0, but exact binary rights matching is not independently audited. Prior user rejection remains 3/10.
+
+### Continuity, platform map and commercial status
+
+- Main durable state/scheduler work is present and repository tests cover shared-workspace recovery and state integrity. Independent-host encrypted transfer/network synchronization remains unverified. #1719 is 11 ahead / 55 behind main, mixes dual-agent state changes with Telegram inbox/report workflows, and its gated-merge run failed; preserve it as blocked/unreviewed and do not merge or rewrite it.
+- Nine-platform map: only ChatGPT-to-GitHub authentication/data flow is verified. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain untested; no live connection is claimed.
+- Sellbird remains uninstalled/unconfigured; sending paused. Four Barrot-only discovery candidates, zero qualified prospects or verified buyer contacts, zero paid lookups, zero approved/sent messages, zero replies/meetings/proposals and $0 collected. No non-Barrot ventures are marketed.
+
+### PR inventory and merge decision
+
+- Open inventory: 13 PRs. #1715 (99 ahead / 0 behind; current full-suite, dependency, conflict, money and gated checks passed), #1716 (36 ahead / 0 behind; checks above), and #1718 (24 ahead / 0 behind; render and full suite passed) remain **blocked from merge**: all have zero submitted reviews; main is protected; detailed approval settings are inaccessible; the documented main-push Pages side effect is not authorized. Do not bypass protections.
+- #1717: unique optional-dependency audit coverage, 2 ahead / 0 behind; exact-head checks need refresh/confirmation. #1702: partially superseded by #1715; preserve its unique research/tests. #1705, #1706 and #1708: exact sources superseded by #1716; do not close until #1716 is merged and verified on main. #1707, #1709 and #1710: unique/unreviewed dependency updates; retain. #1711: blocked by the NumPy/Streamlit compatibility constraint. #1719: blocked/diverged (11 ahead / 55 behind), preserve history.
+- Review API confirms zero reviews on #1715, #1716 and #1718. Main branch protection endpoint returned 403. No merge, branch rewrite, force-push, deployment, Space restart, secret rotation, external model dispatch, paid lookup, outbound message, Kaggle submission, paper trade, funds transfer or real-money action occurred.
+
+### DESIGNED / EXECUTED / VERIFIED
+
+- **DESIGNED:** three co-equal priority-1 missions on Barrot V3; governed XRP forecast gate; full-song audio deliverables/listening acceptance; cross-run and cross-host continuity criteria; nine-platform least-privilege map; Barrot-only Sellbird scope.
+- **EXECUTED:** fetched current main, complete tree, all 13 open PRs, branch ancestry, changed paths, latest workflow runs, mission manifest, platform map, handoff, audio QC artifact and new XRP capital/relationship artifact; rechecked PR reviews and main protection.
+- **VERIFIED:** main SHA/tree/protected flag; three mission IDs at priority 1; #1715/#1716 full-suite and #1718 render/full-suite success on the inspected heads; audio artifact hashes/technical QC; #1716 primary-source research limitations; 13-PR classifications and zero reviews on the three integration PRs.
+- **NOT VERIFIED:** merge authorization/required approval count; event-to-raw-receipt completeness; predictive superiority/calibration; audio listening quality/user acceptance/native DAW project/rights; independent-host continuity; eight external platform connections; qualified commercial demand or revenue.
+
+### Next concrete actions
+
+1. Obtain the required independent review and readable protection/approval evidence; resolve the documented Pages side effect before any merge.
+2. Keep #1716 as the sole XRP successor; capture the new 10-Q/ELOC sources through immutable raw receipts and link event IDs before model admission.
+3. Keep #1718 as the sole audio integration; perform level-matched listening and record explicit user acceptance/rejection; resolve exact SoundFont rights and native DAW-project gap.
+4. Advance continuity with a controlled independent-host encrypted transfer and stale/conflict test; do not revive #1719 by rewriting its diverged branch.
+5. Keep forecasts disabled and Sellbird outbound paused until their evidence/approval gates pass.
