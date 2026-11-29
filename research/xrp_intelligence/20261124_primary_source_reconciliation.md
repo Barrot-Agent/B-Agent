@@ -291,3 +291,17 @@ Members-only videos were excluded. The inventory is a curated XRP/Japan/institut
 39. DailyCoin secondary article on XRP throughput vs price (2026-11-27): https://dailycoin.com/analyst-ripples-growth-doesnt-guarantee-10-xrp/
 40. Reuters report on Senate CLARITY Act vote (2026-09-15): https://www.reuters.com/legal/government/us-senate-vote-advancing-landmark-crypto-bill-2026-09-15/
 41. Coindaro secondary report distinguishing SBI/SMFG asset base from SBI Solana Global capital (2026-11-25): https://www.coindaro.com/sbi-solana-global-smfg-solana-joint-venture/
+### 7.11 — SBI Holdings / Ripple operating relationships and disclosed capital (2026-11-29)
+
+- **SBI Ripple Asia Co., Ltd.**: SBI Holdings' official group-company page identifies the company as a joint venture established 2016-05-18 with Ripple. It reports JPY 350 million in capital including capital reserves and 60% SBI Group voting rights. The page does not state the identity or exact percentage of the remaining shareholders; do not automatically assign the other 40% to Ripple without a shareholder register.
+- **SBI Remit Co., Ltd.**: SBI Holdings' official group-company page reports JPY 50 million in capital and 82.96% SBI Group voting rights as of 2026-09-30. Its history records the XRP/Ripple remittance expansion to the Philippines, Vietnam and Indonesia. This is an operating subsidiary relationship, distinct from the regional SBIC statutory investment companies.
+- **SBI VC Trade**: the group's 2022 first-party release describes a renewed multi-tenant system for Ripple ODL/XRP international remittances, initially built with SBI Remit and Ripple and later connected to another remittance provider. The release explicitly describes XRP as the bridge asset between fiat currencies. It demonstrates a concrete integration path, but does not prove that every SBI Remit transfer or all group remittance volume uses XRP.
+- **SBI Ripple Asia + DSRV (2026-02-24)**: the official announcement starts joint research into blockchain use for Japan–Korea remittances/payments and names XRPL as one example technology. The announcement explicitly says the work is exploratory, not a specific service-development or commercialization commitment. Classify as research collaboration, not production deployment.
+- This provides the most useful “actual capital” evidence currently available for the XRP-related SBI operating entities: disclosed legal-entity capital and voting rights. Keep those figures separate from SBI Holdings/SMFG aggregate assets and from the undisclosed SBI Solana Global JV capitalization.
+
+#### Additional first-party SBI sources
+
+42. SBI Holdings official SBI Remit group-company profile (capital JPY 50m; SBI Group voting rights 82.96% as of 2026-09-30): https://www.sbigroup.co.jp/company/group/sbiremit.html
+43. SBI Holdings official SBI Ripple Asia group-company profile (capital JPY 350m incl. reserves; SBI Group voting rights 60%; established 2016-05-18): https://www.sbigroup.co.jp/company/group/sbirippleasia.html
+44. SBI Holdings / SBI Ripple Asia / DSRV joint-research announcement (2026-02-24; exploratory Japan–Korea payment research including XRPL): https://www.sbigroup.co.jp/news/pr/2026/0224_16132.html
+45. SBI VC Trade ODL multi-tenant system renewal announcement (2022-07-29; XRP bridge currency): https://www.sbigroup.co.jp/news/pr/2022/0729_13208.html
