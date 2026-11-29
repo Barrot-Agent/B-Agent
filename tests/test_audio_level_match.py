@@ -6,8 +6,9 @@ import sys
 import types
 import hashlib
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")
 
 from barrot_agent import audio_evaluation
 
