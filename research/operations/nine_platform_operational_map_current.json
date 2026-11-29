@@ -1115,11 +1115,22 @@
     "Hugging Face": {
       "capability_status": "PUBLIC_RUNTIME_STATUS_PROBE_ONLY; BUILD_ERROR",
       "authentication_status": "NOT_TESTED_THIS_SESSION",
-      "permission_scope": "Public Hugging Face Space runtime endpoint only; no authenticated model/data scope verified.",
+      "permission_scope": "UNKNOWN",
       "data_flow": {
-        "verified": true,
-        "status": "VERIFIED_PUBLIC_RUNTIME_STATUS_ONLY",
+        "verified": false,
+        "status": "NOT_VERIFIED_NO_AUTHENTICATED_MODEL_OR_DATA_FLOW",
         "external_transfer_occurred": false,
+        "limitations": [
+          "No authenticated model inference or dataset transfer was tested.",
+          "The separately recorded public runtime-status probe does not establish authenticated data-flow capability.",
+          "No Space restart, rebuild, deployment, or secret change was performed."
+        ]
+      },
+      "planned_role": "Model/dataset provenance, benchmark and inference evaluation",
+      "task_assignment_status": "DESIGNED_NOT_EXECUTED",
+      "permission_scope_note": "No authenticated Hugging Face account, model, or dataset permission scope was tested. The public runtime-status probe is not an authenticated permission grant or model/data transfer.",
+      "public_runtime_probe": {
+        "status": "VERIFIED_PUBLIC_RUNTIME_STATUS_ONLY",
         "path": "GitHub Actions Pillars Consistency Check -> https://huggingface.co/api/spaces/Scribedpengenius/Barrot-Omega/runtime",
         "observed_result": "stage=BUILD_ERROR on 2026-11-29",
         "limitations": [
@@ -1128,9 +1139,7 @@
           "No model inference or dataset transfer tested.",
           "No Space restart or deployment performed."
         ]
-      },
-      "planned_role": "Model/dataset provenance, benchmark and inference evaluation",
-      "task_assignment_status": "READ_ONLY_STATUS_PROBE_EXECUTED; BUILD_LOG_REVIEW_BLOCKED"
+      }
     },
     "Kaggle": {
       "capability_status": "NOT_ASSESSED_THIS_SESSION",
