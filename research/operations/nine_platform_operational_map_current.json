@@ -1114,7 +1114,7 @@
     },
     "Hugging Face": {
       "capability_status": "PUBLIC_RUNTIME_STATUS_PROBE_ONLY; BUILD_ERROR",
-      "authentication_status": "NOT_TESTED",
+      "authentication_status": "NOT_TESTED_THIS_SESSION",
       "permission_scope": "Public Hugging Face Space runtime endpoint only; no authenticated model/data scope verified.",
       "data_flow": {
         "verified": true,
