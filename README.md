@@ -121,6 +121,27 @@ Rules:
 - Anything that would merge, publish, price, or charge stops and waits for
   Sean's written approval.
 
+## Telegram bridge
+
+Two-way commands from exactly one authorized chat. Long polling, so no inbound
+port is opened.
+
+```bash
+export TELEGRAM_BOT_TOKEN=...            # from @BotFather
+export TELEGRAM_AUTHORIZED_CHAT_ID=...   # from the bot's getUpdates response
+python -m barrot_agent.telegram
+```
+
+Commands: `/status`, `/help`, `/run <command>`, `/confirm <token>`,
+`/cancel <token>`.
+
+`/run` is scanned by `barrot_agent.inbound.gate` before anything executes.
+DENY is final. APPROVE (delete, CI or permission change, install, outbound
+network) does not run: it returns a single-use token with a 120s TTL, and only
+`/confirm` executes it. Every command and result is appended to
+`data/telegram/command_log.jsonl` with credentials redacted. If that log cannot
+be written, the command is refused.
+
 ## Compliance
 
 - Digital downloads only.

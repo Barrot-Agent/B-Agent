@@ -104,3 +104,6 @@ data/environment.json
 
 # network guard rate-limit state (runtime, not source)
 .cache/
+
+# Telegram bridge runtime state + audit log
+data/telegram/
