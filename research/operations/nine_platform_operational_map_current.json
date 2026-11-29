@@ -2,7 +2,7 @@
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
   "captured_at_utc": "2026-11-29T20:15:00Z",
-  "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence. Run 44: refreshed main SHA/tree and all 13 open PRs with branch ancestry; verified exact-head #1715/#1716/#1718 tests; inspected latest XRP ingestion and cross-analysis artifacts, audio A/B/QC, Hugging Face BUILD_ERROR, Sellbird #302/#255 and four Barrot-only discovery candidates. Updated the existing #1715 handoff and map only; no merge/deployment/outreach.",
+  "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence. Run 44: refreshed main SHA/tree and all 13 open PRs with branch ancestry; verified exact-head #1715/#1716/#1718 tests; inspected latest XRP ingestion and cross-analysis artifacts, audio A/B/QC, Hugging Face BUILD_ERROR, Sellbird #302/#255 and four Barrot-only discovery candidates. Updated the existing #1715 handoff and map only; no merge/deployment/outreach. Run 49: re-fetched main SHA/tree, all 13 open PRs and ancestry; verified main CI/security, exact-head checks for #1715/#1716/#1717/#1718, latest XRP raw receipt hashes/depth/event/drift/walk-forward/forecast gates, #1718 audio QC artifact, continuity ledger and Sellbird upstream. Appended a Run49 handoff checkpoint on existing #1715; no new PR, merge, deployment, outbound message or external-model transfer.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -1010,7 +1010,9 @@
           "Run 42: re-fetched main SHA and complete 3,168-entry tree; enumerated 824 branches and 13 open PRs; compared every open PR head with current main.",
           "Run 42: downloaded and inspected main XRP run 46266156743 raw/event/feature-store artifacts and SQLite database; verified receipt chain, 50,078 feature-history records, event-linkage gap and drift-reference coverage defect.",
           "Run 42: verified #1716 exact-head drift-v2 coverage gate and sparse-window tests; verified #1718 exact-head audio A/B QC and artifact limitations.",
-          "Run 42: appended Run 34 to the existing #1715 durable handoff and refreshed this platform map on the same branch; new exact-head checks are running."
+          "Run 42: appended Run 34 to the existing #1715 durable handoff and refreshed this platform map on the same branch; new exact-head checks are running.",
+          "Run 49: verified current main CI/security, PR #1715 exact prior head checks, #1716/#1717/#1718 full-suite checks, 21/21 raw XRP payload hashes, 37 receipt IDs, 221 cross-run receipt-chain sequence, current market depth, event-linkage/drift/walk-forward/forecast gates, audio QC artifact, continuity ledger tests and Sellbird upstream status.",
+          "Appended Run 49 checkpoint to existing PR #1715 handoff; new handoff/map commits require their own exact-head checks. No merge or deployment."
         ],
         "external_model_data_transfer": false,
         "persistent_agent_connection": false
@@ -4241,7 +4243,75 @@
       "sec_status": "BLOCKED_CONFIGURATION",
       "sec_raw_receipts": 0,
       "sec_source_failures": 3,
-      "feature_store_rebuild_from_raw_artifacts_implemented": false
+      "feature_store_rebuild_from_raw_artifacts_implemented": false,
+      "market_depth_snapshot": {
+        "captured_window_utc": [
+          "2026-11-29T20:12:55.892471Z",
+          "2026-11-29T20:13:00Z"
+        ],
+        "usd_top_of_book_midpoint_okx": 0.9465554645,
+        "okx_spread_bps": 1.15535754746,
+        "publisher_independence_groups": 1,
+        "depth_10bps": {
+          "coinbase_usd": {
+            "bid": 465936.43,
+            "ask": 334547.9
+          },
+          "kraken_usd": {
+            "bid": 575119.72,
+            "ask": 688712.82
+          },
+          "bitstamp_usd": {
+            "bid": 433510.63,
+            "ask": 439106.3
+          },
+          "okx_usdt": {
+            "bid": 117174.4,
+            "ask": 230233.41
+          },
+          "bitbank_jpy": {
+            "bid": 8241860.6,
+            "ask": 9403035.71
+          }
+        },
+        "depth_50bps": {
+          "coinbase_usd": {
+            "bid": 1839867.24,
+            "ask": 1315811.95
+          },
+          "kraken_usd": {
+            "bid": 1817414.79,
+            "ask": 1912079.88
+          },
+          "bitstamp_usd": {
+            "bid": 850219.03,
+            "ask": 910144.9
+          },
+          "okx_usdt": {
+            "bid": 867548.31,
+            "ask": 848471.65
+          },
+          "bitbank_jpy": {
+            "bid": 49835483.91,
+            "ask": 24269816.28
+          }
+        },
+        "limitations": [
+          "Independent venue snapshots, not a consolidated executable book",
+          "Only OKX top-of-book was normalized to USD",
+          "OKX depth remains USDT and Bitbank depth JPY",
+          "No WebSocket sequence continuity"
+        ]
+      },
+      "event_receipt_linkage": {
+        "events": 150,
+        "verified_links": 0,
+        "raw_hashes": 0,
+        "url_only_matches": 11,
+        "url_capture_time_matches": 0,
+        "status": "INCOMPLETE"
+      },
+      "raw_artifact_feature_store_rebuild": false
     },
     "latest_cross_analysis": {
       "run_id": 46303226154,
@@ -4292,8 +4362,8 @@
     }
   },
   "current_handoff_pr": 1715,
-  "current_handoff_pr_head": "17c3e0f17851b8bedea1d3de94c35783f9dd3be5",
-  "current_handoff_pr_ahead_by": 102,
+  "current_handoff_pr_head": "58c268f25d57f1822bd0922b6f31ce7787d6a2a1",
+  "current_handoff_pr_ahead_by": 105,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
   "current_handoff_pr_full_suite_passed": 4734,
@@ -4303,20 +4373,21 @@
   "current_handoff_pr_full_suite_subtests": 21,
   "current_handoff_pr_coverage_percent": 74.44,
   "current_handoff_pr_exact_checks": {
-    "head_sha": "17c3e0f17851b8bedea1d3de94c35783f9dd3be5",
-    "ci_run_id": 46299019588,
-    "full_suite_job_id": 141459408422,
-    "dependency_audit_run_id": 46299019670,
-    "money_audit_run_id": 46299019614,
-    "conflict_integrity_run_id": 46299019654,
-    "gated_merge_run_id": 46299019639,
+    "head_sha": "48176058665efac4078613a67b448d7baf8c9147",
+    "full_suite_run_id": 46306690843,
+    "full_suite_job_id": 141483552722,
+    "dependency_audit_run_id": 46306690792,
+    "audit_run_id": 46306690802,
+    "merge_tree_run_id": 46306690915,
+    "gated_merge_run_id": 46306690876,
+    "pages_validation_run_id": 46306690843,
     "passed": 4734,
     "failed": 0,
     "skipped": 1,
     "warnings": 11,
     "subtests": 21,
     "coverage_percent": 74.44,
-    "all_checks": "SUCCESS_ON_PRE_UPDATE_HEAD; fresh exact-head checks required after Run 48 map/handoff commit"
+    "status": "ALL_REQUIRED_VISIBLE_CHECKS_SUCCESS_ON_HEAD_481760; NEW_HANDOFF_COMMIT_58C268_REQUIRES_FRESH_EXACT_HEAD_CHECKS"
   },
   "current_handoff_pr_run13_update_status": "CREATED_ON_EXISTING_BRANCH; NEW_EXACT_HEAD_CHECKS_PENDING",
   "current_handoff_pr_merge_status": "NOT_MERGED; zero independent reviews; branch-protection detail HTTP 403; automatic GitHub Pages deployment on main push is not authorized.",
@@ -5898,26 +5969,26 @@
       "title": "docs: refresh three-mission handoff and platform map for 2026-11-27",
       "branch": "integration/mission-handoff-refresh-20261127-run14",
       "base": "main",
-      "head_sha": "17c3e0f17851b8bedea1d3de94c35783f9dd3be5",
+      "head_sha": "58c268f25d57f1822bd0922b6f31ce7787d6a2a1",
       "base_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
-      "ahead_by": 102,
+      "ahead_by": 105,
       "behind_by": 0,
       "draft": false,
-      "classification": "ACTIVE_MISSION_HANDOFF_RUNTIME_SUCCESSOR_BLOCKED_REVIEW_AND_PAGES",
+      "classification": "ACTIVE_MISSION_HANDOFF_RUNTIME_SUCCESSOR_BLOCKED_FRESH_EXACT_HEAD_CHECKS_REVIEW_AND_PAGES",
       "reviews": 0,
       "full_suite": {
-        "run_id": 46299019588,
-        "job_id": 141459408422,
+        "run_id": 46306690843,
         "passed": 4734,
         "failed": 0,
         "skipped": 1,
         "warnings": 11,
         "subtests": 21,
         "coverage_percent": 74.44,
-        "head": "17c3e0f17851b8bedea1d3de94c35783f9dd3be5"
+        "head": "48176058665efac4078613a67b448d7baf8c9147",
+        "note": "previous head only; run49 handoff commit requires fresh exact-head suite"
       },
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1715",
-      "updated_at": "2026-11-29T19:06:39Z"
+      "updated_at": "2026-11-29T20:43:56Z"
     },
     {
       "number": 1711,
@@ -6756,7 +6827,7 @@
       "outbound": "PAUSED"
     }
   },
-  "current_open_pr_inventory_captured_at_utc": "2026-11-29T20:15:00Z",
+  "current_open_pr_inventory_captured_at_utc": "2026-11-29T20:43:56Z",
   "handoff_snapshot_semantics": "Run 48 map and handoff update are based on the inspected pre-update #1715 head 17c3e0f17851b8bedea1d3de94c35783f9dd3be5; this update advances the existing branch and requires fresh exact-head CI. Do not transfer pre-update checks to the new head.",
   "current_handoff_pr_head_before_run48": "17c3e0f17851b8bedea1d3de94c35783f9dd3be5",
   "current_handoff_pr_run48_update_status": "PENDING_EXACT_HEAD_CHECKS_AFTER_RUN48_MAP_AND_HANDOFF_COMMIT",
@@ -7035,5 +7106,155 @@
     "no_outbound": true,
     "no_external_model_transfer": true,
     "no_forecast": true
-  }
+  },
+  "current_handoff_pr_run49_update_status": "HANDOFF_UPDATED_ON_EXISTING_PR; new handoff commit 58c268f25d57f1822bd0922b6f31ce7787d6a2a1; map update creates another head requiring exact-head checks.",
+  "current_handoff_pr_run49_evidence": {
+    "captured_at_utc": "2026-11-29T20:43:56Z",
+    "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
+    "tree_entries": 3168,
+    "tree_truncated": false,
+    "open_prs": 13,
+    "main_ci": {
+      "run_id": 46055543966,
+      "passed": 4725,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": 11,
+      "subtests": 21,
+      "coverage_percent": 74.44
+    },
+    "latest_xrp_ingestion": {
+      "run_id": 46305197485,
+      "cutoff_utc": "2026-11-29T20:13:09.025750Z",
+      "snapshot_id": "b3bf6c677d69a3a07590488a320196f1122a4c742f76e6b7b043c09c82ea15e2",
+      "receipt_chain_sequence": 221,
+      "receipts": 37,
+      "raw_payloads": 21,
+      "digest_only": 16,
+      "raw_hashes_verified": 21,
+      "hash_mismatches": 0,
+      "feature_store_history_records": 51289,
+      "snapshots": 221,
+      "eligible": 106,
+      "excluded": 384,
+      "event_count": 150,
+      "event_receipt_links": 0,
+      "walk_forward_rows": 840,
+      "walk_forward_status": "PARTIAL_OR_BLOCKED",
+      "drift_status": "DRIFT",
+      "forecast": "NOT_ISSUED",
+      "paper_trade": false
+    },
+    "pr1715": {
+      "head": "48176058665efac4078613a67b448d7baf8c9147",
+      "ahead_by": 104,
+      "behind_by": 0,
+      "passed": 4734,
+      "failed": 0,
+      "skipped": 1,
+      "checks": "ALL_VISIBLE_CHECKS_SUCCESS",
+      "reviews": 0,
+      "merge_blocker": "branch protection HTTP 403; automatic Pages publication not authorized"
+    },
+    "pr1716": {
+      "head": "b957ea9be562e6e7d286d6eea86e23392e9a5a88",
+      "ahead_by": 37,
+      "behind_by": 0,
+      "passed": 4763,
+      "failed": 0,
+      "skipped": 1,
+      "reviews": 0,
+      "merge_blocker": "no independent review; event-capture path not executed on this head"
+    },
+    "pr1717": {
+      "head": "719c32fe4f1f6b846065c6f3fab727b607aab38d",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "passed": 4726,
+      "failed": 0,
+      "skipped": 1,
+      "reviews": 0,
+      "merge_blocker": "no independent review"
+    },
+    "pr1718": {
+      "head": "b9206ef98bf2efd93f56f2d2a9e66e0a35becf33",
+      "ahead_by": 24,
+      "behind_by": 0,
+      "passed": 4731,
+      "failed": 0,
+      "skipped": 1,
+      "render_run": 46277597675,
+      "listening": "NOT_PERFORMED",
+      "reviews": 0
+    },
+    "pr1719": {
+      "head": "e57cd3054d872a63b54c6e8faf8b4bf9f64ccd84",
+      "ahead_by": 11,
+      "behind_by": 55,
+      "merge_gate": "FAILURE",
+      "classification": "BLOCKED_DIVERGED_MIXED_SCOPE"
+    },
+    "audio_qc": {
+      "render_run": 46277597675,
+      "duration_seconds": 175.54546485260772,
+      "bpm": 110,
+      "key": "D minor",
+      "meter": "4/4",
+      "sample_rate_hz": 44100,
+      "stems": 9,
+      "section_markers": 10,
+      "clip_samples": 0,
+      "peak_dbfs": -6.0251943344,
+      "true_peak_dbtp": -6.0000004907,
+      "integrated_lufs": -22.4429586035,
+      "lra_lu": 7.8394293937,
+      "native_daw_project": false,
+      "listening": "NOT_PERFORMED",
+      "asset_binary_rights": "CALLER_SUPPLIED_UNVERIFIED"
+    },
+    "continuity": {
+      "project_state_ledger": "IMPLEMENTED_ON_MAIN",
+      "signed_transfer": "IMPLEMENTED_AND_TESTED_ACROSS_INDEPENDENT_WORKSPACES/PROCESSES",
+      "network_sync": "NOT_IMPLEMENTED_OR_VERIFIED",
+      "actual_independent_host_transfer": "NOT_EXECUTED",
+      "mission_round_robin_cursor": "PERSISTED_LOCALLY"
+    },
+    "platform_map": {
+      "authenticated": [
+        "ChatGPT-to-GitHub"
+      ],
+      "untested": [
+        "Claude",
+        "Grok",
+        "Gemini",
+        "Copilot",
+        "Codex",
+        "Hugging Face",
+        "Kaggle",
+        "Databricks"
+      ],
+      "cross_platform_exchange": false,
+      "red_team_review": "NOT_EXECUTED"
+    },
+    "sellbird": {
+      "repo": "ethanplusai/sellbird",
+      "commit": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
+      "license": "AGPL-3.0",
+      "upstream_pr_302": "OPEN",
+      "installed": false,
+      "mailbox_authenticated": false,
+      "candidates": 4,
+      "qualified": 0,
+      "verified_contacts": 0,
+      "outbound": "PAUSED",
+      "messages": 0,
+      "revenue_collected_usd": 0
+    },
+    "no_merge": true,
+    "no_deployment": true,
+    "no_outbound": true,
+    "no_external_model_transfer": true,
+    "no_forecast": true
+  },
+  "last_verified_at_utc": "2026-11-29T20:43:56Z"
 }
