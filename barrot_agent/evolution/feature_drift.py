@@ -16,7 +16,7 @@ from typing import Any, Iterable, Mapping
 
 from .point_in_time_features import FeatureSnapshotError, validate_feature_record
 
-MONITOR_VERSION = "xrp-feature-drift-v2"
+MONITOR_VERSION = "xrp-feature-drift-v3"
 DRIFT_REPORT_RETENTION_DAYS = 90
 _DEFAULT_WARNING_PSI = 0.10
 _DEFAULT_DRIFT_PSI = 0.25
@@ -146,6 +146,8 @@ def _window_coverage(
     return len(covered_buckets), len(covered_buckets) / window_days
 
 
+# feature_version is a per-record revision ordinal, not a schema or unit dimension.
+# Semantic compatibility is checked with the explicit fields below.
 def _dimensions(record: Mapping[str, Any]) -> tuple[Any, ...]:
     return tuple(
         record.get(field)
@@ -157,7 +159,6 @@ def _dimensions(record: Mapping[str, Any]) -> tuple[Any, ...]:
             "currency_pair",
             "market_type",
             "aggregation_window",
-            "feature_version",
         )
     )
 
