@@ -10,7 +10,7 @@
 2. **SBI Holdings historically used “SBIC” for SBI CAPITAL Co., Ltd.**, a separate buyout/enterprise-revitalization fund manager. SBI's 2007 release records a 60% SBI Holdings / 40% Goldman Sachs group ownership split after a share transfer; SBI's 2011 annual report later lists SBI CAPITAL as 100% owned by SBI Holdings. The transaction that restored 100% ownership and the entity's present 2026 corporate status were not established in this research.
 3. **Evernorth's 2026 SBI investors are four named SBI-controlled entities**, not the regional SBIC companies: SBI Venture Fund 2023A Investment LPS, SBI Venture Fund 2023B Investment LPS, SBI PE Holdings Co., Ltd., and SBI Holdings USA, Inc. The SEC S-4/A says each is controlled by SBI Holdings, Inc. A 39.9% cap applies to the SBI subscriber group's Class A voting shares; excess subscription shares are Class C, which have economic rights but no ordinary voting rights and are convertible to Class A under the charter.
 4. **Evernorth's capital must not be collapsed into one headline number.** The filings disclose gross cash at the October 9, 2026 closing, in-kind XRP, a $30m PIK note, cash warrant exercises and an optional equity line. These have different legal/economic meanings. The optional ELOC is not cash already raised.
-5. The exact searches for **“ASK Coin”** and **“SBIC, ChatGPT SBIC”** produced no credible primary-source match tying those phrases to Ripple, XRP or the named SBI entities. “Actual capital” is best resolved by the SEC cash-flow and transaction disclosures below, not by secondary commentary.
+5. The strongest exact-phrase match for **“ASK Coin”** is Permission.io’s separate advertising/data-monetization reward token; no primary evidence connects it to XRP, Ripple or SBI. **“SBIC + ChatGPT”** is documented in Tokyo SBIC East educational events that teach or demonstrate ChatGPT, but those events do not establish an OpenAI partnership, product integration or relationship with Ripple/SBI Holdings. “Actual capital” is best resolved by the SEC cash-flow and transaction disclosures below, not by secondary commentary.
 6. The public channel @drkamilahstevenson is sufficiently cross-attributed to the same public persona for channel-level inventory: its channel identity and Prescribe Wealth link align with the June 11, 2026 iHeart interview in which the guest uses Camilla/Kamilla spellings and identifies her YouTube as “doctor Camilla Stevenson.” This verifies public-channel attribution, not civil identity. Inventory only the linked public channel; do not merge unrelated namesakes.
 
 ---
@@ -772,3 +772,46 @@ Primary references:
 - SBI VC Trade XRP collateral and lending products are distinct from its RLUSD spot listing and from SBI Holdings' corporate investments.
 
 No price forecast is issued from these adoption, custody, lending or collateral observations. They are candidate event/liquidity features only after timestamped raw receipts, market-state reconciliation and leakage-safe evaluation.
+
+
+## 16. Exact-phrase follow-up — 29 November 2026
+
+### 16.1 “ASK Coin”
+
+The strongest primary-attributed exact-phrase match found in this sweep is **Permission.io’s ASK Coin**, described in Permission.io’s 8 April 2021 launch announcement as a reward token for users who opt in to share data and engage with advertising. A second Permission.io announcement dated 11 October 2021 describes ASK as the currency used in its permission-advertising demand-side platform. This is a separate advertising/data-monetization project, not XRP, not an XRP Ledger asset, and not evidence of a Ripple or SBI relationship. The user's original intended referent remains unconfirmed; preserve this as a candidate match rather than assuming identity.
+
+Sources:
+- [Permission.io browser-extension launch announcement, 8 April 2021](https://www.globenewswire.com/news-release/2021/04/08/2206666/0/en/permission-io-launches-browser-extension-on-google-chrome-store.html) (news release attributed to Permission.io).
+- [Permission.io Permission Ads announcement, 11 October 2021](https://www.prnewswire.com/news-releases/permissionio-to-launch-industry-first-demand-side-platform-dsp-offering-crypto-rewards-301396159.html) (news provided by Permission.io).
+
+### 16.2 Japan SBIC and ChatGPT — primary-source clarification
+
+The regional identities remain three separate statutory companies, not divisions of SBI Holdings:
+
+- **SBIC East Japan:** Tokyo Small and Medium Business Investment & Consultation Co., Ltd. The official profile gives corporate number **9011001030621**, establishment date **15 November 1963**, and identifies Nagoya and Osaka as sister companies.
+- **SBIC Central Japan:** Nagoya Small and Medium Business Investment & Consultation Co., Ltd. Its official profile explicitly uses “SBIC Central Japan,” gives establishment date **18 November 1963**, and lists Tokyo and Osaka as sister companies.
+- **SBIC West Japan:** Osaka Small and Medium Business Investment & Consultation Co., Ltd. Its official profile explicitly uses “SBIC West Japan,” gives establishment date **20 November 1963**, and lists Tokyo and Nagoya as sister companies.
+
+Additional first-party ChatGPT/AI evidence is now verified for the Tokyo and Osaka regional companies:
+
+1. **Tokyo SBIC, 12–13 June 2025:** its official two-day manufacturing-sector generative-AI/machine-learning training lists “How to use ChatGPT” on day one and Copilot, prompt applications, API implementation and RAG on day two. The stated fee was ¥35,000 for investee companies; general companies were not eligible for this training. The listed lecturer was from VOST, not OpenAI.
+2. **Tokyo SBIC, 5 June 2025:** its official “Business transformed by generative AI” seminar was open without charge to investee and general companies and featured science writer Kaoru Takeuchi. It is an AI education event, not a vendor partnership.
+3. **Tokyo SBIC, 5 March 2026:** the official seminar page identifies Tokyo SBIC as host and Hamamatsu Iwata Shinkin as co-host. A Microsoft evangelist was the speaker and the description explicitly says ChatGPT use would be demonstrated.
+4. **Tokyo SBIC, 16 November 2026:** the official Omiya seminar, “Current and future of generative AI,” discusses generative AI and AI agents; the named speaker is a Microsoft executive evangelist. This is evidence of AI-agent education, not a ChatGPT/OpenAI integration.
+5. **Osaka SBIC, 29 January 2026:** its official page lists an AI-agent-use seminar arranged with the Kansai Productivity Center and taught by VISITS Technologies' CEO. Osaka SBIC offered member pricing. This is a third-party educational collaboration, not evidence of an OpenAI partnership.
+
+No matching ChatGPT event was surfaced on the Nagoya SBIC official domain in this exact search. That is a search limitation, not evidence that no such event exists. No source reviewed establishes an OpenAI commercial partnership, privileged ChatGPT access, data-sharing arrangement or technical integration with any of the three regional SBIC companies. These events must not be conflated with SBI Holdings, SBI CAPITAL Co., Ltd. or the four SBI-controlled Evernorth investors.
+
+Primary sources:
+- [Tokyo SBIC company profile](https://www.sbic.co.jp/company/profile/).
+- [Nagoya SBIC company profile](https://www.sbic-cj.co.jp/company/about/).
+- [Osaka SBIC company profile](https://www.sbic-wj.co.jp/profiles/profile/).
+- [Tokyo SBIC generative-AI training, 12–13 June 2025](https://www.sbic.co.jp/training/20250612co/).
+- [Tokyo SBIC generative-AI seminar, 5 June 2025](https://www.sbic.co.jp/seminar/20250606js/).
+- [Tokyo SBIC ChatGPT seminar, 5 March 2026](https://www.sbic.co.jp/seminar/20260305js/).
+- [Tokyo SBIC AI seminar, 16 November 2026](https://www.sbic.co.jp/seminar/20261116/).
+- [Osaka SBIC AI-agent seminar, 29 January 2026](https://www.sbic-wj.co.jp/seminar/18038/).
+
+### 16.3 “Actual capital”
+
+No new primary filing in this sweep changes the existing SEC-based cash/in-kind/debt/contingent-financing ledger in Sections 3–4. Secondary descriptions of a maximum warrant exercise amount or an equity-line headline are not cash received. Keep the accounting distinctions already recorded: cash actually received, in-kind XRP contributions, PIK debt, cash only if warrants are exercised, and optional equity-line capacity. Do not use “actual capital” as a synonym for committed, authorized, maximum or potential financing.
