@@ -1,3 +1,34 @@
+# RUN 33 ADDENDUM — verified continuity implementation and Barrot-only prospect discovery — 2026-11-29T00:16Z
+
+Append-only update to Run 32. Main remains unchanged.
+
+## Current handoff branch status — EXECUTED / VERIFIED
+- #1715 current code head at capture: 85ac8093b5fbe846f8fc515b4c5498c6c1f98bfc, 61 ahead / 0 behind main, 5 changed paths.
+- Exact-head full suite [46205153807](https://github.com/Barrot-Agent/B-Agent/actions/runs/46205153807): 4,734 passed, 1 skipped, 11 warnings, 21 subtests; 74.44% coverage. Dependency audit [46205153800](https://github.com/Barrot-Agent/B-Agent/actions/runs/46205153800), money audit [46205153790](https://github.com/Barrot-Agent/B-Agent/actions/runs/46205153790), conflict-integrity [46205261666](https://github.com/Barrot-Agent/B-Agent/actions/runs/46205261666), and gated readiness [46205261688](https://github.com/Barrot-Agent/B-Agent/actions/runs/46205261688) all passed.
+- No independent review is submitted. Main branch protection details remain inaccessible (HTTP 403); the Pages deployment side effect is not authorized. No merge.
+
+## Long-horizon continuity — implementation detail correction
+- ProjectStateLedger already implements stale-record detection, supersession/conflict exclusion, and dependency-aware ready-task selection. The selection path refuses tasks with unresolved conflicts or stale records and requires every dependency to be complete and non-stale. Tests cover stale detection, dependency-aware selection, divergent-value conflict preservation, explicit supersession, bundle tampering, signed transfer, replay prevention and independent-process recovery.
+- AutonomousTaskStore persists bounded task checkpoints with file locking, atomic replacement, fsync and compare-and-swap protection. Mission portfolio cursor round-robin recovery is tested across fresh processes.
+- BarrotActionLoop connects constrained action execution, verification, outcome evaluation, LearningFilter and VerifiedLearningStore. Accepted lessons are persisted only after deep READ_FILE/SEARCH_TEXT/RUN_TESTS evidence and successful verification; failed attempts use exact-content guarded rollback.
+- The legacy Kimi-based recursive-feedback loop is not a verified live integration. Its tests explicitly reject synthetic insights when Kimi is unavailable and keep dry-run proposals distinct from applied changes.
+- Signed project-state bundle transfer is implemented and tested across independent workspaces/processes. Automatic cross-host network synchronization and a live external transfer channel are not implemented. The next continuity work is edge-case/generalization testing and actual authorized cross-host handoff, not reimplementing dependency selection.
+
+## Barrot-only commercial discovery — EXECUTED; no qualified lead or outreach
+Two candidate organizations were identified through free public research. They are discovery candidates, not qualified prospects: no decision-maker or buyer contact was verified.
+
+1. **hermeneutic Research — research/technology partnership candidate.** Its official site describes an event-driven trading firm that builds proprietary systems with technology teams working alongside researchers and traders. A job listing posted 2026-11-23 for Lead Data Engineer, Market and On-chain Data (Meridian) specifies bitemporal warehousing, point-in-time reads, source lineage/provenance, reconciliation, data quality, source licensing and cost controls. This is a strong problem-fit signal, but the firm is explicitly building its own internal platform and expects production-scale experience. Do not treat it as a paid-pilot prospect without a verified buyer conversation. Sources: https://www.hermeneutic.com/ and https://apply.workable.com/hermeneutic/j/A6A2C36D6F/ (job listing metadata also surfaced at https://movojobs.com/hermeneutic-research/jobs/lead-data-engineer-market-and-on-chain-data-meridian-14885262).
+2. **Digital Asset Research (DAR) — possible paid technical evaluation or research partnership.** Its official careers page lists Data Architect and Operations Specialist roles. The Data Architect description includes data quality, ETL, database architecture and automated testing; the Operations Specialist role includes onboarding new data sources, reconciliation and anomaly investigation. DAR describes its business as delivering crypto pricing and market data to institutional investors. This is relevant to a bounded provenance/reconciliation evaluation, but DAR is also an established data vendor with overlapping capabilities. Its published jobs@digitalassetresearch.com is a recruiting inbox, not a verified buyer contact; do not use it for sales outreach. Source: https://www.digitalassetresearch.com/careers/.
+3. **Allium — excluded from direct customer list; competitor/integration-partner watch only.** Its public role and company description emphasize a multi-chain data platform, standardized on-chain models, auditable methodology and SOC 1/2 compliance. That is overlapping infrastructure, not evidence of buying intent. No outreach.
+
+Commercial counts at this capture: 2 candidate organizations; 0 qualified prospects; 0 verified buyer contacts; 0 paid lookups; 0 campaign approvals; 0 messages sent; 0 replies; 0 meetings; 0 proposals; 0 collected revenue. No personal contact data was guessed or purchased.
+
+The only credible offer hypothesis remains a tightly scoped, supervised Barrot technical evaluation of public-data provenance, point-in-time capture and reconciliation. It must be positioned as a prototype evaluation, not a production data platform or predictive model. Current limitations remain material: event receipt linkage is incomplete, external timestamp anchoring is absent, raw-store rebuild is not implemented, and no XRP model is forecast-eligible. Do not begin outreach until the offer, buyer, proof, price and sending setup are explicitly approved.
+
+No new branch/PR, merge, deployment, paid lookup, outbound message, external model dispatch, paper trade or real-money action occurred.
+
+
+
 # RUN 32 ADDENDUM — current repository, XRP, audio, continuity and Barrot-only commercial checkpoint — 2026-11-29T00:02Z
 
 Append-only update to Run 31. Main remains unchanged. This checkpoint uses live repository metadata and exact workflow evidence. It does not authorize a merge or deployment.
