@@ -1,8 +1,8 @@
 {
   "schema_version": "barrot.xrp_primary_evidence_addendum.v1",
   "artifact_id": "postclose_capital_and_sbi_circle_coinbase_arc_update_20261129",
-  "recorded_at_utc": "2026-11-29T17:29:31.455Z",
-  "research_cutoff_utc": "2026-11-29T17:29:31.455Z",
+  "recorded_at_utc": "2026-11-29T17:45:47Z",
+  "research_cutoff_utc": "2026-11-29T17:45:47Z",
   "objective": "Update post-close Evernorth capital with actual warrant proceeds and reconcile current SBI, Ripple, Circle and Coinbase relationships using SEC filings and issuer primary sources.",
   "source_capture": {
     "method": "public web text retrieval",
@@ -248,6 +248,45 @@
       "limitations": [
         "Not primary evidence and not evidence of an XRP/XRPL relationship."
       ]
+    },
+    {
+      "source_id": "pathfinder_10q_2026_09_30",
+      "publisher": "Pathfinder Digital Assets LLC / SEC EDGAR",
+      "source_type": "Condensed financial statements, Exhibit 99.1 to Evernorth Form 8-K/A",
+      "publication_date": "2026-11-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026074319/pf20260930-8xka.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_PATHFINDER",
+      "supports": [
+        "Pathfinder related-party debt to Ripple: $7.0m outstanding at September 30, 2026 and $9.7m borrowed as of October 7 after the second amendment",
+        "The $9.7m balance includes cash advances and payments by Ripple to third parties on behalf of Pathfinder and Evernorth that were reclassified as advances",
+        "The facility became repayable within five business days after the October 9 business-combination closing",
+        "Ripple's closing equity/unit consideration and the 9.9% combined ownership threshold with its contributor-related party entity",
+        "Certain SBI-affiliated investors received Class C shares due to the 39.9% ownership threshold"
+      ],
+      "limitations": [
+        "The filing does not establish that the $9.7m facility was actually repaid after closing.",
+        "The $9.7m facility is Pathfinder debt, not the separate $1.0m Evernorth revolving facility.",
+        "The filing does not show that any facility draw was used to purchase XRP."
+      ]
+    },
+    {
+      "source_id": "pathfinder_ripple_facility_second_amendment_2026_10_07",
+      "publisher": "Ripple Labs Inc. and Pathfinder Digital Assets LLC / SEC EDGAR",
+      "source_type": "Exhibit 10.37, Second Amendment to Master Intercompany Facility Agreement",
+      "publication_date": "2026-11-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/2092592/000119312526420749/d162844dex1037.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_RIPPLE_PATHFINDER_FACILITY",
+      "supports": [
+        "The Pathfinder facility principal limit increased from $7.0m to $10.0m",
+        "The agreement requires a payoff amount to be provided before BCA closing and repayment in full at closing; any unpaid balance remains payable",
+        "Specified advances and third-party out-of-pocket payments are treated as facility advances"
+      ],
+      "limitations": [
+        "The amendment specifies contractual repayment mechanics, not evidence that payment was actually completed.",
+        "The exhibit does not itself provide a post-close payoff receipt."
+      ]
     }
   ],
   "capital_reconciliation": [
@@ -326,6 +365,20 @@
       "status": "ISSUER_REPORTED_NO_REVENUE_YET",
       "as_of": "2026-09-30",
       "notes": "The 10-Q states Evernorth had not yet generated revenue; this is a pre-close financial snapshot and should not be read as a post-close operating result."
+    },
+    {
+      "event_id": "pathfinder_ripple_related_party_facility_2026_10_07",
+      "status": "ACTUAL_ISSUER_REPORTED_DEBT_DRAWN; POST_CLOSE_REPAYMENT_UNVERIFIED",
+      "borrower": "Pathfinder Digital Assets LLC",
+      "lender": "Ripple Labs Inc.",
+      "original_facility_limit_usd": 7000000,
+      "amended_facility_limit_usd": 10000000,
+      "outstanding_usd_2026_09_30": 7000000,
+      "outstanding_usd_2026_10_07": 9700000,
+      "cash_advances_during_nine_months_ended_2026_09_30_usd": 5825695,
+      "interest_payable_usd_2026_09_30": 164828,
+      "event_date": "2026-10-07",
+      "notes": "The $9.7m balance includes advances and certain Ripple out-of-pocket payments to third parties on behalf of Pathfinder and Evernorth treated as advances. It is related-party debt, not outside equity capital and not evidence of an XRP purchase. The second amendment requires payoff at BCA closing, with any unpaid balance remaining payable; the reviewed post-close filing does not confirm actual repayment. This is distinct from Evernorth's separate $1.0m Ripple facility, which had no draws as of 2026-09-30."
     }
   ],
   "relationship_edges": [
@@ -509,6 +562,57 @@
       "limitations": [
         "Coinbase is an Arc exchange-access provider; SBI Group is a founding validator."
       ]
+    },
+    {
+      "from": "Ripple Labs Inc.",
+      "to": "Pathfinder Digital Assets LLC",
+      "relationship": "pre-close parent and related-party lender",
+      "status": "SEC_DISCLOSED_9_7M_FACILITY_BALANCE_AS_OF_2026-10-07; REPAYMENT_UNVERIFIED",
+      "evidence": [
+        "pathfinder_10q_2026_09_30",
+        "pathfinder_ripple_facility_second_amendment_2026_10_07"
+      ],
+      "limitations": [
+        "Pathfinder became a subsidiary of Evernorth at the October 9 closing.",
+        "The contractual payoff requirement is not proof of actual repayment.",
+        "Facility draws and third-party payments are debt, not XRP market purchases."
+      ]
+    },
+    {
+      "from": "Evernorth Holdings Inc.",
+      "to": "Pathfinder Digital Assets LLC",
+      "relationship": "post-close parent and sole managing member",
+      "status": "SEC_DISCLOSED_2026-10-09",
+      "evidence": [
+        "pathfinder_10q_2026_09_30"
+      ],
+      "limitations": [
+        "The filing does not establish post-close XRP market purchases or current XRP balances."
+      ]
+    },
+    {
+      "from": "Ripple Labs Inc. and Contributor Related Party Entity",
+      "to": "Evernorth Holdings Inc. / Pathfinder Digital Assets LLC",
+      "relationship": "closing equity and Pathfinder-unit consideration",
+      "status": "SEC_DISCLOSED_2026-10-09; COMBINED_OWNERSHIP_CAPPED_AT_9_9_PERCENT_IMMEDIATELY_AFTER_CLOSE",
+      "evidence": [
+        "pathfinder_10q_2026_09_30"
+      ],
+      "limitations": [
+        "Ripple received 1,678,382 Class A shares and 16,461,545 Pathfinder units; the related party entity received 661,867 Class A shares and 6,491,583 units. The combined 9.9% threshold must not be misreported as Ripple's standalone percentage."
+      ]
+    },
+    {
+      "from": "SBI-affiliated investors",
+      "to": "Evernorth Holdings Inc.",
+      "relationship": "Class C shares issued under the 39.9% ownership threshold",
+      "status": "SEC_DISCLOSED_2026-10-09",
+      "evidence": [
+        "pathfinder_10q_2026_09_30"
+      ],
+      "limitations": [
+        "The filing describes investors affiliated with SBI Holdings; it does not establish that SBI Holdings itself directly received all such shares or that this is an SBIC regional entity."
+      ]
     }
   ],
   "current_operating_metrics": {
@@ -546,11 +650,14 @@
     "Coinbase's principal-market designation for Evernorth accounting does not prove exclusive XRP liquidity dominance.",
     "Circle SBI Japan's 50% equity stake has not produced significant operating results through September 30, 2026; do not equate the JV with material current USDC flows.",
     "Arc is Circle's own L1 with USDC fees; SBI's validator role and Coinbase's exchange-access role do not establish an XRPL integration.",
-    "No direct Coinbase-SBI or Ripple-Circle bilateral agreement was established by the reviewed sources."
+    "No direct Coinbase-SBI or Ripple-Circle bilateral agreement was established by the reviewed sources.",
+    "Pathfinder's $9.7m Ripple-related facility is debt, not external equity capital or XRP purchase flow; the amount includes third-party out-of-pocket payments reclassified as advances.",
+    "The October 7 facility amendment requires payoff at the October 9 business-combination closing, but the reviewed post-close filing only says amounts became repayable within five business days; actual repayment is not confirmed.",
+    "Evernorth's separate $1.0m Ripple revolving facility was undrawn at September 30 and must not be conflated with Pathfinder's $9.7m facility."
   ],
   "phrase_research_status": {
     "ask_coin": "NO_NEW_XRPL_EVIDENCE; existing disambiguation remains unresolved. Permission Coin (ASK) is a non-XRPL candidate; no XRPL issuer/contract or Ripple relationship verified.",
-    "actual_capital": "UPDATED: $35.3m gross cash from 3,073,366 equity-warrant exercises is actual; $29m net note proceeds are debt; $272.6m closing cash is gross and before expenses; 388.91m XRP was in-kind; Cantor ELOC is capacity only until actual purchases occur.",
+    "actual_capital": "UPDATED: $35.3m gross cash from 3,073,366 equity-warrant exercises is actual; $29m net note proceeds are debt; $272.6m closing cash is gross and before expenses; 388.91m XRP was in-kind; Cantor ELOC is capacity only until actual purchases occur. Pathfinder's $9.7m Ripple facility is related-party debt, not equity capital; post-close repayment remains unverified.",
     "sbic_chatgpt": "Existing official-source resolution remains: SBIC East/Central/West are distinct statutory regional investment companies, separate legal entities from SBI Holdings. The Tokyo SBIC ChatGPT/Generative-AI training is an investee-company education program, not evidence of an SBI Holdings-XRP partnership.",
     "kamilah_stevenson": "Candidate @drkamilahstevenson channel has 142k subscribers/approximately 1.2k videos and links to Prescribe Wealth, but the official site does not reciprocally link to this handle. Keep handle identity UNVERIFIED; do not inventory its videos. The prior four person-level video candidates remain separate from any canonical channel."
   },
@@ -561,6 +668,7 @@
     "feature_admission": "candidate point-in-time corporate-event features only after raw receipt capture, timestamp normalization and event-to-receipt linkage"
   },
   "next_actions": [
+    "Obtain a subsequent SEC filing, payoff statement or other primary receipt proving whether Pathfinder repaid the $9.7m Ripple facility at or after the October 9 closing; keep the balance unresolved until evidence exists.",
     "Capture the 2026-11-13 Evernorth 10-Q and 2026-11-17 ELOC prospectus through the normal immutable receipt pipeline; link the warrant-exercise event to the correct source cutoff.",
     "Track subsequent Cantor ELOC notices, share purchases, actual cash receipts, fees and XRP purchases separately.",
     "Verify the repayment status of the separate $9.7m Ripple-related facility drawn before the business combination; do not confuse it with the separate $1m Evernorth facility that was undrawn at September 30.",
