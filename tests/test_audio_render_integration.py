@@ -267,7 +267,10 @@ def test_real_fluidsynth_bundle_exports_reproducible_aligned_stems_and_midi(tmp_
 
 
 def test_full_song_fluidsynth_bundle_is_full_length_and_section_marked(tmp_path):
-    from barrot_agent.creative.audio_bundle import render_production_bundle
+    from barrot_agent.creative.audio_bundle import (
+        create_level_matched_comparison,
+        render_production_bundle,
+    )
     from barrot_agent.creative.composer import compose_full_song
     import pretty_midi
 
@@ -581,6 +584,19 @@ def test_full_song_fluidsynth_bundle_is_full_length_and_section_marked(tmp_path)
             "listening_evaluation": "NOT_PERFORMED",
             "artistic_quality_improvement_claimed": False,
         }
+        comparison_output = os.environ.get(
+            "BARROT_AUDIO_LEVEL_MATCHED_COMPARISON_OUTPUT"
+        )
+        if comparison_output:
+            comparison = create_level_matched_comparison(
+                result.mix_path,
+                routed.mix_path,
+                comparison_output,
+                true_peak_ceiling_dbtp=-1.0,
+            )
+            assert comparison["status"] == "PASS"
+            routed_qc["level_matched_comparison"] = comparison
+
         Path(routed_qc_output).write_text(
             json.dumps(routed_qc, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
@@ -736,3 +752,108 @@ def test_per_track_soundfont_map_uses_distinct_cc0_assets(tmp_path):
     if qc_output:
         Path(qc_output).write_text(json.dumps(qc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(qc, indent=2, sort_keys=True))
+
+
+def test_level_matched_comparison_creates_verified_non_destructive_copies(
+    tmp_path, monkeypatch
+):
+    from barrot_agent.creative import audio_bundle
+
+    sample_rate = 44100
+    time = np.arange(sample_rate, dtype=np.float64) / sample_rate
+    mono = 0.1 * np.sin(2.0 * math.pi * 440.0 * time)
+    baseline = np.column_stack((mono, mono * 0.8)).astype(np.float32)
+    candidate = (baseline * 0.5).astype(np.float32)
+    baseline_path = tmp_path / "baseline-source.wav"
+    candidate_path = tmp_path / "candidate-source.wav"
+    wavfile.write(baseline_path, sample_rate, baseline)
+    wavfile.write(candidate_path, sample_rate, candidate)
+    original_hashes = (_sha256(baseline_path), _sha256(candidate_path))
+
+    def fake_loudness(samples, rate):
+        rms = float(np.sqrt(np.mean(np.square(samples, dtype=np.float64))))
+        return {
+            "integrated_lufs": 20.0 * math.log10(max(rms, 1e-12)),
+            "status": "MEASURED",
+        }
+
+    def fake_levels(samples, _resample_poly, *, oversample=4):
+        assert oversample == 4
+        values = np.asarray(samples, dtype=np.float64)
+        peak = float(np.max(np.abs(values)))
+        rms = float(np.sqrt(np.mean(np.square(values))))
+        return peak, peak, rms
+
+    monkeypatch.setattr(audio_bundle, "_measure_loudness", fake_loudness)
+    monkeypatch.setattr(audio_bundle, "_measure_audio_levels", fake_levels)
+    output = tmp_path / "comparison"
+    report = audio_bundle.create_level_matched_comparison(
+        baseline_path, candidate_path, output
+    )
+
+    assert report["status"] == "PASS"
+    assert report["method"] == "integrated_loudness_match_by_linear_gain_only"
+    assert report["candidate"]["gain_db"] == pytest.approx(6.0206, abs=1e-3)
+    assert report["output_loudness_delta_lu"] <= 0.1
+    assert report["source_files_modified"] is False
+    assert report["limiting_applied"] is False
+    assert report["compression_applied"] is False
+    assert report["mastering_applied"] is False
+    baseline_rate, baseline_copy = wavfile.read(output / "baseline.wav")
+    candidate_rate, candidate_copy = wavfile.read(output / "keys_routed.wav")
+    assert baseline_rate == candidate_rate == sample_rate
+    assert baseline_copy.dtype == candidate_copy.dtype == np.float32
+    assert baseline_copy.shape == candidate_copy.shape == baseline.shape
+    assert np.allclose(baseline_copy, baseline, atol=0.0, rtol=0.0)
+    assert np.allclose(candidate_copy, baseline, atol=1e-6, rtol=0.0)
+    assert (_sha256(baseline_path), _sha256(candidate_path)) == original_hashes
+    persisted = json.loads((output / "comparison_qc.json").read_text())
+    assert persisted == report
+
+
+def test_level_matched_comparison_rejects_peak_ceiling_without_creating_output(
+    tmp_path, monkeypatch
+):
+    from barrot_agent.creative import audio_bundle
+
+    sample_rate = 44100
+    time = np.arange(sample_rate, dtype=np.float64) / sample_rate
+    mono = 0.95 * np.sin(2.0 * math.pi * 440.0 * time)
+    baseline = np.column_stack((mono, mono)).astype(np.float32)
+    candidate = (baseline * 0.5).astype(np.float32)
+    baseline_path = tmp_path / "hot-baseline.wav"
+    candidate_path = tmp_path / "quiet-candidate.wav"
+    wavfile.write(baseline_path, sample_rate, baseline)
+    wavfile.write(candidate_path, sample_rate, candidate)
+
+    def fake_loudness(samples, rate):
+        rms = float(np.sqrt(np.mean(np.square(samples, dtype=np.float64))))
+        return {"integrated_lufs": 20.0 * math.log10(max(rms, 1e-12))}
+
+    def fake_levels(samples, _resample_poly, *, oversample=4):
+        values = np.asarray(samples, dtype=np.float64)
+        peak = float(np.max(np.abs(values)))
+        rms = float(np.sqrt(np.mean(np.square(values))))
+        return peak, peak, rms
+
+    monkeypatch.setattr(audio_bundle, "_measure_loudness", fake_loudness)
+    monkeypatch.setattr(audio_bundle, "_measure_audio_levels", fake_levels)
+    output = tmp_path / "rejected-comparison"
+    with pytest.raises(ValueError, match="true-peak ceiling"):
+        audio_bundle.create_level_matched_comparison(
+            baseline_path, candidate_path, output, true_peak_ceiling_dbtp=-1.0
+        )
+    assert not output.exists()
+
+
+def test_level_matched_comparison_rejects_misaligned_source_mixes(tmp_path):
+    from barrot_agent.creative.audio_bundle import create_level_matched_comparison
+
+    baseline_path = tmp_path / "baseline.wav"
+    candidate_path = tmp_path / "candidate.wav"
+    wavfile.write(baseline_path, 44100, np.zeros((1000, 2), dtype=np.float32))
+    wavfile.write(candidate_path, 44100, np.zeros((999, 2), dtype=np.float32))
+    output = tmp_path / "misaligned-comparison"
+    with pytest.raises(ValueError, match="identical channel and sample alignment"):
+        create_level_matched_comparison(baseline_path, candidate_path, output)
+    assert not output.exists()

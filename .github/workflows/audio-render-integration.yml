@@ -109,6 +109,7 @@ jobs:
           BARROT_AUDIO_FULL_SONG_QC_OUTPUT: ${{ runner.temp }}/audio-full-song-qc.json
           BARROT_AUDIO_FULL_SONG_ROUTED_OUTPUT: ${{ runner.temp }}/audio-full-song-keys-routed
           BARROT_AUDIO_FULL_SONG_ROUTED_QC_OUTPUT: ${{ runner.temp }}/audio-full-song-routed-qc.json
+          BARROT_AUDIO_LEVEL_MATCHED_COMPARISON_OUTPUT: ${{ runner.temp }}/audio-level-matched-comparison
           BARROT_AUDIO_BUNDLE_OUTPUT: ${{ runner.temp }}/audio-production-bundle
           BARROT_AUDIO_SOUNDFONT_ROUTING_OUTPUT: ${{ runner.temp }}/audio-soundfont-routing
           BARROT_AUDIO_SOUNDFONT_ROUTING_QC_OUTPUT: ${{ runner.temp }}/audio-soundfont-routing-qc.json
@@ -198,6 +199,42 @@ jobs:
         with:
           name: audio-production-bundle-keys-routed-${{ github.run_id }}
           path: ${{ runner.temp }}/audio-full-song-keys-routed/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Package level-matched full-song listening comparison
+        if: success()
+        run: |
+          COMPARISON="${{ runner.temp }}/audio-level-matched-comparison"
+          test -s "$COMPARISON/baseline.wav"
+          test -s "$COMPARISON/keys_routed.wav"
+          test -s "$COMPARISON/comparison_qc.json"
+          cat > "$COMPARISON/README.md" <<'EOF'
+          # Level-matched full-song comparison
+
+          baseline.wav is an unchanged float32 copy of the baseline premaster.
+          keys_routed.wav is a separate comparison copy of the routed-keys mix.
+          Only linear playback gain is applied to the routed copy so integrated
+          loudness matches the baseline within 0.1 LU. The original production
+          bundles, stems, MIDI and source WAV files are unchanged.
+
+          No limiter, compressor, EQ, mastering or peak normalization is applied.
+          Both copies are checked against a -1 dBTP ceiling and for clipped samples.
+          See comparison_qc.json for source/output hashes, measured loudness,
+          applied gain, sample alignment and peak measurements.
+
+          This is a level-matched listening aid, not a mastered deliverable or
+          an assertion that either arrangement sounds better. Human listening
+          and explicit acceptance are still required.
+          EOF
+          test -s "$COMPARISON/README.md"
+
+      - name: Upload level-matched full-song listening comparison
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: audio-level-matched-comparison-${{ github.run_id }}
+          path: ${{ runner.temp }}/audio-level-matched-comparison/
           if-no-files-found: error
           retention-days: 30
 
