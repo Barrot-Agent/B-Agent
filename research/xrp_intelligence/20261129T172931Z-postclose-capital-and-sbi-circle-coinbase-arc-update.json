@@ -1,0 +1,571 @@
+{
+  "schema_version": "barrot.xrp_primary_evidence_addendum.v1",
+  "artifact_id": "postclose_capital_and_sbi_circle_coinbase_arc_update_20261129",
+  "recorded_at_utc": "2026-11-29T17:29:31.455Z",
+  "research_cutoff_utc": "2026-11-29T17:29:31.455Z",
+  "objective": "Update post-close Evernorth capital with actual warrant proceeds and reconcile current SBI, Ripple, Circle and Coinbase relationships using SEC filings and issuer primary sources.",
+  "source_capture": {
+    "method": "public web text retrieval",
+    "raw_http_bytes_preserved": false,
+    "immutable_source_sha256": null,
+    "receipt_status": "NOT_INGESTED_IN_BARROT_RAW_RECEIPT_STORE",
+    "limitation": "URLs, publication dates, retrieval time and source independence are recorded. No raw HTTP payload hashes are claimed. Do not admit these events to the point-in-time feature store until the normal ingestion/receipt path captures them."
+  },
+  "source_registry": [
+    {
+      "source_id": "evernorth_10q_2026_09_30",
+      "publisher": "Evernorth Holdings Inc. / SEC EDGAR",
+      "source_type": "Form 10-Q",
+      "publication_date": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026073871/xrpn-20260930.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_EVERNORTH",
+      "supports": [
+        "closing gross cash and in-kind XRP",
+        "October 13 convertible note net proceeds",
+        "October 12-November 9 warrant exercises",
+        "ELOC terms",
+        "SBI-affiliated investor share classes",
+        "Ripple ownership and related-party disclosures",
+        "Coinbase principal market and BitGo custody",
+        "Evernorth no-revenue disclosure"
+      ],
+      "limitations": [
+        "Issuer-reported statements; historical balance sheet is pre-close at September 30 unless subsequent event is expressly stated.",
+        "Cash proceeds are gross/net/loan/in-kind categories and must not be added without reconciliation."
+      ]
+    },
+    {
+      "source_id": "evernorth_eloc_424b3_2026_11_17",
+      "publisher": "Evernorth Holdings Inc. / SEC EDGAR",
+      "source_type": "Form 424B3 prospectus supplement",
+      "publication_date": "2026-11-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026074355/evernorth-424stickerelocsxa.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_EVERNORTH",
+      "supports": [
+        "5,218,935-share Cantor ELOC ceiling",
+        "97% VWAP purchase pricing",
+        "commitment fee and fee cap",
+        "resale registration and risk disclosure"
+      ],
+      "limitations": [
+        "Facility capacity is not actual proceeds; reviewed filing does not establish an ELOC draw."
+      ]
+    },
+    {
+      "source_id": "circle_10q_2026_09_30",
+      "publisher": "Circle Internet Group Inc. / SEC EDGAR",
+      "source_type": "Form 10-Q",
+      "publication_date": "2026-11-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_CIRCLE",
+      "supports": [
+        "Circle SBI Japan K.K. 50% interest",
+        "SBI contribution",
+        "Circle VIE consolidation",
+        "no significant operating results to date"
+      ],
+      "limitations": [
+        "The filing's no-significant-results statement is through September 30, 2026."
+      ]
+    },
+    {
+      "source_id": "coinbase_10q_2026_09_30",
+      "publisher": "Coinbase Global Inc. / SEC EDGAR",
+      "source_type": "Form 10-Q",
+      "publication_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_COINBASE",
+      "supports": [
+        "renewal of Circle arrangement on same terms",
+        "Q3 and nine-month stablecoin revenue",
+        "USDC balance contribution and interest-rate sensitivity"
+      ],
+      "limitations": [
+        "Stablecoin revenue is not a direct measure of XRP liquidity or Circle-only revenue."
+      ]
+    },
+    {
+      "source_id": "coinbase_q3_2026_earnings_deck",
+      "publisher": "Coinbase Global Inc. / SEC EDGAR",
+      "source_type": "Q3 2026 earnings presentation",
+      "publication_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000121/q326earningsdeck_vsec.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_COINBASE",
+      "supports": [
+        "average USDC held in Coinbase products",
+        "average USDC market capitalization and off-platform balance"
+      ],
+      "limitations": [
+        "Company-reported averages; not XRP exchange balances."
+      ]
+    },
+    {
+      "source_id": "circle_arc_mainnet_2026_09_16",
+      "publisher": "Circle Internet Group Inc.",
+      "source_type": "issuer press release",
+      "publication_date": "2026-09-16",
+      "url": "https://investor.circle.com/news/news-details/2026/Circle-Launches-Arc-Mainnet-an-Economic-Operating-System-for-the-Internet/default.aspx",
+      "primary": true,
+      "independence_group": "CIRCLE_IR",
+      "supports": [
+        "Arc mainnet launch",
+        "SBI Group founding validator",
+        "Coinbase listed among exchange-access providers",
+        "USDC-native fees and Circle Payments Network integration"
+      ],
+      "limitations": [
+        "Issuer-described network roles; Arc is a separate L1, not XRPL."
+      ]
+    },
+    {
+      "source_id": "sbi_rlusd_japan_launch_2026_06_24",
+      "publisher": "SBI Holdings / SBI VC Trade",
+      "source_type": "issuer press release",
+      "publication_date": "2026-06-24",
+      "url": "https://www.sbigroup.co.jp/news/pr/2026/0624_16424.html",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "SBI VC Trade start of RLUSD handling in Japan"
+      ],
+      "limitations": [
+        "Distribution/handling does not establish XRP demand or RLUSD circulation volume."
+      ]
+    },
+    {
+      "source_id": "sbi_remit_xrp_bank_remittance_2023_09_06",
+      "publisher": "SBI Remit, SBI VC Trade and SBI Ripple Asia / SBI Holdings",
+      "source_type": "joint issuer press release",
+      "publication_date": "2023-09-06",
+      "url": "https://www.sbigroup.co.jp/news/2023/0906_14052.html",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "XRP bridge-asset remittance expansion to bank accounts in Philippines, Vietnam and Indonesia",
+        "SBI VC Trade real-time XRP delivery",
+        "Tranglo payout partner"
+      ],
+      "limitations": [
+        "Historical service launch announcement; no current transaction volumes disclosed."
+      ]
+    },
+    {
+      "source_id": "sbi_circle_strategic_investment_2025_06_09",
+      "publisher": "SBI Holdings and SBI Shinsei Bank",
+      "source_type": "issuer press release",
+      "publication_date": "2025-06-09",
+      "url": "https://www.sbigroup.co.jp/news/2025/0609_15491.html",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "$25m investment by SBI Holdings and $25m by SBI Shinsei Bank in Circle IPO",
+        "SBI's stated approximately 9% Ripple holding as largest external shareholder",
+        "SBI/Circle USDC distribution cooperation"
+      ],
+      "limitations": [
+        "Issuer statement as of June 2025; do not assume ownership percentages remain unchanged without newer disclosure."
+      ]
+    },
+    {
+      "source_id": "sbi_ripple_asia_profile",
+      "publisher": "SBI Holdings",
+      "source_type": "official group-company profile",
+      "publication_date": "current profile retrieved 2026-11-29",
+      "url": "https://www.sbigroup.co.jp/company/group/sbirippleasia.html",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "SBI Group 60% voting interest in SBI Ripple Asia",
+        "SBI Ripple Asia establishment and business purpose"
+      ],
+      "limitations": [
+        "Group voting-rights figure; not a statement of Ripple's direct ownership of SBI Holdings."
+      ]
+    },
+    {
+      "source_id": "sbi_ripple_group_relationship_presentation_2025_06_02",
+      "publisher": "SBI Holdings",
+      "source_type": "investor presentation",
+      "publication_date": "2025-06-02",
+      "url": "https://www.sbigroup.co.jp/english/investors/disclosure/presentation/pdf/250602presentations.pdf",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "SBI Group approximately 9% Ripple shareholding",
+        "SBI Ripple Asia JV ownership and XRP remittance history"
+      ],
+      "limitations": [
+        "Issuer presentation, dated June 2025."
+      ]
+    },
+    {
+      "source_id": "kamilah_candidate_channel",
+      "publisher": "YouTube channel self-attributed as Dr Kamilah Stevenson",
+      "source_type": "public channel profile",
+      "publication_date": null,
+      "url": "https://www.youtube.com/@drkamilahstevenson",
+      "primary": false,
+      "independence_group": "SELF_ATTRIBUTED_SOCIAL_PROFILE",
+      "supports": [
+        "candidate handle and public channel metadata",
+        "profile links to Prescribe Wealth"
+      ],
+      "limitations": [
+        "No reciprocal link from the official Prescribe Wealth site to this handle was found; handle identity remains unverified. Exclude its videos from person-confirmed inventory."
+      ]
+    },
+    {
+      "source_id": "prescribe_wealth_site",
+      "publisher": "Prescribe Wealth",
+      "source_type": "self-published brand website",
+      "publication_date": null,
+      "url": "https://prescribewealth.com",
+      "primary": false,
+      "independence_group": "SELF_PUBLISHED_BRAND_SITE",
+      "supports": [
+        "site identifies Dr Kamilah Stevenson"
+      ],
+      "limitations": [
+        "No reciprocal link to the candidate YouTube handle was found."
+      ]
+    },
+    {
+      "source_id": "permission_coin_ask_candidate",
+      "publisher": "DeFiLlama",
+      "source_type": "secondary token directory",
+      "publication_date": null,
+      "url": "https://defillama.com/token/ASK",
+      "primary": false,
+      "independence_group": "SECONDARY_TOKEN_DIRECTORY",
+      "supports": [
+        "candidate Permission Coin (ASK) token identity and listed non-XRPL chains"
+      ],
+      "limitations": [
+        "Not primary evidence and not evidence of an XRP/XRPL relationship."
+      ]
+    }
+  ],
+  "capital_reconciliation": [
+    {
+      "event_id": "evernorth_closing_cash",
+      "status": "ACTUAL_ISSUER_REPORTED_GROSS_CASH",
+      "gross_cash_usd": 272600000,
+      "components_usd": {
+        "private_placement_investments": 224600000,
+        "trust_account_release": 48000000
+      },
+      "event_date": "2026-10-09",
+      "notes": "Before transaction expenses. Do not add this to the earlier $214.1m advance-funding figure; the private-placement components overlap."
+    },
+    {
+      "event_id": "evernorth_closing_in_kind_xrp",
+      "status": "ACTUAL_ISSUER_REPORTED_IN_KIND_CONTRIBUTION",
+      "xrp": 388910554,
+      "event_date": "2026-10-09",
+      "notes": "XRP contributed in kind, not cash proceeds and not necessarily an open-market purchase."
+    },
+    {
+      "event_id": "evernorth_cash_funded_xrp_purchase",
+      "status": "HISTORICAL_ISSUER_REPORTED_PURCHASE",
+      "cash_used_usd": 214000000,
+      "xrp": 84365876.3625,
+      "average_price_usd_per_xrp": 2.53657058,
+      "event_date": "2025-10-19 subscription / reported 2025 purchase",
+      "notes": "The $214.1m advance-funding cash and $261.9m subscription XRP are already included in the prior capital-stack reconciliation. Do not count the same purchase again."
+    },
+    {
+      "event_id": "evernorth_convertible_note",
+      "status": "ACTUAL_DEBT_CASH_FUNDED",
+      "principal_usd": 30000000,
+      "net_cash_usd": 29000000,
+      "advisor_fee_usd": 1000000,
+      "issue_date": "2026-10-13",
+      "coupon_percent": 4,
+      "maturity_year": 2031,
+      "notes": "Debt, not equity. Proceeds are for general corporate purposes including XRP and other ecosystem activities; no allocation to XRP purchases is established."
+    },
+    {
+      "event_id": "evernorth_warrant_exercises",
+      "status": "ACTUAL_GROSS_CASH_RECEIVED",
+      "warrants_exercised": 3073366,
+      "exercise_price_usd": 11.5,
+      "gross_proceeds_usd": 35300000,
+      "warrants_remaining": 8666279,
+      "period_start": "2026-10-12",
+      "period_end": "2026-11-09",
+      "notes": "These are Pubco equity warrants, not XRP warrants. The $35.3m is gross cash to Evernorth; the filing does not say it was all spent on XRP."
+    },
+    {
+      "event_id": "evernorth_cantor_eloc",
+      "status": "POTENTIAL_EQUITY_CAPACITY_NOT_ACTUAL_PROCEEDS",
+      "share_ceiling": 5218935,
+      "price_formula": "97% of applicable VWAP",
+      "reference_gross_capacity_usd": 76800000,
+      "registration_effective_date": "2026-10-30",
+      "upfront_commitment_fee_usd": 521893.5,
+      "additional_fee_cap_usd": 1000000,
+      "expense_reimbursement_cap_usd": 500000,
+      "actual_draw_status": "NOT_DISCLOSED_IN_REVIEWED_2026-11-17_PROSPECTUS",
+      "notes": "Issuer controls whether to request purchases. A $76.8m illustration is not a cash raise. Commitment fee is a financing cost, not proceeds."
+    },
+    {
+      "event_id": "evernorth_pathfinder_xrp_transfer",
+      "status": "ISSUER_REPORTED_TRANSFER_NOT_MARKET_PURCHASE",
+      "xrp": 346484972,
+      "event_date": "after 2026-10-09 closing",
+      "destination": "Pathfinder Digital Assets LLC",
+      "notes": "The filing describes a transfer in connection with the business combination. No exchange execution or new market purchase is disclosed."
+    },
+    {
+      "event_id": "evernorth_revenue_status",
+      "status": "ISSUER_REPORTED_NO_REVENUE_YET",
+      "as_of": "2026-09-30",
+      "notes": "The 10-Q states Evernorth had not yet generated revenue; this is a pre-close financial snapshot and should not be read as a post-close operating result."
+    }
+  ],
+  "relationship_edges": [
+    {
+      "from": "SBI Holdings",
+      "to": "Ripple",
+      "relationship": "strategic shareholder",
+      "status": "ISSUER_REPORTED_APPROX_9_PERCENT_AS_OF_2025-06",
+      "evidence": [
+        "sbi_circle_strategic_investment_2025_06_09",
+        "sbi_ripple_group_relationship_presentation_2025_06_02"
+      ],
+      "limitations": [
+        "Percentage may have changed after June 2025."
+      ]
+    },
+    {
+      "from": "SBI Holdings",
+      "to": "SBI Ripple Asia",
+      "relationship": "60% voting-interest joint venture",
+      "status": "VERIFIED_FROM_OFFICIAL_GROUP_PROFILE",
+      "evidence": [
+        "sbi_ripple_asia_profile"
+      ],
+      "limitations": [
+        "SBI Ripple Asia is a distinct JV, not SBIC East/Central/West."
+      ]
+    },
+    {
+      "from": "Ripple",
+      "to": "SBI Ripple Asia",
+      "relationship": "40% JV interest per SBI group presentation",
+      "status": "ISSUER_REPORTED",
+      "evidence": [
+        "sbi_ripple_group_relationship_presentation_2025_06_02"
+      ],
+      "limitations": [
+        "Dated ownership disclosure."
+      ]
+    },
+    {
+      "from": "SBI Remit / SBI VC Trade",
+      "to": "Ripple Payments / XRP",
+      "relationship": "operational XRP bridge-asset remittance rail",
+      "status": "ISSUER_REPORTED_SERVICE_LAUNCH",
+      "evidence": [
+        "sbi_remit_xrp_bank_remittance_2023_09_06"
+      ],
+      "limitations": [
+        "Historical launch and corridor expansion; current flows and volumes are not disclosed."
+      ]
+    },
+    {
+      "from": "SBI VC Trade",
+      "to": "RLUSD",
+      "relationship": "Japan distribution/handling",
+      "status": "ISSUER_REPORTED_LAUNCH_2026_06_24",
+      "evidence": [
+        "sbi_rlusd_japan_launch_2026_06_24"
+      ],
+      "limitations": [
+        "Does not establish XRP demand or RLUSD volumes."
+      ]
+    },
+    {
+      "from": "SBI Holdings",
+      "to": "Circle",
+      "relationship": "strategic investment and USDC cooperation",
+      "status": "ISSUER_REPORTED_25M_USD_INVESTMENT",
+      "evidence": [
+        "sbi_circle_strategic_investment_2025_06_09"
+      ],
+      "limitations": [
+        "Investment is distinct from Circle SBI Japan capitalization."
+      ]
+    },
+    {
+      "from": "SBI Holdings",
+      "to": "Circle SBI Japan K.K.",
+      "relationship": "50% equity contribution; noncontrolling interest in Circle's consolidated VIE",
+      "status": "SEC_CONFIRMED_NO_SIGNIFICANT_OPERATING_RESULTS_THROUGH_2026_09_30",
+      "evidence": [
+        "circle_10q_2026_09_30"
+      ],
+      "limitations": [
+        "Each party contributed approximately $1.5m in Nov2025; no significant operating results through the reporting date. 50% equity does not imply equal operational control."
+      ]
+    },
+    {
+      "from": "SBI Group",
+      "to": "Circle Arc",
+      "relationship": "founding validator",
+      "status": "ISSUER_REPORTED_MAINNET_LAUNCH_2026_09_16",
+      "evidence": [
+        "circle_arc_mainnet_2026_09_16"
+      ],
+      "limitations": [
+        "Arc is Circle's separate L1, not XRPL."
+      ]
+    },
+    {
+      "from": "Coinbase",
+      "to": "Circle",
+      "relationship": "USDC commercial collaboration and revenue-sharing arrangement",
+      "status": "COINBASE_Q3_2026_10Q_SAYS_RENEWED_ON_SAME_TERMS",
+      "evidence": [
+        "coinbase_10q_2026_09_30",
+        "coinbase_q3_2026_earnings_deck"
+      ],
+      "limitations": [
+        "Stablecoin revenue is rate-sensitive and not an XRP-flow measure."
+      ]
+    },
+    {
+      "from": "Coinbase",
+      "to": "Circle Arc",
+      "relationship": "exchange access provider",
+      "status": "ISSUER_LISTED_ON_ARC_MAINNET_LAUNCH",
+      "evidence": [
+        "circle_arc_mainnet_2026_09_16"
+      ],
+      "limitations": [
+        "Coinbase is not listed in the founding validator cohort; SBI Group is."
+      ]
+    },
+    {
+      "from": "Coinbase",
+      "to": "Evernorth",
+      "relationship": "principal market for XRP financial-reporting fair-value assessment",
+      "status": "SEC_DISCLOSED_ACCOUNTING_DESIGNATION",
+      "evidence": [
+        "evernorth_10q_2026_09_30"
+      ],
+      "limitations": [
+        "Not proof of an exclusive trading venue, direct commercial partnership or global price-discovery dominance."
+      ]
+    },
+    {
+      "from": "BitGo Trust",
+      "to": "Evernorth",
+      "relationship": "initial third-party XRP custodian",
+      "status": "SEC_DISCLOSED",
+      "evidence": [
+        "evernorth_10q_2026_09_30"
+      ],
+      "limitations": [
+        "Does not imply Coinbase custody."
+      ]
+    },
+    {
+      "from": "SBI-affiliated investors",
+      "to": "Evernorth",
+      "relationship": "Class A ownership threshold and excess Class C issuance",
+      "status": "SEC_DISCLOSED_2026_10_09",
+      "evidence": [
+        "evernorth_10q_2026_09_30"
+      ],
+      "limitations": [
+        "Do not conflate these investors with SBIC East/Central/West or assume SBI Holdings itself directly subscribed."
+      ]
+    },
+    {
+      "from": "Circle",
+      "to": "Ripple",
+      "relationship": "no direct corporate partnership established by this evidence set",
+      "status": "UNVERIFIED_NO_DIRECT_LINK_FOUND",
+      "evidence": [],
+      "limitations": [
+        "Both stablecoin issuers have separate SBI distribution relationships; absence of evidence is not proof of no relationship."
+      ]
+    },
+    {
+      "from": "Coinbase",
+      "to": "SBI Holdings",
+      "relationship": "shared Arc ecosystem and Evernorth accounting-market connection only",
+      "status": "NO_DIRECT_BILATERAL_PARTNERSHIP_ESTABLISHED",
+      "evidence": [
+        "circle_arc_mainnet_2026_09_16",
+        "evernorth_10q_2026_09_30"
+      ],
+      "limitations": [
+        "Coinbase is an Arc exchange-access provider; SBI Group is a founding validator."
+      ]
+    }
+  ],
+  "current_operating_metrics": {
+    "coinbase_q3_2026": {
+      "circle_arrangement": "renewed_on_same_terms",
+      "stablecoin_revenue_q3_usd": 306905000,
+      "stablecoin_revenue_9m_usd": 904487000,
+      "stablecoin_revenue_q3_2025_usd": 324534000,
+      "stablecoin_revenue_9m_2025_usd": 907485000,
+      "interpretation": "Stablecoin revenue was lower year over year despite higher average USDC balances, primarily because average interest rates declined; revenue is not a direct XRP liquidity measure."
+    },
+    "coinbase_q3_2026_usdc_balance": {
+      "average_usdc_in_coinbase_products_usd": 22000000000,
+      "average_total_usdc_market_cap_usd": 73000000000,
+      "average_off_platform_usdc_usd": 51000000000,
+      "source_type": "company earnings presentation",
+      "interpretation": "Issuer-reported averages; balances are USDC, not XRP."
+    },
+    "circle_sbi_japan": {
+      "circle_equity_percent": 50,
+      "sbi_equity_percent": 50,
+      "initial_contribution_usd_each": 1500000,
+      "contribution_month": "2025-11",
+      "significant_operating_results_through_2026_09_30": false,
+      "circle_accounting_control": "VIE consolidated by Circle"
+    }
+  },
+  "counter_hypotheses_and_disconfirming_evidence": [
+    "SBI's simultaneous XRP remittance/Ripple investment and Circle/USDC/Arc participation supports a multi-rail strategy, not exclusive XRP commitment.",
+    "Evernorth's $35.3m warrant proceeds are corporate cash; no filing evidence shows the full amount was used to buy XRP.",
+    "The Cantor ELOC is potential share-sale capacity and may be dilutive; it is not actual capital until purchases occur and proceeds are received.",
+    "Evernorth's $272.6m closing cash is gross and before expenses; the $214.1m advance-funding cash overlaps with the private-placement total and must not be added again.",
+    "The 388.9m XRP in-kind contribution is not cash and not necessarily a market purchase.",
+    "The 346.485m XRP transfer to Pathfinder is not disclosed as an exchange purchase.",
+    "Coinbase's principal-market designation for Evernorth accounting does not prove exclusive XRP liquidity dominance.",
+    "Circle SBI Japan's 50% equity stake has not produced significant operating results through September 30, 2026; do not equate the JV with material current USDC flows.",
+    "Arc is Circle's own L1 with USDC fees; SBI's validator role and Coinbase's exchange-access role do not establish an XRPL integration.",
+    "No direct Coinbase-SBI or Ripple-Circle bilateral agreement was established by the reviewed sources."
+  ],
+  "phrase_research_status": {
+    "ask_coin": "NO_NEW_XRPL_EVIDENCE; existing disambiguation remains unresolved. Permission Coin (ASK) is a non-XRPL candidate; no XRPL issuer/contract or Ripple relationship verified.",
+    "actual_capital": "UPDATED: $35.3m gross cash from 3,073,366 equity-warrant exercises is actual; $29m net note proceeds are debt; $272.6m closing cash is gross and before expenses; 388.91m XRP was in-kind; Cantor ELOC is capacity only until actual purchases occur.",
+    "sbic_chatgpt": "Existing official-source resolution remains: SBIC East/Central/West are distinct statutory regional investment companies, separate legal entities from SBI Holdings. The Tokyo SBIC ChatGPT/Generative-AI training is an investee-company education program, not evidence of an SBI Holdings-XRP partnership.",
+    "kamilah_stevenson": "Candidate @drkamilahstevenson channel has 142k subscribers/approximately 1.2k videos and links to Prescribe Wealth, but the official site does not reciprocally link to this handle. Keep handle identity UNVERIFIED; do not inventory its videos. The prior four person-level video candidates remain separate from any canonical channel."
+  },
+  "forecast_gate": {
+    "status": "NOT_ISSUED",
+    "directional_forecast_permitted": false,
+    "reason": "These are issuer financing and corporate-relationship disclosures, not validated price predictors. They have not been ingested with immutable raw receipts or tested in leakage-safe walk-forward evaluation.",
+    "feature_admission": "candidate point-in-time corporate-event features only after raw receipt capture, timestamp normalization and event-to-receipt linkage"
+  },
+  "next_actions": [
+    "Capture the 2026-11-13 Evernorth 10-Q and 2026-11-17 ELOC prospectus through the normal immutable receipt pipeline; link the warrant-exercise event to the correct source cutoff.",
+    "Track subsequent Cantor ELOC notices, share purchases, actual cash receipts, fees and XRP purchases separately.",
+    "Verify the repayment status of the separate $9.7m Ripple-related facility drawn before the business combination; do not confuse it with the separate $1m Evernorth facility that was undrawn at September 30.",
+    "Update the Circle SBI Japan operating-status check after the next SEC quarter.",
+    "Track USDC balances/revenue-sharing, Arc validator activity and Coinbase Arc exchange access separately from XRPL/XRP flows.",
+    "Keep SBIC entity resolution, ASK Coin ambiguity and Kamilah channel quarantine intact until primary evidence changes them."
+  ]
+}
