@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "barrot_agent/creative/**"
+      - "barrot_agent/audio_evaluation.py"
+      - "tests/test_audio_level_match.py"
       - "tests/test_musical_adapters.py"
       - "tests/test_audio_render_integration.py"
       - "tests/test_audio_production_quality_gates.py"
@@ -14,6 +16,8 @@ on:
     branches: ["integration/**"]
     paths:
       - "barrot_agent/creative/**"
+      - "barrot_agent/audio_evaluation.py"
+      - "tests/test_audio_level_match.py"
       - "tests/test_audio_render_integration.py"
       - "tests/test_audio_production_quality_gates.py"
       - "pyproject.toml"
@@ -113,7 +117,7 @@ jobs:
           BARROT_AUDIO_BUNDLE_OUTPUT: ${{ runner.temp }}/audio-production-bundle
           BARROT_AUDIO_SOUNDFONT_ROUTING_OUTPUT: ${{ runner.temp }}/audio-soundfont-routing
           BARROT_AUDIO_SOUNDFONT_ROUTING_QC_OUTPUT: ${{ runner.temp }}/audio-soundfont-routing-qc.json
-        run: python -m pytest tests/test_audio_render_integration.py -v
+        run: python -m pytest tests/test_audio_render_integration.py tests/test_audio_level_match.py -v
 
       - name: Add attribution and import instructions to the production bundle
         if: success()
