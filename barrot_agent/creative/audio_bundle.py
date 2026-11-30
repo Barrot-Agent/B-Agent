@@ -284,7 +284,7 @@ def render_production_bundle(
     for index, descriptor in enumerate(stem_descriptors, start=1):
         corrected, correction = _limit_stereo_side_for_mono_compatibility(
             audio_arrays[index],
-            mono_fold_down_warning_db=-3.0,
+            mono_fold_down_warning_db=-2.5,
         )
         # These diagnostics are measured before the shared headroom gain below.
         # Final post-gain dBFS values are recorded separately in stereo_integrity.

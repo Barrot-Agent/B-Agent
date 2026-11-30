@@ -220,7 +220,7 @@ def test_bundle_exports_mix_aligned_stems_midi_and_rights_metadata(
         stem["stereo_integrity"]["stereo_rms_dbfs"] <= 0.0
         for stem in metadata["stems"]
     )
-    assert metadata["audio_quality_benchmark_version"] == "1.1.0"
+    assert metadata["audio_quality_benchmark_version"] == "1.2.0"
     assert metadata["mix"]["loudness"]["integrated_lufs"] == -20.0
     assert metadata["mix"]["loudness"]["normalization_applied"] is False
     assert all(stem["loudness"]["integrated_lufs"] == -20.0 for stem in metadata["stems"])

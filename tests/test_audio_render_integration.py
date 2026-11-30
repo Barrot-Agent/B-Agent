@@ -341,7 +341,7 @@ def test_full_song_fluidsynth_bundle_is_full_length_and_section_marked(tmp_path)
     ]
     assert metadata["stem_alignment"]["aligned"] is True
     assert metadata["stem_alignment"]["sample_count"] == samples.shape[0]
-    assert metadata["audio_quality_benchmark_version"] == "1.1.0"
+    assert metadata["audio_quality_benchmark_version"] == "1.2.0"
     mix_loudness = metadata["mix"]["loudness"]
     assert mix_loudness["standard"] == "ITU-R BS.1770-4"
     assert mix_loudness["integrated_lufs"] is not None
@@ -428,6 +428,17 @@ def test_full_song_fluidsynth_bundle_is_full_length_and_section_marked(tmp_path)
         for item in metadata["stems"]
     )
     assert all(
+        item["stereo_integrity"]["mono_fold_down_loss_db"] >= -2.5 - 1e-6
+        for item in metadata["stems"]
+    )
+    assert all(
+        item["stereo_integrity"]["thresholds"]["mono_fold_down_warning_db"] == -2.5
+        for item in metadata["stems"]
+    )
+    assert any(
+        item["applied"] for item in metadata["stereo_compatibility_corrections"].values()
+    )
+    assert all(
         not warnings
         for warnings in metadata["quality_warnings"]["stems"].values()
     )
@@ -506,6 +517,11 @@ def test_full_song_fluidsynth_bundle_is_full_length_and_section_marked(tmp_path)
         routed_metadata = json.loads(routed.metadata_path.read_text(encoding="utf-8"))
         assert routed_metadata["quality_status"] == "PASS"
         assert routed_metadata["stem_alignment"]["aligned"] is True
+        assert all(
+            item["stereo_integrity"]["mono_compatibility_warning"] is False
+            and item["stereo_integrity"]["mono_fold_down_loss_db"] >= -2.5 - 1e-6
+            for item in routed_metadata["stems"]
+        )
         assert routed_metadata["stem_alignment"]["sample_count"] == samples.shape[0]
         baseline_stems = {
             item["instrument"]: result.directory / item["path"]
