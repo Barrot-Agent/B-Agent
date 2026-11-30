@@ -235,3 +235,66 @@ def test_unregistered_feed_spec_cannot_expand_the_network_allowlist(tmp_path):
             fetcher=lambda *_args: _response(_rss("")),
             feed_specs=(spec,),
         )
+
+
+def test_registered_publisher_http_item_links_are_upgraded_to_https(tmp_path):
+    spec = FEED_SPECS[1]
+    payload = _rss(_item(
+        "Payment and Settlement Statistics (October)",
+        "http://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf",
+        "Mon, 30 Nov 2026 11:00:00 GMT",
+        "Bank of Japan payment and settlement systems.",
+    ))
+    summary = capture_event_discovery(
+        tmp_path / "discovery",
+        captured=CAPTURED,
+        fetcher=_fetcher_for(spec, payload),
+        feed_specs=(spec,),
+    )
+    candidate = json.loads((tmp_path / "discovery" / "candidates.json").read_text())["candidates"][0]
+    assert summary["candidate_count"] == 1
+    assert candidate["feed_item_uri"].startswith("http://")
+    assert candidate["source_uri"] == "https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2610.pdf"
+    assert candidate["source_uri_normalization"] == "HTTP_TO_HTTPS_SAME_HOST"
+
+
+def test_federal_reserve_brand_name_does_not_create_a_false_positive(tmp_path):
+    spec = FEED_SPECS[0]
+    payload = _rss(_item(
+        "Federal Reserve announces College Fed Challenge winners",
+        "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+        "Fri, 20 Nov 2026 21:15:00 GMT",
+    ))
+    summary = capture_event_discovery(
+        tmp_path / "discovery",
+        captured=CAPTURED,
+        fetcher=_fetcher_for(spec, payload),
+        feed_specs=(spec,),
+    )
+    excluded = json.loads((tmp_path / "discovery" / "excluded_items.json").read_text())["items"]
+    assert summary["candidate_count"] == 0
+    assert excluded[0]["reason"] == "no_relevant_topic_match"
+
+
+def test_publication_cutoff_uses_feed_receive_time_not_run_start(tmp_path):
+    spec = FEED_SPECS[0]
+    payload = _rss(_item(
+        "Federal Reserve announces a payment-system review",
+        "https://www.federalreserve.gov/newsevents/pressreleases/other20261130a.htm",
+        "Mon, 30 Nov 2026 15:59:30 GMT",
+    ))
+    received = {
+        "raw_bytes": payload,
+        "received_at_utc": "2026-11-30T16:00:00Z",
+        "http_date": None,
+        "http_headers": {},
+    }
+    summary = capture_event_discovery(
+        tmp_path / "discovery",
+        captured=datetime(2026, 11, 30, 15, 59, tzinfo=timezone.utc),
+        fetcher=lambda *_args: received,
+        feed_specs=(spec,),
+    )
+    candidates = json.loads((tmp_path / "discovery" / "candidates.json").read_text())["candidates"]
+    assert summary["candidate_count"] == 1
+    assert candidates[0]["captured_at_utc"] == "2026-11-30T16:00:00.000000Z"

@@ -96,9 +96,9 @@ _TOPIC_TERMS = {
         "futures", "options", "clearing", "collateral", "custody", "exchange",
     ),
     "banking_and_capital": (
-        "bank", "banking", "deposit", "deposits", "capital", "reserve",
-        "reserves", "treasury", "financial institution", "financial stability",
-        "credit", "funding",
+        "bank", "banks", "banking", "deposit", "deposits", "capital",
+        "reserve balances", "reserve requirements", "reserve account", "reserve accounts",
+        "treasury", "financial institution", "financial stability", "credit", "funding",
     ),
     "monetary_and_macro": (
         "monetary policy", "interest rate", "policy rate", "inflation",
@@ -253,11 +253,37 @@ def _matched_topics(text: str) -> tuple[list[str], list[str]]:
     topics: list[str] = []
     terms: list[str] = []
     for topic, topic_terms in _TOPIC_TERMS.items():
-        matched = [term for term in topic_terms if term in normalized]
+        matched = []
+        for term in topic_terms:
+            pattern = re.escape(term).replace(r"\\ ", r"\\s+")
+            if re.search(r"(?<!\\w)" + pattern + r"(?!\\w)", normalized):
+                matched.append(term)
         if matched:
             topics.append(topic)
             terms.extend(matched)
     return topics, sorted(set(terms))
+
+
+def _canonical_item_uri(item_uri: str, expected_host: str) -> str | None:
+    """Upgrade same-publisher HTTP links to HTTPS without following redirects."""
+    parsed = urlsplit(item_uri)
+    try:
+        port = parsed.port
+    except ValueError:
+        return None
+    if (
+        parsed.scheme not in {"http", "https"}
+        or parsed.hostname != expected_host
+        or parsed.username is not None
+        or parsed.password is not None
+        or port not in {None, 80, 443}
+    ):
+        return None
+    return parsed._replace(
+        scheme="https",
+        netloc=expected_host,
+        fragment="",
+    ).geturl()
 
 
 def _candidate_identity(
@@ -383,19 +409,20 @@ def capture_event_discovery(
                 })
                 feed_excluded_count += 1
                 continue
-            parsed_uri = urlsplit(item_uri)
-            if parsed_uri.scheme != "https" or parsed_uri.hostname != spec["host"]:
+            canonical_uri = _canonical_item_uri(item_uri, spec["host"])
+            if canonical_uri is None:
                 excluded.append({
                     "source_id": source_id,
                     "title": title,
                     "source_uri": item_uri,
-                    "reason": "off_domain_item_link",
+                    "reason": "off_domain_or_unsafe_item_link",
                 })
                 feed_excluded_count += 1
                 continue
             published_value = _child_text(item, ("pubdate", "published", "updated", "date"))
             published_at, published_date = _published_fields(published_value)
-            if published_at and datetime.fromisoformat(published_at.replace("Z", "+00:00")) > captured.astimezone(timezone.utc):
+            received_at = datetime.fromisoformat(received_at_s.replace("Z", "+00:00"))
+            if published_at and datetime.fromisoformat(published_at.replace("Z", "+00:00")) > received_at:
                 excluded.append({
                     "source_id": source_id,
                     "title": title,
@@ -422,7 +449,7 @@ def capture_event_discovery(
                 feed_excluded_count += 1
                 continue
             candidate_id = _candidate_identity(
-                source_id, item_uri, title, published_at, published_date
+                source_id, canonical_uri, title, published_at, published_date
             )
             if candidate_id in seen_candidate_ids:
                 duplicate_count += 1
@@ -439,9 +466,16 @@ def capture_event_discovery(
                 "publisher_independence_group": spec["independence_group"],
                 "language": spec["language"],
                 "title": title,
-                "source_uri": item_uri,
+                "feed_item_uri": item_uri,
+                "source_uri": canonical_uri,
+                "source_uri_normalization": (
+                    "HTTP_TO_HTTPS_SAME_HOST" if item_uri.startswith("http://") else "UNCHANGED_HTTPS"
+                ),
                 "source_published_at_utc": published_at,
                 "source_published_date": published_date,
+                "publication_time_status": (
+                    "VERIFIED_TIMESTAMP" if published_at else "DATE_ONLY" if published_date else "UNKNOWN"
+                ),
                 "captured_at_utc": received_at_s,
                 "matched_topics": topics,
                 "matched_terms": terms,
