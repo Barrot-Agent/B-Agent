@@ -3173,3 +3173,44 @@ Upstream PR #302 remains open and its test workflow is `action_required`; the cu
 ### Run 60 final status
 
 The latest successful full-suite result applies to PR head `6d62a0cf05747e4295996f8109ee158b058d70aa`. This final handoff addendum creates a new documentation-only commit on the same PR #1721 branch; its new head must receive exact-head CI before merge readiness is reassessed. Main remains unchanged. No merge, deployment, paid lookup, outbound sending, external-model transfer, Kaggle submission, paper trade, funds transfer or real-money action occurred.
+
+
+# RUN 61 — 2026-11-30T19:35Z — exact-head mission, XRP receipt, audio artifact and Sellbird revalidation
+
+Append-only evidence update. Main was not modified. No new branch or PR was created.
+
+## Repository and mission portfolio — EXECUTED / VERIFIED
+
+- Re-fetched main at 6d0def28c7093749ec4ddefc6c6a350ec198b696; recursive tree is 3,194 entries, not truncated. Only open PRs are #1721 and #1711.
+- #1721 remains open, non-draft and mergeable: integration/three-primary-missions-priority-tier-20261130, head e6ca421d42ff9d05736fd76b232b8dd2968fe4e8, 29 ahead / 0 behind, 13 paths. Both packaged and operator-facing manifests on this branch contain exactly three active priority-1 missions (XRP, professional audio, long-horizon continuity) and two priority-2 supporting programs. The branch scheduler rotates among the three primary missions. Main's current registry still enforces the previous five-priority-1 policy; the correction is not on main until #1721 is merged.
+- Exact-head #1721 CI 46495028322 passed: 4,798 passed, 1 skipped, 11 warnings, 21 subtests, 74.57% coverage. Core tests passed (747 plus 8 subtests); dependency audit 46495027923, gated readiness 46495027930, and merge-tree integrity 46495028301 passed on the same head. Main CI 46364576128 also passed on exact main SHA.
+- Merge remains blocked: GitHub reports main protected, but the branch-protection endpoint returns 403; the only visible repository ruleset is disabled. #1721 has no submitted reviews or requested reviewers. The gated-readiness workflow explicitly does not enforce approval or branch-protection settings. The CI Pages job is validation-only; repository Pages settings are not readable here. Do not merge until the effective protection/approval requirements are verifiably satisfied.
+- #1711 is draft and blocked/unique: one commit ahead, 496 behind, one path. Its NumPy change to <3 conflicts with the Hugging Face Space's documented Streamlit 1.35.0 requirement numpy<2. Do not merge.
+
+## XRP intelligence — EXECUTED / VERIFIED; forecast withheld
+
+- Latest main ingestion 46492550647, exact main SHA, cutoff 2026-11-30T19:12:16.949236Z. Snapshot 7ffb59cc8bc30fce53416431936f3a3349ca9794ae86c42118a2a08973adec84.
+- Downloaded the run's raw artifact and independently recomputed SHA-256 for every retained payload: 21/21 matched the receipt manifest. Total 34 receipts: 21 retained payloads and 13 digest-only. Receipt-chain verification passed at sequence 245; cross-run continuity is verified, but no independent external timestamp/WORM anchor exists.
+- Feature store: 56,422 history records, 245 snapshots, 354 eligible and 367 excluded records; SQLite integrity passed. There were 18 source failures: Binance HTTP 451 (8 endpoints), Bybit HTTP 403 (5 endpoints; provider documentation says U.S. IPs may be restricted—do not proxy/bypass), Grayscale HTTP 429, Franklin marker validation failure, and three SEC submissions blocked by missing BARROT_SEC_USER_AGENT. Three additional sources remain disabled under terms restrictions.
+- Same-venue OKX top-of-book basis: bid $0.924036135, ask $0.924145272, midpoint $0.9240907035, spread 1.1810 bps, component skew 0.904 s, maximum component age 8.89 s. One OKX publisher group only; not full-depth USD liquidity or independent venue consensus.
+- Event timeline: 160 records, 0 raw hashes / 0 verified receipt links, 11 URL matches but zero URL-plus-capture-time matches. The 13-page curated capture was NOT_SCHEDULED in this hourly run; dynamic event discovery remains unimplemented. Walk-forward remains PARTIAL_OR_BLOCKED (936 one-hour rows), drift INSUFFICIENT_DATA, forecast NOT_ISSUED.
+- Primary-source discrepancy: the Franklin XRP ETF page retrieved on 2026-11-30 currently displays holdings 310,430,333.34 XRP, 28.6 million shares and $403.94 million net assets, all as of 2026-11-04, and identifies Coinbase Custody Trust Company, LLC as custodian (https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47318/SINGLCLASS/franklin-xrp-etf/XRPZ). This conflicts with the prior handoff's later 2026-11-27/29 figures. The ingestion runner's Franklin response failed all four marker checks and was retained digest-only, so its exact response bytes are unavailable. Preserve both observations as unresolved; do not overwrite the later-vintage record or treat the stale page as current holdings.
+
+## Professional audio — EXECUTED / TECHNICAL QC VERIFIED; artistic acceptance absent
+
+- Re-inspected Audio Render Integration 46359023948, run on integration head 9ffdf1ee4eebba4b6793f335ee0fa084281279cd (the production code is now represented on main through merged PR #1718). The QC artifact reports an 80-bar, 110 BPM, D-minor, 4/4 track, 175.545 s at 44.1 kHz, nine aligned stereo stems, MIDI and ten section markers; zero clipped samples, -6.033 dBFS sample peak, -6.000 dBTP, -22.462 LUFS, 7.739 LU LRA, and -0.517 dB mono fold-down loss.
+- The level-matched A/B comparison passed at -22.462 LUFS with no EQ, compression, limiting or mastering. The candidate required +1.014 dB linear gain. Human listening is NOT_PERFORMED; artistic improvement is not claimed. No native DAW project exists; MIDI + aligned WAV stems + JSON metadata are an interchange bundle. SoundFont license statuses remain caller-supplied/unverified, despite recorded MIT/CC0 source claims.
+
+## Continuity, platforms and commercial scope
+
+- #1721's fresh-process portfolio/scheduler tests passed in the exact-head full suite. Independent-host transfer remains unverified. Only ChatGPT-to-GitHub authentication/data flow is verified; Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain unverified.
+- Sellbird upstream remains v0.5.0, Python 3.11+, AGPL-3.0-only. PR #302 remains open, has no reviews, and its head check is action_required; the PR body's claimed clean-checkout tests are not verified by a passing exact-head workflow. The Barrot connection is read-only; Sellbird is not installed or authenticated. Barrot-only discovery remains separate from outreach; no message, meeting, proposal or revenue is verified. Sending remains paused.
+
+## Next actions
+
+1. Keep #1721 open until branch protection/approval requirements are readable and satisfied; then rerun exact-head checks if any commit changes.
+2. Validate the next daily 13-source event capture and resolve the Franklin raw-response/marker discrepancy before changing parser rules.
+3. Obtain level-matched human listening and explicit user acceptance; build a native DAW project and independently verify sample rights.
+4. Demonstrate independent-host continuity transfer. Keep all eight external platform connections unverified until authentication and data flow are tested.
+
+No merge, deployment, secret rotation, Space restart, external-model transfer, paid lookup, outbound message, Kaggle submission, paper trade, funds transfer or real-money action occurred.
