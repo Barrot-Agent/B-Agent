@@ -47,10 +47,20 @@ goal hash, status and attempt count, not the raw goal text. It also exposes
 `record_project_state()`, `export_project_state()` and `reconcile_project_state()`
 for mission objectives, decisions, evidence and cross-workspace exchange.
 
-The ledger provides the persistence and reconciliation mechanism; it does not silently
-invent mission records or connect remote providers. The three mission objectives and
-their supporting evidence still need to be recorded through the explicit project-state
-API or the higher-level mission registry.
+The ledger provides the persistence and reconciliation mechanism; it does not connect
+remote providers. The higher-level `MissionRegistry.sync_project_state()` materializes
+each of the three priority-1 missions from the versioned repository manifest. The
+`LearningCurriculum.next_goal()` path invokes this synchronization before selecting a
+mission. Identical manifest revisions are idempotent; a changed revision creates new
+immutable mission records that explicitly supersede the prior active records without
+erasing their history. The records include each mission's objective, workstreams,
+acceptance criteria, shared Barrot V3 foundation, guardrails and cross-mission
+commercial scope.
+
+Progress beyond the manifest—task outcomes, blockers, evidence, decisions, rejected
+approaches and unresolved questions—still requires explicit project-state records.
+This remains workspace-local persistence: signed bundle exchange is supported, but
+automatic network synchronization is not implemented or claimed.
 
 
 ## Authenticated cross-host transfer
