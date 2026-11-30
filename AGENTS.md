@@ -28,6 +28,8 @@ Barrot has three co-equal highest-priority missions. None may be silently demote
 
 **Barrot V3 is the shared execution, orchestration, safety, provenance, authorization, and verification foundation** for all three missions. Share infrastructure where appropriate without conflating domain-specific requirements or evaluation.
 
+Recursive self-improvement and transmutation remain active **priority-2 supporting programs**, not co-equal highest-priority missions. They may strengthen the three primary missions but must never displace, defer, or starve XRP, audio, or long-horizon continuity.
+
 Revenue and customer acquisition are immediate operational objectives that support Barrot's development; they are not a fourth technical mission. At present, customer acquisition is restricted to **Barrot technology only** through Sellbird. Do not prospect for or market music, tracks, vocal/songwriting services, TrekFlex clothing, or other separate ventures. Music is not marketable until finished tracks exist; TrekFlex is not marketable until physical clothing has been manufactured. This restriction remains in force until the user explicitly changes it.
 
 - Use lawful public or explicitly authorized sources. Preserve source timestamps, raw receipts, provenance, source independence, disagreement, counter-hypotheses, and disconfirming evidence.
