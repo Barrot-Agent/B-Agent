@@ -7,6 +7,7 @@ from pathlib import Path
 from .autonomous_state import AutonomousTaskStore
 from .verified_learning_store import VerifiedLearningStore
 from .mission_registry import MissionRegistry
+from .project_state import ProjectStateLedger
 
 
 class LearningCurriculum:
@@ -30,6 +31,7 @@ class LearningCurriculum:
         else:
             self.workspace = Path(".").resolve()
         self.mission_registry = mission_registry or MissionRegistry()
+        self.project_state_ledger = ProjectStateLedger(self.workspace)
 
     def _known_text(self) -> str:
         """Use only records that pass the store's current verification contract."""
@@ -137,8 +139,10 @@ class LearningCurriculum:
         )
 
     def next_goal(self) -> str:
-        known = self._known_text().lower()
         manifest = self.mission_registry.manifest
+        if manifest.get("status") == "active" and manifest.get("mission_portfolio"):
+            self.mission_registry.sync_project_state(self.project_state_ledger)
+        known = self._known_text().lower()
         if manifest.get("status") == "active" and manifest.get("mission_portfolio"):
             mission_goal = self._next_portfolio_goal(known)
         else:

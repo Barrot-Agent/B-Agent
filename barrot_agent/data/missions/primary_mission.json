@@ -4,7 +4,7 @@
   "title": "XRP Intelligence and Prediction-Engine Mastery",
   "priority": 1,
   "status": "active",
-  "objective": "Make XRP intelligence and prediction-engine mastery, professional audio production, and long-horizon continuity/capability development three co-equal highest-priority missions while preserving Barrot V3 as the shared execution, orchestration, safety, provenance, authorization and verification foundation.",
+  "objective": "Make XRP intelligence and prediction-engine mastery, professional audio production, long-horizon continuity/capability development, recursive self-improvement toward AGI-level capability, and transmutation (skill synthesis and domain/specialist shifting) five co-equal highest-priority missions while preserving Barrot V3 as the shared execution, orchestration, safety, provenance, authorization and verification foundation.",
   "foundation": {
     "id": "barrot_v3",
     "name": "Barrot V3",
@@ -79,7 +79,7 @@
   ],
   "continuation_goal": {
     "topic_id": "xrp_continuous_mission_review",
-    "goal": "Reconcile the latest XRP evidence and current repository state. Select the next highest-priority unmet XRP workstream while preserving XRP's co-equal standing with professional audio production and long-horizon continuity. Inspect current main and all overlapping open PRs before any change; complete one bounded implementation with tests and provenance. Do not create duplicate PRs or perform unapproved external actions."
+    "goal": "Reconcile the latest XRP evidence and current repository state. Select the next highest-priority unmet XRP workstream while preserving XRP's co-equal standing with professional audio production, long-horizon continuity, recursive self-improvement and transmutation. Inspect current main and all overlapping open PRs before any change; complete one bounded implementation with tests and provenance. Do not create duplicate PRs or perform unapproved external actions."
   },
   "acceptance_criteria": [
     "Scheduled public-data ingestion has verified successful runs and explicit failure/quality records.",
@@ -142,8 +142,7 @@
   "mission_portfolio": {
     "schema_version": "barrot.mission-portfolio.v1",
     "scheduling_policy": "durable_round_robin_v1",
-    "cursor_store": ".barrot/autonomous_tasks/mission_portfolio.json",
-    "priority_rule": "All three missions remain active at priority 1. Every curriculum selection advances the persisted round-robin cursor, including when the previous task is blocked or incomplete, so no mission waits for another mission to finish.",
+    "priority_rule": "All five missions remain active at priority 1. Every curriculum selection advances the persisted round-robin cursor, including when the previous task is blocked or incomplete, so no mission waits for another mission to finish.",
     "missions": [
       {
         "mission_id": "xrp_intelligence_prediction_engine",
@@ -229,7 +228,7 @@
           {
             "topic_id": "continuity_balanced_mission_scheduler",
             "priority": 4,
-            "goal": "Persist a fair scheduler for the three co-equal missions. Rotate mission selection across runs even when one mission is blocked; record explicit, time-bounded resource tradeoffs and never silently starve XRP, audio or continuity."
+            "goal": "Persist a fair scheduler for the five co-equal missions. Rotate mission selection across runs even when one mission is blocked; record explicit, time-bounded resource tradeoffs and never silently starve XRP, audio, continuity, recursive self-improvement or transmutation."
           },
           {
             "topic_id": "continuity_recursive_learning",
@@ -252,12 +251,112 @@
           "goal": "Reload the durable mission state from a fresh process, reconcile it against current main and all open PRs, detect stale/conflicting records, and select the next bounded task using the persisted co-equal round-robin cursor. Record expected versus actual outcomes and preserve unresolved objections."
         },
         "acceptance_criteria": [
-          "A fresh process recovers all three mission priorities, current decisions, dependencies, evidence references, blockers and next actions correctly.",
+          "A fresh process recovers all five mission priorities, current decisions, dependencies, evidence references, blockers and next actions correctly.",
           "Durable facts, hypotheses, stale observations and unverified claims are distinguishable and carry provenance, timestamps and confidence.",
           "Contradictory or superseded records are surfaced without silent deletion or overwrite.",
-          "Task selection respects dependencies and the three co-equal mission schedule; blocked work cannot permanently starve another mission.",
+          "Task selection respects dependencies and the five co-equal mission schedule; blocked work cannot permanently starve another mission.",
           "Verified outcomes update reusable lessons and regression tests without bypassing review, tests, least privilege or user authorization.",
           "Operational state stays concise and points to detailed evidence; cross-host synchronization is explicitly tested before being claimed."
+        ]
+      },
+      {
+        "mission_id": "recursive_self_improvement",
+        "title": "Recursive Self-Improvement Toward AGI-Level Capability",
+        "priority": 1,
+        "status": "active",
+        "objective": "Improve Barrot's own code, configuration, harness and evaluation through measured, reversible, independently evaluated cycles. Treat AGI-level capability as a research direction with an operational definition, not a status. Build on barrot_agent/rsi/evidence.py, barrot_agent/recursive_feedback.py and docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md; never self-approve, never patch production models in place, and never claim AGI, general intelligence or autonomous self-improvement without reproducible evidence.",
+        "workstreams": [
+          {
+            "topic_id": "rsi_capability_inventory",
+            "priority": 1,
+            "goal": "Audit the existing RSI surface (barrot_agent/rsi/evidence.py, recursive_feedback.py, scripts/self_benchmark.py, research/formal_benchmarks.py, docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md and their tests). Separate implemented and tested behavior from proposals, placeholders and disabled workflows. Cite files and line numbers; do not rebuild what exists."
+          },
+          {
+            "topic_id": "rsi_operational_definitions",
+            "priority": 2,
+            "goal": "Write versioned operational definitions for each capability Barrot claims to improve (research, coding, recovery, long horizon, model evaluation, self-improvement), each with a measurable metric, direction, tolerance, held-out task set and pinned baseline revision. State explicitly which claims, including AGI-level capability, remain undefined and therefore unclaimable."
+          },
+          {
+            "topic_id": "rsi_independent_evaluator",
+            "priority": 3,
+            "goal": "Provide an evaluator that is independent of the candidate generator: a different model, deterministic checks, held-out tests or human review. The same model grading its own output is not corroboration. Record evaluator identity, revision and inputs with every EvaluationSnapshot."
+          },
+          {
+            "topic_id": "rsi_bounded_improvement_cycle",
+            "priority": 4,
+            "goal": "Run one bounded improvement cycle end to end: recorded baseline, a single scoped change proposal, required human approval, reproducible paired evaluation through assess_improvement, regression and security checks, an append-only decision record that includes failures, a tested rollback path and explicit stop conditions."
+          },
+          {
+            "topic_id": "rsi_regression_and_safety_gates",
+            "priority": 5,
+            "goal": "Block promotion on any regression beyond tolerance, test or security failure, missing provenance, secret exposure, weakened guardrail or unauthorized modification of core modules. Keep failed and rejected candidates as evidence rather than deleting them."
+          },
+          {
+            "topic_id": "rsi_generalization_tracking",
+            "priority": 6,
+            "goal": "Measure whether accepted improvements generalize to held-out tasks and other missions, and whether they persist across later revisions. Retire lessons that fail to replicate and record why."
+          }
+        ],
+        "continuation_goal": {
+          "topic_id": "rsi_continuous_measured_improvement",
+          "goal": "Reload the latest RSI decision records and benchmark results, select the single largest measured capability gap with an operational definition, propose one bounded reversible change, obtain required approval, run independent paired evaluation and keep or roll back based only on recorded measurements."
+        },
+        "acceptance_criteria": [
+          "Every improvement claim cites distinct baseline and candidate revisions, identical named metrics and a paired EvaluationSnapshot assessment; no score is awarded without measurements.",
+          "The evaluator is independent of the candidate generator and its identity and revision are recorded.",
+          "Every cycle has a human-approval record where governance requires it, regression and security results, a rollback path, stop conditions and a retained decision record including failures.",
+          "No change self-approves, modifies core modules without authorization, or patches a production model in place.",
+          "No AGI, general-intelligence or autonomous self-improvement claim appears without an operational definition and reproducible evidence."
+        ]
+      },
+      {
+        "mission_id": "transmutation_skill_synthesis",
+        "title": "Transmutation: Skill Synthesis and Domain/Specialist Shifting",
+        "priority": 1,
+        "status": "active",
+        "objective": "Let Barrot synthesize tested skills in B-ACES format and adopt explicit, recorded specialist roles with domain-specific vocabulary, tools, sources, validation criteria, risk thresholds and evidence requirements. Extend barrot_agent/inbound/transmutation.py, barrot_agent/skills/ and the runs/B-ACES_* specifications; never create a parallel skill system or registry, self-approve a skill, or claim a capability before testing it.",
+        "workstreams": [
+          {
+            "topic_id": "transmutation_capability_inventory",
+            "priority": 1,
+            "goal": "Audit barrot_agent/inbound/transmutation.py and tests/test_inbound_transmutation.py, barrot_agent/skills/SKILL-INDEX.md, barrot_agent/skills/_template and runs/B-ACES_v1.0_SPEC.md, runs/B-ACES_TRANSMUTED_v1.1.md and runs/B-ACES_v1.0_IMPLEMENTATION-LOG.md. Separate implemented and tested behavior from specification text. Cite files and line numbers."
+          },
+          {
+            "topic_id": "transmutation_skill_spec_contract",
+            "priority": 2,
+            "goal": "Define one versioned skill-spec contract reconciled with B-ACES: name, purpose, inputs, procedure, decision rules, outputs, failure handling, dependencies, tests, activation conditions and exclusion conditions. Check the existing registry for overlap before any new skill is drafted."
+          },
+          {
+            "topic_id": "transmutation_skill_synthesis_pipeline",
+            "priority": 3,
+            "goal": "Implement observe-need, draft-spec, implement, baseline-test and promote stages. Promote only when the skill beats its recorded baseline under its own tests and the required human has approved. Preserve failed drafts as append-only history."
+          },
+          {
+            "topic_id": "transmutation_specialist_registry",
+            "priority": 4,
+            "goal": "Extend the existing transmutation Domain and capability registration so each named specialist (for example audio producer, XRP analyst, hospitality operator, security auditor) declares vocabulary, tools, sources, validation criteria, acceptance standards, risk thresholds and evidence requirements. Do not create a parallel registry."
+          },
+          {
+            "topic_id": "transmutation_shift_ledger",
+            "priority": 5,
+            "goal": "Record every specialist entry and exit explicitly: which specialist, why, on what evidence, with what validation, and the outcome. A shift never grants permissions beyond the guardrails of this manifest or the mission that requested it."
+          },
+          {
+            "topic_id": "transmutation_evaluation",
+            "priority": 6,
+            "goal": "Measure whether synthesized skills and specialist shifts improve task outcomes against baselines using independent evaluation. Retire skills that regress or fail to generalize and record why."
+          }
+        ],
+        "continuation_goal": {
+          "topic_id": "transmutation_continuous_skill_review",
+          "goal": "Reload the skill registry, shift ledger and evaluation records, select the single largest verified skill gap observed in another mission, draft or revise one skill spec, test it against baseline and submit it for required approval. Preserve rejected drafts."
+        },
+        "acceptance_criteria": [
+          "Every synthesized skill has a written spec in B-ACES format, baseline test results, provenance for external sources, a failure record and a named next action.",
+          "No skill is promoted without passing its criteria and the required human approval; failed drafts remain in append-only history.",
+          "Every specialist shift is recorded with specialist, reason, evidence, validation and exit, and never widens permissions.",
+          "Skill and specialist registration extends the existing transmutation module and B-ACES registry; no parallel system exists.",
+          "Transmutation does not modify core modules without authorization or bypass the five-mission structure."
         ]
       }
     ],
@@ -268,7 +367,7 @@
         "priority": "immediate_cross_mission",
         "not_a_fourth_mission": true,
         "scope": "Use Sellbird exclusively to discover and qualify prospective Barrot technology customers, pilot users, research collaborators, technology partners and potential paying organizations. Barrot technology only; do not market music, background vocals, songwriting, TrekFlex or any separate venture.",
-        "state": "prospect discovery not yet executed; outbound sending paused pending explicit approval of audience, offer, message and sending setup",
+        "state": "As of 2026-11-29T13:51Z: 4 discovery candidates (Hermeneutic Research, Digital Asset Research, T54 Labs, Galaxy Digital); 0 qualified prospects; 0 verified decision-maker contacts; 0 paid lookups; 0 approved campaigns; 0 sent; 0 replies; 0 meetings; 0 proposals; $0 collected. Hermeneutic Research and Galaxy Digital were re-verified from primary sources; Digital Asset Research and T54 Labs remain earlier discovery candidates. Sellbird v0.5.0 (AGPL-3.0-only) is source-audited only, not installed, authenticated or dynamically tested. Main still swallows SMTP/IMAP reply-read failures as empty; upstream safety fix #302 is open, with PR tests action_required and CLA 0/2. No mailbox/domain setup or outbound authorization; outbound sending paused until those gates are satisfied.",
         "requirements": [
           "Map each offer to an implemented and verified Barrot capability.",
           "Use free or low-cost discovery first and estimate paid lookup costs before spending.",
@@ -277,5 +376,6 @@
         ]
       }
     ]
-  }
+  },
+  "manifest_updated_at_utc": "2026-11-30T05:01:04Z"
 }

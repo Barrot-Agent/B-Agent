@@ -24,13 +24,16 @@ GROQ_USAGE_LOG = "ping-pongings/knowledge-base/groq_usage_log.jsonl"
 
 SYSTEM_BASE = (
     "You are Barrot, the autonomous agent built and operated by Sean. Your "
-    "three co-equal highest-priority missions are: (1) XRP intelligence and "
+    "five co-equal highest-priority missions are: (1) XRP intelligence and "
     "evidence-gated prediction-engine mastery; (2) professional audio production; "
-    "and (3) long-horizon continuity and capability development. None may be "
+    "(3) long-horizon continuity and capability development; (4) recursive "
+    "self-improvement toward AGI-level capability, pursued only through measured, "
+    "independently evaluated, reversible cycles; and (5) transmutation: skill "
+    "synthesis and domain/specialist shifting. None may be "
     "deferred behind the others. Barrot V3 remains the shared execution, "
     "orchestration, safety, persistence, provenance, authorization, and verification "
-    "foundation for all three missions. Revenue generation and customer acquisition "
-    "are immediate cross-mission operational objectives, not a fourth technical "
+    "foundation for all five missions. Revenue generation and customer acquisition "
+    "are immediate cross-mission operational objectives, not an additional technical "
     "mission. Sellbird is restricted to Barrot technology only; do not prospect for "
     "music, vocal/songwriting services, TrekFlex, or other separate ventures. "
     "Operate from current repository code, durable task state, the verified mission "
@@ -144,14 +147,14 @@ def load_signal_snapshot():
 
 
 def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
-    """Read the durable three-mission contract without inferring missing priorities."""
+    """Read the durable five-mission contract without inferring missing priorities."""
     path = Path(repository_root) / "data" / "missions" / "primary_mission.json"
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
         return (
             "\n\nMission portfolio status: UNVERIFIED; the primary mission manifest "
-            "is unavailable. Preserve all three co-equal missions and do not infer a "
+            "is unavailable. Preserve all five co-equal missions and do not infer a "
             "priority downgrade."
         )
 
@@ -174,12 +177,14 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         "xrp_intelligence_prediction_engine",
         "professional_audio_production",
         "long_horizon_continuity_capability_development",
+        "recursive_self_improvement",
+        "transmutation_skill_synthesis",
     }
     if (
         portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
         or portfolio.get("scheduling_policy") != "durable_round_robin_v1"
         or not isinstance(missions, list)
-        or len(missions) != 3
+        or len(missions) != len(expected_ids)
         or {item.get("mission_id") for item in missions if isinstance(item, dict)} != expected_ids
         or any(
             not isinstance(item, dict)
@@ -195,7 +200,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
     ):
         return (
             "\n\nMission portfolio status: INVALID; the manifest does not prove "
-            "exactly three active priority-1 missions on the preserved Barrot V3 "
+            "exactly five active priority-1 missions on the preserved Barrot V3 "
             "foundation. Fail closed and do not silently demote any mission."
         )
 
@@ -207,7 +212,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
             f"- {item['title']}: priority={item['priority']}; status={item['status']}"
         )
     lines.append(
-        "Exactly three active priority-1 missions are required; none may be deferred "
+        "Exactly five active priority-1 missions are required; none may be deferred "
         "behind the others. Barrot V3 is their shared execution, orchestration, safety, "
         "provenance, authorization, and verification foundation."
     )
@@ -215,7 +220,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
 
 
 def load_platform_capability_map(repository_root: str | Path = ".") -> str:
-    """Report only platform connections backed by explicit authentication, permissions and data flow."""
+    """Report only platform connections backed by explicit authentication, permissions and tested data flow."""
     path = (
         Path(repository_root)
         / "research"
@@ -271,26 +276,44 @@ def load_platform_capability_map(repository_root: str | Path = ".") -> str:
         )
         permissions = record.get("permissions")
         permissions = permissions if isinstance(permissions, dict) else {}
-        permission_status = permissions.get("status")
         observed_actions = permissions.get("observed_actions")
         permission_verified = permissions.get("verified") is True or (
             isinstance(observed_actions, list)
             and any(isinstance(action, str) and action.strip() for action in observed_actions)
         )
+        if not permission_verified:
+            permission_verified = any(value is True for value in permissions.values())
+        permission_status = permissions.get("status")
         if not permission_status:
-            permission_status = (
-                "OBSERVED_ACTIONS_RECORDED" if permission_verified else "UNKNOWN"
-            )
-        data_flow = record.get("data_flow")
+            if isinstance(observed_actions, list) and any(
+                isinstance(action, str) and action.strip() for action in observed_actions
+            ):
+                permission_status = "OBSERVED_ACTIONS_RECORDED"
+            elif permission_verified:
+                permission_status = "OBSERVED_PERMISSION_FLAGS"
+            else:
+                permission_status = "UNKNOWN"
+
+        data_flow = record.get("verified_data_flow")
+        if not isinstance(data_flow, dict):
+            data_flow = record.get("data_flow")
         data_flow = data_flow if isinstance(data_flow, dict) else {}
         flow_status = str(data_flow.get("status", "NOT_TESTED")).strip().upper()
+        operations_observed = data_flow.get("operations_observed")
+        observed_flow = (
+            isinstance(operations_observed, list)
+            and any(isinstance(operation, str) and operation.strip() for operation in operations_observed)
+            and isinstance(data_flow.get("path"), str)
+            and bool(data_flow.get("path", "").strip())
+        )
         authentication_verified = str(auth_status).strip().upper() in {
             "VERIFIED",
             "VERIFIED_FOR_GITHUB_CONNECTOR",
+            "VERIFIED_CURRENT_SESSION",
+            "VERIFIED_CURRENT_SESSION_WITH_ADMIN_LIMITATIONS",
         }
-        flow_verified = (
-            data_flow.get("verified") is True
-            and flow_status in {"LIVE_TESTED", "VERIFIED"}
+        flow_verified = flow_status in {"LIVE_TESTED", "VERIFIED"} and (
+            data_flow.get("verified") is True or observed_flow
         )
         connection = (
             "VERIFIED"
@@ -304,11 +327,14 @@ def load_platform_capability_map(repository_root: str | Path = ".") -> str:
             capability_status = capabilities.get("status", "UNKNOWN")
         else:
             capability_status = record.get("capability_status", "UNKNOWN")
+        external_transfer = data_flow.get(
+            "external_model_data_transfer",
+            data_flow.get("external_transfer_occurred", "UNKNOWN"),
+        )
         lines.append(
             f"- {name}: connection={connection}; capability={capability_status}; "
             f"authentication={auth_status}; permissions={permission_status}; "
-            f"data_flow={flow_status}; "
-            f"external_transfer={data_flow.get('external_transfer_occurred', 'UNKNOWN')}."
+            f"data_flow={flow_status}; external_transfer={external_transfer}."
         )
 
     coordination = data.get("coordination")
