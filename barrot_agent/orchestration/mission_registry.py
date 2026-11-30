@@ -290,7 +290,7 @@ class MissionRegistry:
         return list(self.manifest["mission_portfolio"]["missions"])
 
     def sync_project_state(self, ledger: Any) -> dict[str, Any]:
-        """Persist the three co-equal mission definitions as versioned ledger records."""
+        """Persist the five co-equal mission definitions as versioned ledger records."""
         if not callable(getattr(ledger, "load", None)) or not callable(
             getattr(ledger, "add_record", None)
         ):

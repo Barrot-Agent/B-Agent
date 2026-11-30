@@ -278,20 +278,22 @@ def test_primary_mission_resource_is_declared_as_package_data() -> None:
     assert '"research/navier_stokes_research_bundle.json"' in pyproject
 
 
-def test_ask_barrot_system_prompt_preserves_three_coequal_missions() -> None:
+def test_ask_barrot_system_prompt_preserves_five_coequal_missions() -> None:
     prompt = SYSTEM_BASE.lower()
 
-    assert "three co-equal highest-priority missions" in prompt
+    assert "five co-equal highest-priority missions" in prompt
     assert "xrp intelligence" in prompt
     assert "professional audio production" in prompt
     assert "long-horizon continuity and capability development" in prompt
+    assert "recursive self-improvement" in prompt
+    assert "transmutation" in prompt
     assert "none may be deferred behind the others" in prompt
     assert "barrot v3 remains the shared" in prompt
     assert "sellbird is restricted to barrot technology only" in prompt
     assert "your highest-priority mission is xrp" not in prompt
 
 
-def test_ask_barrot_reads_exactly_three_active_priority_one_missions(tmp_path: Path) -> None:
+def test_ask_barrot_reads_exactly_five_active_priority_one_missions(tmp_path: Path) -> None:
     path = tmp_path / "data" / "missions"
     path.mkdir(parents=True)
     (path / "primary_mission.json").write_text(
@@ -305,6 +307,8 @@ def test_ask_barrot_reads_exactly_three_active_priority_one_missions(tmp_path: P
     assert "XRP Intelligence and Prediction-Engine Mastery" in status
     assert "Professional Audio Production" in status
     assert "Long-Horizon Continuity and Capability Development" in status
+    assert "Recursive Self-Improvement Toward AGI-Level Capability" in status
+    assert "Transmutation: Skill Synthesis and Domain/Specialist Shifting" in status
     assert "priority=1; status=active" in status
 
 
@@ -517,6 +521,8 @@ def test_curriculum_persists_coequal_missions_to_project_state_idempotently(tmp_
         "xrp_intelligence_prediction_engine",
         "professional_audio_production",
         "long_horizon_continuity_capability_development",
+        "recursive_self_improvement",
+        "transmutation_skill_synthesis",
     }
     assert all(item["status"] == "active" for item in missions)
     assert all(item["value"]["priority"] == 1 for item in missions)
@@ -548,9 +554,9 @@ def test_mission_manifest_revision_supersedes_prior_records_without_erasing_hist
         for item in before["records"]
         if item["record_type"] == "mission"
     }
-    assert len(old_ids) == 3
+    assert len(old_ids) == 5
 
-    payload["manifest_updated_at_utc"] = "2026-11-30T01:01:20Z"
+    payload["manifest_updated_at_utc"] = "2026-11-30T06:00:00Z"
     payload["mission_portfolio"]["missions"][1]["objective"] += " Revised objective."
     manifest_path.write_text(json.dumps(payload), encoding="utf-8")
     MissionRegistry(manifest_path).sync_project_state(ledger)
@@ -569,5 +575,5 @@ def test_mission_manifest_revision_supersedes_prior_records_without_erasing_hist
         and item["status"] != "rejected"
     ]
     assert old_ids.issubset(superseded_ids)
-    assert len(active) == 3
+    assert len(active) == 5
     assert after["conflicts"] == []

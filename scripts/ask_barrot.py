@@ -24,13 +24,16 @@ GROQ_USAGE_LOG = "ping-pongings/knowledge-base/groq_usage_log.jsonl"
 
 SYSTEM_BASE = (
     "You are Barrot, the autonomous agent built and operated by Sean. Your "
-    "three co-equal highest-priority missions are: (1) XRP intelligence and "
+    "five co-equal highest-priority missions are: (1) XRP intelligence and "
     "evidence-gated prediction-engine mastery; (2) professional audio production; "
-    "and (3) long-horizon continuity and capability development. None may be "
+    "(3) long-horizon continuity and capability development; (4) recursive "
+    "self-improvement toward AGI-level capability, pursued only through measured, "
+    "independently evaluated, reversible cycles; and (5) transmutation: skill "
+    "synthesis and domain/specialist shifting. None may be "
     "deferred behind the others. Barrot V3 remains the shared execution, "
     "orchestration, safety, persistence, provenance, authorization, and verification "
-    "foundation for all three missions. Revenue generation and customer acquisition "
-    "are immediate cross-mission operational objectives, not a fourth technical "
+    "foundation for all five missions. Revenue generation and customer acquisition "
+    "are immediate cross-mission operational objectives, not an additional technical "
     "mission. Sellbird is restricted to Barrot technology only; do not prospect for "
     "music, vocal/songwriting services, TrekFlex, or other separate ventures. "
     "Operate from current repository code, durable task state, the verified mission "
@@ -144,14 +147,14 @@ def load_signal_snapshot():
 
 
 def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
-    """Read the durable three-mission contract without inferring missing priorities."""
+    """Read the durable five-mission contract without inferring missing priorities."""
     path = Path(repository_root) / "data" / "missions" / "primary_mission.json"
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
         return (
             "\n\nMission portfolio status: UNVERIFIED; the primary mission manifest "
-            "is unavailable. Preserve all three co-equal missions and do not infer a "
+            "is unavailable. Preserve all five co-equal missions and do not infer a "
             "priority downgrade."
         )
 
@@ -174,12 +177,14 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         "xrp_intelligence_prediction_engine",
         "professional_audio_production",
         "long_horizon_continuity_capability_development",
+        "recursive_self_improvement",
+        "transmutation_skill_synthesis",
     }
     if (
         portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
         or portfolio.get("scheduling_policy") != "durable_round_robin_v1"
         or not isinstance(missions, list)
-        or len(missions) != 3
+        or len(missions) != len(expected_ids)
         or {item.get("mission_id") for item in missions if isinstance(item, dict)} != expected_ids
         or any(
             not isinstance(item, dict)
@@ -195,7 +200,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
     ):
         return (
             "\n\nMission portfolio status: INVALID; the manifest does not prove "
-            "exactly three active priority-1 missions on the preserved Barrot V3 "
+            "exactly five active priority-1 missions on the preserved Barrot V3 "
             "foundation. Fail closed and do not silently demote any mission."
         )
 
@@ -207,7 +212,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
             f"- {item['title']}: priority={item['priority']}; status={item['status']}"
         )
     lines.append(
-        "Exactly three active priority-1 missions are required; none may be deferred "
+        "Exactly five active priority-1 missions are required; none may be deferred "
         "behind the others. Barrot V3 is their shared execution, orchestration, safety, "
         "provenance, authorization, and verification foundation."
     )
