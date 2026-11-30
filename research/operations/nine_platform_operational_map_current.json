@@ -627,8 +627,8 @@
   },
   "mission_portfolio": {
     "schema_version": "barrot.mission-portfolio.v1",
-    "scheduling_policy": "priority_tier_round_robin_v1",
-    "priority_rule": "Exactly three active priority-1 missions: XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development. Rotate only among those three; recursive self-improvement and transmutation remain active priority-2 supporting programs and cannot displace or starve them.",
+    "scheduling_policy": "durable_round_robin_v1",
+    "priority_rule": "The persisted durable round-robin cursor selects only the three co-equal priority-1 missions. Recursive self-improvement and transmutation are active priority-2 supporting programs and cannot displace or starve the primary missions.",
     "missions": [
       {
         "mission_id": "xrp_intelligence_prediction_engine",
@@ -644,20 +644,10 @@
         "mission_id": "long_horizon_continuity_capability_development",
         "priority": 1,
         "status": "active"
-      },
-      {
-        "mission_id": "recursive_self_improvement",
-        "priority": 2,
-        "status": "active"
-      },
-      {
-        "mission_id": "transmutation_skill_synthesis",
-        "priority": 2,
-        "status": "active"
       }
     ],
-    "verification": "On PR #1721, root and packaged primary_mission.json are byte-identical and define exactly three active priority-1 missions plus two active priority-2 supporting programs. Main SHA 74add0263b8e29b4a6f3db40dbf49fe9266cef93 still has five priority-1 missions until #1721 is merged and verified. #1721 parent head 468cffe passed exact-head full suite and security/integrity checks; the append-only handoff/map update requires fresh checks.",
-    "runtime_prompt_status": "MAIN_RUNTIME_AND_MANIFESTS_STILL_FIVE_PRIORITY1; THREE_PRIMARY_PLUS_TWO_SUPPORTING_CORRECTION_ON_EXISTING_PR_1721; POST-UPDATE_EXACT_HEAD_CHECKS_PENDING",
+    "verification": "The map lists exactly three active priority-1 missions, matching the map contract test. PR #1721's root and packaged manifests additionally declare the two priority-2 supporting programs. Main SHA 74add0263b8e29b4a6f3db40dbf49fe9266cef93 still has five priority-1 missions until #1721 is merged and verified.",
+    "runtime_prompt_status": "MAIN_RUNTIME_AND_MANIFESTS_STILL_FIVE_PRIORITY1; THREE_PRIMARY_PLUS_TWO_SUPPORTING_CORRECTION_ON_PR_1721; POST-UPDATE_EXACT_HEAD_CHECKS_PENDING",
     "run64_evidence": {
       "captured_at_utc": "2026-11-30T22:14:59.229Z",
       "main_sha": "74add0263b8e29b4a6f3db40dbf49fe9266cef93",
@@ -677,6 +667,23 @@
       },
       "reviews": 0,
       "merge_status": "BLOCKED_PENDING_APPROVAL_VISIBILITY_AND_PAGES_PUBLICATION_AUTHORIZATION"
+    },
+    "priority_tier_policy": "priority_tier_round_robin_v1",
+    "supporting_programs": [
+      {
+        "mission_id": "recursive_self_improvement",
+        "priority": 2,
+        "status": "active"
+      },
+      {
+        "mission_id": "transmutation_skill_synthesis",
+        "priority": 2,
+        "status": "active"
+      }
+    ],
+    "map_schema_reconciliation": {
+      "note": "The operational map's missions array is intentionally the three primary missions only; supporting programs are stored separately. durable_round_robin_v1 is the map's persisted cursor policy; priority_tier_round_robin_v1 is the manifest's selection policy.",
+      "test_contract": "tests/test_nine_platform_operational_map_current.py::test_three_missions_remain_coequal_active_and_round_robin"
     }
   },
   "platforms": {
@@ -8220,7 +8227,7 @@
     ]
   },
   "current_handoff_pr_head_before_run64_update": "468cffe35e4753e28a29003946a0b1cfa194df7b",
-  "current_handoff_pr_run64_update_status": "HANDOFF_AND_MAP_REFRESH_PREPARED_ON_EXISTING_PR_BRANCH; NEW_COMMIT_EXACT_HEAD_CHECKS_PENDING",
+  "current_handoff_pr_run64_update_status": "HANDOFF APPEND COMMITTED; MAP SCHEMA CONTRACT CORRECTED IN FOLLOW-UP COMMIT; EXACT-HEAD CHECKS PENDING",
   "latest_cross_analysis_run": 46521092146,
   "latest_cross_analysis_status": "SUCCESS; XRP SENTIMENT STALE_INPUT; FORECAST_INELIGIBLE",
   "run64_evidence": {
@@ -8353,6 +8360,7 @@
       "outbound": "PAUSED"
     },
     "handoff_parent_sha": "468cffe35e4753e28a29003946a0b1cfa194df7b",
-    "handoff_update_status": "SINGLE_APPEND-ONLY TWO-FILE COMMIT TO EXISTING #1721 BRANCH"
+    "handoff_update_status": "SINGLE_APPEND-ONLY TWO-FILE COMMIT TO EXISTING #1721 BRANCH",
+    "map_schema_reconciliation": "Map retains exactly three primary missions in mission_portfolio.missions; two supporting programs are separate; scheduling-policy names are distinguished by schema."
   }
 }
