@@ -2950,3 +2950,149 @@ No merge, deployment, Space restart, secret rotation, external-model transfer, p
 No merge, deployment, Space restart, secret rotation, external-model transfer, paid lookup, outbound message, Kaggle submission, paper trade, funds transfer or real-money action occurred.
 
 **Post-append status:** this update is being committed to the existing #1721 branch only. The CI evidence above applies to pre-append head `9285d1a`; the new documentation commit must receive its own exact-head checks before it can be considered merge-ready.
+
+
+---
+
+## Run 60 — 2026-11-30 — Integrated verification and primary-source research update
+
+### Portfolio and repository state
+
+**DESIGNED:** The mission portfolio remains exactly three co-equal priority-1 missions: XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development. Recursive self-improvement and transmutation remain priority-2 supporting programs. The manifest uses `priority_tier_round_robin_v1`; the curriculum's persistent cursor rotates among the three primary missions, including when a selected task is blocked or incomplete.
+
+**EXECUTED:** Re-fetched the current repository, complete recursive tree, all branch pages, all open PRs, current PR metadata, branch comparison, exact-head checks, CI logs, dependency/security results, mission manifests, and the latest XRP workflows.
+
+**VERIFIED:**
+- Current main SHA: `6d0def28c7093749ec4ddefc6c6a350ec198b696`.
+- Main recursive tree: 3,194 entries.
+- Branch inventory: 821 unique branches.
+- Open PR inventory: 2.
+- PR #1721: `integration/three-primary-missions-priority-tier-20261130`, head `8ed6c47036dbcf39490e45ee0be5ca7e4552ca8b`, 27 commits ahead / 0 behind, 13 changed paths, non-draft, mergeable, clean.
+- PR #1721 exact-head CI run [46482022748](https://github.com/Barrot-Agent/B-Agent/actions/runs/46482022748): 4,798 passed, 1 skipped, 11 warnings, 21 subtests passed; 74.57% overall test coverage. The full repository suite ran, including legacy and major packages excluded from the smaller core subset.
+- Exact-head dependency audit, repository audit, conflict-integrity check, merge-tree check and Pages validation all passed. The merge-readiness workflow reports `READY_FOR_EXPLICIT_MERGE`.
+- A cache-budget warning made the GitHub Actions cache read-only; it did not fail tests.
+- PR #1711 is a draft Dependabot NumPy range change affecting only `hf_space/requirements.txt`; it is 1 commit ahead / 496 behind current main. Classification: **blocked, unique/unreviewed**. It is not a duplicate of #1721.
+
+**Merge decision:** PR #1721 was not merged. It has no submitted review records. The branch-protection endpoint is not readable through the current GitHub integration, and the repository's listed ruleset is disabled; required approval policy therefore remains unverified. Merging also triggers the main-branch Pages publication workflow, which is an external deployment side effect not specifically authorized. Clean CI is necessary but not sufficient. Main was not modified.
+
+### XRP intelligence and prediction
+
+**EXECUTED:** Reviewed main-branch public ingestion run [46482711403](https://github.com/Barrot-Agent/B-Agent/actions/runs/46482711403), Cross Analysis run [46488872705](https://github.com/Barrot-Agent/B-Agent/actions/runs/46488872705), their job logs and the latest run inventory.
+
+**VERIFIED — ingestion run 46482711403:**
+- Provider cutoff: 2026-11-30 18:18:14.8026 UTC.
+- Snapshot: `285a24d4f82d40b0`.
+- 34 source receipts: 21 retained raw payloads and 13 digest-only receipts; retained-payload hashes and receipt-chain checks passed.
+- 107 eligible point-in-time feature records, 490 delta-feature records and 11 source identities.
+- 18 source failures; three sources were disabled under their terms restrictions. This is a partial collection, not complete market coverage.
+- 160 event records exist, but all 160 lack raw-source receipt hashes; the run reports zero event-to-receipt links and event-source capture is not implemented. Event counts are therefore not admissible as independently sourced model features.
+- Walk-forward ledger contains 932 one-hour forecast/evaluation records, but its status is `PARTIAL_OR_BLOCKED`; the current dataset and evaluation are not a forecast-readiness certificate.
+- Drift reports 206 candidate features but zero evaluable features; status remains insufficient-data.
+
+**VERIFIED — Cross Analysis run 46488872705:** technical workflow succeeded, but sentiment inputs were approximately 774.2 hours old for XRP and 831.0 hours old for BTC. Forecast eligibility remained false. No directional forecast was issued.
+
+A subsequent main ingestion run, [46492550647](https://github.com/Barrot-Agent/B-Agent/actions/runs/46492550647), had started but was still in progress at the time of this handoff. Its outcome is not counted.
+
+**Next XRP engineering priority:** implement receipt-backed event discovery/capture and repair event-to-source lineage; restore fresh sentiment; reconcile source failures and exchange-specific quote/denomination differences; then rerun chronological walk-forward evaluation with independent baselines, overlap-adjusted sample sizes and calibration. Forecast issuance remains disabled.
+
+### Primary-source ecosystem research update
+
+This section records verified relationships and explicitly separates distribution, investment, custody, collateral and actual asset demand.
+
+**SBIC identity — resolved at the legal-entity level.** The official Tokyo company profile identifies Tokyo Small and Medium Business Investment & Consultation Co., Ltd. as “SBIC East Japan,” corporate number `9011001030621`, established November 15, 1963. Its shareholders include local public bodies, chambers of commerce, financial institutions and operating companies; its profile links Nagoya and Osaka investment-development companies as sister companies. SBIC East, Central and West are separate regional Japanese investment-development corporations, not SBI Holdings and not subsidiaries established by the SBI Group. The East profile is [here](https://www.sbic.co.jp/company/profile/); official sister-company links point to [SBIC Central](https://www.sbic-cj.co.jp/) and [SBIC West](https://www.sbic-wj.co.jp/).
+
+The exact phrase `"SBIC, ChatGPT SBIC"` remains unresolved. SBI Holdings' ChatGPT Enterprise deployment and SBIC East's generative-AI/ChatGPT educational activity are separate facts; neither establishes a corporate relationship between SBIC East and OpenAI. Preserve that distinction.
+
+**SBI Holdings ↔ Circle:**
+- Circle and SBI Holdings signed a Japan USDC/Web3/banking MOU on November 27, 2023. The announcement named SBI VC Trade as the intended Japanese distribution venue and SBI Shinsei Bank as a banking-services partner: [Circle primary announcement](https://www.circle.com/pressroom/sbi-holdings-partners-with-circle-to-pioneer-digital-currency-innovation-in-japan-with-usdc-banking-and-web3-services).
+- SBI's March 2025 investor presentation identifies the SBI Circle Holdings joint venture as 50% SBI / 50% Circle, with the establishment agreement signed March 18, 2025: [SBI investor presentation](https://www.sbigroup.co.jp/investors/library/presentation/pdf/presen250509.pdf).
+- SBI Holdings and SBI Shinsei Bank disclosed a combined $50 million strategic Circle equity investment at Circle's June 2025 IPO, split $25 million each: [SBI release, June 9, 2025](https://www.sbigroup.co.jp/news/2025/0609_15491.html).
+- SBI announced participation through a consolidated subsidiary in Circle's ARC token presale in May 2026; SBI did not disclose its individual contribution: [SBI release, May 12, 2026](https://www.sbigroup.co.jp/news/2026/0512_16310.html).
+- SBI VC Trade began USDC public trading in Japan in March 2025. These are distribution, equity and joint-venture relationships; none alone proves XRP purchases or XRP-specific capital inflows.
+
+**SBI Holdings ↔ Ripple:**
+- SBI's June 2025 disclosure states it invested in Ripple in 2016, formed SBI Ripple Asia, and at that time described its Ripple holding as approximately 9%. Treat that percentage as a dated 2025 company disclosure, not a verified current ownership percentage.
+- On June 24, 2026, SBI VC Trade and Ripple announced RLUSD availability on VCTRADE. SBI VC Trade classified RLUSD as a Japanese “Type 4” electronic payment instrument for its service; the release explicitly describes this as SBI VC Trade's Japanese-law interpretation, not a U.S. legal classification: [SBI/Ripple release](https://www.sbigroup.co.jp/news/pr/2026/0624_16424.html).
+- SBI's ARC presale participation is a separate Circle relationship and should not be conflated with its Ripple investment or SBI Ripple Asia.
+
+**Coinbase ↔ Circle:**
+- Coinbase's Q3 2026 Form 10-Q says average USDC balances held in Coinbase products reached an all-time high and that Coinbase renewed its Circle arrangement on the same terms.
+- Coinbase attributed a $84.6 million Q3 year-over-year increase in stablecoin revenue to higher average USDC balances, partly offset by a $52.8 million decrease from lower average interest rates. For the nine-month period, the corresponding effects were +$201.6 million and -$166.2 million.
+- Coinbase reported $8.616 billion of USDC in Assets on Platform at September 30, 2026, versus $9.013 billion a year earlier. This point-in-time AOP figure is not the same metric as average balances, and neither figure alone establishes net new USDC issuance or XRP demand.
+- Source: [Coinbase Q3 2026 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm).
+
+**Coinbase ↔ XRP collateral and derivatives:**
+- Coinbase Global Exchange's current collateral help page explicitly lists XRP among assets accepted for perpetual-futures collateral: [Coinbase collateral rules](https://help.coinbase.com/en/global-exchange/perpetual-futures-basics/what-is-collateral).
+- Coinbase Global Derivatives documentation, for eligible customers in supported regions outside the U.S., lists XRP as cross-collateral and a 15% standard-margin haircut; portfolio-margin and standard-margin treatment must not be conflated: [Coinbase Global Derivatives cross-collateral specifications](https://help.coinbase.com/en/coinbase/derivatives/global-derivatives-cross-collateral).
+- Coinbase's U.S. crypto-backed loan documentation identifies cbXRP on Base as the collateral representation for XRP-backed loans; this is wrapped cbXRP, not a claim that native XRP is directly deposited into that Base loan contract.
+- These rules prove product eligibility, not the quantity of XRP posted, the amount of borrowing, or net market buying.
+
+**Ripple ↔ Coinbase ↔ Nodal Clear:**
+- Ripple Prime clients gained access to Coinbase Derivatives contracts cleared by Nodal Clear on March 5, 2026. The listed suite includes institutional and nano XRP futures. Ripple's access is facilitated through Hidden Road Partners CIV US LLC, acquired by Ripple and renamed Ripple Prime: [Nodal Clear announcement](https://www.nodalclear.com/ripple-offers-clients-access-to-coinbase-derivatives-contracts-cleared-by-nodal-clear/).
+- This is a distribution/clearing access relationship, not proof of Ripple's proprietary XRP futures positions or trading volume.
+
+**Ripple ↔ Coinbase ↔ RLUSD:**
+- Ripple and Coinbase announced RLUSD distribution on October 28, 2026. Retail and institutional clients can trade/manage RLUSD through Coinbase Prime, Coinbase Exchange and Coinbase Retail, with 1:1 conversion from USD and supported USD stablecoins.
+- Deposits and withdrawals are supported on XRPL, Base and Ethereum; Ripple provides liquidity for RLUSD on Base.
+- RLUSD collateral support for Coinbase Global Exchange customers was announced as a future step, not live collateral at the announcement date: [Ripple/Coinbase announcement](https://ripple.com/ripple-press/ripple-and-coinbase-partner-to-expand-access-to-rlusd/).
+
+**Circle ↔ XRPL:**
+- Circle announced native USDC on XRPL mainnet on June 12, 2025, with Circle Mint and Circle APIs supporting it and no bridge required: [Circle primary announcement](https://www.circle.com/blog/now-available-usdc-on-the-xrpl).
+- Circle remains the USDC issuer. Native USDC on XRPL is not Ripple-issued USDC and is not evidence of a direct Circle purchase of XRP.
+
+**Circle Q3 2026 scale and counter-evidence:**
+- Circle reported average USDC circulation of $73.3 billion (+8% YoY), Q3 onchain transaction volume of $13.9 trillion (+49%), and total revenue plus reserve income of $865 million (+17%).
+- Circle also reported reserve income of $658 million, down 8% YoY because of a 61-basis-point decline in reserve return, partly offset by higher average circulation. CPN annualized TPV was $41.3 billion. Other revenue included $182 million from the ARC token presale.
+- Circle announced Arc public mainnet launch on September 16, 2026, and a Tazapay acquisition agreement expected to close in 2027 subject to regulatory approval. These are material stablecoin/payment-rail developments but are not XRP demand measurements.
+- Source: [Circle Q3 2026 results, November 4, 2026](https://www.circle.com/pressroom/circle-reports-third-quarter-2026-results).
+
+**SBI and AI platform relationships:** SBI Holdings announced ChatGPT Enterprise deployment for some staff beginning March 2025 (SBI Securities had introduced it earlier) and a separate group-wide Claude/Anthropic collaboration on June 2, 2026. These are verified SBI Holdings relationships with OpenAI and Anthropic respectively; they do not resolve the unrelated SBIC acronym collision. Sources: [SBI/OpenAI, May 1, 2025](https://www.sbigroup.co.jp/news/2025/0501_15410.html) and [SBI/Anthropic, June 2, 2026](https://www.sbigroup.co.jp/news/2026/0602_16373.html).
+
+**Exact-phrase and YouTube identity gate:**
+- New exact-phrase searches did not establish the intended referent for `ASK Coin`, `"actual capital"` or `"SBIC, ChatGPT SBIC"`. Preserve prior candidates as hypotheses only. In particular, an inactive “Ask Coin” exchange listing is not the same asset/entity as the Permission Coin ASK token; no verified XRP relationship was established.
+- The public YouTube channel page identifies channel ID `UCqUPJMQdkCN6lsLVDnichPA`, handle `@drkamilahstevenson`, and display name “Kamilah Stevenson.” This verifies the channel attribution and its public catalog, but not the person's civil/legal identity. A full video-by-video inventory is not yet complete; the YouTube feed endpoint was not retrievable in this run. Do not attribute videos to a legally verified person beyond the channel-level evidence.
+
+### Professional audio
+
+The last verified end-to-end render remains [run 46359023948](https://github.com/Barrot-Agent/B-Agent/actions/runs/46359023948): 80 bars, 110 BPM, D minor, 4/4, 175.545 seconds at 44.1 kHz, nine sample-aligned stereo stems, eleven MIDI tracks and ten section markers. Technical checks recorded zero clipped samples, approximately -6.033 dBFS sample peak, -6.000 dBTP true peak, -22.462 LUFS integrated loudness, 7.739 LU loudness range and 0.999978 stem-reconstruction correlation.
+
+No new render or human listening test was executed in this run. The prior user rejection remains the quality baseline; the routed-keys variant is not demonstrated artistic improvement. A native editable DAW project is still missing, and sample/preset redistribution licensing remains to be independently verified.
+
+### Long-horizon continuity
+
+**VERIFIED in the current PR branch:** the root and packaged primary-mission manifests are byte-identical and encode the same versioned five-program portfolio. The registry validates exactly three priority-1 missions and two priority-2 supporting programs. The curriculum uses a persistent round-robin cursor and preserves history/archive integrity. The exact-head full suite passed, including the fresh-process recovery tests added in this workstream.
+
+**Not verified:** independent-host bundle transfer, automated network synchronization, or encrypted cross-host state replication. The latest commercial objective state embedded in the manifest is timestamped November 29 and is now stale; retain that historical record and refresh it through a versioned state update rather than silently rewriting it.
+
+### Nine-platform coordination
+
+Only ChatGPT-to-GitHub has tested authentication and repository data flow. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain unverified as live Barrot integrations. The presence of a platform in the capability map is not evidence of an authenticated connection. The stale nested main-SHA observation in the platform map remains flagged, not silently overwritten.
+
+### Sellbird and Barrot-only commercial pipeline
+
+**Repository audit:** [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird) currently declares version 0.5.0, Python 3.11+, and `AGPL-3.0-only`. Its Dockerfile uses Python 3.12, runs as a non-root user, and serves a loopback-bound local dashboard. The README documents Claude Code, Claude desktop and Codex integration; a ChatGPT plan is used through Codex, not by connecting a cloud ChatGPT browser session to the local dashboard.
+
+**Safety findings from the tracked defaults and documentation:**
+- Email is enabled in the sample configuration, but `require_approval: true` is the default; outgoing messages wait in the Outbox unless the operator explicitly enables autopilot.
+- The sample daily send cap is 50, risky/catch-all recipients are disabled, and a 5% bounce-rate threshold pauses sending.
+- Warmup is configurable (sample start cap 5/day, 14-day minimum period, +3/day ramp); this is not proof that a real mailbox is warmed.
+- `do_not_contact` is checked at send time and the opt-out line is included, but Precleared compliance checking is disabled by default. The sample postal address is blank; the README/config warns that cold email can still send with a warning. These defaults are not sufficient for campaign readiness.
+- LinkedIn browser automation is explicitly warned to violate LinkedIn's terms and can lead to account restriction; leave it disabled.
+- The default OpenStreetMap discovery and company-site research path can run without paid data providers. Documented optional prices include DataForSEO at about $0.372/1,000 businesses with a $50 minimum deposit after its $1 trial credit; Serper has 2,500 free queries then a $50 prepaid pack; Scavio lists 50 free credits then $30/month for 7,000 credits; Reoon lists 600 free checks/month; ZeroBounce 100/month; Hunter 50 verifications and 25 domain searches/month; TinyFish free with 30/minute and 500/hour limits. No paid lookup was performed.
+- AGPL-3.0 obligations must be reviewed before distributing or offering a modified network-hosted service; this is not a reason to install it speculatively.
+
+**Upstream safety fix:** Sellbird main still catches SMTP/IMAP reply-read failures and returns an empty reply list. Upstream [PR #302](https://github.com/ethanplusai/sellbird/pull/302) changes this to hold sending when the inbox cannot be read, and prevents held drafts from starving prospecting. It is open, has three commits and seven changed files; its test workflow is `action_required`, and it has no submitted reviews. The CLA bot has posted a signed-status confirmation, but that does not replace tests or review. Do not install/cherry-pick the unverified fix as production-ready.
+
+**Commercial state:** Four earlier Barrot-only discovery candidates remain unqualified; zero verified buyer contacts, paid lookups, approved campaigns, sent messages, replies, meetings, proposals or collected revenue. Sellbird remains uninstalled and unauthenticated; outbound sending remains paused. A narrow read-only evidence/provenance audit pilot for AI-agent research teams is only a candidate offer, not an approved or validated product. No music, vocal/songwriting or TrekFlex prospecting is permitted.
+
+### Next concrete actions
+
+1. Repair receipt-backed event discovery/capture and the 160 unlinked event records; retain raw payload hashes and source timestamps.
+2. Restore fresh sentiment inputs and complete synchronized, leakage-safe walk-forward evaluation before any directional forecast.
+3. Resolve PR #1721's required-review/branch-protection and Pages-publication authorization boundaries; do not merge until every stated gate is verified.
+4. Obtain a human listening evaluation, then build the editable DAW project path and verify sample/preset rights.
+5. Execute a true independent-host continuity transfer and record recovery evidence.
+6. Continue the nine-platform capability/authentication audit; no connection claim without a tested data flow.
+7. Keep Sellbird prospect discovery separate from outreach; verify PR #302's tests and complete mailbox/domain/compliance gates before any campaign.
+
+**Run 60 status:** Repository inspection, exact-head test/security verification, XRP run analysis, primary-source research and Sellbird source audit were **EXECUTED**. Findings above are **VERIFIED** only where explicitly stated. No merge, deployment, secret rotation, Space restart, external-model transfer, paid lookup, outbound message, Kaggle submission, paper trade, funds transfer or real-money action occurred. This handoff append is a documentation-only update to the existing PR #1721 branch; its new commit must receive its own exact-head CI before merge readiness can be reassessed.
