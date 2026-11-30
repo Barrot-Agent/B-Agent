@@ -1,0 +1,346 @@
+{
+  "schema_version": "barrot.xrp_primary_evidence_correction.v2",
+  "artifact_id": "evernorth_capital_reconciliation_and_circle_flows_20261130_v2",
+  "recorded_at_utc": "2026-11-30T01:36:39Z",
+  "research_cutoff_utc": "2026-11-30T01:36:39Z",
+  "supersedes_claim_classification_in": {
+    "artifact_path": "research/xrp_intelligence/20261130T012846Z-sec-capital-circle-coinbase-sbi-correction.json",
+    "blob_sha": "48949b3cc0fc7616375574b570b30c52fe8934e5",
+    "reason": "The prior version reviewed the SEC filing's note disclosures but did not yet reconcile the MD&A liquidity section. The same primary filing explicitly supports the $272.6m gross cash and 388,910,554 XRP in-kind figures. This version corrects that classification and preserves the original artifact as history."
+  },
+  "source_capture": {
+    "method": "SEC EDGAR rendered filing text, issuer-reported disclosures",
+    "raw_http_bytes_preserved": false,
+    "immutable_raw_sha256": null,
+    "receipt_status": "WEB_METADATA_ONLY_NOT_RAW_RECEIPT",
+    "admission": "RESEARCH_ONLY_NOT_FEATURE_STORE_ELIGIBLE",
+    "limitation": "The scheduled SEC collector still fails because BARROT_SEC_USER_AGENT is not configured with a valid monitored project contact. No raw HTTP receipt or raw-byte hash is claimed."
+  },
+  "primary_sources": [
+    {
+      "source_id": "evernorth_424b3_10q_2026_11_13",
+      "publisher": "Evernorth Holdings Inc. / SEC EDGAR",
+      "form": "424B3 containing Q3 2026 Form 10-Q and subsequent-event disclosures",
+      "filed": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026073933/evernorth424stickerposam-1.htm",
+      "lines": {
+        "liquidity_and_xrp": 871,
+        "closing_gross_cash_and_in_kind": 875,
+        "fees": 877,
+        "convertible_notes": 879,
+        "eloc": 894,
+        "principal_market": 936
+      },
+      "independence_group": "SEC_EDGAR_EVERNORTH"
+    },
+    {
+      "source_id": "circle_10q_2026_09_30",
+      "publisher": "Circle Internet Group, Inc. / SEC EDGAR",
+      "form": "Q3 2026 Form 10-Q",
+      "filed": "2026-11-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm",
+      "lines": {
+        "platform_metrics": 1654,
+        "flow_definitions": 1661,
+        "coinbase_distribution": 1685,
+        "coinbase_distribution_costs": 1687
+      },
+      "independence_group": "SEC_EDGAR_CIRCLE"
+    },
+    {
+      "source_id": "circle_sbi_japan_vie",
+      "publisher": "Circle Internet Group, Inc. / SEC EDGAR",
+      "form": "Q3 2026 Form 10-Q",
+      "filed": "2026-11-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm",
+      "lines": {
+        "joint_venture": 726
+      },
+      "independence_group": "SEC_EDGAR_CIRCLE"
+    }
+  ],
+  "evernorth_capital_reconciliation": {
+    "gross_cash_at_closing": {
+      "amount_usd": 272600000,
+      "status": "VERIFIED_PRIMARY_GROSS_BEFORE_TRANSACTION_EXPENSES",
+      "composition": {
+        "private_placement_investments_usd": 224600000,
+        "spac_trust_released_after_redemptions_usd": 48000000
+      },
+      "source_lines": [
+        875
+      ],
+      "notes": [
+        "This is gross closing cash before transaction expenses, not net cash available.",
+        "The $214.1m cash raised under Private Placement Subscription Agreements is a component of the private-placement cash, not an additional amount to add to $272.6m.",
+        "The filing reports a $10.5m delayed cash funding component and a 200,000 XRP delayed contribution at closing."
+      ]
+    },
+    "private_placement_cash": {
+      "amount_usd": 214100000,
+      "status": "VERIFIED_PRIMARY_CASH_RAISED",
+      "source_lines": [
+        871
+      ],
+      "use": "Used to purchase 84,365,876 XRP.",
+      "classification": "Cash subscription proceeds; do not count the purchased XRP again as additional cash."
+    },
+    "in_kind_xrp": {
+      "amount_xrp": 388910554,
+      "status": "VERIFIED_PRIMARY_AGGREGATE_IN_KIND",
+      "source_lines": [
+        875
+      ],
+      "components": [
+        {
+          "contributor": "Ripple Labs, Inc.",
+          "amount_xrp": 126791458,
+          "classification": "direct Ripple contribution to Pathfinder"
+        },
+        {
+          "contributor": "RippleWorks Foundation",
+          "amount_xrp": 211319096,
+          "classification": "contribution to Sponsor under private-placement structure"
+        },
+        {
+          "contributor": "Contributor Related Party Entity",
+          "amount_xrp": 50000000,
+          "classification": "related-party in-kind subscription"
+        },
+        {
+          "contributor": "advance-funding subscribers",
+          "amount_xrp": 600000,
+          "classification": "in-kind XRP subscription"
+        },
+        {
+          "contributor": "delayed-funding subscribers",
+          "amount_xrp": 200000,
+          "classification": "in-kind XRP delivered at closing"
+        }
+      ],
+      "notes": [
+        "The components sum to 388,910,554 XRP.",
+        "The Ripple 126,791,458 XRP contribution was made directly to Pathfinder and is distinct from the 346,484,972 XRP subsequently transferred by Evernorth to Pathfinder."
+      ]
+    },
+    "xrp_transfer_reconciliation": {
+      "evernorth_to_pathfinder_at_closing_xrp": 346484972,
+      "status": "VERIFIED_PRIMARY_TRANSFER",
+      "composition": {
+        "private_placement_xrp": 261919096,
+        "delayed_funding_xrp": 200000,
+        "cash_purchased_xrp": 84365876
+      },
+      "separate_ripple_contribution_to_pathfinder_xrp": 126791458,
+      "combined_xrp_movements_to_pathfinder_at_closing_xrp": 473276430,
+      "notes": [
+        "The 346,484,972 transfer includes XRP purchased with cash and therefore is not an in-kind-only amount.",
+        "The 388,910,554 aggregate in-kind figure includes Ripple's separate 126,791,458 XRP contribution and the 261,919,096 private-placement XRP plus 200,000 delayed XRP.",
+        "The 388,910,554 in-kind amount plus 84,365,876 cash-purchased XRP equals 473,276,430; this reconciles to the Evernorth transfer plus the separate Ripple contribution.",
+        "The 473,276,430 figure is a closing movement reconciliation, not a current holdings balance; subsequent custody, yield deployment, collateralization or transfers require newer records."
+      ]
+    },
+    "post_close_financing": [
+      {
+        "item": "Convertible notes",
+        "principal_usd": 30000000,
+        "net_cash_proceeds_usd": 29000000,
+        "status": "ISSUED_DEBT",
+        "date": "2026-10-13",
+        "source_lines": [
+          879
+        ],
+        "notes": "$1m advisory fee; senior unsecured debt with 4% PIK interest, due 2031 unless earlier converted, redeemed or repurchased."
+      },
+      {
+        "item": "Warrant exercises",
+        "gross_cash_proceeds_usd": 35300000,
+        "status": "REALIZED_GROSS_CASH",
+        "period": "2026-10-12 through 2026-11-09",
+        "detail": "3,073,366 warrants exercised for cash; 8,666,279 remained outstanding.",
+        "source_lines": [
+          780,
+          781,
+          782,
+          783,
+          784
+        ]
+      },
+      {
+        "item": "Cantor ELOC",
+        "share_capacity": 5218935,
+        "status": "CAPACITY_ONLY_NOT_REALIZED_PROCEEDS",
+        "date": "2026-10-23",
+        "source_lines": [
+          894,
+          895,
+          896
+        ],
+        "notes": "Issuer has the right, not obligation, to direct purchases after registration and other conditions; no realized purchase proceeds established by this filing."
+      },
+      {
+        "item": "Refundable investor advances",
+        "amount_usd": 524259563,
+        "status": "SETTLED_THROUGH_EQUITY",
+        "source_lines": [
+          949,
+          952
+        ],
+        "notes": "Settled through Pubco share issuance at closing; no cash repayment to investors. Do not count as incremental closing cash."
+      }
+    ],
+    "liabilities_and_costs": [
+      {
+        "item": "Related-party payable",
+        "amount_usd": 3968993,
+        "status": "REPORTED_AT_2026_09_30",
+        "detail": "$406,875 payable to Ripple parent plus $3,562,118 payable to Pathfinder.",
+        "source_lines": [
+          714,
+          715,
+          716,
+          717,
+          718,
+          719
+        ]
+      },
+      {
+        "item": "Ripple revolving credit facility",
+        "amount_usd": 1000000,
+        "status": "UNDRAWN_AT_2026_09_30",
+        "source_lines": [
+          868,
+          869
+        ],
+        "notes": "The filing says no borrowing as of 2026-09-30 and repayment was due within five business days after closing or earlier demand; post-close repayment is not established here."
+      },
+      {
+        "item": "Transaction fees",
+        "status": "DISCLOSED_COSTS_NOT_NETTED",
+        "source_lines": [
+          877,
+          900,
+          901
+        ],
+        "detail": "$4.0m advisory fee, 4% placement fee on eligible proceeds, up to $0.5m reimbursable expenses, and approximately $0.5m Cantor commitment fee. Net cash after all transaction expenses is not calculated in this addendum."
+      }
+    ],
+    "unverified_claims": [
+      {
+        "claim": "$9.7m related-party debt",
+        "status": "NOT_ESTABLISHED_BY_REVIEWED_10Q",
+        "action": "Keep quarantined until a separate primary filing identifies the amount, debtor, creditor, instrument, date and balance. Do not derive it by adding payables and an undrawn facility."
+      }
+    ],
+    "liquidity_and_custody_context": {
+      "september_30_unrestricted_cash_usd": 100000,
+      "september_30_net_working_capital_deficit_usd": 10000000,
+      "revenue_status": "No revenue generated as of the 2026-11-13 filing.",
+      "q3_2026_net_income_usd": 155300000,
+      "nine_month_2026_net_loss_usd": 32900000,
+      "notes": [
+        "Reported net income/loss is materially affected by digital-asset impairment and fair-value changes; do not treat it as recurring operating profitability.",
+        "The filing says Coinbase was selected as the principal market for XRP for financial-reporting purposes based on volume/activity, quote consistency and compliance/access considerations; this is not proof of exclusive liquidity dominance.",
+        "The filing says XRP is initially held with BitGo Trust after the transactions.",
+        "The company says it may consider secured financing using XRP as collateral where permissible; no such current secured financing is established by this filing."
+      ]
+    }
+  },
+  "circle_q3_2026_metrics": {
+    "usdc_minted_usd_millions": {
+      "q3_2026": 104304,
+      "nine_months_2026": 260847
+    },
+    "usdc_redeemed_usd_millions": {
+      "q3_2026": 103694,
+      "nine_months_2026": 262234
+    },
+    "net_circle_mint_customer_flow_usd_millions": {
+      "q3_2026": 610,
+      "nine_months_2026": -1387
+    },
+    "stablecoin_market_share_percent": {
+      "q3_2026": 27,
+      "q3_2025": 29
+    },
+    "meaningful_wallets_millions": {
+      "q3_2026": 7.35,
+      "q3_2025": 6.34
+    },
+    "definitions": [
+      "Mint/redeem figures are flows initiated by Circle Mint customers, not total global USDC supply changes.",
+      "Market share is Circle's defined share of USD fiat-backed stablecoins above $100m with periodic public attestations, using CoinMarketCap data.",
+      "Meaningful wallets are wallets with more than $10 USDC and are not unique end-users."
+    ],
+    "source_lines": [
+      1654,
+      1655,
+      1656,
+      1657,
+      1661,
+      1664,
+      1667
+    ]
+  },
+  "circle_coinbase_relationship": {
+    "relationship": "DIRECT_COMMERCIAL_COLLABORATION_AGREEMENT",
+    "distribution_costs_usd_millions": {
+      "q3_2026": 331.3,
+      "nine_months_2026": 986.6
+    },
+    "mechanism": "Coinbase receives allocations based on USDC held on its platform after Circle's issuer retention and half of the remaining amount tied to broader ecosystem growth after amounts paid to approved third-party participants.",
+    "accounting": "Circle records these deductions in distribution and transaction costs under an executory contract.",
+    "source_lines": [
+      1685,
+      1686,
+      1687
+    ],
+    "interpretation": "This is a material USDC distribution relationship. The amounts are Circle-reported distribution costs, not Coinbase revenue, XRP payments or an XRPL integration."
+  },
+  "circle_sbi_japan_relationship": {
+    "relationship": "DIRECT_50_50_JOINT_VENTURE",
+    "entity": "Circle SBI Japan K.K.",
+    "capital_contributions_usd_approx": {
+      "circle": 1500000,
+      "sbi_holdings": 1500000
+    },
+    "ownership_percent": {
+      "circle": 50,
+      "sbi_holdings": 50
+    },
+    "accounting": "Circle consolidates the VIE under its disclosed power/benefit analysis.",
+    "operating_status": "No significant operating results to date in the reviewed Q3 2026 filing.",
+    "interpretation": "USDC distribution in Japan; not evidence of XRP demand or XRPL adoption.",
+    "source_lines": [
+      726
+    ]
+  },
+  "correction_summary": [
+    {
+      "prior_v1_claim": "$272.6m cash gross before expenses is not supported",
+      "v2_status": "CORRECTED_VERIFIED_PRIMARY",
+      "evidence": "Evernorth 10-Q MD&A explicitly reports $272.6m aggregate gross cash at closing: $224.6m private-placement investments plus $48.0m released SPAC trust, before transaction expenses."
+    },
+    {
+      "prior_v1_claim": "388.91m XRP in-kind is not supported",
+      "v2_status": "CORRECTED_VERIFIED_PRIMARY",
+      "evidence": "Evernorth 10-Q MD&A explicitly reports 388,910,554 XRP contributed in kind. The filing separately reports 346,484,972 XRP transferred from Evernorth to Pathfinder, which includes cash-purchased XRP; these are different categories."
+    },
+    {
+      "prior_v1_claim": "$9.7m related-party debt",
+      "v2_status": "REMAINS_UNVERIFIED",
+      "evidence": "The reviewed filing reports $3.968993m related-party payable and a separate $1m Ripple facility undrawn at 2026-09-30; it does not identify a $9.7m related-party debt instrument."
+    }
+  ],
+  "source_independence_and_disagreement": {
+    "primary_source_count": 2,
+    "independent_issuer_groups": [
+      "SEC_EDGAR_EVERNORTH",
+      "SEC_EDGAR_CIRCLE"
+    ],
+    "disagreement_policy": "Retain v1 as immutable history; v2 corrects the two misclassified figures using the filing's MD&A. Do not overwrite earlier evidence or collapse cash, in-kind XRP, debt, warrant proceeds, ELOC capacity, converted advances and payables into one capital total."
+  },
+  "model_admission": "RESEARCH_ONLY_NOT_FEATURE_STORE_ELIGIBLE",
+  "forecast_impact": "NONE; no directional forecast issued or authorized.",
+  "confidence": 0.98
+}
