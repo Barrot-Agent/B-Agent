@@ -158,9 +158,11 @@ class MissionRegistry:
             payload["mission_id"],
             "professional_audio_production",
             "long_horizon_continuity_capability_development",
+            "recursive_self_improvement",
+            "transmutation_skill_synthesis",
         }
-        if not isinstance(missions, list) or len(missions) != 3:
-            raise MissionRegistryError("Exactly three co-equal highest-priority missions are required.")
+        if not isinstance(missions, list) or len(missions) != len(expected_mission_ids):
+            raise MissionRegistryError("Exactly five co-equal highest-priority missions are required.")
 
         seen_mission_ids: set[str] = set()
         for mission in missions:
@@ -222,7 +224,8 @@ class MissionRegistry:
             seen_mission_ids.add(mission_id)
 
         if seen_mission_ids != expected_mission_ids:
-            raise MissionRegistryError("The co-equal portfolio must contain XRP, audio and long-horizon continuity.")
+            raise MissionRegistryError("The co-equal portfolio must contain XRP, audio, long-horizon continuity, "
+                "recursive self-improvement and transmutation.")
 
         cross_objectives = portfolio.get("cross_mission_objectives")
         if not isinstance(cross_objectives, list) or not any(
@@ -235,7 +238,7 @@ class MissionRegistry:
             for item in cross_objectives
         ):
             raise MissionRegistryError(
-                "Barrot-only customer acquisition must remain a cross-mission objective, not a fourth mission."
+                "Barrot-only customer acquisition must remain a cross-mission objective, not an additional mission."
             )
 
         return payload
@@ -253,7 +256,7 @@ class MissionRegistry:
 
     @property
     def portfolio_missions(self) -> list[dict[str, Any]]:
-        """The three active priority-1 missions in their round-robin order."""
+        """The five active priority-1 missions in their round-robin order."""
         return list(self.manifest["mission_portfolio"]["missions"])
 
     def goal_for_mission(self, mission_id: str, known_text: str = "") -> str | None:
