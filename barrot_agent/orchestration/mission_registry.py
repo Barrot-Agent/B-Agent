@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+from datetime import datetime, timezone
 from importlib.resources import files as package_files
 from pathlib import Path
 from typing import Any
@@ -51,7 +53,14 @@ class MissionRegistry:
 
     def _load_manifest(self) -> dict[str, Any]:
         try:
-            payload = json.loads(self._read_manifest_text())
+            raw_text = self._read_manifest_text()
+            self.manifest_sha256 = hashlib.sha256(raw_text.encode("utf-8")).hexdigest()
+            self.manifest_source_ref = (
+                str(self.manifest_path)
+                if self.manifest_path.is_file()
+                else "barrot_agent/data/missions/primary_mission.json"
+            )
+            payload = json.loads(raw_text)
         except MissionRegistryError:
             raise
         except (OSError, json.JSONDecodeError) as exc:
@@ -64,6 +73,27 @@ class MissionRegistry:
 
         if payload.get("schema_version") != "barrot.primary-mission.v1":
             raise MissionRegistryError("Unsupported primary mission schema.")
+
+        updated_at = payload.get("manifest_updated_at_utc")
+        if not isinstance(updated_at, str) or not updated_at.strip():
+            raise MissionRegistryError("Mission manifest update timestamp is required.")
+        try:
+            parsed_updated_at = datetime.fromisoformat(
+                updated_at[:-1] + "+00:00" if updated_at.endswith("Z") else updated_at
+            )
+        except ValueError as exc:
+            raise MissionRegistryError(
+                "Mission manifest update timestamp must be timezone-aware ISO-8601."
+            ) from exc
+        if parsed_updated_at.tzinfo is None or parsed_updated_at.utcoffset() is None:
+            raise MissionRegistryError(
+                "Mission manifest update timestamp must be timezone-aware ISO-8601."
+            )
+        payload["manifest_updated_at_utc"] = (
+            parsed_updated_at.astimezone(timezone.utc)
+            .isoformat(timespec="microseconds")
+            .replace("+00:00", "Z")
+        )
 
         if not isinstance(payload.get("mission_id"), str) or not payload["mission_id"].strip():
             raise MissionRegistryError("Primary mission id is required.")
@@ -255,6 +285,116 @@ class MissionRegistry:
     def portfolio_missions(self) -> list[dict[str, Any]]:
         """The three active priority-1 missions in their round-robin order."""
         return list(self.manifest["mission_portfolio"]["missions"])
+
+    def sync_project_state(self, ledger: Any) -> dict[str, Any]:
+        """Persist the three co-equal mission definitions as versioned ledger records."""
+        if not callable(getattr(ledger, "load", None)) or not callable(
+            getattr(ledger, "add_record", None)
+        ):
+            raise MissionRegistryError("A compatible project-state ledger is required.")
+
+        state = ledger.load()
+        records = state.get("records")
+        if not isinstance(records, list):
+            raise MissionRegistryError("Project-state ledger records are malformed.")
+        superseded_ids = {
+            record_id
+            for record in records
+            for record_id in record.get("supersedes", [])
+        }
+        updated_at = self.manifest["manifest_updated_at_utc"]
+        portfolio = self.manifest["mission_portfolio"]
+        record_ids: list[str] = []
+        created_count = 0
+        unchanged_count = 0
+
+        for mission in self.portfolio_missions:
+            mission_id = mission["mission_id"]
+            is_primary = mission_id == self.mission_id
+            workstreams = self.workstreams if is_primary else mission["workstreams"]
+            continuation = (
+                self.manifest["continuation_goal"]
+                if is_primary
+                else mission["continuation_goal"]
+            )
+            acceptance = (
+                self.manifest["acceptance_criteria"]
+                if is_primary
+                else mission["acceptance_criteria"]
+            )
+            value = {
+                "mission_id": mission_id,
+                "title": mission["title"],
+                "priority": mission["priority"],
+                "status": mission["status"],
+                "objective": mission["objective"],
+                "workstreams": workstreams,
+                "continuation_goal": continuation,
+                "acceptance_criteria": acceptance,
+                "shared_foundation": self.manifest["foundation"],
+                "guardrails": self.manifest["guardrails"],
+                "cross_mission_objectives": portfolio.get("cross_mission_objectives", []),
+                "manifest_sha256": self.manifest_sha256,
+                "manifest_updated_at_utc": updated_at,
+            }
+            ledger_status = {
+                "active": "active",
+                "complete": "complete",
+                "paused": "blocked",
+            }[mission["status"]]
+            active = [
+                item
+                for item in records
+                if item.get("record_type") == "mission"
+                and item.get("key") == mission_id
+                and item.get("record_id") not in superseded_ids
+                and item.get("status") != "rejected"
+            ]
+            unchanged = (
+                len(active) == 1
+                and active[0].get("value") == value
+                and active[0].get("status") == ledger_status
+                and active[0].get("observed_at_utc") == updated_at
+                and active[0].get("recorded_at_utc") == updated_at
+                and active[0].get("provenance", {}).get("source_sha256")
+                == self.manifest_sha256
+            )
+            if unchanged:
+                record_ids.append(active[0]["record_id"])
+                unchanged_count += 1
+                continue
+
+            record = ledger.add_record({
+                "record_type": "mission",
+                "key": mission_id,
+                "value": value,
+                "status": ledger_status,
+                "observed_at_utc": updated_at,
+                "recorded_at_utc": updated_at,
+                "confidence": 1.0,
+                "provenance": {
+                    "source_type": "repository_manifest",
+                    "source_ref": self.manifest_source_ref,
+                    "source_sha256": self.manifest_sha256,
+                },
+                "supersedes": [item["record_id"] for item in active],
+                "depends_on": [],
+                "stale_after_seconds": None,
+                "valid_until_utc": None,
+            })
+            record_ids.append(record["record_id"])
+            created_count += 1
+
+        summary = ledger.summary()
+        return {
+            "manifest_sha256": self.manifest_sha256,
+            "mission_count": len(record_ids),
+            "created_count": created_count,
+            "unchanged_count": unchanged_count,
+            "record_ids": record_ids,
+            "ledger_revision": summary["revision"],
+            "unresolved_conflict_count": summary["unresolved_conflict_count"],
+        }
 
     def goal_for_mission(self, mission_id: str, known_text: str = "") -> str | None:
         """Return the next verified-topic-aware goal for one co-equal mission."""

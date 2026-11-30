@@ -13,6 +13,7 @@ from barrot_agent.orchestration.mission_registry import (
     MissionRegistry,
     MissionRegistryError,
 )
+from barrot_agent.orchestration.project_state import ProjectStateLedger
 from barrot_agent.orchestration.verified_learning_store import (
     VERIFIED_LEARNING_REASON,
     VerifiedLearningStore,
@@ -498,3 +499,73 @@ def test_ask_barrot_platform_map_reads_current_operational_map_schema(tmp_path: 
     assert "Gemini: connection=UNVERIFIED" in status
     assert "external_transfer=False" in status
     assert "structured_evidence_exchange=False" in status
+
+
+
+def test_curriculum_persists_coequal_missions_to_project_state_idempotently(tmp_path: Path) -> None:
+    store = VerifiedLearningStore(tmp_path / "verified_lessons.jsonl")
+    curriculum = LearningCurriculum(workspace=tmp_path, learning_store=store)
+
+    curriculum.next_goal()
+    ledger = ProjectStateLedger(tmp_path)
+    first = ledger.load()
+    missions = [item for item in first["records"] if item["record_type"] == "mission"]
+
+    assert {item["key"] for item in missions} == {
+        "xrp_intelligence_prediction_engine",
+        "professional_audio_production",
+        "long_horizon_continuity_capability_development",
+    }
+    assert all(item["status"] == "active" for item in missions)
+    assert all(item["value"]["priority"] == 1 for item in missions)
+    assert all(
+        item["provenance"]["source_sha256"] == curriculum.mission_registry.manifest_sha256
+        for item in missions
+    )
+    first_revision = first["revision"]
+    first_ids = {item["record_id"] for item in missions}
+
+    curriculum.next_goal()
+    second = ledger.load()
+    second_missions = [item for item in second["records"] if item["record_type"] == "mission"]
+
+    assert second["revision"] == first_revision
+    assert {item["record_id"] for item in second_missions} == first_ids
+    assert second["conflicts"] == []
+
+
+def test_mission_manifest_revision_supersedes_prior_records_without_erasing_history(tmp_path: Path) -> None:
+    payload = _manifest()
+    manifest_path = _write_manifest(tmp_path, payload)
+    ledger = ProjectStateLedger(tmp_path / "ledger")
+
+    MissionRegistry(manifest_path).sync_project_state(ledger)
+    before = ledger.load()
+    old_ids = {
+        item["record_id"]
+        for item in before["records"]
+        if item["record_type"] == "mission"
+    }
+    assert len(old_ids) == 3
+
+    payload["manifest_updated_at_utc"] = "2026-11-30T01:01:20Z"
+    payload["mission_portfolio"]["missions"][1]["objective"] += " Revised objective."
+    manifest_path.write_text(json.dumps(payload), encoding="utf-8")
+    MissionRegistry(manifest_path).sync_project_state(ledger)
+
+    after = ledger.load()
+    superseded_ids = {
+        record_id
+        for item in after["records"]
+        for record_id in item["supersedes"]
+    }
+    active = [
+        item
+        for item in after["records"]
+        if item["record_type"] == "mission"
+        and item["record_id"] not in superseded_ids
+        and item["status"] != "rejected"
+    ]
+    assert old_ids.issubset(superseded_ids)
+    assert len(active) == 3
+    assert after["conflicts"] == []
