@@ -208,7 +208,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         return (
             "\n\nMission portfolio status: INVALID; the manifest does not prove "
             "exactly three active priority-1 missions and two active priority-2 "
-            "supporting programs on the preserved Barrot V3 foundation. Fail closed."
+            "supporting programs on the preserved Barrot V3 foundation. Fail closed; do not silently demote any mission."
         )
 
     lines = [
