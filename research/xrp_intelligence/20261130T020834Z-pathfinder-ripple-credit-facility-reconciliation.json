@@ -1,0 +1,288 @@
+{
+  "schema_version": "barrot.xrp.primary_reconciliation.v1",
+  "artifact_type": "xrp_related_party_credit_facility_reconciliation",
+  "artifact_id": "pathfinder_ripple_related_party_credit_facility_20261130",
+  "repository": "Barrot-Agent/B-Agent",
+  "captured_at_utc": "2026-11-30T02:08:34Z",
+  "research_cutoff_utc": "2026-11-30T02:08:34Z",
+  "mission": {
+    "priority": 1,
+    "title": "XRP Intelligence and Prediction-Engine Mastery",
+    "foundation": "Barrot V3"
+  },
+  "research_question": "Resolve the $9.7 million related-party debt claim against the primary SEC filings for Pathfinder and Evernorth, and distinguish the borrower, lender, facilities, intercompany balances and post-closing repayment status.",
+  "source_capture": {
+    "method": "SEC EDGAR rendered filing text inspected at the cited line ranges",
+    "raw_http_bytes_preserved": false,
+    "raw_source_sha256": null,
+    "receipt_status": "WEB_METADATA_ONLY_NOT_RAW_RECEIPT",
+    "admission": "RESEARCH_ONLY_NOT_FEATURE_STORE_ELIGIBLE",
+    "limitation": "The SEC collector did not preserve original HTTP bytes or a SHA-256 receipt for these rendered-page observations. Do not promote this artifact into the point-in-time feature store or treat it as an independently attested event receipt."
+  },
+  "source_registry": [
+    {
+      "id": "pathfinder_8ka_exhibit_99_1_2026_11_13",
+      "publisher": "Evernorth Holdings Inc. / SEC EDGAR",
+      "entity": "Pathfinder Digital Assets LLC",
+      "form": "Exhibit 99.1 to Evernorth Holdings Inc. Form 8-K/A",
+      "filing_date": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026074319/pf20260930-8xka.htm",
+      "line_refs": {
+        "sep30_balance_sheet": [
+          21,
+          25
+        ],
+        "facility_balance_at_sep30": [
+          331,
+          335
+        ],
+        "pathfinder_receivable_from_evernorth": [
+          337,
+          340
+        ],
+        "related_party_payables": [
+          341,
+          343
+        ],
+        "october_7_amendment_and_9_7m_drawn": [
+          351,
+          353
+        ],
+        "post_close_due_date_and_entity_reorganization": [
+          365,
+          376
+        ]
+      },
+      "source_independence_group": "SEC_EDGAR_EVERNORTH_CORPORATE_FILINGS_2026_Q3",
+      "raw_http_bytes_preserved": false,
+      "raw_source_sha256": null,
+      "model_eligible": false
+    },
+    {
+      "id": "evernorth_10q_2026_09_30",
+      "publisher": "Evernorth Holdings Inc. / SEC EDGAR",
+      "entity": "Evernorth Holdings Inc.",
+      "form": "Form 10-Q for the quarter ended 2026-09-30",
+      "filing_date": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026073871/xrpn-20260930.htm",
+      "line_refs": {
+        "separate_evernorth_1m_facility": [
+          675,
+          690
+        ],
+        "parent_payable": [
+          692,
+          693
+        ],
+        "pathfinder_payable": [
+          695,
+          697
+        ],
+        "post_close_repayment_deadline": [
+          728,
+          739
+        ],
+        "gross_closing_cash_and_in_kind_xrp": [
+          853,
+          855
+        ]
+      },
+      "source_independence_group": "SEC_EDGAR_EVERNORTH_CORPORATE_FILINGS_2026_Q3",
+      "raw_http_bytes_preserved": false,
+      "raw_source_sha256": null,
+      "model_eligible": false
+    }
+  ],
+  "observations": [
+    {
+      "id": "OBS-PATHFINDER-RIPPLE-FACILITY-20261007-01",
+      "classification": "VERIFIED_PRIMARY_ISSUER_DISCLOSURE",
+      "claim": "Pathfinder Digital Assets LLC reported that it had borrowed $9.7 million under its Related Party Credit Facility with Ripple as of 2026-10-07. The October 7 amendment increased the borrowing limit to $10.0 million and treated certain Ripple payments to third parties on behalf of Pathfinder and Evernorth as borrowings that had previously been recorded as related-party payables.",
+      "debtor": "Pathfinder Digital Assets LLC",
+      "creditor": "Ripple Labs Inc.",
+      "amount_usd": 9700000,
+      "facility_limit_usd": 10000000,
+      "as_of_date": "2026-10-07",
+      "evidence": [
+        "pathfinder_8ka_exhibit_99_1_2026_11_13"
+      ],
+      "limitations": [
+        "This is Pathfinder's reported borrowing under its facility, not a $9.7 million Evernorth facility.",
+        "The filing does not establish whether the balance was repaid after the October 9 business-combination closing.",
+        "The $9.7 million is a total as of October 7; do not add it to the September 30 $7.0 million balance."
+      ]
+    },
+    {
+      "id": "OBS-PATHFINDER-FACILITY-SEP30-2026-01",
+      "classification": "VERIFIED_PRIMARY_BALANCE_SHEET",
+      "claim": "At 2026-09-30, Pathfinder reported a $7.0 million note payable to Ripple under its $7.0 million revolving Related Party Credit Facility, plus $164,828 of accrued interest payable. The later October 7 amendment increased the limit and reported $9.7 million borrowed; the two dated figures are successive balances, not additive financing.",
+      "note_payable_usd": 7000000,
+      "accrued_interest_usd": 164828,
+      "prior_facility_limit_usd": 7000000,
+      "as_of_date": "2026-09-30",
+      "evidence": [
+        "pathfinder_8ka_exhibit_99_1_2026_11_13"
+      ],
+      "limitations": [
+        "Do not sum the September 30 balance with the October 7 total.",
+        "The post-closing settlement status is not disclosed in this exhibit."
+      ]
+    },
+    {
+      "id": "OBS-EVERNORTH-PATHFINDER-INTERCOMPANY-20260930-01",
+      "classification": "VERIFIED_PRIMARY_RELATED_PARTY_BALANCE",
+      "claim": "At 2026-09-30, Evernorth reported a $3,562,118 related-party payable to Pathfinder, including $35,297 interest. Pathfinder's corresponding receivable was $3,562,118 and included $1,076,094 of principal plus $35,297 interest related to facility draws and $2,450,727 of direct vendor payments made on Evernorth's behalf.",
+      "amount_usd": 3562118,
+      "components": {
+        "facility_draw_principal_usd": 1076094,
+        "facility_draw_interest_usd": 35297,
+        "direct_vendor_payments_usd": 2450727
+      },
+      "debtor": "Evernorth Holdings Inc.",
+      "creditor": "Pathfinder Digital Assets LLC",
+      "as_of_date": "2026-09-30",
+      "evidence": [
+        "pathfinder_8ka_exhibit_99_1_2026_11_13",
+        "evernorth_10q_2026_09_30"
+      ],
+      "limitations": [
+        "This is an intercompany payable/receivable pairing, not an additional equity raise or new external cash inflow.",
+        "Do not add this amount to Pathfinder's $9.7 million October 7 facility total without an explicit accounting bridge; the amendment says certain prior payables were reclassified as borrowings.",
+        "The filings are issuer disclosures within the same corporate transaction and are not independent third-party corroboration."
+      ]
+    },
+    {
+      "id": "OBS-EVERNORTH-RIPPLE-FACILITY-20260930-01",
+      "classification": "VERIFIED_PRIMARY_SEPARATE_FACILITY",
+      "claim": "Evernorth Holdings Inc. separately had a $1.0 million revolving Related Party Credit Facility with Ripple. Evernorth reported no draws on that facility as of 2026-09-30. This is distinct from Pathfinder's facility, which had a $10.0 million limit and $9.7 million borrowed as of 2026-10-07.",
+      "debtor": "Evernorth Holdings Inc.",
+      "creditor": "Ripple Labs Inc.",
+      "facility_limit_usd": 1000000,
+      "drawn_as_of_2026_09_30_usd": 0,
+      "evidence": [
+        "evernorth_10q_2026_09_30"
+      ],
+      "limitations": [
+        "No draws as of September 30 does not prove that no draw occurred between September 30 and closing.",
+        "The filing states amounts outstanding became repayable within five business days after closing; it does not establish actual post-close settlement."
+      ]
+    },
+    {
+      "id": "OBS-PATHFINDER-POSTCLOSE-REPAYMENT-STATUS-20261009-01",
+      "classification": "UNRESOLVED_POSTCLOSE_STATUS",
+      "claim": "The Pathfinder exhibit says amounts outstanding under its Related Party Credit Facility became repayable within five business days after the October 9, 2026 closing. The reviewed filing does not confirm whether or when the $9.7 million was actually repaid.",
+      "due_rule": "Within five business days after 2026-10-09 closing",
+      "repayment_status": "NOT_ESTABLISHED_BY_REVIEWED_FILINGS",
+      "evidence": [
+        "pathfinder_8ka_exhibit_99_1_2026_11_13"
+      ],
+      "limitations": [
+        "A contractual repayment deadline is not evidence of payment.",
+        "Do not describe the $9.7 million as currently outstanding without a later balance sheet, cash-flow disclosure or settlement confirmation."
+      ]
+    }
+  ],
+  "relationship_graph": [
+    {
+      "from": "Ripple Labs Inc.",
+      "to": "Pathfinder Digital Assets LLC",
+      "relation": "revolving_related_party_credit_facility_lender_borrower",
+      "status": "VERIFIED_PRIMARY",
+      "evidence": [
+        "pathfinder_8ka_exhibit_99_1_2026_11_13"
+      ]
+    },
+    {
+      "from": "Pathfinder Digital Assets LLC",
+      "to": "Evernorth Holdings Inc.",
+      "relation": "related_party_receivable_payable_for_vendor_costs_and_facility_draws",
+      "status": "VERIFIED_PRIMARY",
+      "evidence": [
+        "pathfinder_8ka_exhibit_99_1_2026_11_13",
+        "evernorth_10q_2026_09_30"
+      ]
+    },
+    {
+      "from": "Ripple Labs Inc.",
+      "to": "Evernorth Holdings Inc.",
+      "relation": "separate_1m_revolving_related_party_credit_facility",
+      "status": "VERIFIED_PRIMARY",
+      "evidence": [
+        "evernorth_10q_2026_09_30"
+      ]
+    },
+    {
+      "from": "Pathfinder Digital Assets LLC",
+      "to": "Evernorth Holdings Inc.",
+      "relation": "subsidiary_after_2026_10_09_business_combination",
+      "status": "VERIFIED_PRIMARY",
+      "evidence": [
+        "pathfinder_8ka_exhibit_99_1_2026_11_13",
+        "evernorth_10q_2026_09_30"
+      ]
+    }
+  ],
+  "competing_hypotheses": [
+    {
+      "id": "H1-PATHFINDER-9_7M-TOTAL-DRAW",
+      "claim": "The $9.7 million is Pathfinder's total borrowing under its Ripple facility as of October 7, 2026.",
+      "support": [
+        "The Pathfinder exhibit explicitly states $9.7 million borrowed as of October 7."
+      ],
+      "disconfirming_or_missing": [
+        "No post-closing repayment confirmation is present in the reviewed filing."
+      ],
+      "status": "SUPPORTED_PRIMARY"
+    },
+    {
+      "id": "H2-9_7M-EVERNORTH-SEPARATE-DEBT",
+      "claim": "The $9.7 million is a separate Evernorth borrowing under its own facility.",
+      "support": [],
+      "disconfirming_or_missing": [
+        "The $9.7 million disclosure names Pathfinder as the borrower; Evernorth's own 10-Q separately identifies a $1.0 million facility with no draws as of September 30."
+      ],
+      "status": "DISCONFIRMED_BY_BORROWER_IDENTITY"
+    },
+    {
+      "id": "H3-SUM-ALL-RELATED-PARTY-BALANCES",
+      "claim": "The $9.7 million should be added to the September 30 $7.0 million note, $2.255857 million payable and $3.562118 million intercompany payable to estimate total debt.",
+      "support": [],
+      "disconfirming_or_missing": [
+        "The $7.0 million is the September 30 balance preceding the October 7 $9.7 million total.",
+        "The October 7 amendment reclassified certain previously recorded payables as borrowings.",
+        "The $3.562118 million is an Evernorth-to-Pathfinder intercompany payable/receivable, not a separate external cash raise."
+      ],
+      "status": "REJECTED_DOUBLE_COUNT_RISK"
+    },
+    {
+      "id": "H4-9_7M-REPAID-AFTER-CLOSING",
+      "claim": "The $9.7 million was repaid within five business days after the October 9 closing.",
+      "support": [],
+      "disconfirming_or_missing": [
+        "The filing establishes a contractual due rule but does not disclose actual settlement."
+      ],
+      "status": "UNRESOLVED"
+    }
+  ],
+  "data_quality": {
+    "raw_http_bytes_captured": false,
+    "raw_source_sha256_receipts": 0,
+    "source_independence": "Both filings are primary issuer disclosures from the same Evernorth corporate reporting package; they are distinct documents but not independent third-party corroboration.",
+    "no_double_counting_policy": "Do not sum successive balances, reclassified payables, intercompany receivables/payables or separate facilities without an explicit accounting bridge.",
+    "feature_store_eligible": false,
+    "forecast_eligible": false,
+    "independence_grouping": "SEC_EDGAR_EVERNORTH_CORPORATE_FILINGS_2026_Q3"
+  },
+  "predictions": {
+    "issued": false,
+    "forecast_status": "NOT_ISSUED",
+    "directional_forecast_allowed": false,
+    "reason": "This is a corporate-financing reconciliation with rendered-source metadata only; it is not a byte-receipted market feature and provides no basis for a directional XRP price forecast."
+  },
+  "next_actions": [
+    "Search later Pathfinder/Evernorth filings for actual settlement or successor balances of the Pathfinder facility after the October 9 closing.",
+    "Reconcile the post-closing consolidation and elimination of the Evernorth-to-Pathfinder related-party payable/receivable.",
+    "Keep the $9.7 million figure classified as historical Pathfinder borrowing as of October 7, not current outstanding debt.",
+    "Obtain byte-exact SEC source captures and immutable SHA-256 receipts before admitting any filing-derived observation to the point-in-time feature store."
+  ]
+}

@@ -13,9 +13,17 @@ from barrot_agent.orchestration.mission_registry import (
     MissionRegistry,
     MissionRegistryError,
 )
+from barrot_agent.orchestration.project_state import ProjectStateLedger
 from barrot_agent.orchestration.verified_learning_store import (
     VERIFIED_LEARNING_REASON,
     VerifiedLearningStore,
+)
+
+from scripts.ask_barrot import (
+    INFRASTRUCTURE_CONSTRAINTS,
+    SYSTEM_BASE,
+    load_mission_portfolio_status,
+    load_platform_capability_map,
 )
 
 
@@ -86,6 +94,8 @@ def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_p
         ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
         ("professional_audio_production", "audio_capability_inventory"),
         ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
+        ("recursive_self_improvement", "rsi_capability_inventory"),
+        ("transmutation_skill_synthesis", "transmutation_capability_inventory"),
         ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
     ]
 
@@ -99,7 +109,7 @@ def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_p
     cursor = AutonomousTaskStore(tmp_path).load("mission_portfolio")
     assert cursor is not None
     assert cursor["selection_count"] == len(expected)
-    assert [item["mission_id"] for item in cursor["history"][-4:]] == [
+    assert [item["mission_id"] for item in cursor["history"][-len(expected):]] == [
         mission_id for mission_id, _ in expected
     ]
 
@@ -266,3 +276,304 @@ def test_primary_mission_resource_is_declared_as_package_data() -> None:
     assert 'data = [' in pyproject
     assert '"merge_conflict_unified.json"' in pyproject
     assert '"research/navier_stokes_research_bundle.json"' in pyproject
+
+
+def test_ask_barrot_system_prompt_preserves_five_coequal_missions() -> None:
+    prompt = SYSTEM_BASE.lower()
+
+    assert "five co-equal highest-priority missions" in prompt
+    assert "xrp intelligence" in prompt
+    assert "professional audio production" in prompt
+    assert "long-horizon continuity and capability development" in prompt
+    assert "recursive self-improvement" in prompt
+    assert "transmutation" in prompt
+    assert "none may be deferred behind the others" in prompt
+    assert "barrot v3 remains the shared" in prompt
+    assert "sellbird is restricted to barrot technology only" in prompt
+    assert "your highest-priority mission is xrp" not in prompt
+
+
+def test_ask_barrot_reads_exactly_five_active_priority_one_missions(tmp_path: Path) -> None:
+    path = tmp_path / "data" / "missions"
+    path.mkdir(parents=True)
+    (path / "primary_mission.json").write_text(
+        json.dumps(_manifest()),
+        encoding="utf-8",
+    )
+
+    status = load_mission_portfolio_status(tmp_path)
+
+    assert "Verified co-equal mission portfolio" in status
+    assert "XRP Intelligence and Prediction-Engine Mastery" in status
+    assert "Professional Audio Production" in status
+    assert "Long-Horizon Continuity and Capability Development" in status
+    assert "Recursive Self-Improvement Toward AGI-Level Capability" in status
+    assert "Transmutation: Skill Synthesis and Domain/Specialist Shifting" in status
+    assert "priority=1; status=active" in status
+
+
+def test_ask_barrot_fails_closed_on_mission_priority_demotion(tmp_path: Path) -> None:
+    path = tmp_path / "data" / "missions"
+    path.mkdir(parents=True)
+    manifest = _manifest()
+    manifest["mission_portfolio"]["missions"][1]["priority"] = 2
+    (path / "primary_mission.json").write_text(
+        json.dumps(manifest),
+        encoding="utf-8",
+    )
+
+    status = load_mission_portfolio_status(tmp_path)
+
+    assert "INVALID" in status
+    assert "do not silently demote" in status
+
+
+def test_ask_barrot_platform_map_requires_authentication_permissions_and_data_flow(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "research" / "operations"
+    path.mkdir(parents=True)
+    payload = {
+        "captured_at_utc": "2026-11-25T21:38:00Z",
+        "platforms": {
+            "ChatGPT": {
+                "capabilities": ["GitHub repository and workflow inspection"],
+                "authentication": {"status": "VERIFIED_FOR_GITHUB_CONNECTOR"},
+                "permissions": {"observed_actions": ["read repository", "write existing branch"]},
+                "data_flow": {
+                    "verified": True,
+                    "status": "LIVE_TESTED",
+                    "external_transfer_occurred": False,
+                },
+            },
+            "Claude": {
+                "capability_status": "NOT_ASSESSED",
+                "authentication": {"status": "NOT_TESTED"},
+                "permissions": {"status": "UNKNOWN_NOT_TESTED"},
+                "data_flow": {
+                    "verified": False,
+                    "status": "NOT_TESTED",
+                    "external_transfer_occurred": False,
+                },
+            },
+        },
+        "coordination": {
+            "status": "DESIGNED_NOT_EXECUTED",
+            "structured_evidence_exchange_across_nine_platforms": False,
+            "external_model_data_transfer_occurred": False,
+        },
+    }
+    (path / "nine_platform_operational_map_current.json").write_text(
+        json.dumps(payload),
+        encoding="utf-8",
+    )
+
+    status = load_platform_capability_map(tmp_path)
+
+    assert "ChatGPT: connection=VERIFIED" in status
+    assert "Claude: connection=UNVERIFIED" in status
+    assert "Grok: connection=UNVERIFIED" in status
+    assert "structured_evidence_exchange=False" in status
+    assert "external_model_data_transfer=False" in status
+
+
+def test_ask_barrot_platform_map_unavailable_never_claims_connections(tmp_path: Path) -> None:
+    status = load_platform_capability_map(tmp_path)
+
+    assert "UNAVAILABLE" in status
+    assert "no external platform connection may be claimed" in status
+
+
+def test_ask_barrot_mission_loader_fails_closed_on_malformed_json_shapes(tmp_path: Path) -> None:
+    path = tmp_path / "data" / "missions"
+    path.mkdir(parents=True)
+    malformed_manifests = [
+        [],
+        {"mission_portfolio": [], "foundation": {}},
+        {**_manifest(), "foundation": []},
+    ]
+
+    for manifest in malformed_manifests:
+        (path / "primary_mission.json").write_text(
+            json.dumps(manifest),
+            encoding="utf-8",
+        )
+        status = load_mission_portfolio_status(tmp_path)
+        assert "INVALID" in status
+        assert "\n" in status
+        assert "\\n" not in status
+
+
+def test_ask_barrot_platform_map_fails_closed_on_malformed_root_and_unverified_auth(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "research" / "operations"
+    path.mkdir(parents=True)
+    map_path = path / "nine_platform_operational_map_current.json"
+    map_path.write_text("[]", encoding="utf-8")
+
+    invalid_status = load_platform_capability_map(tmp_path)
+    assert "INVALID" in invalid_status
+    assert "\n" in invalid_status
+    assert "\\n" not in invalid_status
+
+    payload = {
+        "platforms": {
+            "ChatGPT": {
+                "authentication": {"status": "UNVERIFIED"},
+                "permissions": {"observed_actions": ["read repository"]},
+                "data_flow": {"verified": True, "status": "LIVE_TESTED"},
+            },
+            "Claude": {
+                "authentication": {"status": "NOT_VERIFIED"},
+                "permissions": {"observed_actions": ["read profile"]},
+                "data_flow": {"verified": True, "status": "LIVE_TESTED"},
+            },
+        }
+    }
+    map_path.write_text(json.dumps(payload), encoding="utf-8")
+    status = load_platform_capability_map(tmp_path)
+
+    assert "ChatGPT: connection=UNVERIFIED" in status
+    assert "Claude: connection=UNVERIFIED" in status
+    assert "\n" in status
+    assert "\\n" not in status
+
+
+def test_ask_barrot_infrastructure_constraints_use_actual_newlines() -> None:
+    assert "\n" in INFRASTRUCTURE_CONSTRAINTS
+    assert "\\n" not in INFRASTRUCTURE_CONSTRAINTS
+
+
+def test_ask_barrot_platform_map_reads_current_operational_map_schema(tmp_path: Path) -> None:
+    path = tmp_path / "research" / "operations"
+    path.mkdir(parents=True)
+    payload = {
+        "captured_at_utc": "2026-11-27T23:04:34Z",
+        "platforms": {
+            "ChatGPT": {
+                "capability_status": "VERIFIED_CURRENT_SESSION_WITH_ADMIN_LIMITATIONS",
+                "authentication_status": "VERIFIED_CURRENT_SESSION",
+                "permissions": {
+                    "repository_contents_read": True,
+                    "repository_contents_write_on_existing_pr_branches": True,
+                    "administration_read": False,
+                },
+                "verified_data_flow": {
+                    "status": "VERIFIED",
+                    "path": "ChatGPT session -> GitHub connector -> repository",
+                    "operations_observed": ["read repository", "write existing PR branch"],
+                    "external_model_data_transfer": False,
+                },
+            },
+            "Claude": {
+                "capability_status": "NOT_ASSESSED_THIS_SESSION",
+                "authentication_status": "NOT_TESTED_THIS_SESSION",
+                "permissions": {"status": "UNKNOWN"},
+                "verified_data_flow": {
+                    "status": "NOT_TESTED",
+                    "external_model_data_transfer": False,
+                },
+            },
+            "Gemini": {
+                "capability_status": "NOT_ASSESSED_THIS_SESSION",
+                "authentication_status": "VERIFIED_CURRENT_SESSION",
+                "permissions": {},
+                "verified_data_flow": {
+                    "status": "VERIFIED",
+                    "path": "untrusted test path",
+                    "operations_observed": ["test observation"],
+                    "external_model_data_transfer": False,
+                },
+            },
+        },
+        "coordination": {
+            "status": "DESIGNED_NOT_EXECUTED",
+            "structured_evidence_exchange_across_nine_platforms": False,
+            "external_model_data_transfer_occurred": False,
+        },
+    }
+    (path / "nine_platform_operational_map_current.json").write_text(
+        json.dumps(payload),
+        encoding="utf-8",
+    )
+
+    status = load_platform_capability_map(tmp_path)
+
+    assert "ChatGPT: connection=VERIFIED" in status
+    assert "Claude: connection=UNVERIFIED" in status
+    assert "Gemini: connection=UNVERIFIED" in status
+    assert "external_transfer=False" in status
+    assert "structured_evidence_exchange=False" in status
+
+
+
+def test_curriculum_persists_coequal_missions_to_project_state_idempotently(tmp_path: Path) -> None:
+    store = VerifiedLearningStore(tmp_path / "verified_lessons.jsonl")
+    curriculum = LearningCurriculum(workspace=tmp_path, learning_store=store)
+
+    curriculum.next_goal()
+    ledger = ProjectStateLedger(tmp_path)
+    first = ledger.load()
+    missions = [item for item in first["records"] if item["record_type"] == "mission"]
+
+    assert {item["key"] for item in missions} == {
+        "xrp_intelligence_prediction_engine",
+        "professional_audio_production",
+        "long_horizon_continuity_capability_development",
+        "recursive_self_improvement",
+        "transmutation_skill_synthesis",
+    }
+    assert all(item["status"] == "active" for item in missions)
+    assert all(item["value"]["priority"] == 1 for item in missions)
+    assert all(
+        item["provenance"]["source_sha256"] == curriculum.mission_registry.manifest_sha256
+        for item in missions
+    )
+    first_revision = first["revision"]
+    first_ids = {item["record_id"] for item in missions}
+
+    curriculum.next_goal()
+    second = ledger.load()
+    second_missions = [item for item in second["records"] if item["record_type"] == "mission"]
+
+    assert second["revision"] == first_revision
+    assert {item["record_id"] for item in second_missions} == first_ids
+    assert second["conflicts"] == []
+
+
+def test_mission_manifest_revision_supersedes_prior_records_without_erasing_history(tmp_path: Path) -> None:
+    payload = _manifest()
+    manifest_path = _write_manifest(tmp_path, payload)
+    ledger = ProjectStateLedger(tmp_path / "ledger")
+
+    MissionRegistry(manifest_path).sync_project_state(ledger)
+    before = ledger.load()
+    old_ids = {
+        item["record_id"]
+        for item in before["records"]
+        if item["record_type"] == "mission"
+    }
+    assert len(old_ids) == 5
+
+    payload["manifest_updated_at_utc"] = "2026-11-30T06:00:00Z"
+    payload["mission_portfolio"]["missions"][1]["objective"] += " Revised objective."
+    manifest_path.write_text(json.dumps(payload), encoding="utf-8")
+    MissionRegistry(manifest_path).sync_project_state(ledger)
+
+    after = ledger.load()
+    superseded_ids = {
+        record_id
+        for item in after["records"]
+        for record_id in item["supersedes"]
+    }
+    active = [
+        item
+        for item in after["records"]
+        if item["record_type"] == "mission"
+        and item["record_id"] not in superseded_ids
+        and item["status"] != "rejected"
+    ]
+    assert old_ids.issubset(superseded_ids)
+    assert len(active) == 5
+    assert after["conflicts"] == []

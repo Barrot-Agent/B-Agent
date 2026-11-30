@@ -714,7 +714,7 @@ def test_fetcher_rejects_non_allowlisted_hosts_without_network():
 
 def test_public_ingestion_builds_verified_point_in_time_snapshot_and_preserves_backfill_receipt(tmp_path):
     captured = datetime(2026, 11, 4, 12, 30, tzinfo=timezone.utc)
-    summary = run_ingestion(tmp_path / "run", fetcher=_fake_fetcher(captured), now=captured)
+    summary = run_ingestion(str(tmp_path / "run"), fetcher=_fake_fetcher(captured), now=captured)
 
     assert summary["snapshot_status"] == "verified", (
         summary,
@@ -878,9 +878,7 @@ def test_public_ingestion_builds_verified_point_in_time_snapshot_and_preserves_b
     assert not any(item["source_id"] == "binance_spot_depth" for item in raw_only)
     assert not any(item["source_id"] == "coinbase_spot_book" for item in raw_only)
     assert not any(item["source_id"] == "okx_spot_depth" for item in raw_only)
-    assert any(item["source_id"] == "xrp_etf_flows_aggregator" for item in raw_only)
-    assert any(item["source_id"] == "xrp_exchange_balances_json" for item in raw_only)
-    assert any(item["source_id"] == "xrp_etf_flows_csv" for item in raw_only)
+    assert not any(item["source_id"] in {"xrp_etf_flows_aggregator", "xrp_exchange_balances_json", "xrp_etf_flows_csv"} for item in raw_only)
     assert any(item["source_id"] == "xrp_etf_xrpr_issuer_page" for item in raw_only)
     assert any(item["source_id"] == "xrp_etf_bitwise_issuer_page" for item in raw_only)
     assert any(item["source_id"] == "xrp_etf_grayscale_gxrp_issuer_page" for item in raw_only)
@@ -896,14 +894,19 @@ def test_public_ingestion_builds_verified_point_in_time_snapshot_and_preserves_b
     manifest = {item["source_id"]: item for item in receipts}
     # The default/scheduled collector must not request non-commercial public-node endpoints.
     assert not set(XRPL_NODE_SOURCES).intersection(manifest)
-    assert manifest["xrp_etf_flows_aggregator"]["model_eligible_source"] is False
-    assert manifest["xrp_etf_flows_aggregator"]["source_data_as_of_utc"] is None
-    assert len(manifest["xrp_etf_flows_aggregator"]["raw_content_sha256"]) == 64
-    assert manifest["xrp_etf_flows_aggregator"]["raw_bytes_retained"] is False
-    assert manifest["xrp_etf_flows_aggregator"]["raw_payload_path"] is None
-    assert "commercial redistribution" in manifest["xrp_etf_flows_aggregator"]["raw_retention_reason"]
-    assert manifest["xrp_exchange_balances_json"]["model_eligible_source"] is False
-    assert manifest["xrp_exchange_balances_json"]["source_data_as_of_utc"] is None
+    restricted_source_ids = {"xrp_etf_flows_aggregator", "xrp_exchange_balances_json", "xrp_etf_flows_csv"}
+    assert not restricted_source_ids.intersection(manifest)
+    disabled = json.loads((tmp_path / "run" / "disabled_sources.json").read_text(encoding="utf-8"))
+    disabled_by_id = {item["source_id"]: item for item in disabled["sources"]}
+    assert set(disabled_by_id) == restricted_source_ids
+    assert summary["disabled_source_count"] == 3
+    assert set(summary["disabled_source_ids"]) == restricted_source_ids
+    assert {item["source_id"] for item in summary["disabled_sources"]} == restricted_source_ids
+    assert all(item["numeric_values_persisted"] is False for item in summary["disabled_sources"])
+    assert all(item["status"] == "DISABLED_AUTOMATED_INGESTION" for item in disabled_by_id.values())
+    assert all(item["data_collected"] is False for item in disabled_by_id.values())
+    assert all(item["numeric_values_persisted"] is False for item in disabled_by_id.values())
+    assert all("written permission" in item["reason"] for item in disabled_by_id.values())
 
     for source_id in (
         "ripple_rlusd_transparency_dashboard",
@@ -912,8 +915,6 @@ def test_public_ingestion_builds_verified_point_in_time_snapshot_and_preserves_b
     ):
         assert manifest[source_id]["model_eligible_source"] is False
         assert manifest[source_id]["source_data_as_of_utc"] is None
-    assert manifest["xrp_exchange_balances_json"]["raw_bytes_retained"] is False
-    assert manifest["xrp_exchange_balances_json"]["raw_payload_path"] is None
     for source_id in ("xrp_etf_franklin_xrpz_issuer_page", "xrp_etf_canary_xrpc_issuer_page", "xrp_etf_21shares_toxr_issuer_page"):
         assert manifest[source_id]["model_eligible_source"] is False
         assert manifest[source_id]["source_data_as_of_utc"] is None
@@ -921,16 +922,9 @@ def test_public_ingestion_builds_verified_point_in_time_snapshot_and_preserves_b
         assert manifest[source_id]["raw_bytes_retained"] is False
         assert manifest[source_id]["raw_payload_path"] is None
         assert "redistribution" in manifest[source_id]["raw_retention_reason"]
-    assert "attribution" in manifest["xrp_exchange_balances_json"]["raw_retention_reason"]
-    assert manifest["xrp_etf_flows_csv"]["model_eligible_source"] is False
-    assert manifest["xrp_etf_flows_csv"]["source_data_as_of_utc"] is None
-    assert len(manifest["xrp_etf_flows_csv"]["raw_content_sha256"]) == 64
-    assert manifest["xrp_etf_flows_csv"]["raw_bytes_retained"] is False
-    assert manifest["xrp_etf_flows_csv"]["raw_payload_path"] is None
-    assert "commercial redistribution" in manifest["xrp_etf_flows_csv"]["raw_retention_reason"]
     research_only = json.loads((tmp_path / "run" / "research_only_observations.json").read_text(encoding="utf-8"))
     assert research_only["model_eligible"] is False
-    assert research_only["observation_count"] == 6
+    assert research_only["observation_count"] == 5
     morpho_snapshot_observation = next(
         item for item in research_only["observations"]
         if item.get("observation_type") == "morpho_cbxrp_normalized_market_snapshot"
@@ -948,19 +942,7 @@ def test_public_ingestion_builds_verified_point_in_time_snapshot_and_preserves_b
     assert bitbank["model_eligible"] is False
     assert len(bitbank["raw_content_sha256"]) == 64
     assert bitbank["receipt_id"] == manifest["bitbank_spot_transactions"]["receipt_id"]
-    aggregate = next(
-        item for item in research_only["observations"]
-        if item["source_id"] == "xrp_etf_flows_csv"
-    )
-    assert aggregate["data_as_of"] == "2026-11-03"
-    assert aggregate["latest_date_direct_spot_holdings_xrp"] == 1100
-    assert aggregate["latest_date_direct_spot_flow_xrp"] == -10
-    assert aggregate["latest_date_index_sleeve_holdings_xrp"] == 200
-    assert aggregate["latest_date_index_sleeve_flow_xrp"] == 5
-    assert aggregate["model_eligible"] is False
-    assert aggregate["raw_bytes_retained"] is False
-    assert len(aggregate["raw_content_sha256"]) == 64
-    assert aggregate["receipt_id"] == manifest["xrp_etf_flows_csv"]["receipt_id"]
+    assert not any(item.get("source_id") == "xrp_etf_flows_csv" for item in research_only["observations"])
     assert not any("etf" in item["feature_id"] for item in snapshot["records"])
     assert manifest["xrp_etf_xrpr_issuer_page"]["model_eligible_source"] is False
     assert manifest["xrp_etf_xrpr_issuer_page"]["source_data_as_of_utc"] is None
@@ -1410,6 +1392,14 @@ def test_scheduled_ingestion_workflow_persists_history_without_repository_writes
     assert "actions: read" in workflow
     assert "contents: read" in workflow
     assert "persist-credentials: false" in workflow
+    dispatch_inputs = workflow.split("  workflow_dispatch:", 1)[1].split("\npermissions:", 1)[0]
+    assert "capture_event_sources:" in dispatch_inputs
+    assert "default: false" in dispatch_inputs
+    assert "type: boolean" in dispatch_inputs
+    capture_step = workflow.split("      - name: Capture public XRP market sources", 1)[1].split("      - name:", 1)[0]
+    assert "CAPTURE_EVENT_SOURCES: ${{ inputs.capture_event_sources || github.event.schedule == '15 0 * * *' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/integration/')) }}" in capture_step
+    assert 'if [[ "${CAPTURE_EVENT_SOURCES:-false}" == "true" ]]' in capture_step
+    assert "args+=(--capture-event-sources)" in capture_step
     assert re.search(r"(?m)^\s+uses: actions/cache/restore@[0-9a-f]{40} # v6.1.0\s*$", workflow)
     assert re.search(r"(?m)^\s+uses: actions/cache/save@[0-9a-f]{40} # v6.1.0\s*$", workflow)
     assert "if: steps.feature_cache.outputs.cache-hit == 'true'" in workflow
@@ -1647,7 +1637,7 @@ def test_xrp_insights_etf_aggregator_is_captured_raw_only_and_never_promoted_to_
         )
 
 
-def test_xrp_exchange_balance_dataset_is_registered_hash_only_and_raw_only():
+def test_xrp_exchange_balance_dataset_is_registered_but_disabled_pending_permission():
     captured = datetime(2026, 11, 5, 9, 0, tzinfo=timezone.utc)
     source_id = "xrp_exchange_balances_json"
     url = dict(ENDPOINTS)[source_id]
@@ -1662,7 +1652,8 @@ def test_xrp_exchange_balance_dataset_is_registered_hash_only_and_raw_only():
     )
 
     assert url == "https://xrp-insights.com/exchange-balances/data.json"
-    assert source_id in dict(SCHEDULED_ENDPOINTS)
+    assert source_id not in dict(SCHEDULED_ENDPOINTS)
+    assert source_id in xrp_ingestion.DISABLED_AUTOMATED_SOURCE_IDS
     assert "xrp-insights.com" in ALLOWED_HOSTS
     assert records == []
     assert source_as_of is None
@@ -1727,6 +1718,22 @@ def test_xrpr_primary_issuer_page_is_registered_and_retained_raw_only():
     assert "raw_only" in reason
 
 
+def test_franklin_xrpz_identity_failure_reports_missing_markers():
+    captured = datetime(2026, 11, 26, 16, 15, tzinfo=timezone.utc)
+    source_id = "xrp_etf_franklin_xrpz_issuer_page"
+    url = dict(ENDPOINTS)[source_id]
+    payload = {"html_text": "<html><title>Franklin XRP ETF</title><p>As of 11/26/2026</p></html>"}
+
+    with pytest.raises(XRPIngestionError, match="missing required markers: xrpz, xrp in fund"):
+        PARSERS[source_id](
+            payload,
+            source_id=source_id,
+            url=url,
+            digest="e" * 64,
+            captured=captured,
+        )
+
+
 @pytest.mark.parametrize(
     ("source_id", "host", "url"),
     [
@@ -1788,7 +1795,7 @@ def test_stablecoin_transparency_pages_are_registered_and_retained_raw_only(sour
     assert dict(ENDPOINTS)[source_id] == url
     assert source_id in dict(SCHEDULED_ENDPOINTS)
     assert len(ENDPOINTS) == 56
-    assert len(SCHEDULED_ENDPOINTS) == 51
+    assert len(SCHEDULED_ENDPOINTS) == 48
     assert records == []
     assert source_as_of is None
     assert eligible is False
@@ -1901,6 +1908,38 @@ def test_public_html_fetch_captures_allowlisted_issuer_bytes(monkeypatch):
     assert result["raw_bytes"].startswith(b"<html>")
     assert "CoinShares XRP ETP" in result["payload"]["html_text"]
     assert result["http_date"] == "Wed, 05 Nov 2026 02:30:00 GMT"
+
+
+def test_sbigroup_html_fetch_prefers_japanese_language_without_changing_other_hosts(monkeypatch):
+    requests = []
+
+    class HtmlResponse:
+        headers = {"Content-Type": "text/html; charset=utf-8", "Date": "Sat, 28 Nov 2026 02:30:00 GMT"}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def geturl(self):
+            return "https://www.sbigroup.co.jp/news/2025/0609_15491.html"
+
+        def read(self, _limit):
+            return "<html>2025年6月9日 5,000万ドル</html>".encode("utf-8")
+
+    def fake_open(request, timeout):
+        requests.append(request)
+        return HtmlResponse()
+
+    monkeypatch.setattr(
+        "barrot_agent.evolution.xrp_public_ingestion._open_public_request",
+        fake_open,
+    )
+    url = "https://www.sbigroup.co.jp/news/2025/0609_15491.html"
+    result = fetch_public_html("sbi_holdings_circle_investment_release_20250609", url)
+    assert requests[0].headers.get("Accept-language") == "ja,en;q=0.8"
+    assert "5,000万ドル" in result["payload"]["html_text"]
 
 
 def test_public_html_fetch_rejects_untrusted_redirect(monkeypatch):
@@ -2288,7 +2327,7 @@ def test_parser_failure_preserves_exact_raw_bytes_as_ineligible_receipt(tmp_path
 
 
 
-def test_xrp_insights_csv_is_schema_validated_and_kept_research_only():
+def test_xrp_insights_csv_is_schema_validated_but_numeric_values_are_not_persisted():
     captured = datetime(2026, 11, 5, 2, 30, tzinfo=timezone.utc)
     fetcher = _fake_fetcher(captured)
     metadata = fetcher("xrp_etf_flows_aggregator", dict(ENDPOINTS)["xrp_etf_flows_aggregator"])["payload"]
@@ -2301,19 +2340,11 @@ def test_xrp_insights_csv_is_schema_validated_and_kept_research_only():
         captured=captured,
         metadata_payload=metadata,
     )
-    assert len(records) == 1
+    assert records == []
     assert source_as_of is None
     assert eligible is False
-    assert "hash_only_receipt" in reason
-    summary = records[0]
-    assert summary["data_as_of"] == "2026-11-03"
-    assert summary["latest_date_direct_spot_holdings_xrp"] == 1100
-    assert summary["latest_date_direct_spot_flow_xrp"] == -10
-    assert summary["latest_date_index_sleeve_holdings_xrp"] == 200
-    assert summary["latest_date_index_sleeve_flow_xrp"] == 5
-    assert summary["research_eligible"] is True
-    assert summary["model_eligible"] is False
-    assert "commercial redistribution" in summary["license_name"]
+    assert "written_permission_required_for_commercial_redistribution" in reason
+    assert "numeric_values_not_persisted" in reason
 
 
 def test_xrp_insights_csv_rejects_header_or_row_count_mismatch():
@@ -2419,7 +2450,8 @@ def test_raw_receipt_archive_can_record_digest_without_retaining_restricted_payl
 def test_scheduled_endpoint_set_excludes_noncommercial_xrpl_nodes():
     scheduled_ids = {source_id for source_id, _url in SCHEDULED_ENDPOINTS}
     assert not scheduled_ids.intersection(XRPL_NODE_SOURCES)
-    assert len(SCHEDULED_ENDPOINTS) == len(ENDPOINTS) - len(XRPL_NODE_SOURCES) - len(WEEKLY_ENDPOINTS)
+    assert not scheduled_ids.intersection(xrp_ingestion.DISABLED_AUTOMATED_SOURCE_IDS)
+    assert len(SCHEDULED_ENDPOINTS) == len(ENDPOINTS) - len(XRPL_NODE_SOURCES) - len(WEEKLY_ENDPOINTS) - len(xrp_ingestion.DISABLED_AUTOMATED_SOURCE_IDS)
 
 
 def test_explicit_noncommercial_xrpl_research_capture_is_never_model_eligible(tmp_path):
@@ -3271,7 +3303,12 @@ def test_weekly_cftc_endpoint_is_selected_only_after_scheduled_publication(monke
 
 def test_weekly_cftc_tff_capture_is_receipted_and_research_only_on_saturday_daily_run(tmp_path):
     captured = datetime(2026, 11, 7, 0, 15, tzinfo=timezone.utc)
-    summary = run_ingestion(tmp_path / "weekly", fetcher=_fake_fetcher(captured), now=captured)
+    summary = run_ingestion(
+        tmp_path / "weekly",
+        fetcher=_fake_fetcher(captured),
+        now=captured,
+        capture_event_sources=False,
+    )
 
     assert summary["source_receipt_count"] == len(SCHEDULED_ENDPOINTS) + 3
     assert summary["source_failure_count"] == 0
@@ -3422,7 +3459,7 @@ def test_cbxrp_collateral_sources_are_scheduled_digest_only_and_never_model_admi
     assert eligible is False
     assert "raw_only" in reason
     assert len(ENDPOINTS) == 56
-    assert len(SCHEDULED_ENDPOINTS) == 51
+    assert len(SCHEDULED_ENDPOINTS) == 48
 
 
 def test_morpho_market_history_preserves_provider_event_time_and_collateral_total_without_feature_admission():
@@ -3515,7 +3552,7 @@ def test_sbi_vc_trade_lending_page_is_scheduled_digest_only_and_not_a_feature_so
     assert source_id in dict(SCHEDULED_ENDPOINTS)
     assert source_id in xrp_ingestion.DIGEST_ONLY_RAW_SOURCE_REASONS
     assert len(ENDPOINTS) == 56
-    assert len(SCHEDULED_ENDPOINTS) == 51
+    assert len(SCHEDULED_ENDPOINTS) == 48
 
 
 def test_sbi_vc_trade_lending_page_parser_is_raw_only_and_rejects_wrong_publisher():

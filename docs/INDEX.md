@@ -80,6 +80,10 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/VIDEO_EXTRACTION_2026-11-15.md - Video Extraction — 2026-11-15
 - docs/WEBSITE_FEATURES_TODO.md - Website Terminal and Query Box Features
 
+## docs/architecture
+
+- docs/architecture/PROJECT_STATE_LEDGER.md - Long-horizon project state ledger
+
 ## docs/domains
 
 - docs/domains/EIGHT-DOMAINS.md - Eight domains under TRACE-5
@@ -129,3 +133,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/synthesis/cross-domain-audit.md - Cross-domain audit
 - docs/synthesis/cross-domain-convergence.md - Cross-domain synthesis and convergence
 - docs/synthesis/paradigm-cycle-01.md - Paradigm cycle 01: cross-analysis, bounded
+
+## docs/handoffs/archive
+
+- docs/handoffs/archive/BARROT_MISSION_HANDOFF_2026-11-27_RUN13.md - Archived prior Barrot mission handoff; retained for audit history.

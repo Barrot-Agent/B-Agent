@@ -1,0 +1,425 @@
+{
+  "schema_version": "barrot.xrp_primary_evidence_addendum.v1",
+  "artifact_id": "sec_capital_and_coinbase_circle_sbi_correction_20261130",
+  "recorded_at_utc": "2026-11-30T01:28:46Z",
+  "research_cutoff_utc": "2026-11-30T01:28:46Z",
+  "objective": "Reconcile Evernorth actual capital from its SEC 424B3/10-Q; add Circle Q3 2026 Coinbase/SBI disclosures; resolve Japanese SBIC identities and distinguish them from SBI Holdings; record direct and indirect XRP ecosystem relationships without overstating production adoption.",
+  "source_capture": {
+    "method": "Public SEC EDGAR and issuer-owned website text retrieval",
+    "raw_http_bytes_preserved": false,
+    "immutable_source_sha256": null,
+    "receipt_status": "WEB_METADATA_ONLY_NOT_RAW_RECEIPT",
+    "limitation": "These records are research evidence only. They are not admitted to the point-in-time feature store or event receipt registry until the normal authorized ingestion path preserves raw HTTP bytes, timestamps and hashes. SEC EDGAR's scheduled collector remains blocked because BARROT_SEC_USER_AGENT lacks a valid monitored project contact."
+  },
+  "source_registry": [
+    {
+      "source_id": "evernorth_424b3_10q_2026_11_13",
+      "publisher": "Evernorth Holdings Inc. / SEC EDGAR",
+      "source_type": "Form 424B3 supplement attaching Form 10-Q",
+      "publication_date": "2026-11-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026073933/evernorth424stickerposam-1.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_EVERNORTH",
+      "supports": [
+        "3,073,366 warrants exercised for cash from 2026-10-12 through 2026-11-09, producing $35.3m gross proceeds; 8,666,279 warrants remained.",
+        "A $30m convertible note was issued 2026-10-13 and produced $29m net cash after a $1m advisory fee.",
+        "The filing reports $214.05m cash and 261,919,096 XRP raised under private-placement subscription agreements; $214.05m cash was used to purchase 84,365,876 XRP.",
+        "Evernorth reported approximately 346,284,972 XRP held as of 2026-09-30 and subsequently transferred 346,484,972 XRP to Pathfinder at the business-combination closing.",
+        "Ripple contributed 126,791,458 XRP to Pathfinder; a Ripple-affiliated contributor subscribed 50m XRP under a separate agreement.",
+        "Certain investors affiliated with SBI Holdings were subject to a 39.9% ownership threshold and received 2,359,038 Class C shares at closing.",
+        "The Cantor ELOC permits purchases of up to 5,218,935 shares; the filing describes capacity, not realized proceeds.",
+        "The $524,259,563 refundable investor advances were settled through equity interests at closing, with no cash repaid to investors."
+      ],
+      "limitations": [
+        "The 10-Q covers the quarter ended 2026-09-30 and subsequent events through 2026-11-13; it is not a Nov-30 balance sheet.",
+        "The filing does not support the previously circulated 388.91m XRP or $272.6m cash figures as stated; these remain quarantined pending a separate primary source.",
+        "The filing does not support a $9.7m related-party debt figure; it reports $3.968993m total related-party payable, comprising $406,875 parent payable and $3,562,118 Pathfinder payable, plus a separate $1m Ripple facility with no draws as of 2026-09-30.",
+        "No post-close repayment evidence for the $1m facility is established by this filing."
+      ]
+    },
+    {
+      "source_id": "circle_10q_2026_09_30",
+      "publisher": "Circle Internet Group, Inc. / SEC EDGAR",
+      "source_type": "Form 10-Q",
+      "publication_date": "2026-11-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm",
+      "primary": true,
+      "independence_group": "SEC_EDGAR_CIRCLE",
+      "supports": [
+        "Circle's Collaboration Agreement with Coinbase allocates economics based on USDC held on Coinbase's platform and broader ecosystem growth.",
+        "Circle recorded $331.3m of distribution costs in connection with Coinbase agreements for Q3 2026 and $986.6m for the nine months ended 2026-09-30.",
+        "Circle and SBI Holdings each contributed yen worth approximately $1.5m to Circle SBI Japan K.K. in November 2025; Circle owns 50%, consolidates the VIE, and reports no significant operating results to date.",
+        "Circle Japan was established to support USDC distribution in Japan."
+      ],
+      "limitations": [
+        "Amounts are Circle-reported distribution costs, not Coinbase revenue or XRP-related payments.",
+        "Circle's VIE consolidation reflects its disclosed power/obligations under the VIE analysis; it does not mean Circle owns 100% of the joint venture.",
+        "No XRP Ledger integration is established by this filing."
+      ]
+    },
+    {
+      "source_id": "sbic_east_company_profile",
+      "publisher": "Tokyo Small and Medium Business Investment & Consultation Co., Ltd.",
+      "source_type": "Official company profile",
+      "publication_date": null,
+      "url": "https://www.sbic.co.jp/company/profile/",
+      "primary": true,
+      "independence_group": "SBIC_REGIONAL_COMPANY_PROFILES",
+      "supports": [
+        "Legal name is Tokyo Small and Medium Business Investment & Consultation Co., Ltd.; official English descriptor is SBIC East Japan.",
+        "Established 1963-11-15; shareholder categories include local governments, chambers of commerce, financial institutions and companies.",
+        "Its official profile lists Nagoya and Osaka regional companies as sister companies."
+      ]
+    },
+    {
+      "source_id": "sbic_central_company_profile",
+      "publisher": "Nagoya Small and Medium Business Investment & Consultation Co., Ltd.",
+      "source_type": "Official company profile",
+      "publication_date": null,
+      "url": "https://www.sbic-cj.co.jp/company/about/",
+      "primary": true,
+      "independence_group": "SBIC_REGIONAL_COMPANY_PROFILES",
+      "supports": [
+        "Legal name is Nagoya Small and Medium Business Investment & Consultation Co., Ltd.; official descriptor is SBIC Central Japan.",
+        "Established 1963-11-18; lists Tokyo and Osaka regional companies as sister companies."
+      ]
+    },
+    {
+      "source_id": "sbic_west_company_profile",
+      "publisher": "Osaka Small and Medium Business Investment & Consultation Co., Ltd.",
+      "source_type": "Official company profile",
+      "publication_date": null,
+      "url": "https://www.sbic-wj.co.jp/profiles/profile/",
+      "primary": true,
+      "independence_group": "SBIC_REGIONAL_COMPANY_PROFILES",
+      "supports": [
+        "Legal name is Osaka Small and Medium Business Investment & Consultation Co., Ltd.; official descriptor is SBIC West Japan.",
+        "Established 1963-11-20; states that it is established under the Small and Medium Business Investment & Consultation Companies Act and lists Tokyo and Nagoya regional companies as sister companies."
+      ]
+    },
+    {
+      "source_id": "sbi_holdings_corporate_profile",
+      "publisher": "SBI Holdings, Inc.",
+      "source_type": "Official corporate profile",
+      "publication_date": "2026-06-26",
+      "url": "https://www.sbigroup.co.jp/english/company/information/profile.html",
+      "primary": true,
+      "independence_group": "SBI_HOLDINGS_IR",
+      "supports": [
+        "Corporate name is SBI Holdings, Inc.; established 1999-07-08; principal business is control and management of the SBI Group through share ownership."
+      ],
+      "limitations": [
+        "This corporate profile is distinct from the three regional SBIC company profiles; it does not establish ownership of the regional SBIC companies."
+      ]
+    },
+    {
+      "source_id": "sbic_east_chatgpt_seminar_2024_03_05",
+      "publisher": "Tokyo Small and Medium Business Investment & Consultation Co., Ltd.",
+      "source_type": "Official seminar page",
+      "publication_date": "2024-03-05",
+      "url": "https://www.sbic.co.jp/seminar/20240305js/",
+      "primary": true,
+      "independence_group": "SBIC_REGIONAL_COMPANY_PROFILES",
+      "supports": [
+        "Tokyo SBIC hosted a free seminar for investee and general companies on ChatGPT; the listed speaker was a Microsoft Japan executive evangelist."
+      ],
+      "limitations": [
+        "Educational seminar only; not evidence of an OpenAI partnership, SBI Holdings technology agreement, XRP relationship or SBIC ownership link."
+      ]
+    },
+    {
+      "source_id": "sbi_ripple_asia_xrpl_poc_2026_02_26",
+      "publisher": "SBI Ripple Asia / SBI Holdings",
+      "source_type": "Issuer press release",
+      "publication_date": "2026-02-26",
+      "url": "https://www.sbigroup.co.jp/news/pr/2026/0226_16145.html",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "SBI Ripple Asia described a conceptual proof of tokenized deposits and deposit-backed digital money using SBI's MoneyTap infrastructure, its token issuance platform and XRPL as the assumed blockchain.",
+        "The release states SBI Ripple Asia is a joint venture established by SBI Holdings and Ripple."
+      ],
+      "limitations": [
+        "Conceptual proof, not evidence of production deployment, XRP purchase demand, RLUSD circulation or public transaction volumes."
+      ]
+    },
+    {
+      "source_id": "sbi_ripple_asia_dsrv_research_2026_02_24",
+      "publisher": "SBI Ripple Asia / SBI Holdings",
+      "source_type": "Issuer press release",
+      "publication_date": "2026-02-24",
+      "url": "https://www.sbigroup.co.jp/news/pr/2026/0224_16132.html",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "SBI Ripple Asia and DSRV Labs began joint research on blockchain-based remittance/payment use cases for Japan and Korea, with XRPL as the contemplated base."
+      ],
+      "limitations": [
+        "Research announcement, not production deployment or disclosed transaction volume."
+      ]
+    },
+    {
+      "source_id": "sbi_ripple_asia_awaj_support_2026_02_20",
+      "publisher": "SBI Ripple Asia / SBI Holdings",
+      "source_type": "Issuer press release",
+      "publication_date": "2026-02-20",
+      "url": "https://www.sbigroup.co.jp/news/pr/2026/0220_16124.html",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "SBI Ripple Asia announced technical-support cooperation with Asia Web3 Alliance Japan for financial-service implementation, with XRPL contemplated."
+      ],
+      "limitations": [
+        "Support partnership announcement; no production adoption or XRP volume disclosed."
+      ]
+    },
+    {
+      "source_id": "sbi_remit_xrp_bank_remittance_2023_09_06",
+      "publisher": "SBI Remit, SBI VC Trade, SBI Ripple Asia / SBI Holdings",
+      "source_type": "Joint issuer press release",
+      "publication_date": "2023-09-06",
+      "url": "https://www.sbigroup.co.jp/news/2023/0906_14052.html",
+      "primary": true,
+      "independence_group": "SBI_GROUP_IR",
+      "supports": [
+        "Historical expansion of XRP bridge-asset remittance to bank accounts in the Philippines, Vietnam and Indonesia, with SBI VC Trade delivering XRP and Tranglo as payout partner."
+      ],
+      "limitations": [
+        "Historical launch announcement; no current volumes or current corridor activity disclosed."
+      ]
+    }
+  ],
+  "capital_ledger": [
+    {
+      "item": "Private-placement cash subscriptions",
+      "amount_usd": 214049995,
+      "status": "REPORTED_RAISED",
+      "classification": "cash subscription proceeds",
+      "period": "by 2025-10-23",
+      "note": "The filing says this cash was used to purchase 84,365,876 XRP; do not add the purchased XRP value again as separate cash."
+    },
+    {
+      "item": "Private-placement XRP subscriptions",
+      "amount_xrp": 261919096,
+      "status": "REPORTED_IN_KIND",
+      "classification": "XRP subscription assets",
+      "period": "through 2026-09-30",
+      "note": "Separate from cash; the filing reports 346,284,972 XRP held after adding the 84,365,876 XRP purchased with cash."
+    },
+    {
+      "item": "Ripple contribution",
+      "amount_xrp": 126791458,
+      "status": "REPORTED_IN_KIND",
+      "classification": "related-party XRP contribution",
+      "period": "agreement dated 2025-10-19",
+      "note": "Ripple received Pathfinder units; this is not cash proceeds."
+    },
+    {
+      "item": "Ripple-affiliated contributor subscription",
+      "amount_xrp": 50000000,
+      "status": "REPORTED_IN_KIND_SUBSCRIPTION",
+      "classification": "related-party XRP subscription",
+      "period": "transferred 2025-10-20",
+      "note": "Placed in escrow for the contributor's benefit pending closing; do not label an open-market purchase."
+    },
+    {
+      "item": "Convertible note",
+      "amount_usd": 30000000,
+      "status": "ISSUED_DEBT",
+      "classification": "debt principal",
+      "period": "2026-10-13",
+      "note": "$29m net cash proceeds after a $1m advisor fee; not equity proceeds."
+    },
+    {
+      "item": "Warrant exercises",
+      "amount_usd": 35300000,
+      "status": "REALIZED_GROSS_CASH",
+      "classification": "cash proceeds from 3,073,366 warrant exercises",
+      "period": "2026-10-12 through 2026-11-09",
+      "note": "8,666,279 warrants remained outstanding after the reported exercises."
+    },
+    {
+      "item": "Cantor ELOC",
+      "amount_shares": 5218935,
+      "status": "CAPACITY_ONLY",
+      "classification": "committed equity facility share cap",
+      "period": "agreement 2026-10-23",
+      "note": "No realized purchase proceeds are established by the reviewed filing."
+    },
+    {
+      "item": "Refundable investor advances",
+      "amount_usd": 524259563,
+      "status": "SETTLED_IN_EQUITY",
+      "classification": "liability converted/settled through equity issuance",
+      "period": "2026-10-09 closing",
+      "note": "The filing says no cash was repaid to investors; do not count this as new closing cash."
+    },
+    {
+      "item": "XRP transferred to Pathfinder at closing",
+      "amount_xrp": 346484972,
+      "status": "REPORTED_TRANSFER",
+      "classification": "digital-asset transfer",
+      "period": "2026-10-09 closing",
+      "note": "The filing separately reports approximately 346,284,972 XRP held as of 2026-09-30."
+    },
+    {
+      "item": "Related-party payable",
+      "amount_usd": 3968993,
+      "status": "REPORTED_PAYABLE",
+      "classification": "payable, not a $9.7m debt figure",
+      "period": "2026-09-30",
+      "note": "Comprised of $406,875 owed to Ripple parent and $3,562,118 owed to Pathfinder."
+    },
+    {
+      "item": "Ripple revolving facility",
+      "amount_usd": 1000000,
+      "status": "UNDRAWN_AS_OF_2026_09_30",
+      "classification": "credit capacity",
+      "period": "facility dated 2025-11-06",
+      "note": "The filing says no draws as of 2026-09-30 and repayment was due within five business days after closing or earlier demand; post-close repayment is not established here."
+    }
+  ],
+  "prior_claim_corrections": [
+    {
+      "claim": "$272.6m closing cash gross before expenses",
+      "status": "QUARANTINED_NOT_SUPPORTED_BY_REVIEWED_10Q",
+      "correction": "The reviewed filing reports $214.05m private-placement cash, $29m net note proceeds, and $35.3m gross warrant-exercise proceeds as distinct cash categories. It does not support $272.6m as a single cash figure.",
+      "action": "Do not use $272.6m as actual cash until a separate primary filing and reconciliation are supplied."
+    },
+    {
+      "claim": "388.91m XRP in-kind",
+      "status": "QUARANTINED_NOT_SUPPORTED_BY_REVIEWED_10Q",
+      "correction": "The reviewed filing reports approximately 346,284,972 XRP held as of 2026-09-30 and 346,484,972 XRP subsequently transferred to Pathfinder at closing.",
+      "action": "Preserve the earlier figure as a disputed claim; do not replace the SEC amount or merge the two without another dated primary source."
+    },
+    {
+      "claim": "$9.7m related-party debt",
+      "status": "QUARANTINED_NOT_SUPPORTED_BY_REVIEWED_10Q",
+      "correction": "The reviewed filing reports $3,968,993 total related-party payable at 2026-09-30, comprising $406,875 payable to the Ripple parent and $3,562,118 payable to Pathfinder, plus a separate $1m facility with no draws as of 2026-09-30.",
+      "action": "Do not aggregate the payable and undrawn facility into a debt total; post-close repayment remains unverified."
+    }
+  ],
+  "relationship_matrix": [
+    {
+      "entities": [
+        "Circle",
+        "Coinbase"
+      ],
+      "relationship": "DIRECT_COMMERCIAL_DISTRIBUTION_AGREEMENT",
+      "evidence": "Circle's 2026 Q3 10-Q describes platform-balance and ecosystem-growth allocations to Coinbase; Circle recorded $331.3m Q3 and $986.6m nine-month distribution costs.",
+      "xrp_relevance": "USDC distribution relationship; not an XRP or XRPL integration."
+    },
+    {
+      "entities": [
+        "Circle",
+        "SBI Holdings"
+      ],
+      "relationship": "DIRECT_50_50_CIRCLE_SBI_JAPAN_JV",
+      "evidence": "Circle and SBI each contributed approximately $1.5m; Circle owns 50%, consolidates the VIE and reports no significant operating results to date.",
+      "xrp_relevance": "USDC distribution in Japan; not evidence of XRP demand."
+    },
+    {
+      "entities": [
+        "SBI Holdings",
+        "Ripple"
+      ],
+      "relationship": "DIRECT_SBI_RIPPLE_ASIA_JOINT_VENTURE",
+      "evidence": "SBI Ripple Asia issuer releases describe XRPL-based research, remittance and tokenized-deposit concepts.",
+      "xrp_relevance": "Direct institutional XRPL ecosystem relationship; separate concept/research announcements from live production volume."
+    },
+    {
+      "entities": [
+        "Ripple",
+        "Evernorth"
+      ],
+      "relationship": "DIRECT_CONTRIBUTION_AND_RELATED_PARTY_RELATIONSHIP",
+      "evidence": "Ripple contributed 126,791,458 XRP to Pathfinder; Ripple-affiliated contributor subscribed 50m XRP; Ripple received shares and Pathfinder units subject to a 9.9% combined ownership cap.",
+      "xrp_relevance": "Direct XRP treasury capitalization; separate in-kind assets from cash proceeds."
+    },
+    {
+      "entities": [
+        "SBI Holdings affiliates",
+        "Evernorth"
+      ],
+      "relationship": "DIRECT_SUBSCRIPTION_AFFILIATION_DISCLOSED",
+      "evidence": "The SEC filing identifies investors affiliated with SBI Holdings and reports 2,359,038 Class C shares issued at closing due to the 39.9% threshold.",
+      "xrp_relevance": "Institutional capital relationship; the filing does not identify each affiliate or prove direct holding by SBI Holdings itself."
+    },
+    {
+      "entities": [
+        "Coinbase",
+        "Evernorth"
+      ],
+      "relationship": "ACCOUNTING_PRINCIPAL_MARKET_DESIGNATION_IN_REVIEWED_RESEARCH",
+      "evidence": "Previously captured issuer/accounting disclosures identify Coinbase as a principal market for measurement; this is not proof of exclusive XRP liquidity dominance.",
+      "xrp_relevance": "Market-access/accounting evidence only; do not infer an exclusive liquidity relationship."
+    },
+    {
+      "entities": [
+        "Coinbase",
+        "Ripple"
+      ],
+      "relationship": "NO_DIRECT_COMMERCIAL_AGREEMENT_ESTABLISHED_IN_REVIEWED_SOURCES",
+      "evidence": "Reviewed sources establish Coinbase exchange access/listing and separate Ripple/SBI and Circle/Coinbase relationships, but no direct bilateral agreement.",
+      "xrp_relevance": "Keep as an unresolved negative finding, not proof that no agreement exists."
+    },
+    {
+      "entities": [
+        "Circle",
+        "Ripple"
+      ],
+      "relationship": "NO_DIRECT_BILATERAL_AGREEMENT_ESTABLISHED_IN_REVIEWED_SOURCES",
+      "evidence": "Reviewed sources establish Circle's USDC/Coinbase and Circle/SBI relationships and SBI/Ripple XRPL activity; no direct Circle-Ripple agreement was identified.",
+      "xrp_relevance": "Do not imply Circle's Arc is XRPL."
+    },
+    {
+      "entities": [
+        "SBIC East Japan",
+        "SBIC Central Japan",
+        "SBIC West Japan"
+      ],
+      "relationship": "THREE_SEPARATE_REGIONAL_COMPANIES",
+      "evidence": "Official company profiles list distinct legal names and identify the other two regional companies as sister companies.",
+      "xrp_relevance": "Not SBI Holdings; the Tokyo SBIC ChatGPT seminar is an educational event, not an XRP or OpenAI partnership."
+    }
+  ],
+  "phrase_research": [
+    {
+      "phrase": "ASK Coin",
+      "status": "UNRESOLVED",
+      "finding": "No primary issuer, XRPL account/issuer, token contract or Ripple relationship verified in this source set."
+    },
+    {
+      "phrase": "actual capital",
+      "status": "RECONCILED_WITH_PRIMARY_CATEGORIES",
+      "finding": "Cash subscriptions, XRP in-kind subscriptions, convertible debt, warrant exercise proceeds, ELOC capacity, converted advances and payables are kept separate; no single total is asserted."
+    },
+    {
+      "phrase": "SBIC, ChatGPT SBIC",
+      "status": "PARTIALLY_EXPLAINED_NOT_EXACT_MATCH",
+      "finding": "An official Tokyo SBIC ChatGPT seminar dated 2024-03-05 is verified. The exact combined phrase and any OpenAI/SBI partnership remain unverified."
+    },
+    {
+      "phrase": "Camilla/Kamilah Stevenson YouTube attribution",
+      "status": "IDENTITY_UNVERIFIED",
+      "finding": "Do not inventory or attribute videos until person-channel identity is established with reciprocal or otherwise authoritative evidence."
+    }
+  ],
+  "interpretation": {
+    "direct_findings": [
+      "Circle-Coinbase is a large, disclosed USDC distribution-cost relationship.",
+      "Circle-SBI Japan is a USDC distribution JV with no significant operating results reported in the Q3 2026 filing.",
+      "SBI Ripple Asia is a direct SBI-Ripple JV with XRPL research and remittance concepts.",
+      "Evernorth's SEC filing separates cash, XRP contributions, debt, warrant proceeds, ELOC capacity and payables."
+    ],
+    "disconfirming_findings": [
+      "The reviewed Evernorth 10-Q does not support the previously stated $272.6m cash, 388.91m XRP or $9.7m related-party debt figures as stated.",
+      "Circle's Japan JV disclosure is about USDC distribution, not XRP.",
+      "SBI Ripple Asia XRPL announcements are research/conceptual proofs, not disclosed production volumes.",
+      "Coinbase's Circle agreement does not establish an XRP or XRPL partnership."
+    ],
+    "model_admission": "RESEARCH_ONLY_NOT_FEATURE_STORE_ELIGIBLE",
+    "forecast_impact": "NONE; no directional forecast authorized or issued."
+  },
+  "confidence": 0.95
+}
