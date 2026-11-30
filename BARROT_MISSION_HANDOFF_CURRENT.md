@@ -2588,3 +2588,41 @@ Existing primary-source research continues to distinguish SBIC East/Central/West
 **Next concrete actions:** fetch and verify exact-head CI for the new PR #1721 handoff commit; keep #1721 open pending independent review/approval-rule confirmation and explicit Pages authorization; implement verified event-to-receipt linkage and raw-artifact feature-store rebuild on the existing XRP workstream; expand walk-forward/drift/shadow evidence without issuing a forecast; obtain blind/level-matched audio listening feedback and produce an editable DAW project; execute a controlled independent-host continuity transfer; retrieve Hugging Face build logs before any restart; keep Sellbird outbound paused.
 
 No merge, deployment, Space restart, secret rotation, external model transfer, paid lookup, outbound message, Kaggle submission, paper trade, funds transfer or real-money action occurred in this run.
+
+
+## RUN 55 — 2026-11-30T13:49Z — current-main integration reconciliation
+
+### DESIGNED
+The portfolio remains exactly three co-equal priority-1 missions: XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development. Barrot V3 remains the shared execution, orchestration, provenance, safety, authorization, and verification foundation. Revenue/customer acquisition remains a supporting operational objective, restricted to Barrot technology through Sellbird.
+
+### EXECUTED
+- Re-fetched current main, recursive tree, all open PRs, branch inventory, merge history, relevant source files, workflow definitions, exact-head checks, and the latest durable handoff.
+- Current main: `6d0def28c7093749ec4ddefc6c6a350ec198b696`; complete recursive tree: 3,194 entries; remote branch inventory: 821 branches.
+- Open PR inventory: #1721 and #1711 only. #1721 is 20 commits ahead and 0 behind main, touching 13 files. #1711 is a draft, 1 commit ahead and 496 behind, changing only the Hugging Face NumPy constraint.
+- Verified merges on main: #1718 audio integration at merge commit `50893bc9132a30efa7e5452b6d0f34c749703d15`; #1719 Telegram manual-report tooling at `c7c5d06e1a2a30efa7e5452b6d0f34c749703d15`; #1716 XRP event-provenance/RLUSD research at `5aa489cf4eb50a7521259595e540d558a23bc720`. The #1719 workflow is manual-dispatch only, requires `confirm_send=true`, defaults false, and has no schedule; the inbox/reply scripts are not automatically invoked.
+- #1721 exact-head full-suite run `46429775515` on `d1ff5f5a1f3da68b9f0f04e5f40639f8ba9a1332`: 4,798 passed, 1 skipped, 11 warnings, 21 subtests passed; 74.57% total coverage. The full suite and the package-specific coverage gates passed. A cache reservation warning states the configured GitHub Actions cache budget is exhausted/read-only; this did not fail the test job.
+- Latest main XRP ingestion run `46426620198`, data cutoff `2026-11-30T13:16:35Z`: 160 events; 34 canonical receipts in the event-timeline audit; zero verified event-to-receipt links; event timeline remains ineligible and forecast status remains `NOT_ISSUED`. The hourly run correctly reports curated event capture as `NOT_SCHEDULED`.
+- The primary-event capture implementation was merged with #1716 at 05:33Z on Nov 30, after that day's 00:15Z scheduled slot. Therefore the first post-merge daily capture is expected at 00:15Z on Dec 1; the zero-link hourly result is not evidence that the newly merged capture code failed. Do not create another XRP PR for this before that scheduled execution is inspected.
+- Latest Cross Analysis run `46422693699` remains sentiment-stale and is not forecast evidence. Latest Pillars check `46424448123` reports the Hugging Face Space in `BUILD_ERROR`; no restart or deployment was attempted.
+- Current main dependency manifests were inspected. #1711's proposed NumPy range `<3` conflicts with the HF requirements' explicit `numpy<2` compatibility constraint for the deployed Streamlit 1.35.0 stack; #1711 remains blocked and stale.
+- The main mission manifest still gives five missions priority 1. The existing #1721 branch changes both canonical/package manifests and the registry/scheduler to exactly three priority-1 missions, with the two supporting programs below that tier.
+
+### VERIFIED
+- #1721's three-mission priority correction is implemented on its existing integration branch and passes its exact-head full suite; it is not merged.
+- #1716 event-source capture and canonical event-receipt relinking code are present on main. The next verification is the first post-merge daily execution, expected Dec 1 at 00:15Z.
+- #1718 audio production code is on main. The existing full-song bundle has WAV mix/stems, MIDI, metadata and automated technical QC; blind/level-matched listening acceptance and a native editable DAW project remain unverified.
+- Long-horizon project-state ledger and fresh-process recovery are on main; independent-host encrypted transfer remains unverified.
+- Only ChatGPT-to-GitHub authentication/data flow is tested among the nine named platforms.
+- No directional XRP forecast is authorized: walk-forward evidence remains partial/blocked and drift coverage remains insufficient.
+- No independent review exists on #1721. Branch-protection approval settings could not be read through the connector; the main-push Pages deployment side effect also remains unapproved. Do not merge #1721 until the required human approval/branch-protection conditions and Pages authorization are verified.
+- Sellbird remains Barrot-only and discovery-only: no qualified buyer, campaign approval, outbound message, meeting, proposal, or collected revenue is evidenced.
+
+### NEXT CONCRETE ACTION
+1. Inspect the Dec 1 00:15Z post-merge event-capture run and verify marker checks, digest receipts, canonical event links, and failure reasons; only then decide whether an XRP code change is needed.
+2. Keep the feature-store raw-artifact rebuild, longer-horizon walk-forward cohorts, calibration, drift, and shadow evaluation as explicit XRP blockers.
+3. Obtain blind/level-matched audio review and build/test an editable DAW project without calling technical QC musical acceptance.
+4. Perform a controlled independent-host continuity transfer.
+5. Obtain Hugging Face build logs before proposing any Space change; no restart.
+6. Keep Sellbird sending paused and prospecting limited to evidence-backed Barrot capabilities.
+
+No merge, deployment, Space restart, secret rotation, external model transfer, paid lookup, outbound message, Kaggle submission, paper trade, funds transfer, or real-money action occurred in this run.
