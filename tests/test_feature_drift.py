@@ -81,6 +81,9 @@ def test_stable_distribution_returns_diagnostic_only_stable_report():
     assert report["evaluated_feature_count"] == 1
     assert report["feature_results"][0]["reference_sample_count"] == 30
     assert report["feature_results"][0]["current_sample_count"] == 30
+    assert report["monitor_version"] == "xrp-feature-drift-v3"
+    assert report["feature_results"][0]["reference_coverage_ratio"] == pytest.approx(1.0)
+    assert report["feature_results"][0]["current_coverage_ratio"] == pytest.approx(1.0)
     assert report["model_eligible"] is False
     assert report["forecast_issuance_allowed"] is False
     assert len(report["report_sha256"]) == 64
@@ -91,6 +94,81 @@ def test_large_distribution_shift_triggers_drift():
     report = monitor_feature_drift(records, cutoff_utc=_stamp(CUTOFF))
     assert report["status"] == "DRIFT"
     assert report["feature_results"][0]["psi"] >= 0.25
+    assert report["forecast_issuance_allowed"] is False
+
+
+def test_sparse_reference_window_is_insufficient_even_when_sample_count_is_met():
+    reference_end = CUTOFF - timedelta(days=7)
+    reference_start = reference_end - timedelta(days=30)
+    records = []
+    for index in range(30):
+        event = reference_start + timedelta(hours=index)
+        records.append(_record(index, 1.0, event))
+    for index in range(30):
+        event = reference_end + timedelta(hours=index * 5)
+        records.append(_record(100 + index, 2.0 + index * 0.001, event))
+
+    report = monitor_feature_drift(records, cutoff_utc=_stamp(CUTOFF))
+    result = report["feature_results"][0]
+
+    assert result["reference_sample_count"] == 30
+    assert result["reference_covered_days"] == 2
+    assert result["reference_coverage_ratio"] == pytest.approx(2 / 30)
+    assert result["current_covered_days"] == 7
+    assert result["status"] == "INSUFFICIENT_DATA"
+    assert result["psi"] is None
+    assert "reference_window_coverage_below_minimum" in result["insufficient_data_reasons"]
+    assert report["status"] == "INSUFFICIENT_DATA"
+    assert report["forecast_issuance_allowed"] is False
+
+
+def test_sparse_current_window_is_insufficient_even_when_sample_count_is_met():
+    reference_end = CUTOFF - timedelta(days=7)
+    reference_start = reference_end - timedelta(days=30)
+    records = []
+    for index in range(30):
+        event = reference_start + timedelta(days=index)
+        records.append(_record(index, 1.0, event))
+    for index in range(30):
+        event = reference_end + timedelta(hours=index)
+        records.append(_record(100 + index, 2.0 + index * 0.001, event))
+
+    report = monitor_feature_drift(records, cutoff_utc=_stamp(CUTOFF))
+    result = report["feature_results"][0]
+
+    assert result["reference_covered_days"] == 30
+    assert result["current_sample_count"] == 30
+    assert result["current_covered_days"] == 2
+    assert result["current_coverage_ratio"] == pytest.approx(2 / 7)
+    assert result["status"] == "INSUFFICIENT_DATA"
+    assert result["psi"] is None
+    assert "current_window_coverage_below_minimum" in result["insufficient_data_reasons"]
+    assert report["forecast_issuance_allowed"] is False
+
+
+def test_revision_ordinal_is_not_a_feature_dimension():
+    records, _ = _windows()
+    for index, record in enumerate(records):
+        # The ingestion store increments feature_version when a point-in-time
+        # record is revised; the semantic unit and market dimensions remain stable.
+        record["feature_version"] = 1 + index // 10
+
+    report = monitor_feature_drift(records, cutoff_utc=_stamp(CUTOFF))
+    result = report["feature_results"][0]
+
+    assert report["monitor_version"] == "xrp-feature-drift-v3"
+    assert result["status"] == "STABLE"
+    assert result["psi"] is not None
+    assert report["forecast_issuance_allowed"] is False
+
+
+def test_semantic_unit_change_still_fails_as_dimension_mismatch():
+    records, _ = _windows()
+    records[-1]["unit"] = "XRP"
+
+    report = monitor_feature_drift(records, cutoff_utc=_stamp(CUTOFF))
+
+    assert report["feature_results"][0]["status"] == "DIMENSION_MISMATCH"
     assert report["forecast_issuance_allowed"] is False
 
 
@@ -141,6 +219,10 @@ def test_invalid_cutoffs_and_thresholds_are_rejected():
         monitor_feature_drift([], cutoff_utc="2026-11-06T00:00:00")
     with pytest.raises(FeatureDriftError, match="warning_psi"):
         monitor_feature_drift([], cutoff_utc=_stamp(CUTOFF), warning_psi=0.3, drift_psi=0.2)
+    with pytest.raises(FeatureDriftError, match="min_window_coverage_ratio"):
+        monitor_feature_drift([], cutoff_utc=_stamp(CUTOFF), min_window_coverage_ratio=0)
+    with pytest.raises(FeatureDriftError, match="min_window_coverage_ratio"):
+        monitor_feature_drift([], cutoff_utc=_stamp(CUTOFF), min_window_coverage_ratio=1.1)
 
 
 def test_scheduled_ingestion_writes_a_read_only_drift_report(tmp_path):

@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from barrot_agent.evolution.xrp_public_ingestion import ENDPOINTS, SCHEDULED_ENDPOINTS, WEEKLY_ENDPOINTS
+from barrot_agent.evolution.xrp_public_ingestion import ENDPOINTS, SCHEDULED_ENDPOINTS, WEEKLY_ENDPOINTS, DISABLED_AUTOMATED_SOURCE_IDS
 from barrot_agent.evolution.forecast_ledger import (
     READINESS_POLICY_ID,
     _MAX_WEIGHTED_CALIBRATION_ERROR,
@@ -223,11 +223,11 @@ def test_current_collector_expands_preserved_run175_registry_snapshot():
     assert engine["hourly_sources"] == 46
     assert engine["weekly_cftc_sources"] == 3
     assert engine["scheduled_sources"] == 49
-    # Current PR #1692 registry: 51 hourly + 3 weekly + 2 non-commercial public-node endpoints.
+    # Current PR #1716 registry: 48 hourly + 3 weekly; two non-commercial nodes and three license-restricted XRP Insights sources are excluded.
     assert len(ENDPOINTS) == 56
-    assert len(SCHEDULED_ENDPOINTS) == 51
+    assert len(SCHEDULED_ENDPOINTS) == 48
     assert len(WEEKLY_ENDPOINTS) == 3
-    assert len(ENDPOINTS) == len(SCHEDULED_ENDPOINTS) + len(WEEKLY_ENDPOINTS) + 2
+    assert len(ENDPOINTS) == len(SCHEDULED_ENDPOINTS) + len(WEEKLY_ENDPOINTS) + 2 + len(DISABLED_AUTOMATED_SOURCE_IDS)
     scheduled_ids = {source_id for source_id, _url in SCHEDULED_ENDPOINTS}
     assert {"bitstamp_spot_ticker", "bitstamp_spot_depth"} <= scheduled_ids
     assert engine["excluded_noncommercial_xrpl_node_sources"] == 2
