@@ -134,7 +134,7 @@ def test_off_domain_and_future_published_items_are_quarantined(tmp_path):
     assert summary["candidate_count"] == 0
     assert candidates == []
     assert {item["reason"] for item in excluded} == {
-        "off_domain_item_link",
+        "off_domain_or_unsafe_item_link",
         "publication_after_capture",
     }
 
