@@ -2324,3 +2324,15 @@ Append-only update on the existing #1721 branch. Main remains unchanged. No new 
 Next concrete actions: (1) keep #1721 open pending independent review, effective branch-rule confirmation and explicit Pages publication authorization; (2) inspect the 2026-12-01 daily event-capture artifact and repair exact event-to-receipt linkage if it remains incomplete; (3) resolve SEC contact configuration and raw-source durability without weakening gates; (4) obtain blind/level-matched audio listening and user acceptance, then test an editable DAW/interchange project; (5) demonstrate signed continuity transfer between independent hosts; (6) keep Sellbird sending paused until #302 and all compliance/mailbox gates are resolved.
 
 No merge, deployment, secret rotation, Space restart, paid lookup, external-model transfer, Kaggle submission, outbound message, paper trade, funds transfer or real-money action occurred.
+
+
+---
+
+# RUN 15 — POST-INGESTION ADDENDUM — 2026-11-30T11:18Z
+
+- Main remains `6d0def28c7093749ec4ddefc6c6a350ec198b696`. Latest completed scheduled ingestion is [run 46407365549](https://github.com/Barrot-Agent/B-Agent/actions/runs/46407365549), run 298, successful on that main SHA. Cutoff **2026-11-30T11:14:29.370302Z**; snapshot `75efc3294291fe5794f3a6cd0995dc6e5499266fd13f107045093c7575c91731`; adapter/parser `xrp-public-market-v3.36` / `xrp-public-market-v3.32`.
+- Latest snapshot has **237 feature-store snapshots, 54,990 history records, 123 eligible and 367 excluded records**. Receipt chain verified with **34 receipts, 21 retained raw payloads, 13 digest-only**. SQLite store receipt created. Drift remains `INSUFFICIENT_DATA` (0/206 evaluated); walk-forward ledger is **904 rows, PARTIAL_OR_BLOCKED**; forecast remains `NOT_ISSUED`.
+- The 13 curated event-capture specifications were statically compared against the current 160-event registry: **13/13 exact event_id + source_id + source_url + verified-status matches**. Therefore no registry/spec mismatch was found. Run 298 was hourly and correctly reports `event_source_capture=NOT_SCHEDULED`; 160 events still lack raw hashes/verified links. The next scheduled daily capture remains 2026-12-01 00:15 UTC. Inspect that actual artifact before claiming any event linkage.
+- The same 18 source failures remain, including SEC submissions for Evernorth, Coinbase and Circle because `BARROT_SEC_USER_AGENT` still lacks a monitored project contact. No directional forecast is supported.
+- PR #1721 now has documentation-only head `edf53262c763fc64bf06fe5ce007f4aed53197c3` (12 commits ahead of main, 0 behind); the only changed file in that commit is this handoff. Its full-suite job steps completed successfully with **4,798 passed, 1 skipped, 11 warnings, 21 subtests; 74.57% coverage**, and all mission-critical package floors passed. The GitHub check-run and merge-readiness gate had not yet finalized at this snapshot; audit, pip-audit, merge-tree, Tests and Pages validation had completed successfully. Recheck exact-head check-run state before any merge decision.
+- No new PR, merge, deployment, paid lookup, outreach, paper trade or real-money action occurred.
