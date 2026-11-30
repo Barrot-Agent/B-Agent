@@ -16,7 +16,7 @@ from typing import Any, Iterable, Mapping
 
 from .point_in_time_features import FeatureSnapshotError, validate_feature_record
 
-MONITOR_VERSION = "xrp-feature-drift-v1"
+MONITOR_VERSION = "xrp-feature-drift-v3"
 DRIFT_REPORT_RETENTION_DAYS = 90
 _DEFAULT_WARNING_PSI = 0.10
 _DEFAULT_DRIFT_PSI = 0.25
@@ -125,6 +125,29 @@ def _groups(record: Mapping[str, Any]) -> list[str]:
     return []
 
 
+def _window_coverage(
+    records: list[Mapping[str, Any]],
+    *,
+    start: datetime,
+    window_days: int,
+) -> tuple[int, float]:
+    """Count covered, non-overlapping 24-hour buckets in one monitoring window."""
+    covered_buckets: set[int] = set()
+    for record in records:
+        event_time = _utc(record["event_time_utc"], "event_time_utc")
+        elapsed_seconds = (event_time - start).total_seconds()
+        if elapsed_seconds < 0 or elapsed_seconds > window_days * 86400:
+            continue
+        # The current window includes its cutoff instant; assign that exact
+        # endpoint to the final bucket instead of creating an eighth bucket.
+        bucket = min(window_days - 1, int(elapsed_seconds // 86400))
+        if 0 <= bucket < window_days:
+            covered_buckets.add(bucket)
+    return len(covered_buckets), len(covered_buckets) / window_days
+
+
+# feature_version is a per-record revision ordinal, not a schema or unit dimension.
+# Semantic compatibility is checked with the explicit fields below.
 def _dimensions(record: Mapping[str, Any]) -> tuple[Any, ...]:
     return tuple(
         record.get(field)
@@ -136,7 +159,6 @@ def _dimensions(record: Mapping[str, Any]) -> tuple[Any, ...]:
             "currency_pair",
             "market_type",
             "aggregation_window",
-            "feature_version",
         )
     )
 
@@ -148,6 +170,7 @@ def monitor_feature_drift(
     reference_days: int = 30,
     current_days: int = 7,
     min_samples_per_window: int = 30,
+    min_window_coverage_ratio: float = 0.8,
     bin_count: int = 10,
     warning_psi: float = _DEFAULT_WARNING_PSI,
     drift_psi: float = _DEFAULT_DRIFT_PSI,
@@ -165,6 +188,15 @@ def monitor_feature_drift(
     ):
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
             raise FeatureDriftError(f"{name} must be a positive integer")
+    if (
+        isinstance(min_window_coverage_ratio, bool)
+        or not isinstance(min_window_coverage_ratio, (int, float))
+        or not math.isfinite(float(min_window_coverage_ratio))
+        or not 0.0 < float(min_window_coverage_ratio) <= 1.0
+    ):
+        raise FeatureDriftError(
+            "min_window_coverage_ratio must be finite and in (0, 1]"
+        )
     if isinstance(bin_count, bool) or not isinstance(bin_count, int) or bin_count < 2:
         raise FeatureDriftError("bin_count must be an integer of at least two")
     if (
@@ -224,19 +256,39 @@ def monitor_feature_drift(
     for feature_id in sorted(buckets):
         reference_records = buckets[feature_id]["reference"]
         current_records = buckets[feature_id]["current"]
+        reference_covered_days, reference_coverage_ratio = _window_coverage(
+            reference_records, start=reference_start, window_days=reference_days
+        )
+        current_covered_days, current_coverage_ratio = _window_coverage(
+            current_records, start=current_start, window_days=current_days
+        )
         result: dict[str, Any] = {
             "feature_id": feature_id,
             "reference_sample_count": len(reference_records),
             "current_sample_count": len(current_records),
+            "reference_covered_days": reference_covered_days,
+            "current_covered_days": current_covered_days,
+            "reference_window_days": reference_days,
+            "current_window_days": current_days,
+            "reference_coverage_ratio": reference_coverage_ratio,
+            "current_coverage_ratio": current_coverage_ratio,
+            "insufficient_data_reasons": [],
             "psi": None,
             "source_mix_psi": None,
             "mean_shift_reference_standard_deviations": None,
             "status": "INSUFFICIENT_DATA",
         }
-        if (
-            len(reference_records) < min_samples_per_window
-            or len(current_records) < min_samples_per_window
-        ):
+        insufficient_reasons = []
+        if len(reference_records) < min_samples_per_window:
+            insufficient_reasons.append("reference_sample_count_below_minimum")
+        if len(current_records) < min_samples_per_window:
+            insufficient_reasons.append("current_sample_count_below_minimum")
+        if reference_coverage_ratio < min_window_coverage_ratio:
+            insufficient_reasons.append("reference_window_coverage_below_minimum")
+        if current_coverage_ratio < min_window_coverage_ratio:
+            insufficient_reasons.append("current_window_coverage_below_minimum")
+        result["insufficient_data_reasons"] = insufficient_reasons
+        if insufficient_reasons:
             feature_results.append(result)
             continue
 
@@ -324,6 +376,7 @@ def monitor_feature_drift(
             "end_inclusive_utc": _iso(cutoff),
         },
         "minimum_samples_per_window": min_samples_per_window,
+        "minimum_window_coverage_ratio": float(min_window_coverage_ratio),
         "thresholds": {
             "warning_psi": float(warning_psi),
             "drift_psi": float(drift_psi),
@@ -343,6 +396,7 @@ def monitor_feature_drift(
             "Population Stability Index is a univariate feature-distribution diagnostic, not a test of label drift, concept drift, causal change or feature interactions.",
             "PSI thresholds are provisional operational heuristics and require validation against historical XRP regime changes.",
             "Reference-window records are admitted only when known, source-as-of, ingested and revision-available timestamps are all no later than the reference-window end; later backfills are excluded.",
+            "Each reference and current window must cover the configured minimum fraction of non-overlapping 24-hour buckets; a raw sample count alone cannot establish temporal coverage.",
             "A STABLE result does not establish model accuracy, probability calibration, out-of-sample lift, shadow performance or permission to issue forecasts.",
         ],
     }
