@@ -3096,3 +3096,80 @@ Only ChatGPT-to-GitHub has tested authentication and repository data flow. Claud
 7. Keep Sellbird prospect discovery separate from outreach; verify PR #302's tests and complete mailbox/domain/compliance gates before any campaign.
 
 **Run 60 status:** Repository inspection, exact-head test/security verification, XRP run analysis, primary-source research and Sellbird source audit were **EXECUTED**. Findings above are **VERIFIED** only where explicitly stated. No merge, deployment, secret rotation, Space restart, external-model transfer, paid lookup, outbound message, Kaggle submission, paper trade, funds transfer or real-money action occurred. This handoff append is a documentation-only update to the existing PR #1721 branch; its new commit must receive its own exact-head CI before merge readiness can be reassessed.
+
+
+---
+
+## Run 60 — final evidence addendum — 2026-11-30
+
+### Exact-head CI after the Run 60 handoff append
+
+The prior Run 60 documentation commit was tested at exact PR head `6d62a0cf05747e4295996f8109ee158b058d70aa`.
+
+- [PR-event CI run 46493180295](https://github.com/Barrot-Agent/B-Agent/actions/runs/46493180295): full repository suite **4,798 passed, 1 skipped, 11 warnings, 21 subtests passed** in 180.87 seconds. All tracked active repository tests ran; legacy core coverage and mission-critical package coverage floors passed.
+- Exact-head Pages validation passed in validation-only mode; no Pages deployment occurred.
+- [Dependency audit run 46493180180](https://github.com/Barrot-Agent/B-Agent/actions/runs/46493180180): passed.
+- Conflict-integrity check [46493180345](https://github.com/Barrot-Agent/B-Agent/actions/runs/46493180345): passed.
+- Merge-readiness check [46493180236](https://github.com/Barrot-Agent/B-Agent/actions/runs/46493180236): `READY_FOR_EXPLICIT_MERGE`, exact-head tests and repository checks passed.
+- Cache reservation warning persists: GitHub Actions cache is read-only after reaching its configured budget. It did not fail the suite.
+
+The workflow's readiness gate is intentionally read-only and does not check approval policy. No PR review has been submitted. The branch-protection API remains inaccessible through this integration, and the listed repository ruleset is disabled. Therefore the external required-approval policy is not verified. Main-branch Pages publication remains an external deployment boundary. **No merge was performed.**
+
+### Latest XRP ingestion: run 46492550647
+
+[Successful main-branch run 46492550647](https://github.com/Barrot-Agent/B-Agent/actions/runs/46492550647) supersedes the earlier 464827 snapshot for current observation.
+
+- Data cutoff: 2026-11-30 19:12:16.949236 UTC.
+- Snapshot: `7ffb59cc8bc30fce53416431936f3a3349ca9794ae86c42118a2a08973adec84`.
+- 34 source receipts; 21 retained raw payloads and 13 digest-only receipts.
+- Receipt chain verification, feature-store manifest/hash/lineage/count checks and SQLite integrity passed.
+- 354 eligible feature records, 721 delta-feature records, 12 source identities and 18 source failures. Three sources remain disabled under their terms restrictions: `xrp_etf_flows_aggregator`, `xrp_etf_flows_csv`, `xrp_exchange_balances_json`.
+- 23 additional sources are raw-only and are not model-eligible. The feature store is append-only SQLite history, but its cache is evictable; the latest checkpoint has seven-day retention, daily/manual backup 90-day retention, and raw-source artifacts 90-day retention. GitHub artifacts are not WORM storage, and the receipt chain has no independent external timestamp anchor. This is verified provenance, not permanent immutable archival.
+- Same-venue OKX synchronized top-of-book normalization at 19:12:08 UTC produced XRP/USD midpoint `0.9240907035` and spread `1.18102043 bps`. The components were 7.98–8.89 seconds old. This uses OKX XRP-USDT and OKX USDT-USD, so it is one publisher-independence group; it normalizes top-of-book only, not depth, and is not independent cross-venue confirmation.
+- 160 event records remain in the timeline, with zero raw hashes and zero verified canonical receipt links. Curated event-source capture code exists and the workflow exposes a manual input plus a separate daily schedule, but this hourly run reports `event_source_capture.status=NOT_SCHEDULED`, 13 requested curated event sources, zero captured receipts and `event_discovery_implemented=false`. Dynamic event discovery is not implemented. The event timeline is not model-eligible.
+- Walk-forward ledger: 936 one-hour records, status `PARTIAL_OR_BLOCKED`. Drift status remains `INSUFFICIENT_DATA`. Forecast status remains `NOT_ISSUED`.
+
+The prior XRP event-receipt work is already on main: PR #1692 (cutoff-safe SEC event receipt relinking) merged November 24, and PR #1716 (consolidated event provenance/RLUSD research successor) merged November 30 at 05:33 UTC. Their old branches are now 534 and 347 commits behind respectively, with no unmerged commits on the latter. Do not recreate or re-open that work. The remaining issue is to ensure the curated capture path actually runs and to implement dynamic discovery only when sources, terms and acceptance criteria are established.
+
+### SBIC, exact phrases and Kamilah/Camilla attribution refinement
+
+**SBIC:** the primary-source identity resolution is confirmed. SBIC East is Tokyo Small and Medium Business Investment & Consultation Co., Ltd., corporate number `9011001030621`; its official profile names SBIC Central (Nagoya) and SBIC West (Osaka) as sister companies. Central's official profile names East and West as sister companies; West's official profile names East and Central. These are regional Japanese investment-development corporations, distinct from SBI Holdings.
+
+The phrase `"SBIC, ChatGPT SBIC"` has a concrete but limited primary-source explanation: SBIC East co-hosted a February 26, 2025 seminar on generative AI/ChatGPT with the Tokyo Chamber of Commerce Taito branch, supported by Japan Finance Corporation; a Microsoft Japan executive evangelist demonstrated ChatGPT. SBIC East also hosted a March 5, 2026 Hamamatsu seminar, co-hosted by Hamamatsu Iwata Shinkin, with a Microsoft Japan executive evangelist demonstrating ChatGPT. These are educational events, not an OpenAI partnership, ChatGPT procurement contract, SBI Holdings program or XRP relationship. Sources: [2025 seminar](https://www.sbic.co.jp/seminar/20250226ym/) and [2026 seminar](https://www.sbic.co.jp/seminar/20260305js/).
+
+**ASK Coin:** the prior exact-phrase artifact remains the best resolution. “Ask Coin” is a separate exchange-listing candidate marked inactive/untracked with no reserve data and no verified legal operator; the askcoin.net capture redirected to a parked domain. Permission Coin is a distinct token with ticker ASK. AskClash and the Ask Coin Telegram bot are separate candidates. No XRP/XRPL/Ripple/SBI relationship is established. Keep all candidates outside the XRP feature store.
+
+**“Actual capital”:** the exact phrase was found in secondary commentary about Ripple, not as an issuer-defined accounting metric. It must not be treated as a standardized financial measure. Continue reconciling financing capacity, committed facilities, gross cash received, net proceeds, revenue recognized, cash deployed, XRP acquired and debt outstanding separately.
+
+**Kamilah Stevenson:** canonical spelling in the first-party brand sources is Kamilah; “Camila”/“Camilla” occurs in transcript variants and does not establish a separate person. The first-party brand and publisher records strongly corroborate Dr. Kamilah Stevenson / The Wealth Doctor. YouTube's first-party channel search result identifies channel ID `UCqUPJMQdkCN6lsLVDnichPA`, display name “Kamilah Stevenson” and handle `@drkamilahstevenson`. Person-to-channel association is **strongly corroborated, not conclusive**; the platform result verifies the channel ID/handle, not legal identity or account ownership. Do not merge lookalike channels by name alone.
+
+Known public inventory in the existing repository is 10 channel-associated candidates and 3 external publisher appearances; it is not exhaustive, and zero individual watch-page upload records were directly verified in the prior archive. Channel-associated candidates:
+
+| Video ID | Title | Published | Attribution |
+|---|---|---|---|
+| `Gy4BuGhAWE8` | XRP & The 2026 Setup: Something BIG Is Coming (Most People Have No Idea) | 2025-12-03 | YouTube byline/description associated |
+| `ywQEoYPzhlQ` | XRP Was Built for What's Coming | 2026-03-03 | YouTube byline/description associated |
+| `KuKPlfUGKe8` | Wall Street's $114 Trillion Settlement System Turns On, And Ripple Is INSIDE | 2026-07-13 | YouTube byline/description associated |
+| `8xiy8w2YlfY` | XRP's Biggest Upgrade Yet? Banks Have Been Waiting for This | 2026-07-30 | YouTube byline/description associated |
+| `NChkamwOUEk` | The Wealthy Never Sell... Soon XRP Holders Won't Have To Either | 2026-08-01 | YouTube byline/description associated |
+| `EKwRA2PF5mw` | Quantum Is Coming for Crypto. XRP Already Has a Defense Plan | 2026-08-16 | YouTube byline/description associated |
+| `cxeX_eu_2H0` | Why Most People Will Lose Their Crypto Wealth (Even If They're Right) | 2026-01-15 | Secondary channel-catalog association |
+| `ci0FH73lbCs` | XRP ETFs Are Here. Price Isn't Moving. Here's What Everyone's Missing. | 2026-01-13 | Secondary channel-catalog association |
+| `rv0BAV0vLgo` | How Much XRP Do You ACTUALLY Need? | 2026-03-19 | Secondary channel-catalog association |
+| `QslbjGQD0MU` | Ripple Just Became a BANK — And XRP Holders Need to Understand This | 2025-12-14 | Secondary channel-catalog association |
+
+Separate external publisher appearances (not personal-channel uploads): TEDx Talks, “Thinking Your Way Into Health” (`VSgeDgOCexs`, 2018-05-18); Paul Barron Podcast, “Crypto Panics! W/ @drkamilahstevenson” (`Sulo54IlQ60`, 2026-06-11); and an All Nations Chicago appearance (`V9CMLYbLIOc`, 2025-08-10; exact title not retrieved). These videos are commentary/appearances, not primary market, regulatory or capital-flow evidence.
+
+A current YouTube channel search result also displayed 12 recent public uploads and 12 public past livestreams, but individual watch-page IDs were not captured in this run. Treat that as a channel-page snapshot, not a complete video inventory. The 10+3 repository inventory remains the structured, provenance-qualified list.
+
+### Sellbird: release and host compatibility
+
+The official GitHub Releases page confirms **v0.5.0**, published November 25, 2026, at signed tag commit `8c743f1`: [release page](https://github.com/ethanplusai/sellbird/releases). The repository's `pyproject.toml` declares package version 0.5.0, Python 3.11+ and `AGPL-3.0-only`. Release 0.5.0 documents agent-specific limited-reach keys and states that approving, sending, buying and resuming remain explicit operator clicks. It integrates with Claude Code, Claude desktop and Codex; Codex is the path for a ChatGPT subscription, not a direct ChatGPT-browser integration.
+
+The current Barrot execution host is Android/Termux on ARM64 with Python 3.13. Sellbird's documented Codex support is macOS/Linux and its shipped Docker path is not documented for Android/Termux. Python version compatibility alone does not establish Android/Termux compatibility. **Do not install Sellbird into the current Barrot Termux environment.** No separate host has been configured or authorized.
+
+Upstream PR #302 remains open and its test workflow is `action_required`; the current main branch still converts IMAP reply-read failures into an empty reply list. The safety fix is not verified and must not be treated as installed or production-ready. The dependency manifest was inspected, but a full vulnerability audit/install test was not performed. Mailbox authentication, SPF/DKIM/DMARC, real-domain health, suppression processing, postal address, compliance checks and human-approved campaign setup remain unverified. No paid provider was used and no outbound message was sent.
+
+### Run 60 final status
+
+The latest successful full-suite result applies to PR head `6d62a0cf05747e4295996f8109ee158b058d70aa`. This final handoff addendum creates a new documentation-only commit on the same PR #1721 branch; its new head must receive exact-head CI before merge readiness is reassessed. Main remains unchanged. No merge, deployment, paid lookup, outbound sending, external-model transfer, Kaggle submission, paper trade, funds transfer or real-money action occurred.
