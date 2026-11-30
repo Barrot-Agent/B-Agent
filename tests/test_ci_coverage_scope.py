@@ -53,7 +53,7 @@ def test_full_repository_suite_measures_all_distributable_packages():
     setup_python_sha = "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
     checkout_sha = "3d3c42e5aac5ba805825da76410c181273ba90b1"
     upload_artifact_sha = "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
-    cache_sha = "0057852bfaa89a56745cba8c7296529d2fc39830"
+    cache_sha = "55cc8345863c7cc4c66a329aec7e433d2d1c52a9"
     for workflow in (content, audit, ingestion):
         assert f"actions/setup-python@{setup_python_sha}" in workflow
         assert "actions/setup-python@v7" not in workflow
@@ -67,21 +67,19 @@ def test_full_repository_suite_measures_all_distributable_packages():
     assert "actions/cache/save@v4" not in ingestion
 
 
-def test_integration_full_suite_runs_on_exact_push_and_pull_request_heads():
+def test_integration_full_suite_runs_on_exact_pull_request_heads_without_duplicate_integration_push():
     content = WORKFLOW.read_text(encoding="utf-8")
     push = content.split("  push:", 1)[1].split("  pull_request:", 1)[0]
     pull_request = content.split("  pull_request:", 1)[1].split("  workflow_dispatch:", 1)[0]
     assert 'branches: [main, "integration/**"]' in push
     assert "branches: [main]" in pull_request
-    assert "  full-suite:" in content
-
-    # Both jobs must run on integration pushes and on the pull-request head.
-    # A push-only success cannot verify the exact PR head, and skipping PR CI
-    # would make the merge gate rely on a different event's run.
-    for job_name in ("tests", "full-suite"):
-        section = content.split(f"  {job_name}:", 1)[1].split("\n  ", 1)[0]
-        job_header = section.split("    steps:", 1)[0]
-        assert "if:" not in job_header
+    full_suite = content.split("  full-suite:", 1)[1]
+    job_header = full_suite.split("    steps:", 1)[0]
+    assert "Full repository test suite (PR event only)" in job_header
+    assert "if: github.event_name != 'push' || github.ref == 'refs/heads/main'" in job_header
+    # The pull_request event is authoritative for internal PR heads.
+    # Integration pushes skip the duplicate; main pushes and workflow_dispatch still run it.
+    assert "github.event_name != 'push'" in job_header
 
 
 def test_dependency_audit_runs_for_safety_and_ci_changes():
