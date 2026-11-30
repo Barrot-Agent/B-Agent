@@ -38,6 +38,9 @@ def test_pathfinder_nine_point_seven_million_facility_is_correctly_attributed():
     assert sources["evernorth_10q_2026_09_30"]["form"] == (
         "Form 10-Q for the quarter ended 2026-09-30"
     )
+    assert sources["pathfinder_8ka_exhibit_99_1_2026_11_13"][
+        "source_independence_group"
+    ] == sources["evernorth_10q_2026_09_30"]["source_independence_group"]
 
 
 def test_intercompany_balances_and_successive_draws_are_not_double_counted():

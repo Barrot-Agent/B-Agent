@@ -53,7 +53,7 @@
           376
         ]
       },
-      "source_independence_group": "SEC_EDGAR_PATHFINDER_EXHIBIT_99_1",
+      "source_independence_group": "SEC_EDGAR_EVERNORTH_CORPORATE_FILINGS_2026_Q3",
       "raw_http_bytes_preserved": false,
       "raw_source_sha256": null,
       "model_eligible": false
@@ -87,7 +87,7 @@
           855
         ]
       },
-      "source_independence_group": "SEC_EDGAR_EVERNORTH_10Q",
+      "source_independence_group": "SEC_EDGAR_EVERNORTH_CORPORATE_FILINGS_2026_Q3",
       "raw_http_bytes_preserved": false,
       "raw_source_sha256": null,
       "model_eligible": false
@@ -267,10 +267,11 @@
   "data_quality": {
     "raw_http_bytes_captured": false,
     "raw_source_sha256_receipts": 0,
-    "source_independence": "PRIMARY_ISSUER_FILINGS; RELATED_FILINGS_NOT_INDEPENDENT_THIRD_PARTY_CORROBORATION",
+    "source_independence": "Both filings are primary issuer disclosures from the same Evernorth corporate reporting package; they are distinct documents but not independent third-party corroboration.",
     "no_double_counting_policy": "Do not sum successive balances, reclassified payables, intercompany receivables/payables or separate facilities without an explicit accounting bridge.",
     "feature_store_eligible": false,
-    "forecast_eligible": false
+    "forecast_eligible": false,
+    "independence_grouping": "SEC_EDGAR_EVERNORTH_CORPORATE_FILINGS_2026_Q3"
   },
   "predictions": {
     "issued": false,
