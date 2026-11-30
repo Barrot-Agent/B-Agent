@@ -1,7 +1,7 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-11-30T19:49:00Z",
+  "captured_at_utc": "2026-11-30T20:07:07Z",
   "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence. Run 44: refreshed main SHA/tree and all 13 open PRs with branch ancestry; verified exact-head #1715/#1716/#1718 tests; inspected latest XRP ingestion and cross-analysis artifacts, audio A/B/QC, Hugging Face BUILD_ERROR, Sellbird #302/#255 and four Barrot-only discovery candidates. Updated the existing #1715 handoff and map only; no merge/deployment/outreach. Run 49: re-fetched main SHA/tree, all 13 open PRs and ancestry; verified main CI/security, exact-head checks for #1715/#1716/#1717/#1718, latest XRP raw receipt hashes/depth/event/drift/walk-forward/forecast gates, #1718 audio QC artifact, continuity ledger and Sellbird upstream. Appended a Run49 handoff checkpoint on existing #1715; no new PR, merge, deployment, outbound message or external-model transfer.\nRun52: refreshed main tree, 724-branch inventory, 13-open-PR inventory, exact PR heads/checks, latest scheduled XRP ingestion and cross-analysis; re-tested ChatGPT GitHub connector only. Other eight platform authentication/data flows remain unverified. Run53: refreshed current main SHA/tree, verified merges #1715-#1719 and main CI/dependency/Pages side effect; inspected only remaining open PRs #1721/#1711 and exact #1721 head checks; updated primary-source XRP relationship evidence for RLUSD Japan launch, SBI Visa Crypto Card, Open Standard and Kamilah identity gate; appended current handoff and platform map on the existing #1721 branch.\nRun 54: re-fetched main SHA/tree and all open PRs; verified #1721 exact-head full suite/security/merge-tree checks; parsed latest main XRP ingestion and Cross Analysis; inspected the latest full-song audio QC and level-matched comparison artifacts; verified ProjectStateLedger and cross-process scheduler tests; no merge, deployment, outbound, model transfer, forecast, or financial action.\nRun 61 (2026-11-30T19:49Z): re-fetched current main tree and all open PRs; inspected exact #1721 head and current checks; independently verified all 21 retained raw XRP payload hashes, parsed cross-venue spot/derivatives depth and sentiment freshness; re-inspected merged audio renderer/QC, Sellbird PR #302, and confirmed main-push Pages deployment. No merge, deployment, outbound or external-model transfer.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
@@ -1522,13 +1522,12 @@
     }
   },
   "next_actions": [
-    "On #1715, finish exact-head full-suite and dependency/gated checks; obtain independent review and explicit Pages deployment authorization before merge.",
-    "On #1716, retain the temporal-coverage v2 fix as the sole XRP successor; obtain review/authorization before merge, then verify event receipt linkage on main.",
-    "Continue collecting a genuinely populated 30-day XRP reference window; no directional forecast until event provenance, walk-forward evaluation, calibration and shadow gates pass.",
-    "On #1718, conduct blind/level-matched listening, capture user acceptance/rejection, and produce a reproducible editable DAW project.",
-    "Test signed continuity transfer/reconciliation across independent hosts without unattended external dispatch.",
-    "Retrieve Hugging Face build logs through an already-authorized HF CLI/API path; do not restart/rebuild the Space.",
-    "Validate the three Barrot-only discovery candidates and offer; keep Sellbird outreach paused and music/TrekFlex excluded."
+    "Keep PR #1721 open until branch-protection/approval requirements are verified and the known automatic GitHub Pages publication side effect has explicit authorization; rerun exact-head checks after the Run62 documentation commit.",
+    "Repair XRP event-to-receipt linkage and stale public sentiment/news inputs; continue point-in-time ingestion, but keep directional forecasts withheld until walk-forward, calibration, drift and shadow gates pass.",
+    "Obtain blind/level-matched human listening and explicit acceptance for the last full-song render; build a native DAW project and independently clear SoundFont/sample rights.",
+    "Demonstrate independent-host continuity transfer and recovery without unattended external dispatch.",
+    "Keep the eight untested platforms unconnected; verify authentication, permissions and data flow separately before any transfer.",
+    "Wait for Sellbird upstream PR #302 to pass and merge before reconsidering installation; keep prospecting separate from outreach and outbound sending paused."
   ],
   "xrp_research_branch": {
     "pr": 1716,
@@ -3907,6 +3906,32 @@
       "revenue_collected_usd": 0,
       "outbound": "PAUSED",
       "fastest_offer_hypothesis": "supervised read-only provenance/reconciliation assessment; unvalidated, no customer proof, not marketed"
+    },
+    "sellbird_pr302_current": {
+      "repository": "ethanplusai/sellbird",
+      "release": "v0.5.0",
+      "release_published_at_utc": "2026-11-25T08:37:30Z",
+      "main_sha": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
+      "license": "AGPL-3.0-only",
+      "python_requirement": ">=3.11",
+      "pr": 302,
+      "pr_state": "OPEN_UNMERGED",
+      "pr_draft": false,
+      "head_sha": "3b151359ddcf01d37c6e4d10e9130696c041ed3d",
+      "commits": 3,
+      "changed_files": 7,
+      "additions": 140,
+      "deletions": 5,
+      "reviews": 0,
+      "cla_status": "SIGNED_PER_CLA_BOT_COMMENT",
+      "latest_check": {
+        "run_id": 46332181824,
+        "conclusion": "action_required",
+        "jobs": 0
+      },
+      "safety_fix": "proposed_imap_read_fail_closed_and_do_not_starve_prospecting_while_sending_held",
+      "installation": "NOT_INSTALLED",
+      "outbound": "PAUSED"
     }
   },
   "runtime_context_integration": {
@@ -4125,7 +4150,7 @@
   "recursive_tree_entries": 3194,
   "tree_truncated": false,
   "open_pr_count": 2,
-  "open_pr_inventory_captured_at_utc": "2026-11-30T13:32:54.313Z",
+  "open_pr_inventory_captured_at_utc": "2026-11-30T20:07:07Z",
   "current_main_evidence": {
     "main_sha": "6d0def28c7093749ec4ddefc6c6a350ec198b696",
     "tree_sha": "c0a44c20c16c396f6509f39c5dd8ac9447ced93d",
@@ -4159,90 +4184,45 @@
       "side_effect": "automatic GitHub Pages publication on main push"
     },
     "latest_xrp_public_ingestion": {
-      "run_id": 46426620198,
+      "run_id": 46492550647,
       "status": "success",
       "head_sha": "6d0def28c7093749ec4ddefc6c6a350ec198b696",
-      "cutoff_utc": "2026-11-30T13:16:35.243723Z",
-      "snapshot_id": "498dc23fcc093e2d388a7744e1fd5b9000c02dc500c7e0842936cfccab6e67e6",
-      "adapter": "xrp-public-market-v3.37 (version not independently read from this log; leave unasserted)",
-      "parser": "xrp-public-market-v3.32",
-      "receipt_chain": {
-        "sequence": 239,
-        "receipts": 34,
-        "retained_raw_payloads": 21,
-        "digest_only_receipts": 13,
-        "verification": "PASS",
-        "external_anchor": "NOT_ANCHORED"
-      },
-      "feature_store": {
-        "snapshots": 239,
-        "history_records": 55236,
-        "delta_records": 490,
-        "eligible_records": 123,
-        "excluded_records": 367,
-        "sqlite_integrity": "ok",
-        "rebuild_from_raw_artifacts": false,
-        "cache": "derived/evictable; per-run checkpoint fallback"
-      },
-      "events": {
-        "registry_count": 160,
-        "verified_receipt_links": 0,
-        "raw_hashes": 0,
-        "url_matches": 11,
-        "url_capture_time_matches": 0,
-        "receipt_status": "INCOMPLETE",
-        "new_event_capture": "NOT_SCHEDULED"
-      },
-      "walk_forward": {
-        "rows": 912,
-        "horizons": [
-          "1h"
-        ],
-        "status": "PARTIAL_OR_BLOCKED",
-        "baselines": [
-          "naive",
-          "momentum",
-          "mean_reversion",
-          "volatility"
-        ],
-        "trained_candidate": false,
-        "independent_shadow_cohort": false
-      },
-      "drift": {
-        "registered_features": 206,
-        "evaluated_features": 0,
-        "status": "INSUFFICIENT_DATA",
-        "forecast_issuance_allowed": false
-      },
-      "spot_quote_basis": {
-        "venue": "OKX",
-        "captured_at_utc": "2026-11-30T13:16:24Z",
-        "mid_usd": 0.939316758,
-        "spread_bps": 1.1634414,
-        "component_max_age_seconds": 11.170723,
-        "snapshot_skew_seconds": 0.494,
-        "publisher_independence_groups": 1,
-        "scope": "same-venue synchronized top-of-book only; not consolidated depth or independent corroboration"
-      },
+      "cutoff_utc": "2026-11-30T19:12:16.949236Z",
+      "snapshot_id": "7ffb59cc8bc30fce53416431936f3a3349ca9794ae86c42118a2a08973adec84",
+      "receipts": 34,
+      "retained_raw_payloads": 21,
+      "digest_only_receipts": 13,
+      "receipt_chain_sequence": 245,
+      "receipt_log_sha256": "faa651e9c881c6fb03c0c35f9b4046acdc2a3faa263446942a9a11d8a2b50d49",
+      "external_anchor": "NOT_ANCHORED",
+      "sqlite_integrity": "ok",
       "source_failures": 18,
-      "sec_status": "BLOCKED_CONFIGURATION",
-      "morpho_status": "BLOCKED_INDEXER_BLOCK_MISMATCH",
+      "walk_forward_forecast_count": 936,
+      "walk_forward_status": "PARTIAL_OR_BLOCKED",
+      "drift_status": "INSUFFICIENT_DATA",
       "forecast": "NOT_ISSUED",
-      "paper_trade": false
+      "event_records": 160,
+      "verified_event_receipt_links": 0,
+      "okx_quote_basis": {
+        "features": 4,
+        "spread_bps": 1.1810204299920855,
+        "snapshot_skew_seconds": 0.904,
+        "publisher_independence_groups": 1,
+        "scope": "same-venue top-of-book only"
+      }
     },
     "latest_cross_analysis": {
-      "run_id": 46422693699,
-      "conclusion": "success",
-      "xrp_sentiment_status": "STALE_INPUT",
-      "xrp_age_hours": 768.209,
-      "btc_sentiment_status": "STALE_INPUT",
-      "btc_age_hours": 825.044,
-      "forecast_eligible": false
+      "run_id": 46499819587,
+      "status": "success",
+      "xrp_sentiment_age_hours": 775.206,
+      "btc_sentiment_age_hours": 832.041,
+      "forecast_eligible": false,
+      "interpretation": "descriptive_only_stale_inputs"
     }
   },
   "current_handoff_pr": 1721,
-  "current_handoff_pr_head": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-  "current_handoff_pr_ahead_by": 31,
+  "current_handoff_pr_head": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+  "current_handoff_pr_ahead_by": 32,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
   "current_handoff_pr_full_suite_passed": 4798,
@@ -4253,50 +4233,44 @@
   "current_handoff_pr_coverage_percent": 74.57,
   "current_handoff_pr_exact_checks": [
     {
-      "name": "CI push",
-      "run_id": 46499331338,
-      "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-      "status": "in_progress"
+      "name": "CI / full repository test suite",
+      "run_id": 46499936907,
+      "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+      "status": "success",
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499936907"
     },
     {
-      "name": "CI pull_request",
-      "run_id": 46499344745,
-      "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-      "status": "in_progress"
-    },
-    {
-      "name": "Dependency Audit push",
-      "run_id": 46499331114,
-      "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-      "status": "in_progress"
-    },
-    {
-      "name": "Dependency Audit pull_request",
-      "run_id": 46499344914,
-      "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-      "status": "in_progress"
+      "name": "Dependency audit",
+      "run_id": 46499937300,
+      "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+      "status": "success",
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937300"
     },
     {
       "name": "Money audit",
-      "run_id": 46499344721,
-      "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-      "status": "in_progress"
+      "run_id": 46499937274,
+      "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+      "status": "success",
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937274"
     },
     {
-      "name": "Conflict Integrity",
-      "run_id": 46499344863,
-      "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-      "status": "in_progress"
+      "name": "Conflict integrity",
+      "run_id": 46499937216,
+      "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+      "status": "success",
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937216"
     },
     {
-      "name": "Gated Merge",
-      "run_id": 46499344851,
-      "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-      "status": "in_progress"
+      "name": "Gated merge readiness",
+      "run_id": 46499937112,
+      "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+      "status": "success",
+      "readiness": "READY_FOR_EXPLICIT_MERGE",
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937112"
     }
   ],
   "current_handoff_pr_run13_update_status": "CREATED_ON_EXISTING_BRANCH; NEW_EXACT_HEAD_CHECKS_PENDING",
-  "current_handoff_pr_merge_status": "NOT_MERGED; AUTOMATIC_GITHUB_PAGES_DEPLOYMENT_ON_MAIN_PUSH_REQUIRES_SPECIFIC_APPROVAL; BRANCH_PROTECTION_DETAILS_HTTP_403; ZERO_REVIEWS",
+  "current_handoff_pr_merge_status": "NOT_MERGED; MAIN_PROTECTED; BRANCH_PROTECTION_DETAIL_HTTP_403; ZERO_REVIEWS; AUTOMATIC_PAGES_PUBLICATION_RUN_46364575521_NOT_AUTHORIZED",
   "run13_evidence": {
     "captured_at_utc": "2026-11-28T07:00:01Z",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -5015,9 +4989,9 @@
   },
   "current_handoff_pr_head_scope": "DOCUMENTATION_ONLY_HANDOFF_AND_PLATFORM_MAP_REFRESH; NO_RUNTIME_CODE_CHANGE; NEW_HEAD_REQUIRES_EXACT_HEAD_CHECKS",
   "current_handoff_pr_full_suite_result": {
-    "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-    "status": "IN_PROGRESS",
-    "previous_verified_head": "4f88331dc07f7b58edceb743342865db1dca16d1",
+    "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+    "status": "PASSED",
+    "previous_verified_head": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
     "previous_verified_result": {
       "passed": 4798,
       "failed": 0,
@@ -5025,7 +4999,9 @@
       "warnings": 11,
       "subtests": 21,
       "coverage_percent": 74.57
-    }
+    },
+    "exact_head_ci_run": 46499936907,
+    "new_documentation_commit_checks": "PENDING"
   },
   "current_handoff_pr_run19_update_status": "CHECKPOINT_AND_MAP_REFRESH_COMMITTED_ON_EXISTING_BRANCH; EXACT_HEAD_CHECKS_PENDING",
   "run19_evidence": {
@@ -5772,21 +5748,65 @@
       "title": "Correct three co-equal primary mission priority tier",
       "branch": "integration/three-primary-missions-priority-tier-20261130",
       "base": "main",
-      "head_sha": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
+      "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
       "base_sha": "6d0def28c7093749ec4ddefc6c6a350ec198b696",
-      "ahead_by": 31,
+      "ahead_by": 32,
       "behind_by": 0,
       "draft": false,
-      "classification": "ACTIVE_SUCCESSOR; THREE_PRIMARY_MISSION_POLICY_IMPLEMENTED_ON_BRANCH; CURRENT_HEAD_CHECKS_PENDING; MERGE_BLOCKED_BY_PAGES_DEPLOYMENT_APPROVAL_AND_UNKNOWN_BRANCH_PROTECTION",
+      "classification": "ACTIVE_SUCCESSOR_THREE_PRIMARY_MISSION_POLICY_IMPLEMENTED_ON_BRANCH_EXACT_HEAD_CHECKS_GREEN_ZERO_REVIEWS_MERGE_BLOCKED_BY_APPROVAL_VISIBILITY_AND_PAGES_PUBLICATION_AUTHORIZATION",
       "reviews": 0,
+      "mergeable": true,
+      "merged": false,
       "full_suite": {
-        "head": "71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-        "status": "IN_PROGRESS",
-        "previous_verified_head": "4f88331dc07f7b58edceb743342865db1dca16d1",
-        "previous_passed": 4798,
-        "previous_skipped": 1,
-        "previous_coverage_percent": 74.57
+        "head": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+        "status": "PASSED",
+        "run_id": 46499936907,
+        "job_id": 142134864073,
+        "passed": 4798,
+        "failed": 0,
+        "skipped": 1,
+        "warnings": 11,
+        "subtests": 21,
+        "coverage_percent": 74.57
       },
+      "exact_checks": [
+        {
+          "name": "CI / full repository test suite",
+          "run_id": 46499936907,
+          "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+          "status": "success",
+          "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499936907"
+        },
+        {
+          "name": "Dependency audit",
+          "run_id": 46499937300,
+          "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+          "status": "success",
+          "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937300"
+        },
+        {
+          "name": "Money audit",
+          "run_id": 46499937274,
+          "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+          "status": "success",
+          "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937274"
+        },
+        {
+          "name": "Conflict integrity",
+          "run_id": 46499937216,
+          "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+          "status": "success",
+          "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937216"
+        },
+        {
+          "name": "Gated merge readiness",
+          "run_id": 46499937112,
+          "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+          "status": "success",
+          "readiness": "READY_FOR_EXPLICIT_MERGE",
+          "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937112"
+        }
+      ],
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1721"
     },
     {
@@ -5799,7 +5819,7 @@
       "ahead_by": 1,
       "behind_by": 496,
       "draft": true,
-      "classification": "BLOCKED_STALE_DRAFT_NUMPY_RANGE_CHANGE_COMPATIBILITY_UNVERIFIED",
+      "classification": "BLOCKED_UNIQUE_UNREVIEWED_STREAMLIT_135_NUMPY_LT2_COMPATIBILITY_CONFLICT",
       "reviews": 0,
       "full_suite": null,
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1711"
@@ -6397,10 +6417,10 @@
   },
   "current_handoff_pr_head_before_run47": "2dd4f8bafb1dd27346f0d3d5ba8375942e6f7303",
   "current_handoff_pr_run47_update_status": "APPEND_ONLY_UPDATE_ON_EXISTING_BRANCH; new commit advances PR head; exact-head checks must rerun; no merge.",
-  "latest_xrp_ingestion_run": 46426620198,
+  "latest_xrp_ingestion_run": 46492550647,
   "latest_xrp_ingestion_run_status": "success",
-  "latest_xrp_ingestion_data_cutoff_utc": "2026-11-30T13:16:35.243723Z",
-  "latest_xrp_ingestion_snapshot_id": "498dc23fcc093e2d388a7744e1fd5b9000c02dc500c7e0842936cfccab6e67e6",
+  "latest_xrp_ingestion_data_cutoff_utc": "2026-11-30T19:12:16.949236Z",
+  "latest_xrp_ingestion_snapshot_id": "7ffb59cc8bc30fce53416431936f3a3349ca9794ae86c42118a2a08973adec84",
   "run47_evidence": {
     "captured_at_utc": "2026-11-29T17:18:25.922Z",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -6942,7 +6962,7 @@
     "no_external_model_transfer": true,
     "no_forecast": true
   },
-  "last_verified_at_utc": "2026-11-30T19:49:00Z",
+  "last_verified_at_utc": "2026-11-30T20:07:07Z",
   "current_main_tree_sha": "c0a44c20c16c396f6509f39c5dd8ac9447ced93d",
   "main_tree_entry_count": 3194,
   "branch_inventory_pages": 8,
@@ -7194,12 +7214,12 @@
     "current_main_status": "NOT_YET_CORRECTED: both identical main mission manifests and scripts/ask_barrot.py still declare five co-equal priority-1 missions. Existing PR #1721 changes both manifests and the runtime loader/prompt to exactly three active priority-1 missions, with recursive self-improvement and transmutation at priority 2.",
     "integration_pr": 1721,
     "integration_branch": "integration/three-primary-missions-priority-tier-20261130",
-    "pre_update_head": "8068abac3d42edef3c59f449857baeea4f745116",
-    "ahead_by": 18,
+    "pre_update_head": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+    "ahead_by": 32,
     "behind_by": 0,
     "exact_head_suite": {
-      "run_id": 46425753935,
-      "job_id": 141872134635,
+      "run_id": 46499936907,
+      "job_id": 142134864073,
       "passed": 4798,
       "failed": 0,
       "skipped": 1,
@@ -7207,48 +7227,48 @@
       "subtests": 21,
       "coverage_percent": 74.57,
       "conclusion": "SUCCESS",
-      "head": "8068abac3d42edef3c59f449857baeea4f745116"
+      "head": "91916232aa60c9597ee4d4a8829d23c6f4d094da"
     },
     "exact_head_checks": [
       {
-        "name": "Tests",
-        "conclusion": "success",
-        "run_id": 46425753935
+        "name": "CI / full repository test suite",
+        "run_id": 46499936907,
+        "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+        "status": "success",
+        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499936907"
       },
       {
-        "name": "Full repository test suite",
-        "conclusion": "success",
-        "run_id": 46425753935,
-        "job_id": 141872134635
+        "name": "Dependency audit",
+        "run_id": 46499937300,
+        "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+        "status": "success",
+        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937300"
       },
       {
-        "name": "audit",
-        "conclusion": "success",
-        "run_id": 46425753912
+        "name": "Money audit",
+        "run_id": 46499937274,
+        "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+        "status": "success",
+        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937274"
       },
       {
-        "name": "pip-audit",
-        "conclusion": "success",
-        "run_id": 46425753921
+        "name": "Conflict integrity",
+        "run_id": 46499937216,
+        "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+        "status": "success",
+        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937216"
       },
       {
-        "name": "Verify PR merge tree against current base",
-        "conclusion": "success",
-        "run_id": 46425753929
-      },
-      {
-        "name": "Merge readiness (read-only)",
-        "conclusion": "success",
-        "run_id": 46425959123
-      },
-      {
-        "name": "GitHub Pages build (validation only)",
-        "conclusion": "success",
-        "run_id": 46425753935
+        "name": "Gated merge readiness",
+        "run_id": 46499937112,
+        "head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+        "status": "success",
+        "readiness": "READY_FOR_EXPLICIT_MERGE",
+        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46499937112"
       }
     ],
     "reviews": 0,
-    "merge_status": "BLOCKED_PENDING_INDEPENDENT_REVIEW_OR_CONFIRMED_APPROVAL_RULES_AND_EXPLICIT_GITHUB_PAGES_PUBLICATION_AUTHORIZATION"
+    "merge_status": "BLOCKED_PENDING_BRANCH_PROTECTION_APPROVAL_VISIBILITY_AND_EXPLICIT_PAGES_PUBLICATION_AUTHORIZATION"
   },
   "run53_evidence": {
     "captured_at_utc": "2026-11-30T12:44:03.748Z",
@@ -8012,9 +8032,9 @@
       "real-money action"
     ]
   },
-  "current_handoff_pr_full_suite_verified_head_sha": "4f88331dc07f7b58edceb743342865db1dca16d1",
-  "current_handoff_pr_full_suite_current_head_status": "IN_PROGRESS_ON_71ec8c5acf3f7f9f5241d4cf89e614a15cb484ef",
-  "current_handoff_pr_run61_update_status": "RUN61_HANDOFF_AND_MAP_REFRESHED_ON_EXISTING_BRANCH; CURRENT_HEAD_CHECKS_PENDING",
+  "current_handoff_pr_full_suite_verified_head_sha": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+  "current_handoff_pr_full_suite_current_head_status": "VERIFIED_ON_91916232; THIS_RUN62_DOCUMENTATION_COMMIT_REQUIRES_FRESH_EXACT_HEAD_CHECKS",
+  "current_handoff_pr_run61_update_status": "RUN61_HANDOFF_AND_MAP_REFRESHED_ON_EXISTING_BRANCH; INCLUDED_IN_VERIFIED_PRE_UPDATE_HEAD_91916232",
   "run61_evidence": {
     "captured_at_utc": "2026-11-30T19:49:00Z",
     "main_sha": "6d0def28c7093749ec4ddefc6c6a350ec198b696",
@@ -8143,5 +8163,147 @@
       "revenue_collected": 0
     },
     "nine_platform_status": "Only ChatGPT-to-GitHub verified; other eight unverified."
+  },
+  "current_handoff_pr_run62_update_status": "RUN62_APPEND_ONLY_HANDOFF_AND_MAP_UPDATE_ON_EXISTING_PR_1721_BRANCH; NEW_HEAD_CHECKS_PENDING",
+  "run62_evidence": {
+    "captured_at_utc": "2026-11-30T20:07:07Z",
+    "repository": {
+      "main_sha": "6d0def28c7093749ec4ddefc6c6a350ec198b696",
+      "main_tree_sha": "c0a44c20c16c396f6509f39c5dd8ac9447ced93d",
+      "tree_entries": 3194,
+      "tree_truncated": false,
+      "open_prs": [
+        1721,
+        1711
+      ],
+      "integration_pr": 1721,
+      "verified_pre_update_head": "91916232aa60c9597ee4d4a8829d23c6f4d094da",
+      "ahead_by": 32,
+      "behind_by": 0,
+      "changed_paths": 13,
+      "additions": 2849,
+      "deletions": 837,
+      "reviews": 0,
+      "mergeable": true,
+      "draft": false
+    },
+    "exact_head_checks": {
+      "ci_run": 46499936907,
+      "full_suite_job": 142134864073,
+      "passed": 4798,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": 11,
+      "subtests": 21,
+      "coverage_percent": 74.57,
+      "pages_validation_only": "PASS",
+      "dependency_audit_run": 46499937300,
+      "dependency_audit": "PASS_ALL_SEVEN_GROUPS_NO_KNOWN_VULNERABILITIES",
+      "money_audit_run": 46499937274,
+      "money_audit": "PASS",
+      "conflict_integrity_run": 46499937216,
+      "conflict_integrity": "CLEAN_THREE_WAY_MERGE",
+      "gated_readiness_run": 46499937112,
+      "gated_readiness": "READY_FOR_EXPLICIT_MERGE"
+    },
+    "merge_boundary": {
+      "main_protected": true,
+      "branch_protection_detail": "HTTP_403",
+      "visible_ruleset": "Fall Back",
+      "visible_ruleset_enforcement": "disabled",
+      "reviews": 0,
+      "automatic_pages_deployment_run": 46364575521,
+      "pages_deployment_approval": "NOT_RECORDED",
+      "merge": "WITHHELD"
+    },
+    "xrp": {
+      "ingestion_run": 46492550647,
+      "cutoff_utc": "2026-11-30T19:12:16.949236Z",
+      "snapshot_id": "7ffb59cc8bc30fce53416431936f3a3349ca9794ae86c42118a2a08973adec84",
+      "receipt_count": 34,
+      "retained_raw_payloads": 21,
+      "digest_only_receipts": 13,
+      "receipt_chain_sequence": 245,
+      "receipt_log_sha256": "faa651e9c881c6fb03c0c35f9b4046acdc2a3faa263446942a9a11d8a2b50d49",
+      "external_anchor": "NOT_ANCHORED",
+      "sqlite_integrity": "ok",
+      "source_failures": 18,
+      "walk_forward_rows": 936,
+      "walk_forward_status": "PARTIAL_OR_BLOCKED",
+      "drift": "INSUFFICIENT_DATA",
+      "forecast": "NOT_ISSUED",
+      "event_records": 160,
+      "verified_event_receipt_links": 0,
+      "okx_same_publisher_quote_basis": {
+        "features": 4,
+        "spread_bps": 1.1810204299920855,
+        "skew_seconds": 0.904,
+        "model_eligible_for_descriptive_quote_basis": true
+      }
+    },
+    "cross_analysis": {
+      "run_id": 46499819587,
+      "xrp_sentiment_age_hours": 775.206,
+      "btc_sentiment_age_hours": 832.041,
+      "forecast_eligible": false
+    },
+    "audio": {
+      "last_verified_render_run": 46359023948,
+      "listening_evaluation": "NOT_PERFORMED",
+      "user_acceptance": "NOT_RECORDED",
+      "native_daw_project": false,
+      "sample_rights": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    "continuity": {
+      "scheduler_on_pr_1721": "IMPLEMENTED_AND_COVERED_BY_FULL_SUITE",
+      "fresh_process_rotation_tests": "PASS",
+      "independent_host_transfer": "NOT_VERIFIED",
+      "encrypted_network_sync": "NOT_IMPLEMENTED_OR_VERIFIED"
+    },
+    "nine_platforms": {
+      "verified": [
+        "ChatGPT-to-GitHub"
+      ],
+      "unverified": [
+        "Claude",
+        "Grok",
+        "Gemini",
+        "Copilot",
+        "Codex",
+        "Hugging Face",
+        "Kaggle",
+        "Databricks"
+      ],
+      "external_model_transfer": false,
+      "red_team_review": "NOT_EXECUTED"
+    },
+    "sellbird": {
+      "release": "v0.5.0",
+      "license": "AGPL-3.0-only",
+      "python_requirement": ">=3.11",
+      "pr302_head": "3b151359ddcf01d37c6e4d10e9130696c041ed3d",
+      "pr302_status": "OPEN_UNMERGED_NON_DRAFT",
+      "pr302_check": "ACTION_REQUIRED",
+      "cla": "SIGNED_PER_CLA_BOT_COMMENT",
+      "installed": false,
+      "mailbox_authenticated": false,
+      "prospecting_tested": false,
+      "qualified_prospects": 0,
+      "verified_contacts": 0,
+      "outbound": "PAUSED"
+    },
+    "commercial": {
+      "discovery_candidates": 4,
+      "qualified_prospects": 0,
+      "verified_buyer_contacts": 0,
+      "approved_campaigns": 0,
+      "sent": 0,
+      "replies": 0,
+      "meetings": 0,
+      "proposals": 0,
+      "revenue_collected_usd": 0,
+      "paid_lookups": 0
+    },
+    "post_update_head_checks": "PENDING"
   }
 }
