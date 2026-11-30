@@ -1,7 +1,7 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-11-30T20:22:00Z",
+  "captured_at_utc": "2026-11-30T20:34:00Z",
   "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence. Run 44: refreshed main SHA/tree and all 13 open PRs with branch ancestry; verified exact-head #1715/#1716/#1718 tests; inspected latest XRP ingestion and cross-analysis artifacts, audio A/B/QC, Hugging Face BUILD_ERROR, Sellbird #302/#255 and four Barrot-only discovery candidates. Updated the existing #1715 handoff and map only; no merge/deployment/outreach. Run 49: re-fetched main SHA/tree, all 13 open PRs and ancestry; verified main CI/security, exact-head checks for #1715/#1716/#1717/#1718, latest XRP raw receipt hashes/depth/event/drift/walk-forward/forecast gates, #1718 audio QC artifact, continuity ledger and Sellbird upstream. Appended a Run49 handoff checkpoint on existing #1715; no new PR, merge, deployment, outbound message or external-model transfer.\nRun52: refreshed main tree, 724-branch inventory, 13-open-PR inventory, exact PR heads/checks, latest scheduled XRP ingestion and cross-analysis; re-tested ChatGPT GitHub connector only. Other eight platform authentication/data flows remain unverified. Run53: refreshed current main SHA/tree, verified merges #1715-#1719 and main CI/dependency/Pages side effect; inspected only remaining open PRs #1721/#1711 and exact #1721 head checks; updated primary-source XRP relationship evidence for RLUSD Japan launch, SBI Visa Crypto Card, Open Standard and Kamilah identity gate; appended current handoff and platform map on the existing #1721 branch.\nRun 54: re-fetched main SHA/tree and all open PRs; verified #1721 exact-head full suite/security/merge-tree checks; parsed latest main XRP ingestion and Cross Analysis; inspected the latest full-song audio QC and level-matched comparison artifacts; verified ProjectStateLedger and cross-process scheduler tests; no merge, deployment, outbound, model transfer, forecast, or financial action.\nRun 61 (2026-11-30T19:49Z): re-fetched current main tree and all open PRs; inspected exact #1721 head and current checks; independently verified all 21 retained raw XRP payload hashes, parsed cross-venue spot/derivatives depth and sentiment freshness; re-inspected merged audio renderer/QC, Sellbird PR #302, and confirmed main-push Pages deployment. No merge, deployment, outbound or external-model transfer.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
@@ -1522,14 +1522,15 @@
     }
   },
   "next_actions": [
-    "Keep PR #1721 open. Exact-head checks on d3ac6c9 passed; this research documentation commit requires fresh exact-head checks. Do not merge until branch-protection approvals are verified and the known automatic Pages publication side effect is explicitly authorized.",
-    "Add the Run62 SBIC identity, SBI/Ripple/Circle/Coinbase relationships, Evernorth actual-versus-potential capital, and creator-video claim corrections to the structured XRP source/event ledger.",
-    "Verify the $2T Scott Bessent stablecoin forecast against a primary speech/hearing transcript; do not treat the creator's video as primary evidence.",
-    "Verify whether Ripple Prime XRP collateralized lending is operational; distinguish it from the already-reported RLUSD collateral use.",
-    "Continue XRP event-receipt linkage and stale public sentiment/news repair; maintain the no-directional-forecast gate.",
-    "Obtain blind/level-matched audio listening, explicit acceptance, DAW project generation and sample/SoundFont rights clearance.",
+    "Run fresh exact-head CI on the final documentation commit; do not merge until branch-protection approvals are visible and automatic Pages publication is specifically authorized.",
+    "At the next daily event capture, inspect all 13 curated source results and raw receipts; then implement source discovery separately because event_discovery_implemented is false.",
+    "Resolve the 18 source failures safely: obtain a monitored SEC project contact for BARROT_SEC_USER_AGENT; preserve Binance 451 and Bybit 403 restrictions; respect Grayscale backoff; fix Franklin marker parsing.",
+    "Cross-validate RLUSD chain supply using direct ledger reads and reconcile the 611.5M vs 748.2M XRPL readings; keep out of model features until freshness and source independence pass.",
+    "Correct the stale summary in the main Evernorth/SBIC markdown so the Tokyo SBIC ChatGPT course and Permission ASK candidate are not contradicted by the exact-phrase section; preserve the historical SBI Capital SBIC distinction.",
+    "Verify whether Ripple Prime XRP collateralized lending is actually live; keep it separate from RLUSD collateral already used.",
+    "Obtain blind/level-matched audio listening and user acceptance; preserve the existing MIDI/stem/metadata interchange bundle; resolve alternate soundfont rights and native DAW-session gap.",
     "Demonstrate independent-host continuity transfer; keep the eight untested platforms unconnected until authentication and data flow are proven.",
-    "Wait for Sellbird upstream PR #302 to pass and merge before considering installation; outbound remains paused."
+    "Wait for Sellbird upstream PR #302 to pass before considering installation; outbound remains paused."
   ],
   "xrp_research_branch": {
     "pr": 1716,
@@ -4236,43 +4237,43 @@
   "current_handoff_pr_exact_checks": [
     {
       "name": "CI / full repository test suite",
-      "run_id": 46503475294,
-      "head_sha": "d3ac6c9a3df295f3de1b408b70906064eedc0ece",
+      "run_id": 46505099726,
+      "head_sha": "a353842b07f5669b4d62c2da654a62e3378dc89a",
       "status": "success",
-      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46503475294"
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46505099726"
     },
     {
       "name": "Dependency audit",
-      "run_id": 46503475634,
-      "head_sha": "d3ac6c9a3df295f3de1b408b70906064eedc0ece",
+      "run_id": 46505099244,
+      "head_sha": "a353842b07f5669b4d62c2da654a62e3378dc89a",
       "status": "success",
-      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46503475634"
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46505099244"
     },
     {
       "name": "Money audit",
-      "run_id": 46503475300,
-      "head_sha": "d3ac6c9a3df295f3de1b408b70906064eedc0ece",
+      "run_id": 46505099368,
+      "head_sha": "a353842b07f5669b4d62c2da654a62e3378dc89a",
       "status": "success",
-      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46503475300"
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46505099368"
     },
     {
       "name": "Conflict integrity",
-      "run_id": 46503508193,
-      "head_sha": "d3ac6c9a3df295f3de1b408b70906064eedc0ece",
+      "run_id": 46505445314,
+      "head_sha": "a353842b07f5669b4d62c2da654a62e3378dc89a",
       "status": "success",
-      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46503508193"
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46505445314"
     },
     {
       "name": "Gated merge readiness",
-      "run_id": 46503507835,
-      "head_sha": "d3ac6c9a3df295f3de1b408b70906064eedc0ece",
+      "run_id": 46505445506,
+      "head_sha": "a353842b07f5669b4d62c2da654a62e3378dc89a",
       "status": "success",
       "readiness": "READY_FOR_EXPLICIT_MERGE",
-      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46503507835"
+      "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46505445506"
     }
   ],
   "current_handoff_pr_run13_update_status": "CREATED_ON_EXISTING_BRANCH; NEW_EXACT_HEAD_CHECKS_PENDING",
-  "current_handoff_pr_merge_status": "NOT_MERGED; MAIN_PROTECTED; BRANCH_PROTECTION_DETAIL_HTTP_403; ZERO_REVIEWS; AUTOMATIC_PAGES_PUBLICATION_RUN_46364575521_NOT_AUTHORIZED",
+  "current_handoff_pr_merge_status": "NOT_MERGED; main protected; branch protection details HTTP 403; zero reviews; automatic Pages publication on main push not authorized",
   "run13_evidence": {
     "captured_at_utc": "2026-11-28T07:00:01Z",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -6422,7 +6423,59 @@
   },
   "current_handoff_pr_head_before_run47": "2dd4f8bafb1dd27346f0d3d5ba8375942e6f7303",
   "current_handoff_pr_run47_update_status": "APPEND_ONLY_UPDATE_ON_EXISTING_BRANCH; new commit advances PR head; exact-head checks must rerun; no merge.",
-  "latest_xrp_ingestion_run": 46492550647,
+  "latest_xrp_ingestion_run": {
+    "run_id": 46503851995,
+    "head_sha": "6d0def28c7093749ec4ddefc6c6a350ec198b696",
+    "cutoff_utc": "2026-11-30T20:14:31Z",
+    "snapshot_id": "919f894a62542ad105c0873256ff3478d9db0750c2c2903c73ff7d677f841ecc",
+    "receipts": 34,
+    "retained_raw_payloads": 21,
+    "digest_only_receipts": 13,
+    "receipt_chain_sequence": 246,
+    "receipt_chain_continuity": "CONTINUED",
+    "feature_store": {
+      "historical_records": 56545,
+      "snapshots": 246,
+      "source_snapshots": 2892,
+      "sqlite_integrity_check": "ok",
+      "latest_snapshot_eligible": 123,
+      "latest_snapshot_excluded": 367,
+      "latest_snapshot_total_inputs": 490,
+      "latest_snapshot_sources": 12
+    },
+    "walk_forward_rows": 940,
+    "walk_forward_status": "PARTIAL_OR_BLOCKED",
+    "drift_status": "INSUFFICIENT_DATA",
+    "forecast_eligible": false,
+    "source_failures": {
+      "total": 18,
+      "binance_http_451": 8,
+      "bybit_http_403": 5,
+      "grayscale_http_429": 1,
+      "franklin_marker_mismatch": 1,
+      "sec_user_agent_missing": 3
+    },
+    "event_source_capture": {
+      "requested": 13,
+      "captured": 0,
+      "failed": 0,
+      "status": "NOT_SCHEDULED",
+      "next_daily_utc": "2026-12-01T00:15:00Z",
+      "event_discovery_implemented": false
+    },
+    "rlusd_cross_chain": {
+      "status": "RAW_ONLY_BLOCKED_STALE",
+      "cache_age_seconds": 331,
+      "max_age_seconds": 300,
+      "xrpl_supply_usd": 611500000,
+      "ethereum_supply_usd": 2085224600,
+      "covered_total_usd": 2696767600,
+      "reported_24h_xrpl_net_outflow_usd": 117730000,
+      "independent_2026_11_26_snapshot_xrpl_usd": 748206100,
+      "independent_2026_11_26_snapshot_ethereum_usd": 2035920911,
+      "model_eligible": false
+    }
+  },
   "latest_xrp_ingestion_run_status": "success",
   "latest_xrp_ingestion_data_cutoff_utc": "2026-11-30T19:12:16.949236Z",
   "latest_xrp_ingestion_snapshot_id": "7ffb59cc8bc30fce53416431936f3a3349ca9794ae86c42118a2a08973adec84",
@@ -6967,7 +7020,7 @@
     "no_external_model_transfer": true,
     "no_forecast": true
   },
-  "last_verified_at_utc": "2026-11-30T20:22:00Z",
+  "last_verified_at_utc": "2026-11-30T20:34:00Z",
   "current_main_tree_sha": "c0a44c20c16c396f6509f39c5dd8ac9447ced93d",
   "main_tree_entry_count": 3194,
   "branch_inventory_pages": 8,
@@ -8402,6 +8455,48 @@
         "VRAKXSIS7Ww",
         "8zSvLOTAXxE"
       ]
+    }
+  },
+  "current_handoff_pr_last_verified_head": "a353842b07f5669b4d62c2da654a62e3378dc89a",
+  "current_handoff_pr_last_verified_ahead_by": 34,
+  "current_handoff_pr_last_verified_behind_by": 0,
+  "run62_sbic_correction": {
+    "regional_entities": "SBIC East/Central/West are separate statutory SME investment corporations, not SBI Holdings",
+    "historical_sbi_entity": "SBI CAPITAL Co., Ltd. was historically SBI Holdings' SBIC; 2007 60/40 SBI/Goldman split, 2011 annual report lists 100% SBI ownership; current status unresolved",
+    "chatgpt_context": "Tokyo SBIC East investee-company course 2025-06-12/13 included ChatGPT and Copilot; education, not OpenAI partnership",
+    "ask_coin_candidate": "Permission ASK token on Base and Polygon; no XRP/Ripple/SBI connection established",
+    "actual_capital_phrase": "AInvest secondary exact usage; not primary transaction evidence"
+  },
+  "branch_reconciliation": {
+    "xrp_event_provenance_successor": {
+      "ahead": 0,
+      "behind": 347,
+      "disposition": "no unique commits"
+    },
+    "xrp_primary_event_receipts": {
+      "ahead": 0,
+      "behind": 435,
+      "disposition": "no unique commits"
+    },
+    "xrp_sec_event_receipt_linkage": {
+      "ahead": 54,
+      "behind": 534,
+      "disposition": "event_timeline matches main; ingestion/workflow older"
+    },
+    "xrp_rlusd_research": {
+      "ahead": 48,
+      "behind": 484,
+      "disposition": "research artifacts already in main; core modules match main"
+    },
+    "audio_full_song_comparison": {
+      "ahead": 0,
+      "behind": 390,
+      "disposition": "no unique change"
+    },
+    "continuity_fresh_process": {
+      "ahead": 1,
+      "behind": 531,
+      "disposition": "changes superseded by current main"
     }
   }
 }

@@ -3363,3 +3363,53 @@ Identity was checked before attributing videos:
 The creator's content is a **lead and hypothesis source**, not primary evidence. The strongest new XRP-relevant relationships are SBI's XRP remittance rail, its Evernorth capital commitment, SBI VC Trade's RLUSD listing and XRP customer-lending service, SBI's Circle investment, and the Coinbase/Ripple RLUSD distribution partnership. The BlackRock/JPYSC agreement is adjacent stablecoin infrastructure, not direct XRP demand. Keep counter-hypotheses and actual-versus-planned distinctions in the event ledger.
 
 Next: add the SEC capital facts, SBIC identity resolution, creator-channel attribution and video claim corrections to the structured source/event ledger; verify the $2T Bessent claim against a primary speech/hearing transcript; establish whether Ripple Prime XRP collateral lending is actually live; continue exact-phrase searches without inventing matches.
+
+
+### Run 62 final verification and reconciliation — 2026-11-30T20:34:00Z
+
+#### Repository state and exact-head evidence
+
+- Main remains `6d0def28c7093749ec4ddefc6c6a350ec198b696`; recursive tree count 3,194. Open PR inventory remains #1721 and blocked draft #1711.
+- Priority integration PR #1721 was at head `a353842b07f5669b4d62c2da654a62e3378dc89a`, **34 commits ahead / 0 behind**, non-draft and GitHub-reported mergeable.
+- Exact-head checks passed on that SHA: full suite [46505099726](https://github.com/Barrot-Agent/B-Agent/actions/runs/46505099726) / job 142153118868 — **4,798 passed, 0 failed, 1 skipped, 11 warnings, 21 subtests, 74.57% coverage**; dependency audit [46505099244](https://github.com/Barrot-Agent/B-Agent/actions/runs/46505099244) — 7 checks passed; money audit [46505099368](https://github.com/Barrot-Agent/B-Agent/actions/runs/46505099368) — 14 checks passed; conflict integrity [46505445314](https://github.com/Barrot-Agent/B-Agent/actions/runs/46505445314) — PASS; gated readiness [46505445506](https://github.com/Barrot-Agent/B-Agent/actions/runs/46505445506) — PASS / READY_FOR_EXPLICIT_MERGE.
+- **No merge:** branch protection is enabled but detailed rules are inaccessible (HTTP 403); no PR reviews are recorded; automatic GitHub Pages publication on main push has no specific deployment approval. Do not treat the gated workflow as branch-protection approval. Main remains unchanged.
+- This final handoff/map update is documentation-only. The exact-head checks above apply to `a353842`; the resulting documentation commit requires a fresh exact-head run before any merge.
+
+#### Latest public XRP ingestion — run 46503851995
+
+- Cutoff `2026-11-30T20:14:31Z`; snapshot `919f894a62542ad105c0873256ff3478d9db0750c2c2903c73ff7d677f841ecc`.
+- 34 receipts: 21 retained raw payloads, 13 digest-only; receipt-chain sequence 246, continuity CONTINUED. The downloaded feature-store database passed independent SQLite `PRAGMA integrity_check = ok`.
+- Feature store: 56,545 historical records, 246 snapshots, 2,892 source snapshots. Latest snapshot: 123 eligible, 367 excluded, 490 total inputs, 12 sources.
+- OKX top-of-book snapshot: midpoint about $0.9224925, spread 1.1829 bps. It is a venue-specific quote, not consolidated cross-venue liquidity.
+- Walk-forward evaluation: 940 rows, still PARTIAL_OR_BLOCKED; drift: INSUFFICIENT_DATA; forecast eligibility false. No directional forecast.
+- 18 source failures: eight Binance endpoints HTTP 451; five Bybit endpoints HTTP 403 (regional restrictions; no proxy/bypass); Grayscale ETF page HTTP 429 (respect backoff); Franklin XRPZ marker mismatch; three SEC sources fail because `BARROT_SEC_USER_AGENT` needs a monitored project contact email. Do not invent contact details or use GitHub noreply.
+- The hourly workflow requested 13 curated event sources but captured zero because the daily event-source capture schedule is `15 0 * * *` UTC or manual override. The 30 November daily run predates the current capture implementation; next scheduled post-implementation capture is expected 1 December 00:15 UTC. Event discovery itself is not implemented; curated page capture is not discovery.
+- RLUSD cross-chain research remains raw-only / model-ineligible. One dashboard snapshot at 20:08Z showed XRPL about $611.5M and Ethereum about $2.085B, but its 331-second cache age exceeded the 300-second gate. A separate prototype snapshot from 26 November showed XRPL about $748.2M, Ethereum about $2.036B and Base about $16.4M. Ripple's official total circulating supply was about $2.8192B as of 19 November, with no chain split on that page. Preserve this as unresolved source/time/scope disagreement, not a verified flow.
+
+#### Research corrections and source-led relationship map
+
+- **Three SBIC meanings must remain distinct:** (a) SBIC East/Central/West, three separate regional SME investment corporations under Act No.101 of 1963; (b) historical SBI CAPITAL Co., Ltd. (“SBIC”), a different SBI Holdings entity with a 2007 60% SBI / 40% Goldman-group split and a 2011 annual-report entry showing 100% SBI ownership; its current status is unresolved; (c) Tokyo SBIC East's 12–13 June 2025 investee-company course covering ChatGPT and Copilot, which is education, not an OpenAI partnership.
+- **ASK Coin:** Permission's ASK token on Base and Polygon is a candidate referent; no XRP/Ripple/SBI link is established. **“Actual capital”:** an exact secondary AInvest usage exists, but it is not primary transaction evidence; use the SEC actual-vs-potential capital figures. The exact literal “SBIC, ChatGPT SBIC” remains unresolved even though the course is the closest primary contextual match.
+- **Evernorth:** four SBI-controlled subscriber entities are identified in the SEC/S-4 materials. The 39.9% threshold is a cap on the SBI subscriber group's Class A voting shares, not proof that SBI owns exactly 39.9%; excess economic interests were structured as Class C non-voting shares subject to the charter's conversion provisions. SBI's $200M commitment is one part of aggregate private-placement cash, not an additional amount to double-count.
+- **SBI/Ripple:** SBI Ripple Asia is a 2016 JV with 60% SBI Group voting rights; SBI Remit's Philippines/Vietnam/Indonesia remittance rail uses XRP as bridge asset. SBI's historical equity stake in Ripple and current post-2025 percentage must be kept separate from JV ownership.
+- **SBI/Circle/Coinbase:** SBI and SBI Shinsei invested $50M in Circle ($25M each); SBI VC Trade distributed USDC in Japan and SBI Group became an Arc founding validator. Circle's USDC is native on XRPL, and Coinbase has a long-standing USDC distribution/economics agreement. SBI/BlackRock/Startale's JPYSC–tokenized-MMF MOU, SBI/SMFG stablecoin alliance and SBI Solana Global are alternative rails, not direct XRP demand.
+- **RLUSD:** SBI VC Trade's cited RLUSD launch notice is Ethereum-only; do not imply SBI VC Trade supports XRPL RLUSD without a separate current source. Coinbase/Ripple's October 2026 RLUSD launch supports XRPL, Base and Ethereum; Coinbase Global Exchange collateral support was future at announcement. BNY custody support for XRP/RLUSD is live, but no holdings/AUC or net-flow quantity is disclosed.
+- **Evernorth:** the 13 November 2026 SEC filing reports $35.3M actual cash proceeds from 3,073,366 warrant exercises, 8,666,279 warrants still outstanding, $29M net convertible-note proceeds and an optional ELOC whose theoretical capacity is not cash received. Coinbase is Evernorth's accounting principal market for XRP impairment measurement; this does not establish all trading or global liquidity occurs there. The filing reports no revenue through 30 September and describes lending/yield activity as future/potential.
+- **Kamilah/Camilla Stevenson:** channel-level evidence supports the main `@drkamilahstevenson` brand and a reciprocal `@PrescribeWealth` link, but legal identity is not independently verified. A channel-ID-filtered vidIQ query returned 50 main-channel and six second-channel XRP/Ripple/XRPL/RLUSD matches; this is a targeted result set, not a complete archive. The Japan-video transcript's “Camilla Stephenson” self-reference remains a discrepancy. Unlinked namesake channels remain excluded.
+- The main repository already contains detailed source artifacts for SBIC/Evernorth, Kamilah channel metadata, and the SBI/Circle/Coinbase/Ripple network. No new research PR is warranted solely to duplicate those files.
+
+#### Existing branch disposition
+
+- XRP event successor and primary-event-receipt branches are 0 ahead of main and hundreds behind; no unique commits.
+- The older SEC event-linkage branch is 54 ahead / 534 behind, but its event-timeline file matches main and its ingestion/workflow versions are older.
+- The RLUSD research branch is 48 ahead / 484 behind; its key research files are already in main and core event-timeline/RLUSD modules match main.
+- The audio full-song comparison branch is 0 ahead / 390 behind; no unique change to port.
+- The continuity fresh-process branch is 1 ahead / 531 behind; its validation/test changes are already superseded by current-main implementations. Do not copy its stale map snapshot.
+- No new branch or PR was created. #1721 remains the one priority-policy integration PR; #1711 remains blocked.
+
+#### Audio, continuity and commercial status
+
+- Audio: the current main pipeline provides a DAW-interchange bundle (Standard MIDI File, aligned WAV stems, tempo/key/section metadata and QC manifest). It is not a native DAW session file. Latest full-song render/QC evidence remains run 46359023948; no blind human listening or user acceptance has been recorded. FluidR3 baseline is MIT-licensed; alternate soundfont rights remain unverified.
+- Continuity: current main already contains archive-digest validation and fresh-process recovery tests; the stale branch contributes no unique code. Independent-host transfer remains unverified.
+- Commercial: Sellbird remains uninstalled/unauthed; upstream PR #302 is still action-required. No qualified prospects, approved/sent outreach, meetings, proposals or collected revenue. Barrot-only scope remains in force; outbound stays paused.
+- Nine platforms: only ChatGPT-to-GitHub authentication/data flow is verified; the other eight remain unverified.
