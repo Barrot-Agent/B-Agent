@@ -212,7 +212,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         )
 
     lines = [
-        "\\n\\nVerified mission portfolio (three co-equal primary + two supporting) from data/missions/primary_mission.json:"
+        "\n\nVerified mission portfolio (three co-equal primary + two supporting) from data/missions/primary_mission.json:"
     ]
     for item in missions:
         role = "co-equal primary" if item["priority"] == 1 else "supporting"

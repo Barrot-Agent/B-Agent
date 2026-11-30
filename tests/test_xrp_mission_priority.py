@@ -94,9 +94,9 @@ def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_p
         ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
         ("professional_audio_production", "audio_capability_inventory"),
         ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
-        ("recursive_self_improvement", "rsi_capability_inventory"),
-        ("transmutation_skill_synthesis", "transmutation_capability_inventory"),
         ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
+        ("professional_audio_production", "audio_capability_inventory"),
+        ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
     ]
 
     goals = [
@@ -117,7 +117,7 @@ def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_p
 def test_portfolio_manifest_rejects_silent_priority_demotion(tmp_path: Path) -> None:
     manifest = _manifest()
     manifest["mission_portfolio"]["missions"][1]["priority"] = 2
-    with pytest.raises(MissionRegistryError, match="co-equal"):
+    with pytest.raises(MissionRegistryError, match="priority 1"):
         MissionRegistry(_write_manifest(tmp_path, manifest))
 
 
@@ -278,13 +278,14 @@ def test_primary_mission_resource_is_declared_as_package_data() -> None:
     assert '"research/navier_stokes_research_bundle.json"' in pyproject
 
 
-def test_ask_barrot_system_prompt_preserves_five_coequal_missions() -> None:
+def test_ask_barrot_system_prompt_preserves_three_coequal_primary_missions_and_supporting_programs() -> None:
     prompt = SYSTEM_BASE.lower()
 
-    assert "five co-equal highest-priority missions" in prompt
+    assert "three co-equal highest-priority missions" in prompt
     assert "xrp intelligence" in prompt
     assert "professional audio production" in prompt
     assert "long-horizon continuity and capability development" in prompt
+    assert "priority-2 supporting programs" in prompt
     assert "recursive self-improvement" in prompt
     assert "transmutation" in prompt
     assert "none may be deferred behind the others" in prompt
@@ -293,7 +294,7 @@ def test_ask_barrot_system_prompt_preserves_five_coequal_missions() -> None:
     assert "your highest-priority mission is xrp" not in prompt
 
 
-def test_ask_barrot_reads_exactly_five_active_priority_one_missions(tmp_path: Path) -> None:
+def test_ask_barrot_reads_three_priority_one_and_two_supporting_programs(tmp_path: Path) -> None:
     path = tmp_path / "data" / "missions"
     path.mkdir(parents=True)
     (path / "primary_mission.json").write_text(
@@ -303,13 +304,14 @@ def test_ask_barrot_reads_exactly_five_active_priority_one_missions(tmp_path: Pa
 
     status = load_mission_portfolio_status(tmp_path)
 
-    assert "Verified co-equal mission portfolio" in status
+    assert "Verified mission portfolio (three co-equal primary + two supporting)" in status
     assert "XRP Intelligence and Prediction-Engine Mastery" in status
     assert "Professional Audio Production" in status
     assert "Long-Horizon Continuity and Capability Development" in status
     assert "Recursive Self-Improvement Toward AGI-Level Capability" in status
     assert "Transmutation: Skill Synthesis and Domain/Specialist Shifting" in status
-    assert "priority=1; status=active" in status
+    assert "priority=1; status=active; role=co-equal primary" in status
+    assert "priority=2; status=active; role=supporting" in status
 
 
 def test_ask_barrot_fails_closed_on_mission_priority_demotion(tmp_path: Path) -> None:
@@ -525,7 +527,17 @@ def test_curriculum_persists_coequal_missions_to_project_state_idempotently(tmp_
         "transmutation_skill_synthesis",
     }
     assert all(item["status"] == "active" for item in missions)
-    assert all(item["value"]["priority"] == 1 for item in missions)
+    priority_by_id = {
+        "xrp_intelligence_prediction_engine": 1,
+        "professional_audio_production": 1,
+        "long_horizon_continuity_capability_development": 1,
+        "recursive_self_improvement": 2,
+        "transmutation_skill_synthesis": 2,
+    }
+    assert {item["value"]["priority"] for item in missions} == {1, 2}
+    assert sum(item["value"]["priority"] == 1 for item in missions) == 3
+    assert sum(item["value"]["priority"] == 2 for item in missions) == 2
+    assert all(item["value"]["priority"] == priority_by_id[item["key"]] for item in missions)
     assert all(
         item["provenance"]["source_sha256"] == curriculum.mission_registry.manifest_sha256
         for item in missions
