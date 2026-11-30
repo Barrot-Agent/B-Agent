@@ -2411,3 +2411,49 @@ Append-only update on the existing #1721 integration branch. No new branch or PR
 - Next concrete actions: keep #1721 open pending independent review, effective branch-rule confirmation and explicit Pages authorization; verify the next daily event-capture artifact; repair receipt linkage and SEC source-contact configuration without bypassing gates; conduct level-matched human listening and user acceptance; test a genuinely independent-host continuity transfer; keep Sellbird discovery read-only and outbound sending paused.
 
 No merge, deployment, secret rotation, Space restart, paid lookup, external-model transfer, Kaggle submission, outbound message, paper trade, funds transfer or real-money action occurred.
+
+
+---
+
+# RUN 17 — MERGE RECONCILIATION AND PRIMARY-SOURCE XRP RESEARCH — 2026-11-30T12:44:03.748Z
+
+## Integrated main — EXECUTED / VERIFIED
+
+Five previously open integration changes are now merged and their merge commits are ancestors of current main SHA `6d0def28c7093749ec4ddefc6c6a350ec198b696`:
+
+- #1715 long-horizon continuity / durable handoff — `d44cc233d4960c4407ee6bb44d27b64f6854f5f0` (05:40:12Z).
+- #1716 XRP event provenance and RLUSD research — `5aa489cf4eb50a7521259595e540d558a23bc720` (05:33:14Z).
+- #1717 optional-dependency security audit — `c5d24f7382a6e3de7af0b6ebfb0d5c6b17e9f4c7` (05:12:05Z).
+- #1718 professional audio production — `50893bc9132d2df796f0d7ab00f746dc605ce17c` (05:26:39Z).
+- #1719 dual-agent state invalidation — `c7c5d06e1a2a30efa7e5452b6d0f34c749703d15` (05:18:28Z).
+
+Current main recursive tree is 3,194 entries, not truncated. Exact main SHA CI [46364576128](https://github.com/Barrot-Agent/B-Agent/actions/runs/46364576128) passed **4,797 tests, 1 skipped, 11 warnings, 21 subtests, 74.56% coverage**. Main dependency audit [46364576039](https://github.com/Barrot-Agent/B-Agent/actions/runs/46364576039) passed. The same main push ran GitHub Pages publication [46364575521](https://github.com/Barrot-Agent/B-Agent/actions/runs/46364575521), which succeeded. That automatic external publication is not authorization for future merges.
+
+Only two PRs remain open:
+- [#1721](https://github.com/Barrot-Agent/B-Agent/pull/1721), the requested three-primary mission-priority correction. Pre-map-update head `770eb6f111920e77cbec14e0624cba06da387e12`, 16 ahead / 0 behind, non-draft, mergeable, 12 code/documentation paths before the current map refresh, no reviews. Its exact-head full suite [46420113498](https://github.com/Barrot-Agent/B-Agent/actions/runs/46420113498) passed **4,798 tests, 1 skipped, 11 warnings, 21 subtests, 74.57% coverage**; audit, pip-audit, merge-tree and read-only merge-readiness checks passed. The map/handoff refresh in this commit advances the branch again; do not transfer these checks to the resulting head.
+- [#1711](https://github.com/Barrot-Agent/B-Agent/pull/1711), draft NumPy range update, 2 ahead / 496 behind main; classify BLOCKED/STALE. Do not rebase or merge automatically.
+
+**Priority correction remains unmerged.** Current main's runtime prompt and both mission manifests still define five co-equal highest-priority programs. #1721 changes this to exactly three priority-1 missions—XRP intelligence/prediction, professional audio, and long-horizon continuity—with recursive self-improvement and transmutation at priority 2. Barrot V3 remains shared foundation. Main is protected and exposes four required checks; the detailed protection endpoint is HTTP 403, so the required approval count is unknown. #1721 has no independent review. Do not merge while the required review state is unresolved and the automatic Pages publication remains unauthorized.
+
+## New XRP / SBI / Ripple / Coinbase evidence — EXECUTED
+
+- **RLUSD is now actually launched in Japan, not merely planned.** On 2026-06-24, Ripple and SBI jointly announced official availability through SBI VC Trade's VCTRADE service after Japanese regulatory approval. SBI's own release says it treats RLUSD as a Type IV electronic payment instrument under Japanese law; it excludes BITPOINT service and describes no-fee deposits/withdrawals. This confirms the Ripple–SBI distribution relationship and execution of the 2025 MOU. It does not establish XRP spot demand, XRP payment volume, or institutional XRP buying. Primary sources: [Ripple announcement](https://ripple.com/ripple-press/ripple-and-sbi-group-partner-to-launch-ripple-usd-in-japan/) and [SBI VC Trade announcement](https://www.sbigroup.co.jp/news/pr/2026/0624_16424.html).
+- **SBI's retail XRP channel:** SBI VC Trade, Aplus and Visa announced the SBI VISA Crypto Card on 2026-05-01. Its reward points can automatically convert into BTC, ETH or XRP; SBI Securities investment-trust card contributions can also accrue crypto. Treat this as a retail rewards/acquisition channel, not evidence that the card settles payments in XRP or that institutional spot demand increased. [SBI primary release](https://www.sbigroup.co.jp/news/2026/0501_16304).
+- **Indirect SBI–Coinbase ecosystem overlap:** SBI Holdings and Startale joined Open Standard on 2026-10-16. SBI says the multilateral initiative includes more than 140 companies, among them Coinbase, Visa, Stripe, Mastercard and BlackRock; SBI and Startale are exploring interoperability between JPYSC and OUSD. This is not a direct SBI–Coinbase bilateral agreement and the JPYSC/OUSD interoperability is exploratory, not verified production integration. [SBI primary release](https://www.sbigroup.co.jp/news/2026/1016_16665.html).
+- **“Actual capital” exact phrase:** the new search result is secondary commentary using the phrase to distinguish announced capacity/market narratives from cash actually received. No primary-source accounting definition was found in this pass. Use the transaction documents and official completion release for the actual amounts: Nasdaq's 2026-10-09 Evernorth release reported approximately $300 million gross cash proceeds before expenses and approximately 473 million XRP at closing. Do not conflate gross proceeds, in-kind XRP, warrant capacity, equity facilities, cash on hand or later token purchases. [Nasdaq/Evernorth release](https://www.nasdaq.com/press-release/evernorth-completes-business-combination-armada-acquisition-corp-ii-2026-10-09); secondary phrase context [CBC Globe](https://cbcglobe.com/en/articles/2026/10/12/breaking-ripple-xrp-in-the-1-35-range-evernorth-nasdaq-listi-def18f6b).
+- **Kamilah/Camilla Stevenson identity gate remains closed.** Search surfaced two YouTube channels using the Kamilah Stevenson name, including `@drkamilahstevenson` with a link to `go.prescribewealth.com/yt-bio`, and a second same-name channel. A separate site claims the Dr. Kamilah Stevenson identity, but a reliable cross-link proving it is the same person behind the XRP channel was not established. Multiple same-name social profiles increase collision risk. No public-video inventory was performed. [Channel 1](https://www.youtube.com/channel/UCqUPJMQdkCN6lsLVDnichPA) · [Channel 2](https://www.youtube.com/channel/UCYFaD0cVIxjtxIW053EgZpA) · [site](https://learn.kamilahstevenson.com/).
+- No new primary-source match for ASK Coin or the combined “SBIC, ChatGPT SBIC” phrase. Keep Permission ASK separate from any alleged XRP token. SBIC East/Central/West remain distinct regional Japanese investment companies, not SBI Holdings.
+
+## Sellbird recheck — NOT READY
+
+Upstream v0.5.0 remains AGPL-3.0-only. PR #302 remains open; its head has CLA and DCO success only, zero reviews and no recorded full-suite result. Its proposed fail-closed IMAP behavior is not merged into v0.5.0. PRs #315, #306, #298 and #288 also remain open. Sellbird remains uninstalled, unauthenticated and untested dynamically. No prospects qualified, no outreach approved or sent, no meetings, no proposals and no revenue. Barrot-only scope remains in force.
+
+## DESIGNED / EXECUTED / VERIFIED
+
+- **DESIGNED:** three equal priority-1 mission lanes on V3; priority-2 support programs; provenance-backed XRP research; editable full-song audio deliverables; conflict-preserving continuity; least-privilege nine-platform coordination; Barrot-only commercial acquisition.
+- **EXECUTED:** verified five merged PRs and their ancestry on main; verified exact main CI/dependency audit/Pages side effect; rechecked only two remaining open PRs and their ancestry; verified current #1721 exact-head checks before this documentation update; checked official Ripple/SBI/Startale/Visa sources and the Kamilah identity gate.
+- **VERIFIED:** five merge commits present on main; main 4,797-test suite and dependency audit pass; XRP latest ingestion remains receipt-chain-valid but forecast-ineligible; RLUSD Japan distribution launch is corroborated by Ripple and SBI primary releases; #1721 pre-update head passes 4,798-test suite and required visible checks.
+- **NOT VERIFIED:** three-primary correction on main; approval requirement for #1721; authorization for another Pages deployment; independent XRP predictive edge; complete event receipt linkage/external anchor; audio artistic acceptance/native DAW project; independent-host encrypted continuity; eight external platform connections; Sellbird installation, buyers, approved outreach or revenue.
+- Next action: verify exact-head checks after this combined handoff/map commit; keep #1721 open until independent review and Pages authorization; verify the next daily XRP event-capture artifact; continue receipt linkage and model eligibility work; obtain level-matched listening acceptance; test independent-host continuity; keep Sellbird outbound paused.
+
+No merge, deployment, secret change, Space restart, paid lookup, external model transfer, Kaggle submission, outbound message, paper trade, funds transfer or real-money action occurred in this run.
