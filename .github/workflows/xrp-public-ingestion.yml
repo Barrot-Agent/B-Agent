@@ -13,6 +13,7 @@ on:
       - .github/workflows/xrp-public-ingestion.yml
       - barrot_agent/evolution/research_timestamp_corrections.py
       - barrot_agent/evolution/xrp_public_ingestion.py
+      - barrot_agent/evolution/event_discovery.py
       - barrot_agent/evolution/rlusd_cross_chain_research.py
       - barrot_agent/evolution/sec_edgar.py
   workflow_dispatch:
