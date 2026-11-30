@@ -5465,3 +5465,51 @@ The first full-suite run on documentation/evidence head `1979dcd8fbbbf6accc1028d
 The single failure was `tests/test_xrp_run110_exchange_flow_amendments.py::test_run110_excerpt_hashes_are_not_misrepresented_as_raw_http_receipts`. The artifact stored shortened normalized excerpts but retained SHA-256 values calculated from longer drafts. This was a metadata-integrity mismatch, not a market-data or application-code failure. All seven normalized-excerpt hashes were recalculated against the exact text now stored in the artifact and corrected in commit `7c40d5c86db93008f96db5329ab48c520b72dac1`.
 
 The handoff update in this commit requests a fresh exact-head full-suite, dependency-audit and fail-closed verification. Do not treat the corrected descendant as verified until those checks complete. Raw HTTP response bytes remain unpreserved; the artifact explicitly labels these as normalized-excerpt hashes.
+
+
+---
+
+## RUN 111 — 2026-11-29T17:29:31.455Z — post-close actual-capital and four-party network update
+
+### New primary-source findings
+
+**Evernorth actual capital (SEC Form 10-Q filed 2026-11-13; SEC 424B3 ELOC supplement filed 2026-11-17):**
+
+- Between October 12 and November 9, holders exercised **3,073,366 Pubco equity warrants for cash at $11.50**, producing **$35.3 million gross cash**; **8,666,279 warrants remained**. These are Evernorth stock warrants, not XRP warrants. The filing does not say all proceeds were used to buy XRP.
+- The October 13 convertible note produced **$29.0 million net cash** after a $1.0 million advisor fee on $30.0 million principal. This is debt, not equity.
+- The October 9 closing generated approximately **$272.6 million gross cash** ($224.6 million private-placement investments plus $48.0 million released from the trust account), before transaction expenses, and approximately **388.91 million XRP in kind**. The in-kind XRP is not cash. The earlier $214.1 million advance-funding cash is part of the private-placement history and must not be added again.
+- The Cantor ELOC allows discretionary purchases of up to **5,218,935 shares** at 97% of applicable VWAP. The prospectus's approximately $76.8 million illustration is capacity, not a cash raise. No actual draw amount is established in the reviewed November 17 prospectus. The approximately $0.522 million upfront commitment fee is a financing cost, not proceeds.
+- Evernorth reports no revenue yet in the September 30 financial snapshot. It identifies Coinbase as the principal market for accounting purposes and BitGo Trust as initial custodian; neither disclosure proves a direct Coinbase partnership or market-wide XRP dominance.
+- The 10-Q identifies SBI-affiliated investors receiving excess Class C shares under a 39.9% Class A ownership threshold. Do not conflate those investors with SBIC East/Central/West or assume the subscriber was SBI Holdings itself.
+
+### Current SBI / Ripple / Circle / Coinbase relationship map
+
+- **SBI ↔ Ripple:** SBI reports an approximately 9% Ripple shareholding as of its June 2025 disclosure and a 60% voting interest in SBI Ripple Asia (Ripple 40% in the dated group presentation). SBI Remit/SBI VC Trade use Ripple Payments and XRP as a bridge asset for remittances to the Philippines, Vietnam and Indonesia; the 2023 launch disclosure says SBI VC Trade sends XRP in real time. This is an operational historical rail, but current corridor volumes are not disclosed.
+- **SBI ↔ Circle:** SBI Holdings and SBI Shinsei Bank invested $25 million each in Circle's IPO in June 2025. Circle's Q3 2026 10-Q says Circle and SBI each contributed approximately $1.5 million to Circle SBI Japan K.K. in November 2025; Circle owns 50% and consolidates the VIE, while SBI's interest is noncontrolling. There were **no significant operating results through September 30, 2026**. SBI VC Trade began USDC distribution in March 2025.
+- **SBI ↔ Circle Arc:** Circle's September 16, 2026 mainnet release lists SBI Group in the founding validator cohort. The same release lists Coinbase among exchange-access providers, not founding validators. Arc is a separate Circle L1 with USDC-native fees, not XRPL.
+- **SBI ↔ Ripple stablecoin:** SBI VC Trade announced RLUSD handling in Japan on June 24, 2026. This is separate from SBI's USDC distribution and separate from the XRP bridge-asset remittance rail.
+- **Coinbase ↔ Circle:** Coinbase's Q3 2026 10-Q says it renewed its Circle arrangement on the same terms. Q3 stablecoin revenue was $306.905 million and nine-month revenue was $904.487 million; Coinbase attributes higher revenue to larger average USDC balances but lower revenue to lower interest rates. Its earnings deck reports approximately $22 billion average USDC in Coinbase products against approximately $73 billion average total USDC market capitalization. These are company-reported USDC economics, not XRP liquidity.
+- **Coinbase ↔ Evernorth:** Coinbase is the principal market used for Evernorth's XRP financial-reporting assessment. This is an accounting designation, not proof of exclusivity or a bilateral partnership. BitGo Trust is the identified initial custodian.
+- **Coinbase ↔ SBI:** The reviewed sources establish shared participation in Circle Arc in different roles (Coinbase exchange access; SBI founding validator), not a direct bilateral Coinbase-SBI agreement.
+- **Circle ↔ Ripple:** No direct corporate partnership was established in this evidence set. Their stablecoins are separate; SBI is a common distribution/rail partner, not proof of a joint Circle-Ripple program.
+
+**Interpretation:** SBI is building a multi-rail digital-asset strategy across XRP/Ripple Payments, USDC/Circle/Arc, and RLUSD. That is stronger evidence of institutional activity than a single announcement, but it is also a disconfirming signal against an exclusive-XRP-adoption thesis. No directional XRP forecast follows from these disclosures.
+
+### Exact-phrase and identity controls
+
+- `actual capital` is updated with the warrant cash proceeds and the explicit distinction between gross cash, net debt proceeds, in-kind XRP and unused equity-line capacity.
+- `ASK Coin` remains unresolved as an XRP/XRPL entity; no issuer or contract linking it to XRPL was verified.
+- `SBIC, ChatGPT SBIC` remains resolved to the separate statutory regional SBIC companies and the Tokyo SBIC generative-AI/ChatGPT training; this is not an SBI Holdings XRP partnership.
+- A candidate `@drkamilahstevenson` channel links to Prescribe Wealth, but the official site does not reciprocally link to that handle. Keep the handle unverified and do not inventory its videos. The prior person-level video candidates remain quarantined from channel-level attribution.
+
+### Evidence and prediction admission
+
+The source registry records primary URLs, publishers, publication dates, retrieval time and independence groups. The web retrieval did not preserve raw HTTP bytes or immutable source hashes; this evidence is **not** yet in the Barrot raw-receipt store. The events remain research-only and model-ineligible until ingestion, raw hashing, timestamp normalization and event-to-receipt linkage succeed. No directional forecast was issued.
+
+**DESIGNED:** corporate-financing and relationship events mapped as separate cash, debt, in-kind, potential-capacity, custody and operating-rail event types.
+
+**EXECUTED:** retrieved the November 13 Evernorth 10-Q, November 17 ELOC prospectus, Circle and Coinbase Q3 2026 10-Qs, Coinbase Q3 earnings deck, Circle Arc mainnet release and official SBI Group releases; compared them against the November 5 capital-stack and relationship artifacts to avoid duplicate or additive double counting.
+
+**VERIFIED:** $35.3m gross warrant cash; $29m net note cash; $272.6m gross closing cash; 388.91m XRP in kind; ELOC capacity versus actual proceeds; Circle SBI Japan's 50/50 equity with Circle VIE control and no significant results through September 30; Coinbase same-terms renewal; SBI's separate XRP, USDC, RLUSD and Arc roles. No new forecast, PR, merge, deployment or real-money action.
+
+**Next:** ingest these filings through the immutable receipt pipeline, track actual ELOC draws and warrant proceeds separately, verify the separate $9.7m Ripple facility repayment, and preserve the multi-rail counter-hypothesis in future XRP scenarios.

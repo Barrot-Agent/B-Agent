@@ -67,14 +67,12 @@ def test_xrp_insights_csv_accepts_nested_metadata_and_blank_unavailable_price_vo
         captured=CAPTURED,
         metadata_payload=metadata_payload,
     )
-    assert len(records) == 1
-    assert records[0]["latest_date_direct_spot_flow_xrp"] == 0
-    assert records[0]["source_attribution"] == metadata_payload["metadata"]["citation"]
-    assert records[0]["license_name"] == metadata_payload["metadata"]["license"]["name"]
+    assert records == []
     assert source_as_of is None
     assert eligible is False
-    assert "hash_only_receipt" in records[0]["license_compliance"]
-    assert "research_only_aggregate" in reason
+    assert "written_permission_required_for_commercial_redistribution" in reason
+    assert "numeric_values_not_persisted" in reason
+
 
 
 def test_xrpr_issuer_parser_accepts_current_coinshares_physical_xrp_holding_label():
