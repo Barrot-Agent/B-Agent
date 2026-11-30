@@ -13,6 +13,7 @@ on:
       - .github/workflows/xrp-public-ingestion.yml
       - barrot_agent/evolution/research_timestamp_corrections.py
       - barrot_agent/evolution/xrp_public_ingestion.py
+      - barrot_agent/evolution/event_discovery.py
       - barrot_agent/evolution/rlusd_cross_chain_research.py
       - barrot_agent/evolution/sec_edgar.py
   workflow_dispatch:
@@ -223,12 +224,29 @@ jobs:
           python -m barrot_agent.evolution.rlusd_cross_chain_research \
             --input-dir artifacts/xrp_ingestion \
             --output artifacts/xrp_ingestion/rlusd_cross_chain_research.json
+      - name: Initialize official event-discovery artifact
+        run: |
+          mkdir -p artifacts/xrp_ingestion/event_discovery
+          printf '%s\n' '{"schema_version":"1.0.0","artifact_type":"barrot.xrp.event_discovery_candidates","captured_at_utc":null,"candidate_count":0,"model_eligible":false,"candidates":[]}' > artifacts/xrp_ingestion/event_discovery/candidates.json
+          printf '%s\n' '{"schema_version":"1.0.0","artifact_type":"barrot.xrp.event_discovery_summary","status":"NOT_SCHEDULED","event_discovery_implemented":true,"model_eligible":false}' > artifacts/xrp_ingestion/event_discovery/summary.json
+          printf '%s\n' '{"schema_version":"1.0.0","artifact_type":"barrot.xrp.event_discovery_source_failures","failure_count":0,"failures":[]}' > artifacts/xrp_ingestion/event_discovery/source_failures.json
+          printf '%s\n' '{"schema_version":"1.0.0","artifact_type":"barrot.xrp.event_discovery_exclusions","excluded_item_count":0,"items":[]}' > artifacts/xrp_ingestion/event_discovery/excluded_items.json
+      - name: Discover official macro and regulatory event candidates
+        id: event_discovery
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 0 * * *' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/integration/'))
+        continue-on-error: true
+        run: python -m barrot_agent.evolution.event_discovery --output-dir artifacts/xrp_ingestion/event_discovery
+      - name: Record event-discovery runtime failure
+        if: steps.event_discovery.outcome == 'failure'
+        run: |
+          printf '%s\n' '{"schema_version":"1.0.0","artifact_type":"barrot.xrp.event_discovery_summary","status":"FAILED_UNEXPECTED","event_discovery_implemented":true,"model_eligible":false,"forecast_status":"NOT_ISSUED"}' > artifacts/xrp_ingestion/event_discovery/summary.json
       - name: Upload content-addressed raw-source receipts (90-day GitHub artifact; not WORM)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: xrp-public-raw-${{ github.run_id }}
           path: |
             artifacts/xrp_ingestion/raw/**
+            artifacts/xrp_ingestion/event_discovery/**
             artifacts/xrp_ingestion/receipt_manifest.json
             artifacts/xrp_ingestion/receipt_chain_manifest.json
             artifacts/xrp_ingestion/cross_run_receipt_chain.json
@@ -257,6 +275,10 @@ jobs:
             artifacts/xrp_ingestion/sec_capital_events.json
             artifacts/xrp_ingestion/research_only_observations.json
             artifacts/xrp_ingestion/rlusd_cross_chain_research.json
+            artifacts/xrp_ingestion/event_discovery/candidates.json
+            artifacts/xrp_ingestion/event_discovery/summary.json
+            artifacts/xrp_ingestion/event_discovery/source_failures.json
+            artifacts/xrp_ingestion/event_discovery/excluded_items.json
           if-no-files-found: error
           retention-days: 90
       - name: Upload per-run point-in-time feature-store checkpoint
