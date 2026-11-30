@@ -3496,3 +3496,68 @@ Next: add the SEC capital facts, SBIC identity resolution, creator-channel attri
 - Main CI run 46515183252 and dependency audit 46515183576 were still in progress at the time of this checkpoint; money audit 46515183166 passed; Pages deployment 46515180153 was in progress. The main push automatically initiated Pages publication. No deployment action was separately initiated here.
 - Current open PR inventory contains only #1721. #1724 is merged; its conflicting priority wording is being corrected in #1721. Main currently remains at the five-priority-1 state until the corrective branch is merged and verified.
 - #1721 remains unmerged. It has zero independent reviews; detailed branch-protection approval requirements are inaccessible (HTTP 403), and automatic Pages publication has not been separately authorized. Exact-head checks on the final corrective commit are required before any merge consideration.
+
+
+## RUN 64 — INTEGRATION, XRP, AUDIO, CONTINUITY AND COMMERCIAL RECONCILIATION — 2026-11-30T22:14:59.229Z
+
+### DESIGNED
+- The three co-equal priority-1 missions remain XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development. Barrot V3 remains their shared execution, orchestration, safety, provenance and verification foundation.
+- Recursive self-improvement and transmutation are priority-2 supporting programs. Barrot-only customer acquisition is an immediate cross-mission objective, not a fourth technical mission.
+
+### EXECUTED
+- Re-fetched current `main`, the complete recursive tree, all open PRs, branch inventory, branch ancestry, current code, exact-head CI, dependency/money audits, branch-protection summary, latest handoff and relevant XRP/audio artifacts.
+- Inspected the single open Barrot PR, #1721, and compared its 16 changed paths against current `main`. No second open PR overlaps the priority correction.
+- Verified the main ingestion raw artifact and cross-analysis output; independently recomputed retained raw-payload SHA-256 hashes and ran SQLite `PRAGMA integrity_check`.
+- Inspected the latest full-song audio QC and the current nine-platform/Sellbird status. No external-model transfer, merge, deployment, secret change, Space restart, paper trade, Kaggle submission, Databricks write, installation or outbound email was performed.
+
+### VERIFIED — repository and integration
+- Current `main`: `74add0263b8e29b4a6f3db40dbf49fe9266cef93`; complete recursive tree: 3,197 entries, not truncated. Current branch inventory: 823 branches. Current open-PR inventory: #1721 only.
+- PR #1724 merged at 2026-11-30T21:17:32Z as `74add0263b8e29b4a6f3db40dbf49fe9266cef93`. It restored five priority-1 missions in `AGENTS.md`, `scripts/ask_barrot.py` and the main manifest. That merged history is preserved; no revert or force-push was attempted.
+- Main currently has five priority-1 missions. The existing #1721 branch corrects the root and packaged manifests (byte-identical) to exactly three priority-1 missions and two priority-2 supporting programs; it also corrects `AGENTS.md`, `.opencode/agent/barrot.md`, the runtime loader/prompt and contract/fairness tests. The branch scheduler is `priority_tier_round_robin_v1`.
+- #1721 parent head `468cffe35e4753e28a29003946a0b1cfa194df7b): 39 commits ahead, 0 behind, 16 changed files, non-draft and mergeable. Exact-head CI run 46515971708 passed: 4,810 passed, 1 skipped, 11 warnings, 21 subtests, 74.58% total coverage. Full-suite job 142191522086 passed. Dependency Audit 46515971857, Money audit 46515971899, Conflict Integrity 46515971733 and Gated Merge 46515971823 all passed on that exact SHA.
+- Main CI run 46515183252 passed: 4,809 passed, 1 skipped, 11 warnings, 21 subtests, 74.57% coverage. Main Dependency Audit 46515183576 and Money audit 46515183166 passed.
+- Main reports `protected=true`; detailed branch-protection read remains HTTP 403, so required approval count and hidden settings are unknown. #1721 has zero independent reviews. A main push automatically ran Pages deployment 46515180153 successfully. That publication side effect is not separately authorized. #1721 therefore remains **BLOCKED**; do not merge until independent review/required approvals are verified and Pages publication is specifically authorized.
+- #1711 is closed unmerged. #1720 and #1724 remain merged historical priority snapshots; #1721 is their corrective successor. No new PR or branch was created.
+- Branch reconciliation: `integration/xrp-event-discovery-feeds-20261130` is 0 ahead / 6 behind (no unique diff); `integration/audio-full-song-keys-routed-comparison-20261128` is 0 ahead / 401 behind (audio work is represented by merged #1718); `integration/continuity-fresh-process-recovery-rebased-20261124` is 1 ahead / 542 behind, but its cursor-history validation and fresh-process tests are present in #1721. Treat that old continuity branch as **SUPERSEDED**, not as another PR.
+
+### VERIFIED — XRP intelligence and prediction gate
+- Latest main public-ingestion run: #46514294870, run SHA `0382823f920b5f5331e02c9c62309be388b51263`, cutoff 2026-11-30T21:13:13.529948Z; adapter v3.36, parser v3.32. Snapshot `424e7337e4ad62e6889eb3b4043190a07b9ccfe7bd16a1eb7526a109e7122c5a`.
+- 37 source receipts: 24 retained raw payloads and 13 digest-only. Independently recomputed all 24 retained payload hashes: 24/24 match their filenames/receipts. Receipt-chain verification PASS, cross-run sequence 247 and continuity CONTINUED. External immutable anchor remains NOT_ANCHORED; per-source independent timestamp anchoring remains absent. The 306 MB SQLite feature-store artifact passed an independent `PRAGMA integrity_check` (`ok`); 247 snapshots and 56,901 history records were reported. Raw-artifact feature-store rebuild remains NOT_IMPLEMENTED.
+- 356 feature records eligible and 432 excluded; 18 source failures. The current point-in-time OKX top-of-book normalization is same-venue only (four USD-normalized features; one publisher-independence group), not consolidated depth or independent corroboration.
+- Raw-snapshot 10-bps depth calculations (quote notional; not a consolidated book):
+  - Coinbase XRP/USD: mid $0.93225; spread 1.07 bps; bid/ask depth $339,986 / $181,500; imbalance +30.4%.
+  - Kraken XRP/USD: mid $0.93221; spread 0.43 bps; bid/ask depth $676,930 / $557,687; imbalance +9.7%.
+  - Bitstamp XRP/USD: mid $0.932225; spread 0.11 bps; bid/ask depth $446,484 / $204,855; imbalance +37.1%.
+  - OKX XRP/USDT: raw mid 0.93350 USDT; same-venue USDT/USD-normalized mid $0.932431; spread 2.14 bps; bid/ask depth 139,093 / 179,409 USDT; imbalance -12.7%.
+  - Bitbank XRP/JPY: mid ¥149.0065; spread 0.067 bps; bid/ask depth ¥12.21M / ¥9.05M; imbalance +14.9%.
+  - These are individual REST snapshots at approximately 21:13Z, not synchronized venue-wide liquidity or executable-size guarantees.
+- Event registry: 160 events and 127 scenarios. The timeline has zero raw hashes/verified receipt links; 11 URL-only matches do not satisfy provenance. The 13-source curated event capture was NOT_SCHEDULED and captured 0/13. A separate `event_discovery/summary.json` says the discovery module is implemented but also NOT_SCHEDULED, while the top-level `event_source_capture.event_discovery_implemented` flag is false. Preserve this as a metadata/semantics discrepancy; do not claim event capture ran.
+- Provider/configuration failures: Binance public spot/derivatives requests returned HTTP 451; Bybit returned HTTP 403 with regional-access restrictions (do not proxy or bypass); Grayscale returned 429; Franklin XRPZ issuer page failed required-marker validation; three SEC issuer-submissions sources are blocked because `BARROT_SEC_USER_AGENT` lacks a monitored project contact. SEC capital-event capture remains BLOCKED_CONFIGURATION with zero captured filings/facts. XRP Insights ETF/exchange-balance endpoints remain disabled under their terms.
+- Deribit XRP-USDC perpetual ticker/L2 remain raw-only; Binance derivatives history did not ingest. Morpho cbXRP normalization remains blocked by indexer-tip mismatch. No derivatives or collateral forecast feature is admitted from those observations.
+- Walk-forward report contains 944 one-hour rows but remains PARTIAL_OR_BLOCKED. Drift monitor: 206 features, 0 evaluated, INSUFFICIENT_DATA. Forecast status NOT_ISSUED; model_eligible=false; no directional forecast or paper trade.
+- Latest cross-analysis run #46521092146 reports XRP sentiment STALE_INPUT: newest input 2026-10-29T13:23:01Z, age 776.477 hours; no recent 24-hour entries; forecast_eligible=false.
+
+### VERIFIED — professional audio production
+- Full-song render/QC run #46359023948 (PR branch later merged through #1718; render head `9ffdf1ee4eebba4b6793f335ee0fa084281279cd`) completed successfully. Benchmark v1.2.0: 175.545 seconds, 80 bars, 110 BPM, D minor, 4/4, 44.1 kHz, stereo, nine aligned WAV stems, MIDI and ten section markers.
+- Technical QC: zero clipped samples; sample peak -6.033 dBFS; true peak -6.000 dBTP; integrated loudness -22.462 LUFS; LRA 7.739 LU; stereo integrity PASS. Routed timbral variant was technically rendered and compared, but its QC explicitly says `listening_evaluation=NOT_PERFORMED` and `artistic_quality_improvement_claimed=false`.
+- No native DAW project is present. The deliverable is WAV mix + aligned stems + MIDI + JSON metadata, not a native DAW session. FluidSynth/pyfluidsynth is the tested renderer; the FluidR3 SoundFont is labeled MIT, while alternate CC0 source-page claims have not had an independent legal audit. SoundFont binary is not bundled.
+- User listening acceptance remains NOT_VERIFIED; the prior 3/10 rejection remains the baseline. Technical QC is not proof of professional musical quality.
+
+### VERIFIED — long-horizon continuity
+- PR #1703 remains merged on main. Local cross-process recovery and the signed transfer-bundle format are implemented/tested; actual independent-host transfer, network synchronization and encrypted transport remain NOT_VERIFIED. The receipt chain still lacks an external immutable anchor.
+- #1721 contains the three-mission persistent round-robin scheduler, cursor-history sequence checks, archive-digest validation and fresh-process tests. The old continuity branch's unique cursor checks are represented in #1721; no separate continuity PR is needed.
+
+### VERIFIED — nine-platform coordination and Sellbird
+- Current ChatGPT-to-GitHub data flow is verified as the Barrot-Agent principal: repository/tree/PR/workflow/artifact reads and writes to the existing #1721 branch worked. Administration/branch-protection details and independent approval are unavailable. No external model data was transferred.
+- Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain untested for authentication, permissions and data flow. No cross-platform evidence exchange or red-team review is claimed.
+- Sellbird upstream remains v0.5.0 at main SHA `8c743f1c475f61f7b2c04e50501cf6938a126ed6`, AGPL-3.0-only, Python >=3.11. Upstream PR #302 remains OPEN at head `3b151359ddcf01d37c6e4d10e9130696c041ed3d`; CLA and DCO checks pass, but no test check is present and the fail-closed IMAP reply-read fix is not merged. The open-PR search returned its first 100 results (at least 100; not an exact total).
+- Sellbird remains NOT_INSTALLED and mailbox authentication NOT_CONFIGURED. Prospecting not tested; four historical discovery candidates, zero qualified prospects, zero verified buyer contacts, zero paid lookups, zero approved campaigns, zero sent, replies, meetings, proposals or collected revenue. Outbound remains PAUSED and Barrot-only. No music, songwriting, background-vocal or TrekFlex prospecting.
+
+### BACKLOG CLASSIFICATION AND NEXT ACTIONS
+- #1721: **BLOCKED** pending independent review/required-approval visibility and explicit Pages-publication authorization; new handoff/map commit below requires fresh exact-head checks.
+- #1724/#1720: **MERGED HISTORICAL SOURCE**; five-mission wording superseded by #1721, but merge history retained.
+- #1711: **CLOSED UNMERGED**.
+- Old event-discovery/audio branches: **SUPERSEDED/NO UNIQUE DIFF**. Old continuity branch: **SUPERSEDED BY #1721**.
+- Next: (1) keep #1721 as the sole priority-correction PR and rerun all exact-head gates after this append-only update; (2) on the next scheduled event window, inspect the 13 curated source captures and reconcile the event-discovery metadata flags; (3) address receipt-backed event linkage, raw-artifact feature-store rebuild, SEC contact configuration and source-specific failures without bypassing provider restrictions; (4) obtain blind/level-matched audio listening and user acceptance, a native DAW project path and a rights review; (5) demonstrate an actual independent-host continuity transfer; (6) wait for Sellbird #302 safety fix/tests and complete legal/mailbox safeguards before installation or any outreach.
+
+**DESIGNED / EXECUTED / VERIFIED boundary:** The portfolio contract and next actions are DESIGNED. Repository, tests, artifact hashes, SQLite integrity, market snapshots and technical audio QC were EXECUTED and VERIFIED at the SHAs/runs above. No directional XRP forecast, professional listening acceptance, native DAW project, independent-host sync, external-platform connection, Sellbird prospecting, outreach, meeting or revenue is VERIFIED.
