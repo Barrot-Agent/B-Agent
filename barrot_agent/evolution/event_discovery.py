@@ -255,8 +255,8 @@ def _matched_topics(text: str) -> tuple[list[str], list[str]]:
     for topic, topic_terms in _TOPIC_TERMS.items():
         matched = []
         for term in topic_terms:
-            pattern = re.escape(term).replace(r"\\ ", r"\\s+")
-            if re.search(r"(?<!\\w)" + pattern + r"(?!\\w)", normalized):
+            pattern = re.escape(term).replace(r"\ ", r"\s+")
+            if re.search(r"(?<!\w)" + pattern + r"(?!\w)", normalized):
                 matched.append(term)
         if matched:
             topics.append(topic)
