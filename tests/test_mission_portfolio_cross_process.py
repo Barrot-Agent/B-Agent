@@ -58,13 +58,15 @@ def test_mission_round_robin_cursor_recovers_across_fresh_processes(
 ) -> None:
     selected_topics = [
         _topic_id(_select_goal_in_fresh_process(tmp_path))
-        for _ in range(4)
+        for _ in range(6)
     ]
 
     assert selected_topics == [
         "xrp_source_provenance",
         "audio_capability_inventory",
         "continuity_versioned_state_model",
+        "rsi_capability_inventory",
+        "transmutation_capability_inventory",
         "xrp_source_provenance",
     ]
 
@@ -72,14 +74,16 @@ def test_mission_round_robin_cursor_recovers_across_fresh_processes(
         tmp_path / ".barrot" / "autonomous_tasks" / "mission_portfolio.json"
     )
     cursor = json.loads(cursor_path.read_text(encoding="utf-8"))
-    assert cursor["selection_count"] == 4
+    assert cursor["selection_count"] == 6
     assert cursor["last_selected_mission_id"] == "xrp_intelligence_prediction_engine"
     assert [
-        item["mission_id"] for item in cursor["history"][-4:]
+        item["mission_id"] for item in cursor["history"][-6:]
     ] == [
         "xrp_intelligence_prediction_engine",
         "professional_audio_production",
         "long_horizon_continuity_capability_development",
+        "recursive_self_improvement",
+        "transmutation_skill_synthesis",
         "xrp_intelligence_prediction_engine",
     ]
 
@@ -157,10 +161,12 @@ def test_mission_cursor_accepts_valid_compacted_history_and_continues_round_robi
         "xrp_intelligence_prediction_engine",
         "professional_audio_production",
         "long_horizon_continuity_capability_development",
+        "recursive_self_improvement",
+        "transmutation_skill_synthesis",
     ]
     history = [
         {"mission_id": mission_id, "selection": selection}
-        for selection, mission_id in zip(range(6, 9), missions)
+        for selection, mission_id in zip(range(6, 11), missions)
     ]
     _mission_cursor_store(tmp_path).save(
         "mission_portfolio",
@@ -169,7 +175,7 @@ def test_mission_cursor_accepts_valid_compacted_history_and_continues_round_robi
             "history_archived_count": 5,
             "history_archive_digest": "a" * 64,
             "last_selected_mission_id": missions[-1],
-            "selection_count": 8,
+            "selection_count": 10,
         },
     )
 
@@ -177,8 +183,8 @@ def test_mission_cursor_accepts_valid_compacted_history_and_continues_round_robi
 
     assert "MISSION_TOPIC_ID: xrp_source_provenance" in goal
     cursor = _mission_cursor_store(tmp_path).load("mission_portfolio")
-    assert cursor["selection_count"] == 9
+    assert cursor["selection_count"] == 11
     assert cursor["history"][-1] == {
         "mission_id": "xrp_intelligence_prediction_engine",
-        "selection": 9,
+        "selection": 11,
     }

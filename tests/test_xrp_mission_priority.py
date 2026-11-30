@@ -86,6 +86,8 @@ def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_p
         ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
         ("professional_audio_production", "audio_capability_inventory"),
         ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
+        ("recursive_self_improvement", "rsi_capability_inventory"),
+        ("transmutation_skill_synthesis", "transmutation_capability_inventory"),
         ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
     ]
 
@@ -99,7 +101,7 @@ def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_p
     cursor = AutonomousTaskStore(tmp_path).load("mission_portfolio")
     assert cursor is not None
     assert cursor["selection_count"] == len(expected)
-    assert [item["mission_id"] for item in cursor["history"][-4:]] == [
+    assert [item["mission_id"] for item in cursor["history"][-len(expected):]] == [
         mission_id for mission_id, _ in expected
     ]
 
