@@ -3214,3 +3214,32 @@ Append-only evidence update. Main was not modified. No new branch or PR was crea
 4. Demonstrate independent-host continuity transfer. Keep all eight external platform connections unverified until authentication and data flow are tested.
 
 No merge, deployment, secret rotation, Space restart, external-model transfer, paid lookup, outbound message, Kaggle submission, paper trade, funds transfer or real-money action occurred.
+
+### Run61 market-depth, derivatives, freshness and deployment addendum — 2026-11-30T19:49Z
+
+#### Point-in-time order-book snapshot
+
+Independently parsed the 19:12:06–19:12:10 UTC raw order-book receipts from ingestion run 46492550647. Depth is cumulative notional within ±10/50/100 bps of each venue's own midpoint. These are separate books and quote currencies, not a consolidated market or directional signal.
+
+| Venue / market | Quote | Spread (bps) | ±10 bps bid / ask | ±50 bps bid / ask | ±100 bps bid / ask |
+|---|---:|---:|---:|---:|---:|
+| Coinbase XRP-USD spot | USD | 2.165 | $0.498m / $0.237m | $2.052m / $1.143m | $4.310m / $1.965m |
+| Kraken XRP-USD spot | USD | 0.541 | $0.552m / $0.591m | $1.821m / $1.720m | same as ±50 bps; 100-row cap |
+| Bitstamp XRP-USD spot | USD | 0.108 | $0.458m / $0.374m | $0.917m / $0.810m | $0.977m / $0.811m |
+| OKX XRP-USDT spot | USDT | 1.081 | 0.188m / 0.202m USDT | 1.036m / 0.839m USDT | 1.184m / 0.941m USDT |
+| Deribit XRP-USDC perpetual | USDC | 0.216 | 0.593m / 0.705m USDC | 1.570m / 1.231m USDC | same as ±50 bps; 50-row cap |
+| Bitbank XRP-JPY spot | JPY | 0.068 | ¥17.17m / ¥8.38m | ¥64.40m / ¥22.18m | ¥71.89m / ¥22.57m |
+
+At ±10 bps, book imbalance is mixed: Coinbase +35.5%, Kraken -3.4%, Bitstamp +10.1%, OKX -3.4%, Deribit perpetual -8.6%, Bitbank +34.4%. At ±50 bps, imbalance is positive but uneven across venues. Kraken's 100-bps figure is capped by its 100 returned rows; Deribit's is capped by 50 rows. Do not treat those as complete 100-bps depth. OKX depth remains USDT and Deribit depth USDC; only OKX top-of-book prices were normalized using observed USDT/USD. Bitbank remains JPY because no synchronized USD/JPY receipt was present. Spot USD mids from Coinbase, Kraken and Bitstamp were 0.924000, 0.924055 and 0.924025; normalized OKX mid was 0.9240907035. The snapshots span about four seconds, but are not sequence-synchronized.
+
+Deribit XRP-USDC perpetual ticker at 19:12:09.813 UTC reported mark 0.92431, index 0.92425, last 0.92441, open interest 7,918,651 provider units, 24-hour volume 11,311,763 XRP (reported USD volume $10.585m), and current/8-hour funding 0.0. Treat open-interest units and USDC quote as provider-native; do not infer total derivatives positioning from one venue. Binance derivatives remained HTTP 451 and Bybit HTTP 403.
+
+#### Sentiment freshness — forecast gate remains closed
+
+Latest Cross Analysis run 46488872705 (2026-11-30T18:51:28Z) succeeded technically but reported XRP sentiment stale: newest entry 2026-10-29T12:39:22.915636Z, age 774.204 hours. BTC sentiment was 831.039 hours old. The workflow explicitly reported forecast_eligible=false. No sentiment-derived direction or forecast is authorized.
+
+#### Merge/deployment boundary
+
+Main push at SHA 6d0def28c7093749ec4ddefc6c6a350ec198b696 triggered GitHub's separate pages build and deployment run 46364575521 (event dynamic, conclusion success) at 2026-11-30T06:11:16Z. The CI Pages job named validation-only is not the deployment workflow. A merge of #1721 would therefore carry a known automatic Pages deployment side effect. No specific deployment approval is recorded, so #1721 remains unmerged even though its pre-addendum head 4f88331dc07f7b58edceb743342865db1dca16d1 was non-draft, mergeable/clean, and passed exact-head CI (4,798 passed, 1 skipped, 11 warnings, 21 subtests; 74.57%), dependency audit, conflict integrity and gated readiness. The gate itself does not check branch-protection rules or approvals; main is protected, its detailed protection endpoint is HTTP 403, and there are no PR reviews.
+
+This addendum is a documentation-only commit on the existing #1721 branch. The new head created by this append must receive its own exact-head CI, dependency, conflict-integrity and gated-readiness checks; the 4f883 results do not transfer to it. Main remains unchanged.
