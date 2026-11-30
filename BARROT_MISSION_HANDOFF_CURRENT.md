@@ -1945,3 +1945,62 @@ The exact upstream remains [ethanplusai/sellbird](https://github.com/ethanplusai
 6. Keep Sellbird discovery separate from sending. Do not install, authenticate mailboxes or send until AGPL review, compliance, domain health, suppression/opt-out controls and explicit campaign approval are complete.
 
 No merge, deployment, secret change, external message, external-model transfer, Kaggle submission, Space restart, paper trade, funds transfer or force-push occurred.
+
+
+---
+
+## RUN 11 — 2026-11-29T23:59:37Z — integration-first reconciliation and latest public XRP snapshot
+
+### Repository and integration state — EXECUTED / VERIFIED
+- Main remains `afe0c00141f8c369ddfefdc4b31d848060ae59f1`. The recursive Git tree contains **3,168 entries, not truncated**. Branch enumeration completed across the repository: **824 unique branches**. The open-PR inventory contains **7 PRs**.
+- Main full-suite run [46055543966](https://github.com/Barrot-Agent/B-Agent/actions/runs/46055543966), exact main SHA: **4,725 passed, 1 skipped, 11 warnings, 21 subtests; 74.44% coverage**. The latest scheduled main XRP ingestion [46321967470](https://github.com/Barrot-Agent/B-Agent/actions/runs/46321967470) and Cross Analysis [46325568746](https://github.com/Barrot-Agent/B-Agent/actions/runs/46325568746) completed successfully.
+- Current open-PR ancestry and disposition:
+  - **#1715** three-mission runtime/handoff integration — 109 ahead / 0 behind; exact-head CI, full suite, dependency audit, money audit, conflict-integrity and gated-readiness jobs passed. Full suite: 4,734 passed, 1 skipped, 11 warnings, 21 subtests, 74.44%. Zero independent reviews. Keep as the single mission-handoff integration PR.
+  - **#1716** XRP event provenance/RLUSD research successor — 37 ahead / 0 behind; exact-head CI, full suite, dependency, money, conflict and gated-readiness jobs passed. Zero independent reviews. Sole XRP successor; #1705 remains open until #1716 is merged and verified on main.
+  - **#1718** full-song routed-keys audio A/B — 24 ahead / 0 behind; exact-head full suite and audio-render integration passed. Zero independent reviews; listening is NOT_PERFORMED and no native DAW project or independently rights-verified SoundFont binary exists.
+  - **#1717** optional-dependency audit coverage — 2 ahead / 0 behind; its recorded exact-head full suite and audits passed. Zero independent reviews. Unique support work; no overlap with the three mission paths.
+  - **#1719** dual-agent/Telegram state repair — 11 ahead / 55 behind, diverged; CI/security jobs passed but gated merge failed. Mixed Telegram inbox/report/reply scope; external Telegram actions are not authorized. Preserve; do not merge.
+  - **#1705** is superseded by #1716 but remains open pending successor merge and main verification. **#1702** is partially superseded by #1715; preserve its unique index, archived handoff/map snapshots, primary-source reconciliation and platform-map test. Do not bulk-close.
+- The main protection endpoint remains HTTP 403, so effective review requirements cannot be confirmed. All five current mission/support PRs have zero submitted reviews. A push to main triggers GitHub Pages publication; that external side effect is not authorized. **No merge or deployment.**
+
+### Runtime mission priority — VERIFIED / NOT YET ON MAIN
+- Main's packaged mission portfolio declares exactly three active priority-1 missions and a persisted round-robin policy: XRP intelligence/prediction, professional audio, and long-horizon continuity/capability development.
+- Main `scripts/ask_barrot.py` still says XRP is the singular highest-priority mission. PR #1715 carries the runtime-prompt correction and regression tests for the three co-equal missions. Do not describe the runtime correction as merged or live until #1715 is merged and verified on main.
+
+### XRP public ingestion — EXECUTED / VERIFIED WITH MATERIAL GAPS
+- Latest main ingestion: [run 46321967470](https://github.com/Barrot-Agent/B-Agent/actions/runs/46321967470), data cutoff **2026-11-29T23:12:12.317734Z**, snapshot `e2edc0ba3112928678f2ae4db596b506a6f5079169a6f198dcef314ab2067e4f`, parser `xrp-public-market-v3.34`.
+- Feature store: **224 snapshots, 51,878 historical feature records**; latest snapshot stored 343 verified/eligible records from 12 sources; SQLite integrity passed. Rebuilding the feature store from raw artifacts is NOT_IMPLEMENTED; current restore still relies on cache/checkpoint/archive.
+- Receipt chain: **37 receipts, 21 retained raw payloads, 16 digest-only**; chain verification passed. There is no independent per-source timestamp anchor and no external immutable anchor. GitHub artifact retention remains finite.
+- Event registry: **150 events, 0 verified event-to-receipt links**. All 150 lack a raw receipt hash; 11 URL matches alone do not establish a verified event receipt.
+- Walk-forward evaluation contains **852 one-hour rows**, but remains `PARTIAL_OR_BLOCKED`. Drift report: **110 DRIFT, 8 WARNING, 83 INSUFFICIENT_DATA, 5 DIMENSION_MISMATCH** across 206 features (118 evaluated). PSI is univariate and does not establish concept drift or predictive edge. Forecast status remains **NOT_ISSUED**; no paper trade.
+- Point-in-time venue snapshot at approximately 23:12 UTC (not a live quote at handoff time):
+  - Coinbase XRP-USD: mid **$0.923900**; 10-bps depth **$266.6k bid / $249.7k ask**, imbalance **+3.28%**, spread **2.16 bps**.
+  - Kraken XRP-USD: mid **$0.924005**; 10-bps depth **$266.3k / $576.4k**, imbalance **−36.80%**, spread **0.97 bps**.
+  - Bitstamp XRP-USD: mid **$0.923855**; 10-bps depth **$383.8k / $428.2k**, imbalance **−5.46%**, spread **0.11 bps**.
+  - OKX XRP-USDT: mid **0.925150 USDT**; 10-bps depth **171.2k / 179.5k USDT**, imbalance **−2.36%**, spread **1.08 bps**. Same-venue USDT/USD normalization gives top-of-book mid **$0.924137** using USDT/USD mid **0.998905**; depth is not USD-normalized. Both receipts are one OKX independence group.
+  - Bitbank XRP-JPY: mid **¥147.4595**; 10-bps depth **¥14.00m / ¥4.74m**, imbalance **+49.42%**, spread **0.068 bps**. Not converted to USD.
+- The opposing Kraken/Bitbank/other venue imbalances are material disagreement, not a consolidated directional signal. These are independent REST snapshots, not sequence-reconstructed books. Current snapshot contains no admitted derivative features.
+- The 18 current source failures comprise Binance HTTP 451 (8 endpoints), Bybit HTTP 403 (5 endpoints), Grayscale HTTP 429, Franklin XRPZ issuer-marker mismatch, and three SEC EDGAR user-agent/contact configuration failures. No access-control bypass was attempted. SEC filings were not captured in this run.
+- Cross Analysis [46325568746](https://github.com/Barrot-Agent/B-Agent/actions/runs/46325568746) succeeded, but XRP sentiment input is **755.206 hours stale** and descriptive only; `forecast_eligible=false`.
+
+### Audio — EXECUTED / TECHNICAL QC VERIFIED; ARTISTIC ACCEPTANCE ABSENT
+- #1718's reproducible FluidSynth A/B bundle is 175.545 seconds, 110 BPM, D minor, 4/4, 44.1 kHz, with nine aligned WAV stems, MIDI and ten section markers. Baseline: zero clipped samples, sample peak −6.025 dBFS, true peak −6.000 dBTP, −22.443 LUFS, LRA 7.839 LU; stem reconstruction correlation 0.999979 and relative RMS error 0.00651.
+- The alternate keys routing is a timbral experiment, not proof of artistic improvement. Human listening and user acceptance remain NOT_PERFORMED. No native DAW project is supplied. Exact SoundFont binary rights remain CALLER_SUPPLIED_UNVERIFIED. Do not market or label this as a finished, mastered commercial track.
+
+### Continuity, platform map and commercial acquisition
+- Main has a local versioned ProjectStateLedger, provenance/supersession handling, stale/conflict detection, dependency-aware task selection, atomic checkpoints and a persisted three-mission round-robin cursor. Signed bundle exchange is tested across independent workspaces/processes; actual independent-host network transfer and automatic network synchronization are NOT_EXECUTED/NOT_VERIFIED.
+- Only ChatGPT-to-GitHub authentication/data flow is verified. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain unverified; no cross-platform evidence transfer or red-team exchange occurred.
+- Sellbird remains `ethanplusai/sellbird`, AGPL-3.0, latest release v0.5.0 (2026-11-25). Upstream IMAP fail-closed safety PR #302 remains open. Sellbird is not installed or authenticated; mailbox/domain checks and dynamic security testing are incomplete. Barrot-only discovery pool: 4 candidates, 0 qualified prospects, 0 verified buyer contacts, 0 paid lookups, 0 approved campaigns, 0 messages, 0 replies, 0 meetings, 0 proposals, **$0 collected**. Outbound remains paused. No music, songwriting/background-vocal or TrekFlex prospecting.
+
+### Next bounded actions
+1. Obtain independent review and resolve branch-protection visibility plus Pages-publication authorization before considering #1715 or any other merge.
+2. On existing #1716, execute the primary-event capture path and verify byte-retained raw receipts, source timestamps and event-to-receipt linkage; keep forecast issuance disabled.
+3. On #1718, obtain level-matched human listening/user acceptance, investigate mono translation and exact SoundFont rights, then address the native DAW project gap.
+4. Preserve #1717 as unique support work; review it separately after approval/branch-protection blockers are resolved.
+5. Keep #1719 blocked/diverged; do not merge its Telegram scope. Preserve #1702's unique remainder and do not close #1705 before #1716 is verified on main.
+6. Demonstrate actual signed continuity transfer between independent hosts; do not claim network synchronization.
+7. Keep Sellbird Barrot-only and outbound paused until security, compliance, mailbox/domain and explicit campaign-approval gates pass.
+
+**Run 11 result:** DESIGNED — three co-equal missions on shared V3 foundation. EXECUTED — full repository/branch/PR audit, latest main ingestion and cross-analysis artifact inspection, SQLite feature-store and drift inspection, and Sellbird upstream status refresh. VERIFIED — current main SHA/tree, full-suite result, 824-branch inventory, exact-head CI results recorded above, 37-receipt chain integrity, point-in-time market snapshot and explicit forecast gate. NOT VERIFIED — mission runtime correction on main, merge authorization, predictive edge/calibration, event receipt linkage, artistic listening acceptance, native DAW project, independent-host network sync, eight external platform connections, Sellbird readiness or any customer/revenue conversion.
+
+No merge, deployment, force-push, branch rewrite, secret change, Space restart, outbound message, external-model transfer, Kaggle submission, paper trade, funds transfer or real-money action occurred.
