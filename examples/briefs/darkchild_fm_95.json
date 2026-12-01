@@ -1,31 +1,72 @@
 {
-  "title": "Darkchild FM 95",
+  "title": "90s R&B Groove FM 95",
   "bpm": 95,
   "key": "F minor",
   "time_signature": "4/4",
   "duration_bars": 32,
   "sections": [
-    {"name": "intro", "bars": 4},
-    {"name": "verse-1", "bars": 8},
-    {"name": "hook", "bars": 8},
-    {"name": "verse-2", "bars": 8},
-    {"name": "outro", "bars": 4}
+    {
+      "name": "intro",
+      "bars": 4
+    },
+    {
+      "name": "verse-1",
+      "bars": 8
+    },
+    {
+      "name": "hook",
+      "bars": 8
+    },
+    {
+      "name": "verse-2",
+      "bars": 8
+    },
+    {
+      "name": "outro",
+      "bars": 4
+    }
   ],
   "parts": [
-    {"name": "drums", "kind": "drums", "sample": {
-      "kick": "tracks/kits/pd/kick_808.wav",
-      "snare": "tracks/kits/pd/snare_808.wav",
-      "hihat": "tracks/kits/pd/hihat_closed_808.wav"
-    }},
-    {"name": "bass", "kind": "bass", "sample": "tracks/kits/pd/squelch_F1.wav", "sample_root_note": 29},
-    {"name": "keys", "kind": "keys", "sample": "tracks/kits/pd/harp_F4.wav", "sample_root_note": 65},
-    {"name": "lead", "kind": "lead", "sample": "tracks/kits/pd/steelpan_C5.wav", "sample_root_note": 72},
-    {"name": "fx", "kind": "fx", "sample": "tracks/kits/pd/logdrum_C.wav"}
+    {
+      "name": "drums",
+      "kind": "drums",
+      "sample": {
+        "kick": "tracks/kits/pd/kick_808.wav",
+        "snare": "tracks/kits/pd/snare_808.wav",
+        "hihat": "tracks/kits/pd/hihat_closed_808.wav"
+      }
+    },
+    {
+      "name": "bass",
+      "kind": "bass",
+      "sample": "tracks/kits/pd/squelch_F1.wav",
+      "sample_root_note": 29
+    },
+    {
+      "name": "keys",
+      "kind": "keys",
+      "sample": "tracks/kits/pd/harp_F4.wav",
+      "sample_root_note": 65
+    },
+    {
+      "name": "lead",
+      "kind": "lead",
+      "sample": "tracks/kits/pd/steelpan_C5.wav",
+      "sample_root_note": 72
+    },
+    {
+      "name": "fx",
+      "kind": "fx",
+      "sample": "tracks/kits/pd/logdrum_C.wav"
+    }
   ],
-  "reference_family": "darkchild-90s-rnb",
+  "reference_family": "90s-rnb-syncopated-groove",
   "seed": 9501,
   "targets": {
-    "peak_dbfs_max": -8.0,
-    "lufs_integrated_range": [-14.0, -9.0]
+    "peak_dbfs_max": -8,
+    "lufs_integrated_range": [
+      -14,
+      -9
+    ]
   }
 }
