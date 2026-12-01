@@ -41,6 +41,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/EMAIL_QUICKSTART.md - Quick Start: Email Intelligence for Barrot
 - docs/email.md - Email Processing & Analysis
 - docs/GETTING_STARTED.md - Getting Started with B-Agent
+- docs/handoff_patch_20261129.md - Run 69 handoff patch and integration notes
 - docs/GLOBAL_STATE_MANIFEST.md - Barrot-Ω State Manifest
 - docs/GRANITE_INTEGRATION.md - IBM Granite 4.0-3b-vision Integration
 - docs/IMPLEMENTATION_SUMMARY.md - Character Capability Expansion - Implementation Summary
@@ -119,6 +120,10 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/ops/FIX-CYCLE.md - Fix cycle: workflows, server, go audit
 - docs/ops/MCP-SERVER.md - MCP server: spec fetched, five tools, three real
 
+## docs/planning
+
+- docs/planning/HOSPITALITY_REVENUE_ACCEPTANCE_PLAN.md - Hospitality revenue acceptance plan (not a Sellbird campaign)
+
 ## docs/phoenix
 
 - docs/phoenix/cycle-02.md - Phoenix cycle 02: KPI proof, gap, upgrade
@@ -126,6 +131,8 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 
 ## docs/research
 
+- docs/research/forecast_ledger_connection.md - Forecast ledger integration and evidence linkage
+- docs/research/jev-system-one.md - JEV system one research note
 - docs/research/CONSCIOUSNESS-BRIDGE.md - Consciousness as a bridge between GR and QM: TRACE-5 verdict
 
 ## docs/synthesis

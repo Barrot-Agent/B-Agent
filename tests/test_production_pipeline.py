@@ -5,8 +5,9 @@ import json
 import wave
 from pathlib import Path
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")
 
 from barrot_agent.creative import production_brief, production_pipeline, production_qc
 
@@ -97,6 +98,26 @@ def test_brief_rejects_unsupported_key(tmp_path):
     with pytest.raises(production_brief.BriefError, match="expected '<note> major'"):
         production_brief.load_brief(path)
 
+
+@pytest.mark.parametrize("unsafe_name", ["../outside", "..\\outside", "..", "C:outside"])
+def test_brief_rejects_unsafe_part_filename(tmp_path, unsafe_name):
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data["parts"][0]["name"] = unsafe_name
+    path = tmp_path / "unsafe.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(production_brief.BriefError, match="safe filename component"):
+        production_brief.load_brief(path)
+
+
+def test_brief_rejects_render_duration_over_resource_limit(tmp_path):
+    path = _brief(
+        tmp_path / "too-long.json",
+        bpm=40.0,
+        duration_bars=64,
+        sections=[{"name": "long", "bars": 64}],
+    )
+    with pytest.raises(production_brief.BriefError, match="resource limit"):
+        production_brief.load_brief(path)
 
 # --------------------------------------------------------------------- qc
 def test_qc_measures_a_known_sine():

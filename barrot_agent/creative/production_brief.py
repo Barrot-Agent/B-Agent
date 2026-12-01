@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 
 PART_KINDS = ("drums", "bass", "keys", "lead", "fx")
+MAX_RENDER_DURATION_SECONDS = 360.0
+PART_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _.-]{0,63}$")
 TOP_KEYS = {
     "title", "bpm", "key", "time_signature", "duration_bars", "sections",
     "parts", "reference_family", "seed", "targets",
@@ -89,6 +91,12 @@ def load_brief(path: str | Path, *, root: str | Path | None = None) -> dict:
     if data["time_signature"] != "4/4":
         raise BriefError("time_signature: only '4/4' is supported")
     bars = _int(data["duration_bars"], "duration_bars", 1, 256)
+    duration_seconds = bars * 4.0 * 60.0 / bpm
+    if duration_seconds > MAX_RENDER_DURATION_SECONDS:
+        raise BriefError(
+            f"duration_bars: estimated render duration {duration_seconds:.1f}s exceeds "
+            f"the {MAX_RENDER_DURATION_SECONDS:.0f}s resource limit"
+        )
     seed = _int(data["seed"], "seed", 0, 2**32 - 1)
     family = _text(data["reference_family"], "reference_family")
 
@@ -122,6 +130,11 @@ def load_brief(path: str | Path, *, root: str | Path | None = None) -> dict:
             raise BriefError(f"{where}: expected an object")
         _exact(part, PART_KEYS, where)
         name = _text(part["name"], f"{where}.name")
+        if name in {".", ".."} or not PART_NAME_RE.fullmatch(name):
+            raise BriefError(
+                f"{where}.name: must be a safe filename component (letters, digits, "
+                "spaces, dots, underscores, and hyphens only; 1..64 characters)"
+            )
         if name in part_names:
             raise BriefError(f"{where}.name: duplicate part name: {name}")
         part_names.add(name)
