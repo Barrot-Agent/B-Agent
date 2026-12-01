@@ -1,7 +1,7 @@
 # CAC-001 experiments
 
 Controlled measurement for the integrated cognitive cycle described in
-`docs/research/CAC-001-INTEGRATION.md`.
+`docs/research/CAC-001-INTEGRATION.md`. Delivered on branch `cac-001-phase2`.
 
 ## Files
 
