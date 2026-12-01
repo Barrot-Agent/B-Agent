@@ -51,6 +51,7 @@ music = [
     "pyfluidsynth>=1.3.3",
     "scipy>=1.13.0",
     "soundfile>=0.12.0",
+    "pyloudnorm>=0.2.0,<0.3",
 ]
 
 [tool.setuptools.packages.find]
