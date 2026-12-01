@@ -119,6 +119,107 @@ jobs:
           BARROT_AUDIO_SOUNDFONT_ROUTING_QC_OUTPUT: ${{ runner.temp }}/audio-soundfont-routing-qc.json
         run: python -m pytest tests/test_audio_render_integration.py tests/test_audio_level_match.py -v
 
+      - name: Run full-song sample-backed brief pipeline without redistributing sample audio
+        run: |
+          set -euo pipefail
+          export BARROT_SAMPLE_PRODUCTION_OUTPUT="$RUNNER_TEMP/audio-sample-backed-full-song"
+          export BARROT_SAMPLE_PRODUCTION_QC_OUTPUT="$RUNNER_TEMP/audio-sample-backed-full-song-qc.json"
+          python -m barrot_agent.creative.production_pipeline --brief examples/briefs/darkchild_fm_95.json --output "$BARROT_SAMPLE_PRODUCTION_OUTPUT"
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import wave
+          from pathlib import Path
+
+          output = Path(os.environ["BARROT_SAMPLE_PRODUCTION_OUTPUT"])
+          qc_path = Path(os.environ["BARROT_SAMPLE_PRODUCTION_QC_OUTPUT"])
+          brief = json.loads((output / "brief_resolved.json").read_text(encoding="utf-8"))
+          qc = json.loads((output / "qc_report.json").read_text(encoding="utf-8"))
+          arrangement = json.loads((output / "arrangement.json").read_text(encoding="utf-8"))
+          receipts = json.loads((output / "sample_receipts.json").read_text(encoding="utf-8"))
+          expected_duration = brief["duration_bars"] * 4 * 60.0 / brief["bpm"]
+          assert abs(qc["duration_seconds"] - expected_duration) < 0.002
+          assert qc["sr"] == 44100 and qc["bit_depth"] == 24 and qc["channels"] == 2
+          assert qc["clipping_count"] == 0
+          assert qc["within_peak_target"] is True
+          assert qc["peak_dbfs"] <= -8.0
+          assert qc["true_peak_dbtp"] <= -8.0
+          assert qc["premaster_peak_dbfs"] <= -6.0
+          assert qc["premaster_true_peak_dbtp"] <= -6.0
+          assert qc["mix_stage"] == "premaster" and qc["mastering_applied"] is False
+          assert qc["lufs_target_evaluated"] is False
+          assert arrangement["mix_stage"] == "premaster"
+          assert arrangement["mastering_applied"] is False
+
+          stem_paths = sorted((output / "stems").glob("*.wav"))
+          midi_paths = sorted((output / "midi").glob("*.mid"))
+          assert len(stem_paths) == 5 and len(midi_paths) == 5
+          audio_paths = [output / "final.wav", output / "instrumental.wav", *stem_paths]
+          frames = None
+          audio_hashes = {}
+          for path in audio_paths:
+              with wave.open(str(path), "rb") as handle:
+                  assert handle.getnchannels() == 2
+                  assert handle.getsampwidth() == 3
+                  assert handle.getframerate() == 44100
+                  count = handle.getnframes()
+                  frames = count if frames is None else frames
+                  assert count == frames, f"unaligned WAV: {path.name}"
+              audio_hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+          assert frames == round(expected_duration * 44100)
+          assert receipts["rights_status"] == "UNVERIFIED"
+          assert receipts["commercial_use"] == "NOT_CLEARED"
+          assert len(receipts["samples"]) == 7
+          safe_receipts = []
+          for item in receipts["samples"]:
+              source = Path(item["path"])
+              assert source.is_file()
+              assert hashlib.sha256(source.read_bytes()).hexdigest() == item["sha256"]
+              assert item["rights_status"] == "UNVERIFIED_INTERNAL_EVALUATION_ONLY"
+              safe_receipts.append({
+                  key: item[key] for key in (
+                      "part", "role", "sha256", "size_bytes", "sample_rate",
+                      "channels", "bit_depth", "duration_seconds", "rights_status"
+                  )
+              })
+
+          report = {
+              "schema_version": "barrot.audio.sample-backed-full-song-qc.v1",
+              "status": "VERIFIED_FULL_SONG_SAMPLE_PIPELINE",
+              "title": brief["title"],
+              "bpm": brief["bpm"],
+              "key": brief["key"],
+              "time_signature": brief["time_signature"],
+              "bars": brief["duration_bars"],
+              "duration_seconds": qc["duration_seconds"],
+              "sample_rate_hz": qc["sr"],
+              "bit_depth": qc["bit_depth"],
+              "channels": qc["channels"],
+              "stem_count": len(stem_paths),
+              "midi_count": len(midi_paths),
+              "sample_receipt_count": len(safe_receipts),
+              "sample_receipts": safe_receipts,
+              "stem_alignment": {"aligned": True, "frame_count": frames},
+              "audio_output_sha256": audio_hashes,
+              "peak_dbfs": qc["peak_dbfs"],
+              "true_peak_dbtp_4x_linear_estimate": qc["true_peak_dbtp"],
+              "premaster_peak_dbfs": qc["premaster_peak_dbfs"],
+              "premaster_true_peak_dbtp_4x_linear_estimate": qc["premaster_true_peak_dbtp"],
+              "premaster_peak_dbfs_max": qc["premaster_peak_dbfs_max"],
+              "clipping_count": qc["clipping_count"],
+              "mix_stage": "premaster",
+              "mastering_applied": False,
+              "lufs_target_evaluated": False,
+              "rights_status": "UNVERIFIED_INTERNAL_EVALUATION_ONLY",
+              "commercial_use": "NOT_CLEARED",
+              "sample_audio_published": False,
+              "note": "Runner-only full-song validation. No sample-derived WAV audio is uploaded because per-sample rights remain unresolved."
+          }
+          qc_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          PY
+
       - name: Add attribution and import instructions to the production bundle
         if: success()
         run: |
