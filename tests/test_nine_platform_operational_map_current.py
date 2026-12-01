@@ -50,7 +50,8 @@ def test_chatgpt_connector_scope_is_verified_without_inflating_admin_access() ->
     protection = data["repository"]["branch_protection_summary"]
     assert protection["branch_protected"] is True
     assert protection["protection_enabled"] is True
-    assert protection["required_status_checks_enforcement_level"] == "non_admins"
+    assert protection["required_status_checks_enforcement_level"] == "UNKNOWN"
+    assert "HTTP_403" in protection["required_status_checks_enforcement_level_note"]
     assert protection["detailed_endpoint_status"].startswith("HTTP_403")
     assert "required approving review count" in protection["not_verified"]
     assert set(data["repository"]["required_status_checks"]) == {

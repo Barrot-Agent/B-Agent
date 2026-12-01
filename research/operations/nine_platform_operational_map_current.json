@@ -155,7 +155,10 @@
         "force-push policy",
         "branch-deletion policy"
       ],
-      "interpretation": "Main is protected and four required contexts are visible. Effective approval requirements remain unknown."
+      "interpretation": "Main is protected and four required contexts are visible. Effective approval requirements remain unknown.",
+      "protection_enabled": true,
+      "required_status_checks_enforcement_level": "UNKNOWN",
+      "required_status_checks_enforcement_level_note": "The branch summary endpoint confirms protected=true, but the detailed branch-protection endpoint returns HTTP 403. Enforcement scope is not independently readable and is not inferred."
     },
     "current_main_evidence": {
       "main_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
