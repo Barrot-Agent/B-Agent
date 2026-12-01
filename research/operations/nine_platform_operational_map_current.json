@@ -1,8 +1,8 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-12-01T20:00:58Z",
-  "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence. Run 44: refreshed main SHA/tree and all 13 open PRs with branch ancestry; verified exact-head #1715/#1716/#1718 tests; inspected latest XRP ingestion and cross-analysis artifacts, audio A/B/QC, Hugging Face BUILD_ERROR, Sellbird #302/#255 and four Barrot-only discovery candidates. Updated the existing #1715 handoff and map only; no merge/deployment/outreach. Run 49: re-fetched main SHA/tree, all 13 open PRs and ancestry; verified main CI/security, exact-head checks for #1715/#1716/#1717/#1718, latest XRP raw receipt hashes/depth/event/drift/walk-forward/forecast gates, #1718 audio QC artifact, continuity ledger and Sellbird upstream. Appended a Run49 handoff checkpoint on existing #1715; no new PR, merge, deployment, outbound message or external-model transfer.\nRun52: refreshed main tree, 724-branch inventory, 13-open-PR inventory, exact PR heads/checks, latest scheduled XRP ingestion and cross-analysis; re-tested ChatGPT GitHub connector only. Other eight platform authentication/data flows remain unverified. Run53: refreshed current main SHA/tree, verified merges #1715-#1719 and main CI/dependency/Pages side effect; inspected only remaining open PRs #1721/#1711 and exact #1721 head checks; updated primary-source XRP relationship evidence for RLUSD Japan launch, SBI Visa Crypto Card, Open Standard and Kamilah identity gate; appended current handoff and platform map on the existing #1721 branch.\nRun 54: re-fetched main SHA/tree and all open PRs; verified #1721 exact-head full suite/security/merge-tree checks; parsed latest main XRP ingestion and Cross Analysis; inspected the latest full-song audio QC and level-matched comparison artifacts; verified ProjectStateLedger and cross-process scheduler tests; no merge, deployment, outbound, model transfer, forecast, or financial action.\nRun 61 (2026-11-30T19:49Z): re-fetched current main tree and all open PRs; inspected exact #1721 head and current checks; independently verified all 21 retained raw XRP payload hashes, parsed cross-venue spot/derivatives depth and sentiment freshness; re-inspected merged audio renderer/QC, Sellbird PR #302, and confirmed main-push Pages deployment. No merge, deployment, outbound or external-model transfer.\nRun 64: refreshed main SHA/tree, branch and open-PR inventory, exact-head tests/security, latest XRP and audio artifacts, continuity branch overlap, and Sellbird upstream safety PR. This snapshot records the #1721 parent head before the append-only handoff/map commit; the new head requires fresh exact-head checks.\nRun65 (2026-11-30T23:08:37Z): refreshed main tree, 823-branch inventory, sole open PR #1721, exact parent-head CI/security gates, latest main XRP ingestion and Cross Analysis logs, mission registry/scheduler/runtime prompt, audio/continuity/commercial state. Updated the existing handoff and operational map in one append-only commit on #1721; no merge, deployment, external model transfer, prospecting or outreach. Run69: refreshed current main/tree, 823-branch inventory, both open PRs and exact-head checks; inspected current XRP ingestion/cross-analysis logs, full-song audio QC artifacts, and Sellbird upstream v0.5.0/#302. Appended Run69 handoff and reconciled the map on the existing #1721 branch. No merge, deployment, outreach, forecast, or real-money action.\nRun75: verified main SHA/tree, the sole #1721 PR after base/diff reconciliation, exact-head full-suite/security/conflict/gated checks on 2841549e, latest main XRP ingestion #46582058392 and Cross Analysis #46586329496, raw/event/feature-store artifacts, latest audio QC #46567743961, continuity and Sellbird status. Appended Run75 handoff and refreshed this map on the existing #1721 branch; the resulting documentation head requires fresh exact-head checks. No merge, deployment, outreach, forecast, paper trade or funds action.\nRun 13: refreshed main SHA/tree, full 827-branch inventory, two open PRs and exact ancestry; verified #1721 and #1729 merge commits, main CI/security and automatic Pages side effect; inspected latest XRP run 46701265018 raw receipts/event archive/feature-store SQLite and Cross Analysis 46708235272; reran exact-head #1728 audio render and inspected QC; re-audited Sellbird #302 and identity-gated YouTube channels. Updated only the existing #1728 handoff branch; no merge, manual deployment, label change, outreach, model transfer or financial action. Run 15 (2026-12-01T20:00:58Z): re-fetched current main/tree, paginated all 827 branches, reconciled both open PRs and all changed paths, verified #1728 exact-head suite/security/audio/conflict checks and Pages gate, inspected latest main XRP receipt/hash/feature-store/event artifacts and current audio QC, refreshed Sellbird upstream PR #302. Appended the canonical docs/handoffs handoff and this map on the existing #1728 branch; no new PR, merge, deployment, label, external transfer or outreach.",
+  "captured_at_utc": "2026-12-01T22:46:33.305Z",
+  "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence. Run 44: refreshed main SHA/tree and all 13 open PRs with branch ancestry; verified exact-head #1715/#1716/#1718 tests; inspected latest XRP ingestion and cross-analysis artifacts, audio A/B/QC, Hugging Face BUILD_ERROR, Sellbird #302/#255 and four Barrot-only discovery candidates. Updated the existing #1715 handoff and map only; no merge/deployment/outreach. Run 49: re-fetched main SHA/tree, all 13 open PRs and ancestry; verified main CI/security, exact-head checks for #1715/#1716/#1717/#1718, latest XRP raw receipt hashes/depth/event/drift/walk-forward/forecast gates, #1718 audio QC artifact, continuity ledger and Sellbird upstream. Appended a Run49 handoff checkpoint on existing #1715; no new PR, merge, deployment, outbound message or external-model transfer.\nRun52: refreshed main tree, 724-branch inventory, 13-open-PR inventory, exact PR heads/checks, latest scheduled XRP ingestion and cross-analysis; re-tested ChatGPT GitHub connector only. Other eight platform authentication/data flows remain unverified. Run53: refreshed current main SHA/tree, verified merges #1715-#1719 and main CI/dependency/Pages side effect; inspected only remaining open PRs #1721/#1711 and exact #1721 head checks; updated primary-source XRP relationship evidence for RLUSD Japan launch, SBI Visa Crypto Card, Open Standard and Kamilah identity gate; appended current handoff and platform map on the existing #1721 branch.\nRun 54: re-fetched main SHA/tree and all open PRs; verified #1721 exact-head full suite/security/merge-tree checks; parsed latest main XRP ingestion and Cross Analysis; inspected the latest full-song audio QC and level-matched comparison artifacts; verified ProjectStateLedger and cross-process scheduler tests; no merge, deployment, outbound, model transfer, forecast, or financial action.\nRun 61 (2026-11-30T19:49Z): re-fetched current main tree and all open PRs; inspected exact #1721 head and current checks; independently verified all 21 retained raw XRP payload hashes, parsed cross-venue spot/derivatives depth and sentiment freshness; re-inspected merged audio renderer/QC, Sellbird PR #302, and confirmed main-push Pages deployment. No merge, deployment, outbound or external-model transfer.\nRun 64: refreshed main SHA/tree, branch and open-PR inventory, exact-head tests/security, latest XRP and audio artifacts, continuity branch overlap, and Sellbird upstream safety PR. This snapshot records the #1721 parent head before the append-only handoff/map commit; the new head requires fresh exact-head checks.\nRun65 (2026-11-30T23:08:37Z): refreshed main tree, 823-branch inventory, sole open PR #1721, exact parent-head CI/security gates, latest main XRP ingestion and Cross Analysis logs, mission registry/scheduler/runtime prompt, audio/continuity/commercial state. Updated the existing handoff and operational map in one append-only commit on #1721; no merge, deployment, external model transfer, prospecting or outreach. Run69: refreshed current main/tree, 823-branch inventory, both open PRs and exact-head checks; inspected current XRP ingestion/cross-analysis logs, full-song audio QC artifacts, and Sellbird upstream v0.5.0/#302. Appended Run69 handoff and reconciled the map on the existing #1721 branch. No merge, deployment, outreach, forecast, or real-money action.\nRun75: verified main SHA/tree, the sole #1721 PR after base/diff reconciliation, exact-head full-suite/security/conflict/gated checks on 2841549e, latest main XRP ingestion #46582058392 and Cross Analysis #46586329496, raw/event/feature-store artifacts, latest audio QC #46567743961, continuity and Sellbird status. Appended Run75 handoff and refreshed this map on the existing #1721 branch; the resulting documentation head requires fresh exact-head checks. No merge, deployment, outreach, forecast, paper trade or funds action.\nRun 13: refreshed main SHA/tree, full 827-branch inventory, two open PRs and exact ancestry; verified #1721 and #1729 merge commits, main CI/security and automatic Pages side effect; inspected latest XRP run 46701265018 raw receipts/event archive/feature-store SQLite and Cross Analysis 46708235272; reran exact-head #1728 audio render and inspected QC; re-audited Sellbird #302 and identity-gated YouTube channels. Updated only the existing #1728 handoff branch; no merge, manual deployment, label change, outreach, model transfer or financial action. Run 15 (2026-12-01T20:00:58Z): re-fetched current main/tree, paginated all 827 branches, reconciled both open PRs and all changed paths, verified #1728 exact-head suite/security/audio/conflict checks and Pages gate, inspected latest main XRP receipt/hash/feature-store/event artifacts and current audio QC, refreshed Sellbird upstream PR #302. Appended the canonical docs/handoffs handoff and this map on the existing #1728 branch; no new PR, merge, deployment, label, external transfer or outreach.\n\n2026-12-01T22:46:33.305Z: fetched current main SHA/tree, complete recursive tree, all open PRs, exact open-PR ancestry/diffs, CI runs and logs; verified three merged PRs; repaired the single failing XRP workflow path assertion on existing PR #1730; reviewed current XRP ingestion/cross-analysis outputs, audio render QC, continuity tests, Sellbird upstream safety status and primary-source institutional relationships.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
     "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
@@ -11,9 +11,9 @@
       "Full repository test suite",
       "audit",
       "pip-audit",
-      "Verify PR merge tree against current base"
+      "Verify PR merge tree"
     ],
-    "branch_protection_details_status": "HTTP_403_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION",
+    "branch_protection_details_status": "HTTP_403",
     "required_approval_count": null,
     "required_approval_count_note": "Effective approval count unknown because detailed branch-protection access returns HTTP 403.",
     "source_urls": {
@@ -162,150 +162,151 @@
       "required_status_checks_enforcement_level_note": "The branch summary endpoint confirms protected=true, but the detailed branch-protection endpoint returns HTTP_403_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION. Enforcement scope is not independently readable and is not inferred."
     },
     "current_main_evidence": {
-      "main_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
-      "tree_sha": "4c3d05269619f646cba472908b34fa0cf0981082",
+      "captured_at_utc": "2026-12-01T22:46:33.305Z",
+      "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+      "tree_sha": "3e8702b1e6a4d2bd84fdc3a73c92aaf2c76d5f44",
       "recursive_tree_entries": 3281,
       "tree_truncated": false,
       "branch_inventory_count": 824,
-      "branch_inventory_pages": 10,
-      "open_pr_count": 1,
+      "branch_inventory_note": "Last complete branch inventory was 824 branches at 2026-12-01T05:24:50Z; this run rechecked all open-PR ancestry/diffs, not every branch page.",
+      "open_pr_count": 3,
+      "open_pr_inventory": [
+        {
+          "number": 1730,
+          "title": "Restore legacy primary event-source receipts from pinned digest seed",
+          "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+          "head_sha": "6c62b7626e077894c563e3a6adedb5f29284926b",
+          "base_branch": "main",
+          "ahead_by": 5,
+          "behind_by": 0,
+          "changed_files_vs_current_main": 5,
+          "draft": true,
+          "mergeable": true,
+          "review_count": 0,
+          "classification": "blocked",
+          "reason": "Exact-head full suite and security checks pass; draft gate refuses merge until marked ready for review. Do not change draft status without review.",
+          "checks": {
+            "ci_run": 46760768143,
+            "full_suite": "4870 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.76%",
+            "dependency_audit_run": 46760768258,
+            "dependency_audit": "success",
+            "money_audit_run": 46760768164,
+            "money_audit": "success",
+            "conflict_integrity_run": 46760768233,
+            "conflict_integrity": "success",
+            "merge_gate_run": 46760768570,
+            "merge_gate": "blocked: PR must be marked ready for review"
+          },
+          "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
+        },
+        {
+          "number": 1728,
+          "title": "feat(audio): add brief-driven sample production and full-song validation",
+          "branch": "integration/audio-brief-sample-playback-successor-20261201",
+          "head_sha": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+          "base_branch": "main",
+          "ahead_by": 33,
+          "behind_by": 0,
+          "changed_files_vs_current_main": 12,
+          "draft": false,
+          "mergeable": true,
+          "review_count": 0,
+          "classification": "blocked",
+          "reason": "Exact-head suite and render integration pass; merge gate requires explicit pages-deploy-approved label. Do not add label because it authorizes automatic Pages deployment.",
+          "checks": {
+            "ci_run": 46746136034,
+            "full_suite": "4881 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.86%",
+            "dependency_audit_run": 46746135954,
+            "dependency_audit": "success",
+            "audio_render_run": 46746136007,
+            "audio_render": "success",
+            "merge_gate_run": 46746403020,
+            "merge_gate": "blocked: explicit pages-deploy-approved label missing"
+          },
+          "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
+        },
+        {
+          "number": 1727,
+          "title": "Render brief-declared WAV samples and record rights receipts",
+          "branch": "integration/audio-brief-sample-playback-20261201",
+          "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
+          "base_branch": "main",
+          "ahead_by": 2,
+          "behind_by": 82,
+          "changed_files_vs_current_main": 4,
+          "draft": true,
+          "mergeable": true,
+          "review_count": 0,
+          "classification": "superseded",
+          "reason": "Its sample-playback capability is implemented and tested in PR #1728's current-main-based branch; this branch is stale and diverged. Keep open until #1728 merges and content is verified on main.",
+          "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
+        }
+      ],
+      "merged_prs": [
+        {
+          "number": 1721,
+          "merged_at": "2026-12-01T12:23:25Z",
+          "merge_commit_sha": "0de1c73760b3dde244cc1b9986da29719409e85c",
+          "purpose": "Three co-equal primary missions and two supporting programs; current manifest verified on main."
+        },
+        {
+          "number": 1726,
+          "merged_at": "2026-12-01T02:26:29Z",
+          "merge_commit_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+          "purpose": "Long-horizon state invalidation/continuity capability; exact-head full suite passed."
+        },
+        {
+          "number": 1729,
+          "merged_at": "2026-12-01T14:54:59Z",
+          "merge_commit_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+          "purpose": "XRP event-source receipt continuity and integrated ingestion updates; main CI passed, but legacy seed archive still empty."
+        }
+      ],
+      "branch_protection": {
+        "main_branch_protected": true,
+        "required_status_checks": [
+          "Full repository test suite",
+          "audit",
+          "pip-audit",
+          "Verify PR merge tree"
+        ],
+        "details_status": "HTTP_403",
+        "required_approval_count": null,
+        "interpretation": "Protection exists; approval count and full rule details unavailable to this connector. No bypass attempted."
+      },
       "main_ci": {
-        "run_id": 46561084691,
-        "head_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+        "run_id": 46672890588,
+        "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
         "status": "success",
-        "passed": 4858,
-        "failed": 0,
-        "skipped": 4,
-        "warnings": 11,
-        "subtests": 21,
-        "coverage_percent": 74.76
+        "full_suite": "4867 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.77%"
       },
       "dependency_audit": {
-        "run_id": 46561084692,
-        "head_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+        "run_id": 46672890383,
+        "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
         "status": "success"
       },
       "money_audit": {
-        "run_id": 46561084633,
-        "head_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+        "run_id": 46672890441,
+        "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
         "status": "success"
       },
       "pages_deployment": {
-        "run_id": 46561082712,
-        "head_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+        "run_id": 46672886507,
+        "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
         "status": "success",
-        "note": "Automatic GitHub Pages publication after prior merge; not separately authorized."
+        "note": "Automatic Pages workflow side effect after the prior main merge; no deployment was initiated or approved in this run."
       },
-      "latest_xrp_public_ingestion": {
-        "run_id": 46582058392,
-        "head_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
-        "status": "success",
-        "cutoff_utc": "2026-12-01T05:19:37.603019Z",
-        "snapshot_id": "955ff97c60b0a96615ee8c58e8c4db0c9fc8cc03132ac7ef1ebec47d9d840a48",
-        "source_receipts": 34,
-        "raw_payloads_retained": 21,
-        "digest_only_receipts": 13,
-        "source_failures": 18,
-        "receipt_chain_continuity": "CONTINUED",
-        "receipt_chain_sequence": 256,
-        "receipt_chain_head_sha256": "bcb7b1b05241caedd1b91b6a1ebe725ac7b543216baf7ccab25b20177cefc1b9",
-        "receipt_chain_log_sha256": "8cb455e257ec9fae865a449d333e8503a58b59361c61dd1c56211c839d222c4f",
-        "cross_run_chain_sha256": "35f249a50d3f6498bfba0a06af069b3cce723e2cc2f93461cb18e34b5fdd3ecf",
-        "external_receipt_anchor": "NOT_ANCHORED",
-        "feature_store": {
-          "snapshots": 256,
-          "input_records": 2230,
-          "delta_records": 490,
-          "eligible_records": 123,
-          "per_run_store_records": 123,
-          "sqlite_integrity": "ok",
-          "restore_source": "trusted_ingestion_workflow_run:46575151324:per_run_checkpoint",
-          "cache": "READ_ONLY_BUDGET"
-        },
-        "event_timeline": {
-          "events": 159,
-          "raw_hashes": 0,
-          "raw_bytes_retained": 0,
-          "verified_receipt_links": 0,
-          "receipt_complete": false
-        },
-        "event_discovery": {
-          "status": "SKIPPED_ON_HOURLY_RUN_BY_SCHEDULE_POLICY",
-          "daily_schedule_utc": "15 0 * * *",
-          "hourly_schedule_utc": "3 * * * *",
-          "current_run_schedule": "3 * * * *",
-          "feed_specs": [
-            "Federal Reserve",
-            "Bank of Japan",
-            "European Central Bank"
-          ],
-          "disabled_feed_policy": "CFTC official RSS index reported feeds disabled by publisher; no guessed endpoints polled"
-        },
-        "sec_capital_events": {
-          "status": "BLOCKED_CONFIGURATION",
-          "filing_events": 0,
-          "raw_receipts": 0,
-          "source_failures": 3,
-          "model_eligible": false
-        },
-        "drift": {
-          "status": "INSUFFICIENT_DATA",
-          "feature_count": 206,
-          "evaluated_feature_count": 0,
-          "forecast_issuance_allowed": false
-        },
-        "walk_forward": {
-          "rows": 976,
-          "status": "PARTIAL_OR_BLOCKED",
-          "forecast_status": "NOT_ISSUED",
-          "model_eligible": false
-        },
-        "quote_basis": {
-          "venue": "OKX",
-          "mid_usd": 0.9536568115,
-          "spread_bps": 1.1475092369,
-          "snapshot_skew_seconds": 0.698,
-          "publisher_independence_groups": 1,
-          "scope": "same-venue synchronized top-of-book only"
-        },
-        "artifacts": {
-          "raw": 15455487599,
-          "events": 15455607309,
-          "receipt_index": 15454869312,
-          "feature_store": 15454844435,
-          "correction_audit": 15454549639
-        },
-        "forecast_status": "NOT_ISSUED"
+      "latest_main_push_gate": {
+        "run_id": 46758598684,
+        "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+        "status": "blocked",
+        "reason": "Missing explicit pages-deploy-approved label; guard was not bypassed."
       },
-      "latest_cross_analysis": {
-        "run_id": 46579099997,
-        "head_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
-        "status": "success",
-        "unique_entity_pairs": 3217,
-        "unique_entities_profiled": 990,
-        "xrp_sentiment_status": "STALE_INPUT",
-        "xrp_sentiment_age_hours": 784.253,
-        "btc_sentiment_status": "STALE_INPUT",
-        "btc_sentiment_age_hours": 841.088,
-        "forecast_eligible": false
-      },
-      "captured_at_utc": "2026-12-01T05:24:50Z",
-      "required_status_contexts": [
-        "Full repository test suite",
-        "audit",
-        "pip-audit",
-        "Verify PR merge tree against current base"
-      ],
-      "branch_protection": {
-        "protected": true,
-        "required_status_checks_enforcement_level": "non_admins",
-        "detailed_endpoint": "HTTP_403_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION",
-        "effective_approval_count": "UNKNOWN"
-      },
-      "visible_ruleset": {
-        "id": 10863829,
-        "name": "Fall Back",
-        "enforcement": "disabled"
+      "latest_duplicate_dependency_run": {
+        "run_id": 46758598657,
+        "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+        "status": "cancelled",
+        "note": "Earlier dependency audit on the same main SHA passed."
       }
     },
     "merged_prs": [
@@ -322,157 +323,103 @@
         "merged_at_utc": "2026-11-27T19:16:35Z",
         "workstream": "professional audio production",
         "status": "VERIFIED_ON_MAIN"
+      },
+      {
+        "number": 1721,
+        "merged_at": "2026-12-01T12:23:25Z",
+        "merge_commit_sha": "0de1c73760b3dde244cc1b9986da29719409e85c",
+        "purpose": "Three co-equal primary missions and two supporting programs; current manifest verified on main."
+      },
+      {
+        "number": 1726,
+        "merged_at": "2026-12-01T02:26:29Z",
+        "merge_commit_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+        "purpose": "Long-horizon state invalidation/continuity capability; exact-head full suite passed."
+      },
+      {
+        "number": 1729,
+        "merged_at": "2026-12-01T14:54:59Z",
+        "merge_commit_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+        "purpose": "XRP event-source receipt continuity and integrated ingestion updates; main CI passed, but legacy seed archive still empty."
       }
     ],
     "current_open_prs": [
       {
-        "number": 1721,
-        "title": "Correct three co-equal primary mission priority tier",
-        "branch": "integration/three-primary-missions-priority-tier-20261130",
-        "base": "main",
-        "head_sha": "e15dc81c5843dbbb409202f06a03f159ad501362",
-        "ahead_by": 47,
+        "number": 1730,
+        "title": "Restore legacy primary event-source receipts from pinned digest seed",
+        "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+        "head_sha": "6c62b7626e077894c563e3a6adedb5f29284926b",
+        "base_branch": "main",
+        "ahead_by": 5,
         "behind_by": 0,
-        "changed_files": 16,
-        "draft": false,
+        "changed_files_vs_current_main": 5,
+        "draft": true,
         "mergeable": true,
-        "merged": false,
-        "reviews": 1,
-        "independent_reviews": 0,
+        "review_count": 0,
         "classification": "blocked",
-        "classification_reason": "Exact checks passed on pre-Run69 head 9dd10bd; Run69 handoff/map commit requires fresh exact-head checks, independent review/approval, and branch-protection/Pages side-effect resolution.",
-        "full_suite": {
-          "verified_head_sha": "9dd10bd18125865150595bb374daceb6ff8e3093",
-          "run_id": 46551598619,
-          "passed": 4812,
-          "failed": 0,
-          "skipped": 1,
-          "warnings": 11,
-          "subtests": 21,
-          "coverage_percent": 74.58
+        "reason": "Exact-head full suite and security checks pass; draft gate refuses merge until marked ready for review. Do not change draft status without review.",
+        "checks": {
+          "ci_run": 46760768143,
+          "full_suite": "4870 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.76%",
+          "dependency_audit_run": 46760768258,
+          "dependency_audit": "success",
+          "money_audit_run": 46760768164,
+          "money_audit": "success",
+          "conflict_integrity_run": 46760768233,
+          "conflict_integrity": "success",
+          "merge_gate_run": 46760768570,
+          "merge_gate": "blocked: PR must be marked ready for review"
         },
-        "exact_checks": [
-          {
-            "name": "Full repository test suite",
-            "run_id": 46551598619,
-            "head_sha": "9dd10bd18125865150595bb374daceb6ff8e3093",
-            "status": "success",
-            "pre_append": true
-          },
-          {
-            "name": "Dependency Audit",
-            "run_id": 46551598755,
-            "head_sha": "9dd10bd18125865150595bb374daceb6ff8e3093",
-            "status": "success",
-            "pre_append": true
-          },
-          {
-            "name": "Money audit",
-            "run_id": 46551598664,
-            "head_sha": "9dd10bd18125865150595bb374daceb6ff8e3093",
-            "status": "success",
-            "pre_append": true
-          },
-          {
-            "name": "Conflict Integrity",
-            "run_id": 46551598586,
-            "head_sha": "9dd10bd18125865150595bb374daceb6ff8e3093",
-            "status": "success",
-            "pre_append": true
-          },
-          {
-            "name": "Gated Merge readiness",
-            "run_id": 46551598579,
-            "head_sha": "9dd10bd18125865150595bb374daceb6ff8e3093",
-            "status": "success",
-            "pre_append": true
-          }
-        ],
-        "review_threads": {
-          "total": 5,
-          "unresolved": 5,
-          "outdated": 4,
-          "current": 1
-        },
-        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1721"
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
       },
       {
-        "number": 1726,
-        "title": "Repair dual-agent state invalidation",
-        "branch": "repair/dual-agent-state-invalidation",
-        "base": "main",
-        "head_sha": "0c90914bdf43c8de8fbb25edd581bbfa51256659",
-        "ahead_by": 12,
+        "number": 1728,
+        "title": "feat(audio): add brief-driven sample production and full-song validation",
+        "branch": "integration/audio-brief-sample-playback-successor-20261201",
+        "head_sha": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+        "base_branch": "main",
+        "ahead_by": 33,
         "behind_by": 0,
-        "changed_files": 82,
+        "changed_files_vs_current_main": 12,
         "draft": false,
         "mergeable": true,
-        "merged": false,
-        "reviews": 1,
-        "independent_reviews": 0,
+        "review_count": 0,
         "classification": "blocked",
-        "classification_reason": "Five full-suite failures, money audit and gated readiness failures, 32 unresolved review findings including critical path-traversal, memory-exhaustion and readiness-attestation defects.",
-        "full_suite": {
-          "run_id": 46552665734,
-          "passed": 4848,
-          "failed": 5,
-          "skipped": 1,
-          "warnings": 11,
-          "subtests": 21,
-          "coverage_percent": 74.62
+        "reason": "Exact-head suite and render integration pass; merge gate requires explicit pages-deploy-approved label. Do not add label because it authorizes automatic Pages deployment.",
+        "checks": {
+          "ci_run": 46746136034,
+          "full_suite": "4881 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.86%",
+          "dependency_audit_run": 46746135954,
+          "dependency_audit": "success",
+          "audio_render_run": 46746136007,
+          "audio_render": "success",
+          "merge_gate_run": 46746403020,
+          "merge_gate": "blocked: explicit pages-deploy-approved label missing"
         },
-        "exact_checks": [
-          {
-            "name": "Full repository test suite",
-            "run_id": 46552665734,
-            "head_sha": "0c90914bdf43c8de8fbb25edd581bbfa51256659",
-            "status": "failure"
-          },
-          {
-            "name": "Dependency Audit",
-            "run_id": 46552665754,
-            "head_sha": "0c90914bdf43c8de8fbb25edd581bbfa51256659",
-            "status": "success"
-          },
-          {
-            "name": "Money audit",
-            "run_id": 46552665758,
-            "head_sha": "0c90914bdf43c8de8fbb25edd581bbfa51256659",
-            "status": "failure"
-          },
-          {
-            "name": "Conflict Integrity",
-            "run_id": 46552665896,
-            "head_sha": "0c90914bdf43c8de8fbb25edd581bbfa51256659",
-            "status": "success"
-          },
-          {
-            "name": "Gated Merge readiness",
-            "run_id": 46552665799,
-            "head_sha": "0c90914bdf43c8de8fbb25edd581bbfa51256659",
-            "status": "failure"
-          }
-        ],
-        "review_threads": {
-          "total": 32,
-          "unresolved": 32,
-          "outdated": 0
-        },
-        "audio_render": {
-          "run_id": 46552665737,
-          "status": "success",
-          "full_song_artifact_id": 15442875096,
-          "qc_artifact_id": 15442285491,
-          "level_matched_artifact_id": 15442280853
-        },
-        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1726"
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
+      },
+      {
+        "number": 1727,
+        "title": "Render brief-declared WAV samples and record rights receipts",
+        "branch": "integration/audio-brief-sample-playback-20261201",
+        "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
+        "base_branch": "main",
+        "ahead_by": 2,
+        "behind_by": 82,
+        "changed_files_vs_current_main": 4,
+        "draft": true,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "superseded",
+        "reason": "Its sample-playback capability is implemented and tested in PR #1728's current-main-based branch; this branch is stale and diverged. Keep open until #1728 merges and content is verified on main.",
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
       }
     ],
-    "current_main_sha": "74add0263b8e29b4a6f3db40dbf49fe9266cef93",
+    "current_main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
     "tree_entry_count": 3197,
     "tree_truncated": false,
     "recursive_tree_entries": 3281,
-    "open_pr_count": 1,
+    "open_pr_count": 3,
     "run8_evidence": {
       "captured_at_utc": "2026-11-28T02:49:30Z",
       "main_ci": {
@@ -906,9 +853,11 @@
         }
       }
     ],
-    "tree_sha": "4c3d05269619f646cba472908b34fa0cf0981082",
+    "tree_sha": "3e8702b1e6a4d2bd84fdc3a73c92aaf2c76d5f44",
     "branch_inventory_count": 824,
-    "branch_inventory_pages": 9
+    "branch_inventory_pages": 9,
+    "branch_inventory_last_verified_at_utc": "2026-12-01T05:24:50Z",
+    "branch_inventory_reenumerated_this_run": false
   },
   "mission_portfolio": {
     "schema_version": "barrot.mission-portfolio.v1",
@@ -1102,7 +1051,7 @@
       "permission_interpretation": "Repository metadata reports admin=true for the connected Barrot-Agent principal, but the GitHub connector cannot read the branch-protection endpoint (HTTP 403). Do not equate the repository role snapshot with verified access to branch-protection settings or independent PR approval.",
       "external_model_data_transfer": false,
       "persistent_agent_connection": false,
-      "last_verified_at_utc": "2026-11-30T22:14:59.229Z",
+      "last_verified_at_utc": "2026-12-01T22:46:33.305Z",
       "run65_evidence": {
         "authenticated": true,
         "principal": "Barrot-Agent",
@@ -1121,6 +1070,15 @@
         "administration_read": false,
         "branch_protection_details_read": false,
         "independent_approval": false
+      },
+      "run11_evidence": {
+        "repository": "Barrot-Agent/B-Agent",
+        "read_access": "verified",
+        "write_access": "verified_on_existing_PR_branches",
+        "workflow_status_read": "verified",
+        "admin_access": "not_verified",
+        "branch_protection_details": "HTTP_403",
+        "external_model_transfer": false
       }
     },
     "Claude": {
@@ -1414,7 +1372,7 @@
       "red_team_review": "NOT_EXECUTED"
     },
     "authenticated_platforms": [
-      "ChatGPT-to-GitHub connector"
+      "ChatGPT-to-GitHub connector in current session"
     ],
     "untested_platforms": [
       "Claude",
@@ -1599,7 +1557,9 @@
       ],
       "external_model_data_transfer": false,
       "red_team_review": "NOT_EXECUTED"
-    }
+    },
+    "last_reconciled_at_utc": "2026-12-01T22:46:33.305Z",
+    "red_team_review_executed": false
   },
   "historical_map_snapshots": {
     "paths": [
@@ -2841,19 +2801,21 @@
         "Rights metadata remains CALLER_SUPPLIED_UNVERIFIED"
       ]
     },
-    "active_pr": 1718,
-    "active_pr_head": "b9206ef98bf2efd93f56f2d2a9e66e0a35becf33",
-    "active_pr_ahead_by": 24,
+    "active_pr": 1728,
+    "active_pr_head": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+    "active_pr_ahead_by": 33,
     "active_pr_behind_by": 0,
     "exact_head_suite": {
-      "run_id": 46277597578,
-      "passed": 4731,
+      "run_id": 46746136034,
+      "status": "success",
+      "passed": 4881,
       "failed": 0,
-      "skipped": 1,
+      "skipped": 4,
       "warnings": 11,
-      "subtests": 21
+      "subtests": 21,
+      "coverage_percent": 74.86
     },
-    "latest_audio_render_run": 46359023948,
+    "latest_audio_render_run": 46746136007,
     "run30_evidence": {
       "render_run_id": 46166904570,
       "duration_seconds": 175.545,
@@ -3128,7 +3090,7 @@
       "user_acceptance": "NOT_RECORDED",
       "rights": "SoundFont/sample provenance recorded; caller-supplied and not independently legally audited"
     },
-    "active_pr_state": "MERGED",
+    "active_pr_state": "OPEN_NON_DRAFT_BLOCKED_BY_PAGES_APPROVAL",
     "active_pr_merge_commit": "50893bc9132d2df796f0d7ab00f746dc605ce17c",
     "active_pr_merged_at_utc": "2026-11-30T05:26:39Z",
     "latest_audio_qc": {
@@ -3308,24 +3270,46 @@
       "artistic_acceptance": "NOT_VERIFIED",
       "render_code_unchanged_since_test_head": true
     },
-    "brief_pipeline_sample_support": "PATHS_VALIDATED_BUT_SAMPLE_FILES_NOT_RENDERED; deterministic synth functions are used"
+    "brief_pipeline_sample_support": "EXECUTED_IN_CI; 7 sample receipts; sample rights unverified.",
+    "last_reconciled_at_utc": "2026-12-01T22:46:33.305Z",
+    "latest_audio_render_status": "SUCCESS_ON_PR_1728_HEAD",
+    "latest_render_bars": 32,
+    "latest_render_bpm": 95,
+    "latest_render_key": "F minor",
+    "latest_render_meter": "4/4",
+    "latest_render_duration_seconds": 80.842109,
+    "latest_render_sample_rate_hz": 44100,
+    "latest_render_bit_depth": 24,
+    "latest_render_stems": 5,
+    "latest_render_midi_tracks": 5,
+    "latest_render_section_markers": 5,
+    "latest_render_sample_receipts": 7,
+    "latest_render_clipped_samples": 0,
+    "latest_render_peak_ceiling_dbfs": -8,
+    "latest_render_true_peak_ceiling_dbtp": -8,
+    "latest_render_premaster_peak_ceiling_dbfs": -6,
+    "latest_render_mastering_applied": false,
+    "latest_render_lufs_evaluated": false,
+    "latest_render_native_daw_project_available": false,
+    "latest_render_listening_evaluation": "NOT_PERFORMED",
+    "latest_render_artistic_acceptance": "NOT_VERIFIED",
+    "latest_render_sample_rights": "UNVERIFIED_INTERNAL_EVALUATION_ONLY; COMMERCIAL_USE_NOT_CLEARED"
   },
   "continuity": {
-    "status": "MERGED_ON_MAIN; LOCAL_CROSS_PROCESS_RECOVERY_VERIFIED; INDEPENDENT_HOST_TRANSFER_AND_NETWORK_SYNC_NOT_VERIFIED",
-    "merged_pr": 1703,
-    "merge_commit_sha": "9265a90e363b7128b7cd6bd9b9823655d98bd1b6",
+    "status": "IMPLEMENTED_AND_TESTED_ON_MAIN; external-host synchronization not verified",
+    "merged_pr": 1726,
+    "merge_commit_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
     "verified": [
-      "shared-workspace recovery across fresh Python processes",
-      "round-robin mission selection across XRP/audio/continuity",
-      "versioned immutable project-state records with provenance, hashes, staleness and supersession",
-      "unresolved conflict preservation and explicit resolution records",
-      "signed Ed25519 transfer envelopes and replay guard implemented and covered by repository tests"
+      "Versioned project state with provenance, timestamps, confidence, dependencies, staleness and supersession",
+      "Conflict preservation and reconciliation",
+      "Ed25519-signed bundle export/import with tamper and replay checks",
+      "Dependency-aware task selection",
+      "Fresh-process recovery of three-primary-mission round-robin cursor"
     ],
     "not_verified": [
-      "actual signed transfer between independent hosts",
-      "automatic network synchronization",
-      "key exchange or encrypted transport",
-      "independent-host recovery after key/guard loss"
+      "Automatic network synchronization",
+      "Independent-host encrypted transfer in a live deployment",
+      "Cross-provider memory handoff with authenticated external platforms"
     ],
     "security_note": "The project-state transfer format authenticates signatures and detects tampering; it does not encrypt bundles or create a network connection. Private keys and trusted public-key registration remain externally managed.",
     "cross_host_transfer": "IMPLEMENTED_AND_TESTED_WITH_INDEPENDENT_WORKSPACES; actual independent-host transfer, network sync and encrypted transport NOT_VERIFIED",
@@ -3542,11 +3526,26 @@
     "main_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
     "autonomous_state_fresh_process_tests": "PASS_IN_MAIN_FULL_SUITE",
     "priority_round_robin": "THREE_PRIMARY_TIER_ON_PR_1721; NOT_YET_ON_MAIN",
-    "network_sync": "NOT_IMPLEMENTED_OR_VERIFIED"
+    "network_sync": "NOT_IMPLEMENTED_OR_VERIFIED",
+    "last_reconciled_at_utc": "2026-12-01T22:46:33.305Z",
+    "exact_head_suite": {
+      "run_id": 46560397287,
+      "status": "success",
+      "passed": 4858,
+      "failed": 0,
+      "skipped": 4,
+      "warnings": 11,
+      "subtests": 21,
+      "coverage_percent": 74.76
+    },
+    "project_state_ledger_tests": 17,
+    "mission_portfolio_cross_process_tests": 4,
+    "five_mission_portfolio_tests": 4,
+    "active_continuity_pr": null
   },
   "commercial": {
     "scope": "BARROT_TECHNOLOGY_ONLY",
-    "sellbird_status": "SOURCE_AUDITED_NOT_INSTALLED_OR_AUTHENTICATED; UPSTREAM IMAP FAIL-CLOSED SAFETY PR #302 STILL OPEN",
+    "sellbird_status": "SOURCE_AUDITED_NOT_INSTALLED_OR_AUTHENTICATED; SENDING_PAUSED",
     "prospecting_tested": false,
     "verified_prospects": 0,
     "qualified_prospects": 0,
@@ -3560,7 +3559,7 @@
     "pricing_hypothesis_usd": [],
     "note": "The assessment price is unvalidated; no customer acquisition or revenue is claimed.",
     "status": "BARROT_ONLY; SELLBIRD SOURCE-AUDITED BUT NOT INSTALLED/AUTHENTICATED; NO PROSPECTING OR OUTREACH",
-    "fastest_offer_status": "NOT_VALIDATED; supervised read-only public-source provenance assessment remains a pilot hypothesis only",
+    "fastest_offer_status": "UNVALIDATED_HYPOTHESIS_ONLY",
     "pricing_note": "The $500-$750 assessment range remains a hypothesis only; do not advertise until the deliverable and pilot scope are proven.",
     "sellbird_version": "0.5.0",
     "sellbird_release_published_at_utc": "2026-11-25T08:37:30Z",
@@ -4331,7 +4330,9 @@
     "discovery_candidates": 4,
     "verified_buyer_contacts": 0,
     "paid_lookups": 0,
-    "outbound": "PAUSED_BARROT_ONLY"
+    "outbound": "PAUSED_BARROT_ONLY",
+    "last_reconciled_at_utc": "2026-12-01T22:46:33.305Z",
+    "paid_lookup_spend_usd": 0
   },
   "runtime_context_integration": {
     "status": "EXECUTED_ON_PR_1715_HEAD; PRE-RUN9_EXACT_HEAD_CHECKS_PASSED; RUN9_HANDOFF_UPDATE_REQUIRES_FRESH_CHECKS",
@@ -4466,36 +4467,73 @@
   ],
   "open_pr_inventory": [
     {
-      "number": 1728,
-      "title": "feat(barrot): integrate XRP event receipts and professional audio production",
-      "branch": "integration/audio-brief-sample-playback-successor-20261201",
-      "base": "main",
-      "head_sha": "0806c68c2163b693366607df59616bf8955ac6ad",
-      "ahead_by": 30,
+      "number": 1730,
+      "title": "Restore legacy primary event-source receipts from pinned digest seed",
+      "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+      "head_sha": "6c62b7626e077894c563e3a6adedb5f29284926b",
+      "base_branch": "main",
+      "ahead_by": 5,
       "behind_by": 0,
-      "changed_files": 17,
-      "additions": 2549,
-      "deletions": 544,
+      "changed_files_vs_current_main": 5,
+      "draft": true,
+      "mergeable": true,
+      "review_count": 0,
+      "classification": "blocked",
+      "reason": "Exact-head full suite and security checks pass; draft gate refuses merge until marked ready for review. Do not change draft status without review.",
+      "checks": {
+        "ci_run": 46760768143,
+        "full_suite": "4870 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.76%",
+        "dependency_audit_run": 46760768258,
+        "dependency_audit": "success",
+        "money_audit_run": 46760768164,
+        "money_audit": "success",
+        "conflict_integrity_run": 46760768233,
+        "conflict_integrity": "success",
+        "merge_gate_run": 46760768570,
+        "merge_gate": "blocked: PR must be marked ready for review"
+      },
+      "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
+    },
+    {
+      "number": 1728,
+      "title": "feat(audio): add brief-driven sample production and full-song validation",
+      "branch": "integration/audio-brief-sample-playback-successor-20261201",
+      "head_sha": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+      "base_branch": "main",
+      "ahead_by": 33,
+      "behind_by": 0,
+      "changed_files_vs_current_main": 12,
       "draft": false,
       "mergeable": true,
-      "reviews": 0,
-      "independent_reviews": 0,
-      "classification": "ACTIVE_INTEGRATION_SUCCESSOR_BLOCKED_BY_PAGES_AUTHORIZATION_AND_REVIEW",
+      "review_count": 0,
+      "classification": "blocked",
+      "reason": "Exact-head suite and render integration pass; merge gate requires explicit pages-deploy-approved label. Do not add label because it authorizes automatic Pages deployment.",
+      "checks": {
+        "ci_run": 46746136034,
+        "full_suite": "4881 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.86%",
+        "dependency_audit_run": 46746135954,
+        "dependency_audit": "success",
+        "audio_render_run": 46746136007,
+        "audio_render": "success",
+        "merge_gate_run": 46746403020,
+        "merge_gate": "blocked: explicit pages-deploy-approved label missing"
+      },
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
     },
     {
       "number": 1727,
       "title": "Render brief-declared WAV samples and record rights receipts",
       "branch": "integration/audio-brief-sample-playback-20261201",
-      "base": "main",
       "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
+      "base_branch": "main",
       "ahead_by": 2,
       "behind_by": 82,
-      "changed_files": 4,
+      "changed_files_vs_current_main": 4,
       "draft": true,
       "mergeable": true,
-      "classification": "EXACT_AUDIO_PREDECESSOR_SUPERSEDED_PENDING_SUCCESSOR_MERGE",
-      "paths_subset_of_1728": true,
+      "review_count": 0,
+      "classification": "superseded",
+      "reason": "Its sample-playback capability is implemented and tested in PR #1728's current-main-based branch; this branch is stale and diverged. Keep open until #1728 merges and content is verified on main.",
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
     }
   ],
@@ -4503,27 +4541,126 @@
   "tree_entry_count": 3281,
   "recursive_tree_entries": 3281,
   "tree_truncated": false,
-  "open_pr_count": 2,
-  "open_pr_inventory_captured_at_utc": "2026-12-01T20:00:58Z",
+  "open_pr_count": 3,
+  "open_pr_inventory_captured_at_utc": "2026-12-01T22:46:33.305Z",
   "current_main_evidence": {
+    "captured_at_utc": "2026-12-01T22:46:33.305Z",
     "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
-    "tree_sha": "3e870215090d38264edeffa014b95c725b1392d5",
+    "tree_sha": "3e8702b1e6a4d2bd84fdc3a73c92aaf2c76d5f44",
     "recursive_tree_entries": 3281,
     "tree_truncated": false,
-    "branch_inventory_count": 827,
-    "branch_inventory_pages": 9,
-    "open_pr_count": 2,
-    "captured_at_utc": "2026-12-01T18:19:07.020Z",
+    "branch_inventory_count": 824,
+    "branch_inventory_note": "Last complete branch inventory was 824 branches at 2026-12-01T05:24:50Z; this run rechecked all open-PR ancestry/diffs, not every branch page.",
+    "open_pr_count": 3,
+    "open_pr_inventory": [
+      {
+        "number": 1730,
+        "title": "Restore legacy primary event-source receipts from pinned digest seed",
+        "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+        "head_sha": "6c62b7626e077894c563e3a6adedb5f29284926b",
+        "base_branch": "main",
+        "ahead_by": 5,
+        "behind_by": 0,
+        "changed_files_vs_current_main": 5,
+        "draft": true,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "blocked",
+        "reason": "Exact-head full suite and security checks pass; draft gate refuses merge until marked ready for review. Do not change draft status without review.",
+        "checks": {
+          "ci_run": 46760768143,
+          "full_suite": "4870 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.76%",
+          "dependency_audit_run": 46760768258,
+          "dependency_audit": "success",
+          "money_audit_run": 46760768164,
+          "money_audit": "success",
+          "conflict_integrity_run": 46760768233,
+          "conflict_integrity": "success",
+          "merge_gate_run": 46760768570,
+          "merge_gate": "blocked: PR must be marked ready for review"
+        },
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
+      },
+      {
+        "number": 1728,
+        "title": "feat(audio): add brief-driven sample production and full-song validation",
+        "branch": "integration/audio-brief-sample-playback-successor-20261201",
+        "head_sha": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+        "base_branch": "main",
+        "ahead_by": 33,
+        "behind_by": 0,
+        "changed_files_vs_current_main": 12,
+        "draft": false,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "blocked",
+        "reason": "Exact-head suite and render integration pass; merge gate requires explicit pages-deploy-approved label. Do not add label because it authorizes automatic Pages deployment.",
+        "checks": {
+          "ci_run": 46746136034,
+          "full_suite": "4881 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.86%",
+          "dependency_audit_run": 46746135954,
+          "dependency_audit": "success",
+          "audio_render_run": 46746136007,
+          "audio_render": "success",
+          "merge_gate_run": 46746403020,
+          "merge_gate": "blocked: explicit pages-deploy-approved label missing"
+        },
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
+      },
+      {
+        "number": 1727,
+        "title": "Render brief-declared WAV samples and record rights receipts",
+        "branch": "integration/audio-brief-sample-playback-20261201",
+        "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
+        "base_branch": "main",
+        "ahead_by": 2,
+        "behind_by": 82,
+        "changed_files_vs_current_main": 4,
+        "draft": true,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "superseded",
+        "reason": "Its sample-playback capability is implemented and tested in PR #1728's current-main-based branch; this branch is stale and diverged. Keep open until #1728 merges and content is verified on main.",
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
+      }
+    ],
+    "merged_prs": [
+      {
+        "number": 1721,
+        "merged_at": "2026-12-01T12:23:25Z",
+        "merge_commit_sha": "0de1c73760b3dde244cc1b9986da29719409e85c",
+        "purpose": "Three co-equal primary missions and two supporting programs; current manifest verified on main."
+      },
+      {
+        "number": 1726,
+        "merged_at": "2026-12-01T02:26:29Z",
+        "merge_commit_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+        "purpose": "Long-horizon state invalidation/continuity capability; exact-head full suite passed."
+      },
+      {
+        "number": 1729,
+        "merged_at": "2026-12-01T14:54:59Z",
+        "merge_commit_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+        "purpose": "XRP event-source receipt continuity and integrated ingestion updates; main CI passed, but legacy seed archive still empty."
+      }
+    ],
+    "branch_protection": {
+      "main_branch_protected": true,
+      "required_status_checks": [
+        "Full repository test suite",
+        "audit",
+        "pip-audit",
+        "Verify PR merge tree"
+      ],
+      "details_status": "HTTP_403",
+      "required_approval_count": null,
+      "interpretation": "Protection exists; approval count and full rule details unavailable to this connector. No bypass attempted."
+    },
     "main_ci": {
       "run_id": 46672890588,
       "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
       "status": "success",
-      "passed": 4867,
-      "failed": 0,
-      "skipped": 4,
-      "warnings": 11,
-      "subtests": 21,
-      "coverage_percent": 74.77
+      "full_suite": "4867 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.77%"
     },
     "dependency_audit": {
       "run_id": 46672890383,
@@ -4539,138 +4676,23 @@
       "run_id": 46672886507,
       "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
       "status": "success",
-      "automatic": true,
-      "manual_deployment": false
+      "note": "Automatic Pages workflow side effect after the prior main merge; no deployment was initiated or approved in this run."
     },
-    "merged_prs": [
-      {
-        "number": 1721,
-        "merge_commit_sha": "0de1c73760b3dde244cc1b9986da29719409e85c",
-        "merged_at_utc": "2026-12-01T12:23:25Z",
-        "status": "VERIFIED_ON_MAIN"
-      },
-      {
-        "number": 1729,
-        "merge_commit_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
-        "merged_at_utc": "2026-12-01T14:54:57Z",
-        "status": "VERIFIED_ON_MAIN"
-      }
-    ],
-    "branch_protection": {
-      "protected": true,
-      "required_status_checks": [
-        "Full repository test suite",
-        "audit",
-        "pip-audit",
-        "Verify PR merge tree against current base"
-      ],
-      "detailed_endpoint_status": "HTTP_403_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION",
-      "required_approval_count": "UNKNOWN"
-    },
-    "latest_xrp_public_ingestion": {
-      "run_id": 46701265018,
+    "latest_main_push_gate": {
+      "run_id": 46758598684,
       "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
-      "status": "success",
-      "captured_at_utc": "2026-12-01T17:17:21.044112Z",
-      "data_cutoff_utc": "2026-12-01T17:17:21.044112Z",
-      "adapter_version": "xrp-public-market-v3.36",
-      "parser_version": "xrp-public-market-v3.32",
-      "snapshot_id": "166d2b23e135200b1ebab39516e35ea3ce235aeab2956556e20178e7ec82b64d",
-      "source_receipts": 34,
-      "raw_payloads_retained": 21,
-      "digest_only_receipts": 13,
-      "source_failures": 18,
-      "receipt_chain_continuity": "CONTINUED",
-      "receipt_chain_verified": true,
-      "receipt_chain_sequence": 268,
-      "cross_run_chain_sha256": "62421cfd4638d973c99ed0baca3b4ddc0236662519a76b3078141281b6904feb",
-      "external_receipt_anchor": "NOT_ANCHORED",
-      "feature_store": {
-        "snapshots": 268,
-        "history_records": 61502,
-        "input_records": 2230,
-        "delta_records": 726,
-        "eligible_records": 359,
-        "excluded_records": 367,
-        "sqlite_integrity": "ok",
-        "rebuild_from_raw_artifacts_implemented": false,
-        "checkpoint_retention_days": 7,
-        "daily_archive_retention_days": 90,
-        "raw_artifact_retention_days": 90,
-        "restore_source": "trusted_ingestion_workflow_run:46689914263:per_run_checkpoint"
-      },
-      "event_timeline": {
-        "events": 159,
-        "raw_hashes": 0,
-        "verified_receipt_links": 0,
-        "receipt_complete": false,
-        "cumulative_archive_entries": 0,
-        "predecessor_archive_entries": 0,
-        "capture_status": "NOT_SCHEDULED_ON_HOURLY_RUN",
-        "next_daily_schedule_utc": "00:15"
-      },
-      "drift": {
-        "status": "INSUFFICIENT_DATA",
-        "feature_count": 206,
-        "evaluated_feature_count": 0,
-        "forecast_issuance_allowed": false
-      },
-      "walk_forward": {
-        "rows": 1024,
-        "horizons": [
-          "1h"
-        ],
-        "status": "PARTIAL_OR_BLOCKED",
-        "forecast_status": "NOT_ISSUED",
-        "model_eligible": false
-      },
-      "quote_basis": {
-        "venue": "OKX",
-        "mid_usd": 0.9522102625,
-        "spread_bps": 1.1488534025,
-        "max_component_age_seconds": 9.973112,
-        "snapshot_skew_seconds": 0.003,
-        "publisher_independence_groups": [
-          "okx"
-        ],
-        "publisher_independence_group_count": 1,
-        "scope": "same-venue synchronized XRP-USDT and USDT-USD top-of-book only; depth not normalized"
-      },
-      "sec_capital_events": {
-        "status": "BLOCKED_CONFIGURATION",
-        "raw_receipts": 0,
-        "source_failures": 3,
-        "model_eligible": false
-      },
-      "forecast_status": "NOT_ISSUED",
-      "paper_trade_executed": false,
-      "artifacts": {
-        "raw": 15516427126,
-        "events": 15517328062,
-        "receipt_index": 15517278166,
-        "event_receipts": 15517333117,
-        "feature_store": 15517233178
-      }
+      "status": "blocked",
+      "reason": "Missing explicit pages-deploy-approved label; guard was not bypassed."
     },
-    "latest_cross_analysis": {
-      "run_id": 46708235272,
+    "latest_duplicate_dependency_run": {
+      "run_id": 46758598657,
       "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
-      "status": "success",
-      "unique_entity_pairs": 3217,
-      "unique_entities_profiled": 990,
-      "xrp_sentiment_status": "STALE_INPUT",
-      "xrp_sentiment_latest_utc": "2026-10-29T12:39:22.915636Z",
-      "xrp_sentiment_age_hours": 797.227,
-      "btc_sentiment_status": "STALE_INPUT",
-      "btc_sentiment_latest_utc": "2026-10-27T03:49:16.554499Z",
-      "btc_sentiment_age_hours": 854.062,
-      "forecast_eligible": false,
-      "external_provider_called": false,
-      "artifact_id": 15518577532
+      "status": "cancelled",
+      "note": "Earlier dependency audit on the same main SHA passed."
     }
   },
   "current_handoff_pr": 1728,
-  "current_handoff_pr_head": "0806c68c2163b693366607df59616bf8955ac6ad",
+  "current_handoff_pr_head": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
   "current_handoff_pr_ahead_by": 30,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
@@ -6045,8 +6067,8 @@
       }
     }
   },
-  "current_xrp_research_pr": 1726,
-  "current_xrp_research_pr_head": "0c90914bdf43c8de8fbb25edd581bbfa51256659",
+  "current_xrp_research_pr": 1730,
+  "current_xrp_research_pr_head": "6c62b7626e077894c563e3a6adedb5f29284926b",
   "current_xrp_research_pr_ahead_by": 12,
   "current_xrp_research_pr_behind_by": 0,
   "current_xrp_research_pr_reviews": 1,
@@ -6299,26 +6321,74 @@
   },
   "current_open_prs": [
     {
-      "number": 1728,
-      "title": "feat(barrot): integrate XRP event receipts and professional audio production",
-      "state": "open",
-      "draft": false,
-      "head_sha": "0806c68c2163b693366607df59616bf8955ac6ad",
-      "ahead_by": 30,
+      "number": 1730,
+      "title": "Restore legacy primary event-source receipts from pinned digest seed",
+      "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+      "head_sha": "6c62b7626e077894c563e3a6adedb5f29284926b",
+      "base_branch": "main",
+      "ahead_by": 5,
       "behind_by": 0,
-      "changed_files": 17,
-      "classification": "ACTIVE_INTEGRATION_SUCCESSOR_BLOCKED_BY_PAGES_AUTHORIZATION_AND_REVIEW"
+      "changed_files_vs_current_main": 5,
+      "draft": true,
+      "mergeable": true,
+      "review_count": 0,
+      "classification": "blocked",
+      "reason": "Exact-head full suite and security checks pass; draft gate refuses merge until marked ready for review. Do not change draft status without review.",
+      "checks": {
+        "ci_run": 46760768143,
+        "full_suite": "4870 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.76%",
+        "dependency_audit_run": 46760768258,
+        "dependency_audit": "success",
+        "money_audit_run": 46760768164,
+        "money_audit": "success",
+        "conflict_integrity_run": 46760768233,
+        "conflict_integrity": "success",
+        "merge_gate_run": 46760768570,
+        "merge_gate": "blocked: PR must be marked ready for review"
+      },
+      "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
+    },
+    {
+      "number": 1728,
+      "title": "feat(audio): add brief-driven sample production and full-song validation",
+      "branch": "integration/audio-brief-sample-playback-successor-20261201",
+      "head_sha": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+      "base_branch": "main",
+      "ahead_by": 33,
+      "behind_by": 0,
+      "changed_files_vs_current_main": 12,
+      "draft": false,
+      "mergeable": true,
+      "review_count": 0,
+      "classification": "blocked",
+      "reason": "Exact-head suite and render integration pass; merge gate requires explicit pages-deploy-approved label. Do not add label because it authorizes automatic Pages deployment.",
+      "checks": {
+        "ci_run": 46746136034,
+        "full_suite": "4881 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.86%",
+        "dependency_audit_run": 46746135954,
+        "dependency_audit": "success",
+        "audio_render_run": 46746136007,
+        "audio_render": "success",
+        "merge_gate_run": 46746403020,
+        "merge_gate": "blocked: explicit pages-deploy-approved label missing"
+      },
+      "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
     },
     {
       "number": 1727,
       "title": "Render brief-declared WAV samples and record rights receipts",
-      "state": "open",
-      "draft": true,
+      "branch": "integration/audio-brief-sample-playback-20261201",
       "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
+      "base_branch": "main",
       "ahead_by": 2,
       "behind_by": 82,
-      "changed_files": 4,
-      "classification": "EXACT_AUDIO_PREDECESSOR_SUPERSEDED_PENDING_SUCCESSOR_MERGE"
+      "changed_files_vs_current_main": 4,
+      "draft": true,
+      "mergeable": true,
+      "review_count": 0,
+      "classification": "superseded",
+      "reason": "Its sample-playback capability is implemented and tested in PR #1728's current-main-based branch; this branch is stale and diverged. Keep open until #1728 merges and content is verified on main.",
+      "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
     }
   ],
   "current_handoff_pr_head_before_run40": "aa5c7554467b3fb84a65f295a51b4c79e8c78a14",
@@ -6333,7 +6403,7 @@
     "coverage_percent": 74.62
   },
   "current_audio_pr": 1728,
-  "current_audio_pr_head": "9211de918e5007bcdc537fce3e76cd1b95877e46",
+  "current_audio_pr_head": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
   "current_audio_pr_full_suite": {
     "run_id": 46552665734,
     "passed": 4848,
@@ -6352,7 +6422,7 @@
   },
   "current_audio_pr_reviews": 0,
   "current_audio_pr_artistic_acceptance": "NOT_PERFORMED",
-  "current_continuity_support_pr": 1726,
+  "current_continuity_support_pr": null,
   "current_continuity_support_pr_head": "0c90914bdf43c8de8fbb25edd581bbfa51256659",
   "current_continuity_support_pr_ahead_by": 12,
   "current_continuity_support_pr_behind_by": 0,
@@ -6915,10 +6985,10 @@
   },
   "current_handoff_pr_head_before_run47": "2dd4f8bafb1dd27346f0d3d5ba8375942e6f7303",
   "current_handoff_pr_run47_update_status": "APPEND_ONLY_UPDATE_ON_EXISTING_BRANCH; new commit advances PR head; exact-head checks must rerun; no merge.",
-  "latest_xrp_ingestion_run": 46724165771,
+  "latest_xrp_ingestion_run": 46758121895,
   "latest_xrp_ingestion_run_status": "success",
-  "latest_xrp_ingestion_data_cutoff_utc": "2026-12-01T19:15:48.299247Z",
-  "latest_xrp_ingestion_snapshot_id": "51de025ca7041084b980930c991479dd083055fc22b7fca3539fd7350776575a",
+  "latest_xrp_ingestion_data_cutoff_utc": "2026-12-01T22:18:09.257176Z",
+  "latest_xrp_ingestion_snapshot_id": "e611dc378be7264a49dbc62023808de64f3b6d352a4c354431a308ca3610e8e2",
   "run47_evidence": {
     "captured_at_utc": "2026-11-29T17:18:25.922Z",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -7031,7 +7101,7 @@
       "outbound": "PAUSED"
     }
   },
-  "current_open_pr_inventory_captured_at_utc": "2026-12-01T20:00:58Z",
+  "current_open_pr_inventory_captured_at_utc": "2026-12-01T22:46:33.305Z",
   "handoff_snapshot_semantics": "Run 48 map and handoff update are based on the inspected pre-update #1715 head 17c3e0f17851b8bedea1d3de94c35783f9dd3be5; this update advances the existing branch and requires fresh exact-head CI. Do not transfer pre-update checks to the new head.",
   "current_handoff_pr_head_before_run48": "17c3e0f17851b8bedea1d3de94c35783f9dd3be5",
   "current_handoff_pr_run48_update_status": "PENDING_EXACT_HEAD_CHECKS_AFTER_RUN48_MAP_AND_HANDOFF_COMMIT",
@@ -7460,11 +7530,11 @@
     "no_external_model_transfer": true,
     "no_forecast": true
   },
-  "last_verified_at_utc": "2026-12-01T20:00:58Z",
-  "current_main_tree_sha": "3e870215090d38264edeffa014b95c725b1392d5",
+  "last_verified_at_utc": "2026-12-01T22:46:33.305Z",
+  "current_main_tree_sha": "3e8702b1e6a4d2bd84fdc3a73c92aaf2c76d5f44",
   "main_tree_entry_count": 3281,
   "branch_inventory_pages": 10,
-  "current_open_pr_count": 2,
+  "current_open_pr_count": 3,
   "current_handoff_pr_run52_update_status": "Current head ba8e3e exact full suite, dependency audit, money audit, conflict integrity and gated readiness passed. No independent review; effective branch-protection approval rules unreadable; Pages publication not authorized.",
   "current_xrp_research_pr_full_suite_result": {
     "run_id": 46336024926,
@@ -7538,7 +7608,60 @@
     "replies": 0,
     "meetings": 0,
     "proposals": 0,
-    "revenue_collected_usd": 0
+    "revenue_collected_usd": 0,
+    "last_reconciled_at_utc": "2026-12-01T22:46:33.305Z",
+    "run11_current_state": {
+      "repository": "ethanplusai/sellbird",
+      "main_commit": "8c743f1",
+      "version": "0.5.0",
+      "license": "AGPL-3.0-only",
+      "python_requirement": ">=3.11",
+      "status": "BETA; SOURCE_AUDITED_NOT_INSTALLED",
+      "open_pr_count_at_least": 100,
+      "open_pr_api_page_cap": 100,
+      "critical_open_pr": {
+        "number": 302,
+        "head_sha": "3b151359ddcf01d37c6e4d10e9130696c041ed3d",
+        "status": "open",
+        "reviews": 0,
+        "code_test_status": "action_required",
+        "cla_dco": "success",
+        "purpose": "Fail closed when SMTP inbox/IMAP reply-read authentication fails."
+      },
+      "critical_code_finding": "Current get_replies() catches IMAP errors and returns an empty list; this can make an inbox failure appear as zero replies. Do not deploy or enable sending until the fix is merged and verified.",
+      "other_open_safety_prs": [
+        315,
+        306,
+        298,
+        288
+      ],
+      "defaults": {
+        "email_enabled": true,
+        "manual_approval": true,
+        "max_daily_sends": 50,
+        "send_to_risky": false,
+        "do_not_contact_list_empty": true,
+        "postal_address_blank": true,
+        "warmup_start_date_blank": true,
+        "mailbox_authenticated": false
+      },
+      "integrations": "Codex CLI and Claude Code/Desktop are documented; ChatGPT browser integration and all user-side authentication remain untested.",
+      "provider_costs": {
+        "dataforseo_usd_per_1000_businesses": 0.372,
+        "serper_free_queries": 2500,
+        "serper_prepaid_pack_usd": 50,
+        "scavio_free_credits": 50,
+        "scavio_monthly_usd": 30,
+        "scavio_monthly_credits": 7000,
+        "hunter_free_searches_per_month": 25,
+        "reoon_free_verifications_per_month": 600,
+        "zerobounce_free_verifications_per_month": 100
+      },
+      "install_performed": false,
+      "prospecting_tested": false,
+      "outbound_sending": "PAUSED",
+      "paid_lookup_spend_usd": 0
+    }
   },
   "run52_evidence": {
     "captured_at_utc": "2026-11-30T02:05:31Z",
@@ -7654,62 +7777,40 @@
   "current_handoff_pr_commits": 45,
   "merged_prs": [
     {
-      "number": 1715,
-      "merge_commit_sha": "d44cc233d4960c4407ee6bb44d27b64f6854f5f0",
-      "merged_at_utc": "2026-11-30T05:40:12Z",
-      "workstream": "long-horizon continuity / durable handoff",
-      "status": "VERIFIED_ON_MAIN"
-    },
-    {
-      "number": 1716,
-      "merge_commit_sha": "5aa489cf4eb50a7521259595e540d558a23bc720",
-      "merged_at_utc": "2026-11-30T05:33:14Z",
-      "workstream": "XRP event provenance and RLUSD research",
-      "status": "VERIFIED_ON_MAIN"
-    },
-    {
-      "number": 1717,
-      "merge_commit_sha": "c5d24f7382a6e3de7af0b6ebfb0d5c6b17e9f4c7",
-      "merged_at_utc": "2026-11-30T05:12:05Z",
-      "workstream": "optional dependency security audit",
-      "status": "VERIFIED_ON_MAIN"
-    },
-    {
-      "number": 1718,
-      "merge_commit_sha": "50893bc9132d2df796f0d7ab00f746dc605ce17c",
-      "merged_at_utc": "2026-11-30T05:26:39Z",
-      "workstream": "professional audio production",
-      "status": "VERIFIED_ON_MAIN"
-    },
-    {
-      "number": 1719,
-      "merge_commit_sha": "c7c5d06e1a2a30efa7e5452b6d0f34c749703d15",
-      "merged_at_utc": "2026-11-30T05:18:28Z",
-      "workstream": "dual-agent state invalidation",
-      "status": "VERIFIED_ON_MAIN"
+      "number": 1721,
+      "merged_at": "2026-12-01T12:23:25Z",
+      "merge_commit_sha": "0de1c73760b3dde244cc1b9986da29719409e85c",
+      "purpose": "Three co-equal primary missions and two supporting programs; current manifest verified on main."
     },
     {
       "number": 1726,
+      "merged_at": "2026-12-01T02:26:29Z",
       "merge_commit_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
-      "merged_at_utc": "2026-12-01T02:26:29Z",
-      "workstream": "dual-agent state invalidation; XRP readiness evaluator; audio production pipeline and runtime safeguards",
-      "status": "VERIFIED_ON_MAIN",
-      "post_merge_ci_run_id": 46561084691,
-      "post_merge_ci_status": "success",
-      "dependency_audit_run_id": 46561084692,
-      "money_audit_run_id": 46561084633,
-      "pages_publication_run_id": 46561082712,
-      "pages_side_effect": "AUTOMATIC; NOT_SEPARATELY_AUTHORIZED"
+      "purpose": "Long-horizon state invalidation/continuity capability; exact-head full suite passed."
+    },
+    {
+      "number": 1729,
+      "merged_at": "2026-12-01T14:54:59Z",
+      "merge_commit_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+      "purpose": "XRP event-source receipt continuity and integrated ingestion updates; main CI passed, but legacy seed archive still empty."
     }
   ],
   "current_handoff_pr_head_before_run53_update": "770eb6f111920e77cbec14e0624cba06da387e12",
   "current_handoff_pr_run53_update_status": "HANDOFF_AND_PLATFORM_MAP_REFRESH_COMMITTED_ON_EXISTING_PR; NEW_HEAD_REQUIRES_EXACT_HEAD_CHECKS",
   "current_priority_contract": {
-    "main_status": "FIVE_PRIORITY_1_MISSIONS_STILL_ON_MAIN",
-    "requested_status": "THREE_PRIORITY_1_PRIMARY_MISSIONS_PLUS_TWO_PRIORITY_2_SUPPORTING_PROGRAMS",
+    "main_status": "THREE_PRIORITY_1_MISSIONS_VERIFIED_ON_MAIN",
+    "requested_status": "THREE_COEQUAL_PRIMARY_MISSIONS_PLUS_TWO_PRIORITY_2_SUPPORTING_PROGRAMS",
     "requested_contract_pr": 1721,
-    "requested_contract_head": "d3dbeb4b21b952cd2bd766970fbaf062781a7b2c",
-    "merged_to_main": false
+    "merged_to_main": true,
+    "merge_commit_sha": "0de1c73760b3dde244cc1b9986da29719409e85c",
+    "main_manifest_path": "data/missions/primary_mission.json",
+    "main_manifest_sha": "fba2b3d",
+    "verified_by": [
+      "PR #1721 merged",
+      "tests/test_five_mission_portfolio.py",
+      "tests/test_mission_portfolio_cross_process.py",
+      "main CI 46672890588"
+    ]
   },
   "run53_evidence": {
     "captured_at_utc": "2026-11-30T12:44:03.748Z",
@@ -8879,8 +8980,8 @@
   },
   "current_handoff_pr_head_before_run64_update": "468cffe35e4753e28a29003946a0b1cfa194df7b",
   "current_handoff_pr_run64_update_status": "HANDOFF APPEND COMMITTED; MAP SCHEMA CONTRACT CORRECTED IN FOLLOW-UP COMMIT; EXACT-HEAD CHECKS PENDING",
-  "latest_cross_analysis_run": 46731145882,
-  "latest_cross_analysis_status": "success_descriptive_only_forecast_eligible_false",
+  "latest_cross_analysis_run": 46753488795,
+  "latest_cross_analysis_status": "success_descriptive_only_sentiment_stale",
   "run64_evidence": {
     "captured_at_utc": "2026-11-30T22:14:59.229Z",
     "main_sha": "74add0263b8e29b4a6f3db40dbf49fe9266cef93",
@@ -9911,7 +10012,7 @@
       "outbound": "paused"
     }
   },
-  "last_checked_at_utc": "2026-12-01T20:00:58Z",
+  "last_checked_at_utc": "2026-12-01T22:46:33.305Z",
   "current_handoff_pr_head_before_run71_update": "d3dbeb4b21b952cd2bd766970fbaf062781a7b2c",
   "current_handoff_pr_run71_update_status": "OPERATIONAL_MAP_SCHEMA_AND_CURRENT_EVIDENCE_REFRESHED; FULL_SUITE_RETEST_PENDING",
   "current_handoff_pr_review_findings_addressed_in_run71": [
@@ -10067,7 +10168,7 @@
       "outbound": "PAUSED"
     }
   },
-  "tree_sha": "3e870215090d38264edeffa014b95c725b1392d5",
+  "tree_sha": "3e8702b1e6a4d2bd84fdc3a73c92aaf2c76d5f44",
   "current_handoff_pr_head_before_run72_update": "7db7ccf5bccf0d3f8b5e05cd4a6863b4992d8621",
   "current_handoff_pr_run72_update_status": "MAP_AND_HANDOFF_REFRESHED_ON_EXISTING_BRANCH; EXACT_HEAD_7DB_CHECKS_PASSED; NEW_DOCS_HEAD_CHECKS_PENDING",
   "current_handoff_pr_review_findings_addressed_in_run72": [
@@ -10405,8 +10506,8 @@
       "handoff_update": "EXISTING_PR_BRANCH_ONLY; exact-head checks on parent head 7db passed; docs-only update commit requires fresh checks"
     }
   },
-  "latest_audio_render_run": 46725272850,
-  "latest_audio_render_status": "success_technical_premaster_only_artistic_acceptance_not_performed",
+  "latest_audio_render_run": 46746136007,
+  "latest_audio_render_status": "success_on_PR_1728_head_not_main",
   "current_handoff_pr_head_before_run73_update": "2b88b3ef4bbb4c3065fd6cccafbc8b1321700b2b",
   "current_handoff_pr_run73_update_status": "ADVERSARIAL_MISSION_ID_REGRESSION_TEST_AND_RUN73_EVIDENCE_REFRESH_COMMITTED; NEW_HEAD_EXACT_CHECKS_PENDING",
   "current_handoff_pr_review_findings_addressed_in_run73": [
@@ -11599,7 +11700,7 @@
     "revenue_collected_usd": 0,
     "outbound": "PAUSED_BARROT_ONLY"
   },
-  "main_tree_sha": "3e870215090d38264edeffa014b95c725b1392d5",
+  "main_tree_sha": "3e8702b1e6a4d2bd84fdc3a73c92aaf2c76d5f44",
   "current_handoff_pr_review_count": 0,
   "run14_current_state_reconciliation": {
     "captured_at_utc": "2026-12-01T19:13:31.499Z",
@@ -12186,6 +12287,424 @@
       "Obtain human listening and native DAW import/project; clear sample rights.",
       "Verify encrypted continuity transfer between independent hosts.",
       "Keep Sellbird outbound paused and Barrot-only."
+    ]
+  },
+  "current_handoff_pr_status": "OPEN_NON_DRAFT_BLOCKED_BY_PAGES_DEPLOY_APPROVAL",
+  "current_audio_pr_status": "OPEN_NON_DRAFT_BLOCKED_BY_PAGES_DEPLOY_APPROVAL",
+  "current_xrp_research_pr_status": "OPEN_DRAFT_EXACT_HEAD_CI_PASS_NOT_READY_FOR_REVIEW",
+  "current_continuity_support_pr_status": "NO_ACTIVE_PR; PR #1726 MERGED AND VERIFIED ON MAIN",
+  "latest_research_update": {
+    "captured_at_utc": "2026-12-01T22:46:33.305Z",
+    "sbic_identity": {
+      "status": "PRIMARY_SOURCE_RESOLVED",
+      "east": "Tokyo Small and Medium Business Investment & Consultation Co., Ltd.; 18 prefectures east of Shizuoka/Nagano/Niigata",
+      "central": "Nagoya Small and Medium Business Investment & Consultation Co., Ltd.; Aichi/Gifu/Mie/Toyama/Ishikawa",
+      "west": "Osaka Small and Medium Business Investment & Consultation Co., Ltd.; 24 prefectures west of Fukui/Shiga/Nara/Wakayama",
+      "relationship": "The three are regional sister companies under Japan's SME investment-and-consultation framework; they are not SBI Holdings or SBI Group subsidiaries."
+    },
+    "relationships": [
+      {
+        "entities": [
+          "Circle",
+          "XRPL"
+        ],
+        "finding": "Circle's official USDC page lists native USDC support on XRPL among 38 supported networks as of 2026-09-16.",
+        "interpretation": "XRPL network support; not proof of a Ripple corporate partnership or direct XRP-token demand.",
+        "confidence": "HIGH",
+        "source": "https://www.circle.com/usdc"
+      },
+      {
+        "entities": [
+          "Coinbase",
+          "Circle"
+        ],
+        "finding": "Q3 2026 SEC filings describe a renewed distribution agreement on the same terms; Coinbase reports all-time-high average USDC balances on its products. Circle reported $331.3m Q3 and $986.6m nine-month distribution costs to Coinbase, with allocation based on Coinbase USDC balances after issuer retention plus a share of remaining ecosystem growth.",
+        "confidence": "HIGH",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm",
+          "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm"
+        ]
+      },
+      {
+        "entities": [
+          "Coinbase",
+          "Ripple"
+        ],
+        "finding": "2026-10-28 RLUSD distribution across Coinbase Prime, Exchange and retail; deposits/withdrawals on XRPL, Base and Ethereum. Ripple supplies Base liquidity. Global Exchange collateral support was described as future/coming, not confirmed live.",
+        "confidence": "HIGH",
+        "source": "https://ripple.com/ripple-press/ripple-and-coinbase-partner-to-expand-access-to-rlusd/"
+      },
+      {
+        "entities": [
+          "Ripple",
+          "BNY"
+        ],
+        "finding": "BNY selected as primary custodian for RLUSD reserves and a digital-asset custody partner.",
+        "confidence": "HIGH",
+        "source": "https://ripple.com/ripple-press/ripple-selects-bny-to-custody-ripple-usd-reserves/"
+      },
+      {
+        "entities": [
+          "Circle",
+          "BNY"
+        ],
+        "finding": "BNY custodies Circle Reserve Fund USDXX, managed by BlackRock; this does not mean every USDC reserve dollar is held at BNY.",
+        "confidence": "HIGH",
+        "source": "https://www.circle.com/usdc"
+      },
+      {
+        "entities": [
+          "SBI Holdings",
+          "Circle"
+        ],
+        "finding": "2023 USDC partnership; SBI Circle Holdings JV in 2025; SBI entities purchased $50m of Circle IPO shares; SBI VC Trade distributed USDC; SBI Group is a founding validator on Circle Arc; JPYSC is issued by SBI Shinsei Trust.",
+        "confidence": "HIGH",
+        "sources": [
+          "https://www.circle.com/pressroom/sbi-holdings-partners-with-circle-to-pioneer-digital-currency-innovation-in-japan-with-usdc-banking-and-web3-services",
+          "https://www.sbigroup.co.jp/english/news/pdf/2025/0822_c_en.pdf",
+          "https://www.sbigroup.co.jp/news/2025/0609_15491.html",
+          "https://www.circle.com/pressroom/circle-launches-arc-mainnet"
+        ]
+      },
+      {
+        "entities": [
+          "SBI Holdings",
+          "Ripple"
+        ],
+        "finding": "SBI Group owns 60% voting rights in SBI Ripple Asia as of 2026-09-30; its formation presentation showed a 60/40 SBI/Ripple split. SBI reported about 9% of Ripple shares in a 2025 investor deck; current 2026 percentage not reverified. SBI VC Trade began RLUSD trading 2026-06-24. SBI Remit uses XRP in ODL corridors; SBI Ripple Asia's own profile says it does not handle XRP and focuses on RippleNet software.",
+        "confidence": "HIGH_WITH_DATED_OWNERSHIP_CAVEAT",
+        "sources": [
+          "https://www.sbigroup.co.jp/company/group/sbirippleasia.html",
+          "https://www.sbigroup.co.jp/english/investors/disclosure/presentation/pdf/250602presentations.pdf",
+          "https://www.sbigroup.co.jp/news/pr/2026/0624_16424.html",
+          "https://www.remit.co.jp/en/kaigaisoukin/information/release20230906/"
+        ]
+      },
+      {
+        "entities": [
+          "SBI Ripple Asia",
+          "XRPL"
+        ],
+        "finding": "2026-02-26 proof of concept explored tokenized deposits/deposit-based digital money via MoneyTap and XRPL; POC only, not production.",
+        "confidence": "HIGH",
+        "source": "https://www.sbigroup.co.jp/news/pr/2026/0226_16145.html"
+      }
+    ],
+    "hypotheses": [
+      "SBI is a multi-rail strategic actor, not exclusively Ripple-aligned: it has equity and operating relationships with both Ripple and Circle, and participates in Circle Arc while maintaining XRPL-related operations.",
+      "USDC and RLUSD presence on XRPL does not itself prove net XRP demand; measure actual XRP bridge use, fees, liquidity, net issuance/redemptions and executed flows.",
+      "Coinbase is economically linked to Circle through USDC distribution and equity investment, while its Ripple link is currently a distinct RLUSD distribution/liquidity relationship."
+    ],
+    "exact_phrase_status": {
+      "ask_coin": "No primary issuer/source match verified; do not assume this is Permission.io ASK.",
+      "actual_capital": "No primary instrument/issuer match verified; secondary commentary uses the phrase loosely. Operationalize using net external flows, not market-cap change.",
+      "sbic_chatgpt": "No relevant primary-source match found."
+    },
+    "youtube_identity": {
+      "channel": "https://www.youtube.com/@drkamilahstevenson",
+      "channel_id": "UCqUPJMQdkCN6lsLVDnichPA",
+      "channel_metrics_snapshot": "142K subscribers; 1.2K videos",
+      "cross_check": "Channel links to prescribewealth.com; independent Paul Barron interview identifies the public creator with Camilla/Kamilah spelling variants and matching YouTube/social handles.",
+      "confidence": "PUBLIC_CHANNEL_ATTRIBUTION_HIGH; legal identity not independently verified",
+      "inventory_scope": "Partial public-channel inventory only; not all 1.2K videos."
+    }
+  },
+  "latest_reconciliation": {
+    "captured_at_utc": "2026-12-01T22:46:33.305Z",
+    "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+    "tree_sha": "3e8702b1e6a4d2bd84fdc3a73c92aaf2c76d5f44",
+    "tree_entries": 3281,
+    "tree_truncated": false,
+    "merged_prs": [
+      {
+        "number": 1721,
+        "merged_at": "2026-12-01T12:23:25Z",
+        "merge_commit_sha": "0de1c73760b3dde244cc1b9986da29719409e85c",
+        "purpose": "Three co-equal primary missions and two supporting programs; current manifest verified on main."
+      },
+      {
+        "number": 1726,
+        "merged_at": "2026-12-01T02:26:29Z",
+        "merge_commit_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+        "purpose": "Long-horizon state invalidation/continuity capability; exact-head full suite passed."
+      },
+      {
+        "number": 1729,
+        "merged_at": "2026-12-01T14:54:59Z",
+        "merge_commit_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+        "purpose": "XRP event-source receipt continuity and integrated ingestion updates; main CI passed, but legacy seed archive still empty."
+      }
+    ],
+    "open_prs": [
+      {
+        "number": 1730,
+        "title": "Restore legacy primary event-source receipts from pinned digest seed",
+        "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+        "head_sha": "6c62b7626e077894c563e3a6adedb5f29284926b",
+        "base_branch": "main",
+        "ahead_by": 5,
+        "behind_by": 0,
+        "changed_files_vs_current_main": 5,
+        "draft": true,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "blocked",
+        "reason": "Exact-head full suite and security checks pass; draft gate refuses merge until marked ready for review. Do not change draft status without review.",
+        "checks": {
+          "ci_run": 46760768143,
+          "full_suite": "4870 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.76%",
+          "dependency_audit_run": 46760768258,
+          "dependency_audit": "success",
+          "money_audit_run": 46760768164,
+          "money_audit": "success",
+          "conflict_integrity_run": 46760768233,
+          "conflict_integrity": "success",
+          "merge_gate_run": 46760768570,
+          "merge_gate": "blocked: PR must be marked ready for review"
+        },
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
+      },
+      {
+        "number": 1728,
+        "title": "feat(audio): add brief-driven sample production and full-song validation",
+        "branch": "integration/audio-brief-sample-playback-successor-20261201",
+        "head_sha": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+        "base_branch": "main",
+        "ahead_by": 33,
+        "behind_by": 0,
+        "changed_files_vs_current_main": 12,
+        "draft": false,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "blocked",
+        "reason": "Exact-head suite and render integration pass; merge gate requires explicit pages-deploy-approved label. Do not add label because it authorizes automatic Pages deployment.",
+        "checks": {
+          "ci_run": 46746136034,
+          "full_suite": "4881 passed, 4 skipped, 11 warnings, 21 subtests; coverage 74.86%",
+          "dependency_audit_run": 46746135954,
+          "dependency_audit": "success",
+          "audio_render_run": 46746136007,
+          "audio_render": "success",
+          "merge_gate_run": 46746403020,
+          "merge_gate": "blocked: explicit pages-deploy-approved label missing"
+        },
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
+      },
+      {
+        "number": 1727,
+        "title": "Render brief-declared WAV samples and record rights receipts",
+        "branch": "integration/audio-brief-sample-playback-20261201",
+        "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
+        "base_branch": "main",
+        "ahead_by": 2,
+        "behind_by": 82,
+        "changed_files_vs_current_main": 4,
+        "draft": true,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "superseded",
+        "reason": "Its sample-playback capability is implemented and tested in PR #1728's current-main-based branch; this branch is stale and diverged. Keep open until #1728 merges and content is verified on main.",
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
+      }
+    ],
+    "xrp_ingestion": {
+      "run_id": 46758121895,
+      "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+      "status": "success",
+      "captured_at_utc": "2026-12-01T22:18:09.257176Z",
+      "data_cutoff_utc": "2026-12-01T22:18:09.257176Z",
+      "snapshot_id": "e611dc378be7264a49dbc62023808de64f3b6d352a4c354431a308ca3610e8e2",
+      "source_receipts": 34,
+      "retained_raw_payloads": 21,
+      "digest_only_receipts": 13,
+      "source_failures": 18,
+      "feature_store_snapshot_count": 273,
+      "event_source_receipt_archive": {
+        "entry_count": 0,
+        "previous_entry_count": 0,
+        "verified_receipt_count": 0,
+        "model_eligible": false
+      },
+      "quote_basis": {
+        "venue": "OKX",
+        "best_bid_usd": 0.954048557,
+        "best_ask_usd": 0.95415798,
+        "mid_price_usd": 0.9541032685,
+        "spread_bps": 1.146867468257215,
+        "max_component_age_seconds": 12.182176,
+        "publisher_independence_groups": 1,
+        "scope": "single-venue top-of-book; not multi-venue depth"
+      },
+      "walk_forward_status": "PARTIAL_OR_BLOCKED",
+      "model_eligible": false,
+      "forecast_issued": false,
+      "event_discovery": "NOT_SCHEDULED_THIS_HOURLY_RUN",
+      "rlusd_cross_chain_research": "RESEARCH_ONLY_FRESH; model_eligible=false",
+      "historical_candle_limit": "Binance/Coinbase candles are only known at capture time; they cannot be backfilled into earlier historical cutoffs. Coinbase history beyond the latest page is manual-only and not scheduled."
+    },
+    "cross_analysis": {
+      "run_id": 46753488795,
+      "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
+      "status": "success",
+      "forecast_eligible": false,
+      "xrp_sentiment": {
+        "status": "STALE",
+        "latest_entry_utc": "2026-10-29T12:39:22.915636Z",
+        "age_hours": 801.207
+      },
+      "btc_sentiment": {
+        "status": "STALE",
+        "latest_entry_utc": "2026-10-27T03:49:16.554499Z",
+        "age_hours": 858.042
+      },
+      "interpretation": "Descriptive only; no directional forecast."
+    },
+    "audio": {
+      "active_pr": 1728,
+      "active_pr_head": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+      "active_pr_ahead_by": 33,
+      "active_pr_behind_by": 0,
+      "exact_head_suite": {
+        "run_id": 46746136034,
+        "status": "success",
+        "passed": 4881,
+        "failed": 0,
+        "skipped": 4,
+        "warnings": 11,
+        "subtests": 21,
+        "coverage_percent": 74.86
+      },
+      "latest_audio_render": {
+        "run_id": 46746136007,
+        "status": "success",
+        "head_sha": "d11377fb2784de7f3a17dc0d331c39bb26dda9fc",
+        "bars": 32,
+        "bpm": 95,
+        "key": "F minor",
+        "meter": "4/4",
+        "duration_seconds": 80.842109,
+        "sample_rate_hz": 44100,
+        "bit_depth": 24,
+        "channels": 2,
+        "wav_stems": 5,
+        "midi_tracks": 5,
+        "section_markers": 5,
+        "sample_receipts": 7,
+        "clipped_samples": 0,
+        "peak_ceiling_dbfs": -8,
+        "true_peak_ceiling_dbtp": -8,
+        "premaster_peak_ceiling_dbfs": -6,
+        "mastering_applied": false,
+        "lufs_evaluated": false,
+        "native_daw_project_available": false,
+        "listening_evaluation": "NOT_PERFORMED",
+        "artistic_acceptance": "NOT_VERIFIED",
+        "sample_rights": "UNVERIFIED; internal evaluation only; commercial use not cleared"
+      },
+      "brief_pipeline_sample_support": "EXECUTED_IN_CI on PR #1728; seven sample receipts; no commercial rights clearance.",
+      "superseded_source_pr": 1727,
+      "merge_status": "BLOCKED_BY_PAGES_DEPLOY_APPROVAL_LABEL; no review recorded"
+    },
+    "continuity": {
+      "status": "IMPLEMENTED_AND_TESTED_ON_MAIN; external-host synchronization not verified",
+      "merged_pr": 1726,
+      "merge_commit_sha": "0211af16ce2661ce86f72f02875f6461d7e831b3",
+      "exact_head_suite": {
+        "run_id": 46560397287,
+        "status": "success",
+        "passed": 4858,
+        "failed": 0,
+        "skipped": 4,
+        "warnings": 11,
+        "subtests": 21,
+        "coverage_percent": 74.76
+      },
+      "project_state_ledger_tests": 17,
+      "mission_portfolio_cross_process_tests": 4,
+      "five_mission_portfolio_tests": 4,
+      "verified": [
+        "Versioned project state with provenance, timestamps, confidence, dependencies, staleness and supersession",
+        "Conflict preservation and reconciliation",
+        "Ed25519-signed bundle export/import with tamper and replay checks",
+        "Dependency-aware task selection",
+        "Fresh-process recovery of three-primary-mission round-robin cursor"
+      ],
+      "not_verified": [
+        "Automatic network synchronization",
+        "Independent-host encrypted transfer in a live deployment",
+        "Cross-provider memory handoff with authenticated external platforms"
+      ],
+      "active_continuity_pr": null
+    },
+    "commercial": {
+      "repository": "ethanplusai/sellbird",
+      "main_commit": "8c743f1",
+      "version": "0.5.0",
+      "license": "AGPL-3.0-only",
+      "python_requirement": ">=3.11",
+      "status": "BETA; SOURCE_AUDITED_NOT_INSTALLED",
+      "open_pr_count_at_least": 100,
+      "open_pr_api_page_cap": 100,
+      "critical_open_pr": {
+        "number": 302,
+        "head_sha": "3b151359ddcf01d37c6e4d10e9130696c041ed3d",
+        "status": "open",
+        "reviews": 0,
+        "code_test_status": "action_required",
+        "cla_dco": "success",
+        "purpose": "Fail closed when SMTP inbox/IMAP reply-read authentication fails."
+      },
+      "critical_code_finding": "Current get_replies() catches IMAP errors and returns an empty list; this can make an inbox failure appear as zero replies. Do not deploy or enable sending until the fix is merged and verified.",
+      "other_open_safety_prs": [
+        315,
+        306,
+        298,
+        288
+      ],
+      "defaults": {
+        "email_enabled": true,
+        "manual_approval": true,
+        "max_daily_sends": 50,
+        "send_to_risky": false,
+        "do_not_contact_list_empty": true,
+        "postal_address_blank": true,
+        "warmup_start_date_blank": true,
+        "mailbox_authenticated": false
+      },
+      "integrations": "Codex CLI and Claude Code/Desktop are documented; ChatGPT browser integration and all user-side authentication remain untested.",
+      "provider_costs": {
+        "dataforseo_usd_per_1000_businesses": 0.372,
+        "serper_free_queries": 2500,
+        "serper_prepaid_pack_usd": 50,
+        "scavio_free_credits": 50,
+        "scavio_monthly_usd": 30,
+        "scavio_monthly_credits": 7000,
+        "hunter_free_searches_per_month": 25,
+        "reoon_free_verifications_per_month": 600,
+        "zerobounce_free_verifications_per_month": 100
+      },
+      "install_performed": false,
+      "prospecting_tested": false,
+      "outbound_sending": "PAUSED",
+      "paid_lookup_spend_usd": 0
+    },
+    "actions_this_run": {
+      "updated_existing_pr": 1730,
+      "commits_created": 1,
+      "new_branches": 0,
+      "new_prs": 0,
+      "merges": 0,
+      "deployments": 0,
+      "secrets_rotated": 0,
+      "real_money_actions": 0,
+      "outbound_messages": 0
+    },
+    "blockers": [
+      "PR #1728 requires explicit pages-deploy-approved label and review confirmation; no label added.",
+      "PR #1730 remains draft; gate requires ready-for-review status; no status change made.",
+      "PR #1727 is superseded by #1728 but stays open until successor merge and verification.",
+      "XRP event-source receipt archive remains empty on main until #1730 is reviewed/merged.",
+      "Sellbird IMAP reply-read fail-open behavior remains unfixed upstream; sending stays paused."
     ]
   }
 }
