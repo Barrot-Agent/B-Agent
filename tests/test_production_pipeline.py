@@ -1,0 +1,213 @@
+"""Tests for the brief-driven production pipeline (TASK_008)."""
+from __future__ import annotations
+
+import json
+import wave
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from barrot_agent.creative import production_brief, production_pipeline, production_qc
+
+REPO = Path(__file__).resolve().parents[1]
+EXAMPLE = REPO / "examples" / "briefs" / "darkchild_fm_95.json"
+
+
+def _brief(path: Path, **overrides) -> Path:
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data.update(overrides)
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return path
+
+
+def _small(tmp_path: Path, *, bars: int = 2) -> Path:
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data.update(
+        title="Small Brief",
+        duration_bars=bars,
+        sections=[{"name": "intro", "bars": 1}, {"name": "hook", "bars": bars - 1}],
+        parts=[
+            {"name": "drums", "kind": "drums", "sample": "tracks/kits/pd/kick_808.wav"},
+            {"name": "bass", "kind": "bass", "sample": "tracks/kits/pd/squelch_F1.wav"},
+            {"name": "keys", "kind": "keys", "sample": "tracks/kits/pd/harp_F4.wav"},
+        ],
+    )
+    target = tmp_path / "brief.json"
+    target.write_text(json.dumps(data), encoding="utf-8")
+    return target
+
+
+# ------------------------------------------------------------------ brief
+def test_example_brief_resolves_required_fields():
+    brief = production_brief.load_brief(EXAMPLE)
+    assert brief["title"] == "Darkchild FM 95"
+    assert brief["bpm"] == 95.0
+    assert brief["key"] == "F minor"
+    assert brief["time_signature"] == "4/4"
+    assert brief["duration_bars"] == 32
+    assert sum(section["bars"] for section in brief["sections"]) == 32
+    assert [part["kind"] for part in brief["parts"]] == ["drums", "bass", "keys", "lead", "fx"]
+    for part in brief["parts"]:
+        assert Path(part["sample"]).is_file()
+        assert Path(part["sample"]).is_absolute()
+
+
+def test_brief_rejects_unknown_top_level_key(tmp_path):
+    path = _brief(tmp_path / "bad.json", surprise=1)
+    with pytest.raises(production_brief.BriefError, match="unknown key"):
+        production_brief.load_brief(path)
+
+
+def test_brief_rejects_unknown_part_key(tmp_path):
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data["parts"][0]["colour"] = "warm"
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(production_brief.BriefError, match="unknown key"):
+        production_brief.load_brief(path)
+
+
+def test_brief_rejects_section_sum_mismatch(tmp_path):
+    path = _brief(tmp_path / "bad.json", duration_bars=33)
+    with pytest.raises(production_brief.BriefError, match="bars sum to 32"):
+        production_brief.load_brief(path)
+
+
+def test_brief_rejects_missing_sample_path(tmp_path):
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data["parts"][0]["sample"] = "tracks/kits/pd/does_not_exist.wav"
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(production_brief.BriefError, match="does not exist"):
+        production_brief.load_brief(path)
+
+
+def test_brief_rejects_missing_required_field(tmp_path):
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    del data["targets"]
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(production_brief.BriefError, match="missing key"):
+        production_brief.load_brief(path)
+
+
+def test_brief_rejects_unsupported_key(tmp_path):
+    path = _brief(tmp_path / "bad.json", key="H minor")
+    with pytest.raises(production_brief.BriefError, match="expected '<note> major'"):
+        production_brief.load_brief(path)
+
+
+# --------------------------------------------------------------------- qc
+def test_qc_measures_a_known_sine():
+    rate = 48000
+    t = np.arange(rate) / rate
+    mono = 0.5 * np.sin(2 * np.pi * 440.0 * t)
+    audio = np.stack([mono, mono], axis=1)
+    report = production_qc.measure_audio(audio, rate)
+    assert report["peak_dbfs"] == pytest.approx(-6.021, abs=0.01)
+    assert report["rms_dbfs"] == pytest.approx(-9.031, abs=0.01)
+    assert report["dc_offset"] == pytest.approx(0.0, abs=1e-4)
+    assert report["phase_correlation"] == pytest.approx(1.0, abs=1e-4)
+    assert report["clipping_count"] == 0
+    assert report["duration"] == pytest.approx(1.0)
+    assert report["duration_seconds"] == pytest.approx(1.0)
+
+
+def test_qc_detects_clipping_dc_and_inverted_phase():
+    rate = 8000
+    mono = np.full(rate, 0.25)
+    mono[:10] = 1.0
+    audio = np.stack([mono, -mono], axis=1)
+    report = production_qc.measure_audio(audio, rate)
+    assert report["clipping_count"] == 20  # both channels carry the 10 full-scale samples
+    assert report["phase_correlation"] == pytest.approx(-1.0, abs=1e-6)
+    assert report["peak_dbfs"] == pytest.approx(0.0, abs=0.01)
+
+
+def test_qc_reads_a_24bit_stereo_wav(tmp_path):
+    audio = np.zeros((1000, 2), dtype=np.float64)
+    audio[:, 0] = 0.25
+    audio[:, 1] = 0.25
+    path = tmp_path / "probe.wav"
+    production_pipeline._write_wav(path, audio)
+    report = production_qc.analyze_wav(path)
+    assert report["bit_depth"] == 24
+    assert report["channels"] == 2
+    assert report["sr"] == production_pipeline.SR
+    assert report["peak_dbfs"] == pytest.approx(-12.04, abs=0.02)
+    assert report["duration_seconds"] == pytest.approx(1000 / production_pipeline.SR, abs=1e-6)
+
+
+# ---------------------------------------------------------------- pipeline
+def test_pipeline_produces_every_artifact(tmp_path):
+    brief = _small(tmp_path)
+    out = tmp_path / "build"
+    result = production_pipeline.produce(brief, out)
+
+    for name in ("final.wav", "instrumental.wav", "arrangement.json",
+                 "qc_report.json", "brief_resolved.json", "README.md"):
+        assert (out / name).is_file(), name
+    stems = sorted(path.name for path in (out / "stems").glob("*.wav"))
+    assert stems == ["bass.wav", "drums.wav", "keys.wav"]
+    midi = sorted(path.name for path in (out / "midi").glob("*.mid"))
+    assert midi == ["bass.mid", "drums.mid", "keys.mid"]
+
+    qc = json.loads((out / "qc_report.json").read_text(encoding="utf-8"))
+    for key in ("peak_dbfs", "true_peak_dbtp", "rms_dbfs", "dc_offset",
+                "phase_correlation", "clipping_count", "duration", "duration_seconds",
+                "sr", "bit_depth"):
+        assert key in qc, key
+    assert qc["clipping_count"] == 0
+    assert qc["bit_depth"] == 24
+    assert qc["sr"] == production_pipeline.SR
+    assert qc["within_peak_target"] is True
+    assert qc["peak_dbfs"] <= qc["peak_target_dbfs_max"]
+
+    arrangement = json.loads((out / "arrangement.json").read_text(encoding="utf-8"))
+    assert [section["start_bar"] for section in arrangement["sections"]] == [1, 2]
+    assert sum(section["bars"] for section in arrangement["sections"]) == 2
+    assert arrangement["title"] == "Small Brief"
+    assert result["qc"]["duration_seconds"] == pytest.approx(
+        arrangement["duration_seconds"], abs=1e-5)
+
+    resolved = json.loads((out / "brief_resolved.json").read_text(encoding="utf-8"))
+    assert resolved["title"] == "Small Brief"
+    assert resolved["seed"] == 9501
+    assert "Small Brief" in (out / "README.md").read_text(encoding="utf-8")
+
+
+def test_pipeline_writes_24bit_stereo_pcm(tmp_path):
+    out = tmp_path / "build"
+    production_pipeline.produce(_small(tmp_path), out)
+    with wave.open(str(out / "final.wav"), "rb") as handle:
+        assert handle.getnchannels() == 2
+        assert handle.getsampwidth() == 3
+        assert handle.getframerate() == production_pipeline.SR
+        assert handle.getnframes() > 0
+
+
+def test_pipeline_refuses_a_non_empty_output_directory(tmp_path):
+    brief = _small(tmp_path)
+    out = tmp_path / "build"
+    out.mkdir()
+    (out / "keep.txt").write_text("do not clobber", encoding="utf-8")
+    with pytest.raises(FileExistsError):
+        production_pipeline.produce(brief, out)
+    assert (out / "keep.txt").read_text(encoding="utf-8") == "do not clobber"
+
+
+def test_pipeline_cli_returns_zero_and_reports(tmp_path, capsys):
+    brief = _small(tmp_path)
+    out = tmp_path / "cli-build"
+    assert production_pipeline.main(["--brief", str(brief), "--output", str(out)]) == 0
+    printed = capsys.readouterr().out
+    assert "peak=" in printed
+    assert "duration=" in printed
+    assert (out / "final.wav").is_file()
+
+
+def test_pipeline_cli_rejects_a_bad_brief(tmp_path, capsys):
+    path = _brief(tmp_path / "bad.json", duration_bars=99)
+    assert production_pipeline.main(["--brief", str(path), "--output", str(tmp_path / "x")]) == 2
+    assert "production_pipeline:" in capsys.readouterr().err

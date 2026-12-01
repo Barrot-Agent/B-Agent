@@ -996,7 +996,19 @@ def main():
     ap.add_argument("--seed", type=int, default=0, help="deterministic synthesis seed")
     ap.add_argument("--output-dir", type=Path, default=None,
                     help="new output directory; existing artifacts are never overwritten")
+    ap.add_argument("--brief", type=Path, default=None,
+                    help="render a brief JSON instead of the five starter beats")
     args = ap.parse_args()
+    if args.brief is not None:
+        if str(REPO) not in sys.path:
+            sys.path.insert(0, str(REPO))
+        from barrot_agent.creative.production_pipeline import produce
+        target = args.output_dir or OUT / "builds" / f"{args.brief.stem}-{args.seed}"
+        result = produce(args.brief, target)
+        print(f"brief: {result['output']}")
+        print(f"  peak={result['qc']['peak_dbfs']} dBFS "
+              f"duration={result['qc']['duration_seconds']} s")
+        sys.exit(0)
     if args.check:
         ok = check_all(args.output_dir or OUT)
         sys.exit(0 if ok else 1)
