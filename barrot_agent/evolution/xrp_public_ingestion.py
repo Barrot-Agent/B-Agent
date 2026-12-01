@@ -6515,6 +6515,223 @@ def _attach_public_event_source_receipts(
     return output, summary
 
 
+def _validate_event_source_receipt_archive_entry(entry: Mapping[str, Any], index: int) -> dict[str, Any]:
+    """Validate one digest-only event receipt plus the run/chain that first recorded it."""
+    if not isinstance(entry, Mapping):
+        raise XRPIngestionError(f"event receipt archive entries[{index}] must be an object")
+    source_run_id = entry.get("source_run_id")
+    source_chain_sha256 = entry.get("source_cross_run_chain_sha256")
+    receipt = entry.get("receipt")
+    if not isinstance(source_run_id, str) or not source_run_id.isdigit():
+        raise XRPIngestionError(f"event receipt archive entries[{index}].source_run_id is invalid")
+    if not isinstance(source_chain_sha256, str) or not _SHA256_RE.fullmatch(source_chain_sha256):
+        raise XRPIngestionError(f"event receipt archive entries[{index}].source_cross_run_chain_sha256 is invalid")
+    if not isinstance(receipt, Mapping):
+        raise XRPIngestionError(f"event receipt archive entries[{index}].receipt must be an object")
+    source_id = receipt.get("source_id")
+    spec = EVENT_SOURCE_CAPTURE_BY_ID.get(source_id) if isinstance(source_id, str) else None
+    if spec is None or receipt.get("source_uri") != spec["source_uri"]:
+        raise XRPIngestionError(f"event receipt archive entries[{index}] has an unapproved source identity")
+    if (
+        receipt.get("raw_bytes_retained") is not False
+        or receipt.get("raw_payload_path") is not None
+        or receipt.get("model_eligible_source") is not False
+        or receipt.get("raw_only_reason") != DIGEST_ONLY_RAW_SOURCE_REASONS[source_id]
+    ):
+        raise XRPIngestionError(f"event receipt archive entries[{index}] violates digest-only retention policy")
+    raw_hash = receipt.get("raw_content_sha256")
+    receipt_id = receipt.get("receipt_id")
+    if not isinstance(raw_hash, str) or not _SHA256_RE.fullmatch(raw_hash):
+        raise XRPIngestionError(f"event receipt archive entries[{index}] has an invalid raw content hash")
+    if not isinstance(receipt_id, str) or not _SHA256_RE.fullmatch(receipt_id):
+        raise XRPIngestionError(f"event receipt archive entries[{index}] has an invalid receipt ID")
+    _from_iso8601(receipt.get("captured_at_utc"), f"event receipt archive entries[{index}].captured_at_utc")
+    expected_receipt_id = hashlib.sha256(
+        _canonical({key: value for key, value in receipt.items() if key != "receipt_id"}).encode("utf-8")
+    ).hexdigest()
+    if receipt_id != expected_receipt_id:
+        raise XRPIngestionError(f"event receipt archive entries[{index}] receipt ID does not match canonical metadata")
+    return {
+        "source_run_id": source_run_id,
+        "source_cross_run_chain_sha256": source_chain_sha256,
+        "receipt": dict(receipt),
+    }
+
+
+def _load_previous_event_source_receipt_archive(
+    archive_path: str | Path | None,
+    *,
+    expected_run_id: str | None,
+    previous_manifest_path: str | Path | None,
+    expected_branch: str | None = None,
+    expected_repository: str | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Load only a same-branch archive bound to the immediately preceding verified run."""
+    status = {
+        "status": "NOT_PROVIDED",
+        "source_run_id": None,
+        "entry_count": 0,
+        "archive_sha256": None,
+    }
+    if archive_path is None:
+        if expected_run_id is not None:
+            raise XRPIngestionError("previous event receipt run ID was supplied without an archive path")
+        return [], status
+    if not isinstance(expected_run_id, str) or not expected_run_id.isdigit():
+        raise XRPIngestionError("previous event receipt archive requires its exact numeric predecessor run ID")
+    if previous_manifest_path is None:
+        raise XRPIngestionError("previous event receipt archive requires the verified predecessor chain index")
+    try:
+        raw_archive = Path(archive_path).read_bytes()
+        archive = json.loads(raw_archive.decode("utf-8"))
+        raw_chain = Path(previous_manifest_path).read_bytes()
+        previous_chain = json.loads(raw_chain.decode("utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise XRPIngestionError("previous event receipt archive or predecessor chain index is missing/invalid") from exc
+    if (
+        not isinstance(archive, dict)
+        or archive.get("artifact_type") != "barrot.xrp.event_source_receipt_archive"
+        or archive.get("schema_version") != "1.0.0"
+    ):
+        raise XRPIngestionError("previous event receipt archive schema is invalid")
+    if not isinstance(previous_chain, dict) or previous_chain.get("schema_version") != "barrot.xrp.cross-run-receipt-chain.v1":
+        raise XRPIngestionError("previous event receipt predecessor chain schema is invalid")
+    stored_archive_sha256 = archive.get("artifact_sha256")
+    expected_archive_sha256 = hashlib.sha256(
+        _canonical({key: value for key, value in archive.items() if key != "artifact_sha256"}).encode("utf-8")
+    ).hexdigest()
+    if stored_archive_sha256 != expected_archive_sha256:
+        raise XRPIngestionError("previous event receipt archive SHA-256 does not match its contents")
+    source_run_id = archive.get("source_run_id")
+    if source_run_id != expected_run_id:
+        raise XRPIngestionError("previous event receipt archive run ID does not match the restored predecessor")
+    current_run = previous_chain.get("current_run")
+    if not isinstance(current_run, Mapping) or str(current_run.get("run_id")) != expected_run_id:
+        raise XRPIngestionError("previous event receipt archive is not bound to the predecessor chain run")
+    source_chain_sha256 = archive.get("source_cross_run_chain_sha256")
+    if source_chain_sha256 != previous_chain.get("cross_run_chain_sha256"):
+        raise XRPIngestionError("previous event receipt archive does not match the predecessor cross-run chain hash")
+    source_repository = archive.get("source_repository")
+    if source_repository != current_run.get("repository"):
+        raise XRPIngestionError("previous event receipt archive repository does not match the predecessor chain")
+    if expected_repository is not None and source_repository != expected_repository:
+        raise XRPIngestionError("previous event receipt archive belongs to a different repository")
+    source_branch = archive.get("source_branch")
+    if not isinstance(source_branch, str) or not source_branch:
+        raise XRPIngestionError("previous event receipt archive branch identity is missing")
+    if expected_branch is not None and source_branch != expected_branch:
+        raise XRPIngestionError("previous event receipt archive belongs to a different branch")
+    source_commit = archive.get("source_commit")
+    if source_commit != current_run.get("sha"):
+        raise XRPIngestionError("previous event receipt archive commit does not match the predecessor chain")
+    entries = archive.get("entries")
+    if not isinstance(entries, list) or len(entries) > 5000:
+        raise XRPIngestionError("previous event receipt archive entries are invalid or exceed the safety limit")
+    if archive.get("entry_count") != len(entries):
+        raise XRPIngestionError("previous event receipt archive entry count does not match")
+    entries_sha256 = hashlib.sha256(_canonical(entries).encode("utf-8")).hexdigest()
+    if archive.get("entries_sha256") != entries_sha256:
+        raise XRPIngestionError("previous event receipt archive entries hash does not match")
+    validated: list[dict[str, Any]] = []
+    seen: dict[str, str] = {}
+    for index, entry in enumerate(entries):
+        item = _validate_event_source_receipt_archive_entry(entry, index)
+        receipt_id = item["receipt"]["receipt_id"]
+        canonical_entry = _canonical(item)
+        if receipt_id in seen and seen[receipt_id] != canonical_entry:
+            raise XRPIngestionError("previous event receipt archive contains conflicting duplicate receipt IDs")
+        if receipt_id not in seen:
+            seen[receipt_id] = canonical_entry
+            validated.append(item)
+    status.update({
+        "status": "VERIFIED",
+        "source_run_id": source_run_id,
+        "entry_count": len(validated),
+        "archive_sha256": stored_archive_sha256,
+    })
+    return validated, status
+
+
+def _build_event_source_receipt_archive(
+    previous_entries: Sequence[Mapping[str, Any]],
+    current_receipts: Sequence[Mapping[str, Any]],
+    cross_run_manifest: Mapping[str, Any],
+    *,
+    branch: str | None,
+    repository: str | None,
+) -> tuple[dict[str, Any], int]:
+    """Carry forward digest-only curated event receipts with per-receipt run provenance."""
+    current_run = cross_run_manifest.get("current_run") if isinstance(cross_run_manifest, Mapping) else None
+    if not isinstance(current_run, Mapping):
+        current_run = {}
+    source_run_id_value = current_run.get("run_id")
+    source_run_id = str(source_run_id_value) if source_run_id_value is not None else None
+    source_chain_sha256 = cross_run_manifest.get("cross_run_chain_sha256") if isinstance(cross_run_manifest, Mapping) else None
+    source_repository = current_run.get("repository") or repository
+    source_branch = branch or os.getenv("GITHUB_REF_NAME")
+    source_commit = current_run.get("sha") or os.getenv("GITHUB_SHA")
+    can_bind_current = (
+        isinstance(source_run_id, str)
+        and source_run_id.isdigit()
+        and isinstance(source_chain_sha256, str)
+        and _SHA256_RE.fullmatch(source_chain_sha256) is not None
+        and isinstance(source_repository, str)
+        and bool(source_repository)
+        and isinstance(source_branch, str)
+        and bool(source_branch)
+        and isinstance(source_commit, str)
+        and bool(source_commit)
+    )
+    entries_by_id: dict[str, dict[str, Any]] = {}
+    for index, entry in enumerate(previous_entries):
+        validated = _validate_event_source_receipt_archive_entry(entry, index)
+        receipt_id = validated["receipt"]["receipt_id"]
+        entries_by_id[receipt_id] = validated
+    current_count = 0
+    if can_bind_current:
+        for index, receipt in enumerate(current_receipts):
+            if not isinstance(receipt, Mapping) or receipt.get("source_id") not in EVENT_SOURCE_CAPTURE_BY_ID:
+                continue
+            entry = _validate_event_source_receipt_archive_entry(
+                {
+                    "source_run_id": source_run_id,
+                    "source_cross_run_chain_sha256": source_chain_sha256,
+                    "receipt": receipt,
+                },
+                index,
+            )
+            receipt_id = entry["receipt"]["receipt_id"]
+            existing = entries_by_id.get(receipt_id)
+            if existing is not None and _canonical(existing) != _canonical(entry):
+                raise XRPIngestionError("current event receipt conflicts with a carried-forward receipt ID")
+            if existing is None:
+                current_count += 1
+            entries_by_id[receipt_id] = entry
+    entries = sorted(
+        entries_by_id.values(),
+        key=lambda item: (
+            item["receipt"]["source_id"],
+            item["receipt"]["captured_at_utc"],
+            item["receipt"]["receipt_id"],
+        ),
+    )
+    payload: dict[str, Any] = {
+        "schema_version": "1.0.0",
+        "artifact_type": "barrot.xrp.event_source_receipt_archive",
+        "source_run_id": source_run_id,
+        "source_repository": source_repository,
+        "source_branch": source_branch,
+        "source_commit": source_commit,
+        "source_cross_run_chain_sha256": source_chain_sha256,
+        "entry_count": len(entries),
+        "entries_sha256": hashlib.sha256(_canonical(entries).encode("utf-8")).hexdigest(),
+        "entries": entries,
+        "storage_policy": "same-branch GitHub Actions artifact; 90-day retention; digest-only event receipts; not WORM",
+    }
+    payload["artifact_sha256"] = hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()
+    return payload, current_count
+
+
 def _capture_event_timeline_registry(
     registry_path: str | Path | None,
     data_cutoff_utc: str,
@@ -6659,6 +6876,8 @@ def run_ingestion(
     previous_receipt_chain_manifest_path: str | Path | None = None,
     receipt_chain_continuity_status: str | None = None,
     capture_event_sources: bool | None = None,
+    previous_event_source_receipts_path: str | Path | None = None,
+    previous_event_source_receipts_run_id: str | None = None,
 ) -> dict[str, Any]:
     """Capture public XRP data; scheduled hourly runs use 1h and daily runs may evaluate the full horizon matrix."""
     if not isinstance(include_noncommercial_xrpl_nodes, bool):
@@ -6667,6 +6886,10 @@ def run_ingestion(
         raise XRPIngestionError("SEC ingestion flags must be booleans")
     if capture_event_sources is not None and not isinstance(capture_event_sources, bool):
         raise XRPIngestionError("capture_event_sources must be a boolean or None")
+    if previous_event_source_receipts_path is None and previous_event_source_receipts_run_id is not None:
+        raise XRPIngestionError("previous event receipt run ID requires an archive path")
+    if previous_event_source_receipts_path is not None and previous_event_source_receipts_run_id is None:
+        raise XRPIngestionError("previous event receipt archive requires its exact predecessor run ID")
     if include_sec_companyfacts:
         include_sec_filings = True
     if isinstance(coinbase_backfill_days, bool) or not isinstance(coinbase_backfill_days, int) or not 0 <= coinbase_backfill_days <= MAX_COINBASE_BACKFILL_DAYS:
@@ -7147,6 +7370,50 @@ def run_ingestion(
     )
     cross_run_receipt_chain = archive.cross_run_manifest or {}
 
+    previous_event_source_entries: list[dict[str, Any]] = []
+    previous_event_source_receipt_status = os.getenv(
+        "BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_STATUS",
+        "NOT_PROVIDED",
+    )
+    if previous_event_source_receipts_path is not None:
+        previous_event_source_entries, previous_event_source_receipt_state = _load_previous_event_source_receipt_archive(
+            previous_event_source_receipts_path,
+            expected_run_id=previous_event_source_receipts_run_id,
+            previous_manifest_path=previous_receipt_chain_manifest_path,
+            expected_branch=os.getenv("GITHUB_REF_NAME"),
+            expected_repository=os.getenv("GITHUB_REPOSITORY"),
+        )
+        previous_event_source_receipt_status = previous_event_source_receipt_state["status"]
+
+    current_event_source_receipts = [
+        dict(receipt)
+        for receipt in receipts
+        if isinstance(receipt, Mapping)
+        and receipt.get("source_id") in EVENT_SOURCE_CAPTURE_BY_ID
+    ]
+    event_source_receipt_archive, current_event_source_receipt_count = _build_event_source_receipt_archive(
+        previous_event_source_entries,
+        current_event_source_receipts,
+        cross_run_receipt_chain,
+        branch=os.getenv("GITHUB_REF_NAME"),
+        repository=os.getenv("GITHUB_REPOSITORY"),
+    )
+    _write_json(output / "event_source_receipts.json", event_source_receipt_archive)
+
+    timeline_receipt_by_id: dict[str, Mapping[str, Any]] = {}
+    for receipt in [*receipts, *(entry["receipt"] for entry in previous_event_source_entries)]:
+        if not isinstance(receipt, Mapping):
+            continue
+        receipt_id = receipt.get("receipt_id")
+        if not isinstance(receipt_id, str):
+            continue
+        existing = timeline_receipt_by_id.get(receipt_id)
+        if existing is not None and _canonical(existing) != _canonical(receipt):
+            raise XRPIngestionError("current and carried-forward event receipts contain a conflicting receipt ID")
+        timeline_receipt_by_id[receipt_id] = receipt
+    timeline_receipts = list(timeline_receipt_by_id.values())
+
+
     if include_noncommercial_xrpl_nodes:
         xrpl_node_reconciliation = _reconcile_xrpl_node_records(records, xrpl_node_payloads)
     else:
@@ -7461,9 +7728,19 @@ def run_ingestion(
     event_timeline_capture = _capture_event_timeline_registry(
         event_registry_path,
         captured_s,
-        raw_receipts=receipts,
+        raw_receipts=timeline_receipts,
     )
     _write_json(output / "event_timeline.json", event_timeline_capture)
+    summary["event_source_receipt_archive"] = {
+        "status": "WRITTEN",
+        "previous_archive_status": previous_event_source_receipt_status,
+        "previous_entry_count": len(previous_event_source_entries),
+        "current_capture_receipt_count": current_event_source_receipt_count,
+        "entry_count": event_source_receipt_archive["entry_count"],
+        "source_run_id": event_source_receipt_archive["source_run_id"],
+        "artifact_sha256": event_source_receipt_archive["artifact_sha256"],
+        "storage_policy": event_source_receipt_archive["storage_policy"],
+    }
     summary.update({
         "event_timeline_path": "event_timeline.json",
         "event_timeline_status": event_timeline_capture["registry_status"],
@@ -7502,6 +7779,16 @@ def main() -> None:
         help="Capture the bounded, marker-checked primary event-source pages now; scheduled runs do this once daily at 00:15 UTC.",
     )
     parser.add_argument(
+        "--previous-event-source-receipts",
+        default=None,
+        help="Verified cumulative digest-only primary event receipt archive from the immediately preceding same-branch run.",
+    )
+    parser.add_argument(
+        "--previous-event-source-receipts-run-id",
+        default=None,
+        help="Exact GitHub run ID that produced the restored event receipt archive.",
+    )
+    parser.add_argument(
         "--include-sec-filings",
         action="store_true",
         help="Capture read-only SEC EDGAR submissions for Evernorth, Coinbase and Circle.",
@@ -7534,6 +7821,8 @@ def main() -> None:
         previous_receipt_chain_manifest_path=args.previous_receipt_chain_manifest,
         receipt_chain_continuity_status=args.receipt_chain_continuity_status,
         capture_event_sources=True if args.capture_event_sources else None,
+        previous_event_source_receipts_path=args.previous_event_source_receipts,
+        previous_event_source_receipts_run_id=args.previous_event_source_receipts_run_id,
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
 

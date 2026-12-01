@@ -13,6 +13,8 @@ from barrot_agent.evolution.xrp_public_ingestion import (
     XRPIngestionError,
     _capture_event_timeline_registry,
     _capture_public_event_sources,
+    _build_event_source_receipt_archive,
+    _load_previous_event_source_receipt_archive,
     _event_source_capture_due,
     _normalized_event_source_html_text,
 )
@@ -476,3 +478,143 @@ def test_event_source_text_normalizer_extracts_meta_and_jsonld_without_executing
     assert "sbi新生銀行:2,500万ドル" in normalized
     assert "must-not-be-executed" not in normalized
 
+
+
+def test_event_source_receipt_archive_round_trip_is_chain_bound_and_relinks_at_original_capture_time(tmp_path):
+    registry, receipts, failures, raw_only, capture = _capture(tmp_path)
+    assert capture["status"] == "CAPTURED"
+    assert failures == []
+    assert raw_only
+
+    chain = {
+        "schema_version": "barrot.xrp.cross-run-receipt-chain.v1",
+        "current_run": {
+            "run_id": "12345",
+            "repository": "Barrot-Agent/B-Agent",
+            "sha": "a" * 40,
+        },
+        "cross_run_chain_sha256": "b" * 64,
+    }
+    archive, current_count = _build_event_source_receipt_archive(
+        [],
+        receipts,
+        chain,
+        branch="main",
+        repository="Barrot-Agent/B-Agent",
+    )
+    assert current_count == len(EVENT_SOURCE_CAPTURE_SPECS)
+    assert archive["entry_count"] == len(EVENT_SOURCE_CAPTURE_SPECS)
+    archive_path = tmp_path / "event_source_receipts.json"
+    archive_path.write_text(json.dumps(archive, sort_keys=True), encoding="utf-8")
+    chain_path = tmp_path / "cross_run_receipt_chain.json"
+    chain_path.write_text(json.dumps(chain, sort_keys=True), encoding="utf-8")
+
+    entries, status = _load_previous_event_source_receipt_archive(
+        archive_path,
+        expected_run_id="12345",
+        previous_manifest_path=chain_path,
+        expected_branch="main",
+        expected_repository="Barrot-Agent/B-Agent",
+    )
+    assert status["status"] == "VERIFIED"
+    assert status["entry_count"] == len(EVENT_SOURCE_CAPTURE_SPECS)
+
+    timeline = _capture_event_timeline_registry(
+        registry,
+        "2026-11-12T05:00:00.000000Z",
+        raw_receipts=[entry["receipt"] for entry in entries],
+    )
+    assert timeline["public_receipt_relinkage"]["linked_event_count"] == len(EVENT_SOURCE_CAPTURE_SPECS)
+    assert timeline["receipt_complete"] is True
+    assert timeline["model_eligible"] is False
+    for event in timeline["timeline"]["event_timeline"]:
+        assert event["known_at_utc"] == "2026-11-12T04:30:00.000000Z"
+        assert event["receipt_status"] == "VERIFIED_CANONICAL_RECEIPT"
+        assert event["source_capture_history"][-1]["receipt_id"]
+
+
+def test_event_source_receipt_archive_carries_history_without_duplicate_receipts(tmp_path):
+    first_root = tmp_path / "first"
+    first_root.mkdir()
+    _, first_receipts, _, _, _ = _capture(first_root)
+    first_chain = {
+        "current_run": {"run_id": "12345", "repository": "Barrot-Agent/B-Agent", "sha": "a" * 40},
+        "cross_run_chain_sha256": "b" * 64,
+    }
+    first_archive, _ = _build_event_source_receipt_archive(
+        [], first_receipts, first_chain, branch="main", repository="Barrot-Agent/B-Agent"
+    )
+
+    second_root = tmp_path / "second"
+    second_root.mkdir()
+    _, second_receipts, _, _, _ = _capture(
+        second_root,
+        received_at="2026-11-13T04:30:00.000000Z",
+    )
+    second_chain = {
+        "current_run": {"run_id": "12346", "repository": "Barrot-Agent/B-Agent", "sha": "c" * 40},
+        "cross_run_chain_sha256": "d" * 64,
+    }
+    second_archive, current_count = _build_event_source_receipt_archive(
+        first_archive["entries"],
+        second_receipts,
+        second_chain,
+        branch="main",
+        repository="Barrot-Agent/B-Agent",
+    )
+    assert current_count == len(EVENT_SOURCE_CAPTURE_SPECS)
+    assert second_archive["entry_count"] == len(EVENT_SOURCE_CAPTURE_SPECS) * 2
+    assert {entry["source_run_id"] for entry in second_archive["entries"]} == {"12345", "12346"}
+    assert len({entry["receipt"]["receipt_id"] for entry in second_archive["entries"]}) == second_archive["entry_count"]
+
+
+def test_previous_event_source_receipt_archive_rejects_tampering_wrong_run_and_wrong_branch(tmp_path):
+    _, receipts, _, _, _ = _capture(tmp_path)
+    chain = {
+        "schema_version": "barrot.xrp.cross-run-receipt-chain.v1",
+        "current_run": {
+            "run_id": "12345",
+            "repository": "Barrot-Agent/B-Agent",
+            "sha": "a" * 40,
+        },
+        "cross_run_chain_sha256": "b" * 64,
+    }
+    archive, _ = _build_event_source_receipt_archive(
+        [], receipts, chain, branch="main", repository="Barrot-Agent/B-Agent"
+    )
+    archive_path = tmp_path / "event_source_receipts.json"
+    chain_path = tmp_path / "cross_run_receipt_chain.json"
+    chain_path.write_text(json.dumps(chain, sort_keys=True), encoding="utf-8")
+
+    tampered = dict(archive)
+    tampered["entries"] = [dict(entry) for entry in archive["entries"]]
+    tampered["entries"][0] = dict(tampered["entries"][0])
+    tampered["entries"][0]["receipt"] = dict(tampered["entries"][0]["receipt"])
+    tampered["entries"][0]["receipt"]["raw_content_sha256"] = "f" * 64
+    archive_path.write_text(json.dumps(tampered, sort_keys=True), encoding="utf-8")
+    with pytest.raises(XRPIngestionError, match="archive SHA-256"):
+        _load_previous_event_source_receipt_archive(
+            archive_path,
+            expected_run_id="12345",
+            previous_manifest_path=chain_path,
+            expected_branch="main",
+            expected_repository="Barrot-Agent/B-Agent",
+        )
+
+    archive_path.write_text(json.dumps(archive, sort_keys=True), encoding="utf-8")
+    with pytest.raises(XRPIngestionError, match="run ID"):
+        _load_previous_event_source_receipt_archive(
+            archive_path,
+            expected_run_id="99999",
+            previous_manifest_path=chain_path,
+            expected_branch="main",
+            expected_repository="Barrot-Agent/B-Agent",
+        )
+    with pytest.raises(XRPIngestionError, match="different branch"):
+        _load_previous_event_source_receipt_archive(
+            archive_path,
+            expected_run_id="12345",
+            previous_manifest_path=chain_path,
+            expected_branch="integration/other",
+            expected_repository="Barrot-Agent/B-Agent",
+        )

@@ -109,3 +109,16 @@ def test_raw_receipt_artifact_includes_run_summary_and_raw_only_identity_index()
     assert "artifacts/xrp_ingestion/raw_only_sources.json" in paths
     assert "artifacts/xrp_ingestion/disabled_sources.json" in paths
     assert "artifacts/xrp_ingestion/summary.json" in paths
+
+
+def test_primary_event_receipt_archive_is_restored_from_the_same_branch_predecessor_and_uploaded():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert 'gh run download "$previous_run_id" --name "xrp-public-event-receipts-${previous_run_id}"' in text
+    assert 'BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_RUN_ID=$previous_run_id' in text
+    assert "--previous-event-source-receipts" in text
+    assert "--previous-event-source-receipts-run-id" in text
+    assert "xrp-public-event-receipts-${{ github.run_id }}" in text
+    assert "artifacts/xrp_ingestion/event_source_receipts.json" in text
+    assert "retention-days: 90" in text
+    assert "contents: write" not in text
+    assert "git push" not in text
