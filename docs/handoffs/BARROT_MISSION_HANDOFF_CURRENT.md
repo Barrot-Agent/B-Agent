@@ -85,3 +85,41 @@ Primary references: [METI's three-company listing](https://www.meti.go.jp/intro/
 6. Commercial: validate the Barrot-only pilot scope, proof, pricing and ICP; prospect research may proceed separately, but outbound remains paused.
 
 **Run state:** no merge, deployment, secret rotation, Space restart, Kaggle submission, outbound sending, paper trade, fund movement or real-money action was performed in this run.
+
+
+## RUN 88 ADDENDUM — spot microstructure, reported institutional capital and audio-license evidence
+
+### XRP spot / order-book snapshot
+The 2026-12-01 13:19:53–13:19:57Z receipts provide a synchronized descriptive snapshot, not a forecast. Top-of-book:
+- Coinbase XRP-USD: 0.95230 / 0.95240, mid 0.952350, spread 1.050 bp.
+- Kraken XRP-USD: 0.952230 / 0.952370, mid 0.952300, spread 1.470 bp.
+- Bitstamp XRP-USD: 0.952110 / 0.952120, mid 0.952115, spread 0.105 bp.
+- OKX XRP-USDT: 0.953300 / 0.953400, mid 0.953350 USDT; contemporaneous USDT/USD mid 0.998595 implies 0.952011 USD.
+- Bitbank XRP-JPY: 152.320 / 152.321 JPY, mid 152.3205 JPY; no JPY/USD conversion was applied.
+The four USD-normalized mids have a 3.565 bp range and 0.9522075 median. Displayed bid/ask depth (notional in each pair's quote currency; bid/ask imbalance in parentheses):
+- Coinbase: 10 bp $0.348M/$0.354M (-0.010); 50 bp $1.928M/$1.025M (+0.306); 100 bp $4.456M/$1.402M (+0.521).
+- Kraken: 10 bp $0.405M/$0.451M (-0.053); 50 bp $2.460M/$2.068M (+0.087). Its 100-level book does not reach 100 bp, so the 100 bp figure is censored and equals the 50 bp figure.
+- Bitstamp: 10 bp $0.462M/$0.327M (+0.171); 50 bp $0.932M/$0.727M (+0.124); 100 bp $0.936M/$0.762M (+0.103).
+- OKX: 10 bp 0.286M/0.203M USDT (+0.169); 50 bp 0.965M/0.900M USDT (+0.035); 100 bp 1.080M/1.066M USDT (+0.007).
+- Bitbank: 10 bp 18.597M/20.336M JPY (-0.045); 50 bp 38.159M/24.375M JPY (+0.220); 100 bp 43.931M/36.346M JPY (+0.094).
+The 10 bp picture is mixed; deeper displayed books skew bid-heavy on several venues. Do not sum fragmented books, infer durable demand from one snapshot, or treat displayed depth as guaranteed executable liquidity. Pair-specific 24h base volumes in the same capture: Coinbase 70.12M XRP, Kraken 21.88M, Bitstamp 9.99M, OKX 23.12M; these are not a consolidated market total.
+Deribit XRP-USDC perpetual returned last 0.95234, mark 0.95237, index 0.95238, raw open interest 7.79M contracts and funding 0.0. Contract units were not validated and bid/ask were absent, so it remains raw-only. Binance endpoints returned 451 and Bybit endpoints 403; do not bypass regional restrictions.
+
+### ETF holdings and institutional positions — separate stocks from flows
+Issuer pages directly disclosed at least **695.286M XRP** across three funds as of 2026-11-30/12-01:
+- Bitwise XRP ETF: 406,753,409.8 XRP as of Nov 30; market value about $376.09M.
+- Canary XRPC: 237,061,041.284 XRP as of Dec 1; market value about $219.264M.
+- Grayscale GXRP: 51,471,988.7317 XRP as of Nov 30; market value about $47.65M.
+Franklin XRPZ's issuer page reports 310,430,333.34 XRP and $403.94M net assets **as of Nov 4**; treat as stale, not current. 21Shares TOXR reports $99.019M AUM as of Nov 30 and lists Anchorage, BitGo and Coinbase Custody; its page does not disclose a current token quantity. REX XRPR reports $30.608M fund assets as of Nov 27, without a current XRP quantity. Do not add AUM figures as if they were token holdings.
+Primary issuer pages: [Bitwise](https://bitwiseinvestments.com/crypto-funds/xrp), [Canary](https://canaryetfs.com/xrpc/), [Grayscale](https://etfs.grayscale.com/gxrp), [Franklin](https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/47318/SINGLCLASS/franklin-xrp-etf/XRPZ), [21Shares](https://www.21shares.com/en-us/products-us/toxr), [REX](https://www.rexshares.com/xrpr/).
+Goldman Sachs Group's SEC 13F information tables show ETF-share positions across five XRP funds: Q4 2025 **$152.168M**; Q1 2026 no XRP ETF entries; Q2 2026 **$86.506M**; Q3 2026 **$144.000M** (as of Sep 30, filed Nov 16). Q3 line values: 21Shares $10.082M, Bitwise $38.375M, Canary $33.259M, Franklin $47.783M, Grayscale $14.501M. This is actual reported manager position value, not proof of proprietary conviction, beneficial ownership, token holdings or primary-market net inflow. [Q4 2025 SEC table](https://www.sec.gov/Archives/edgar/data/886982/000088698226000093/SubmissionFile2.0.html), [Q1 2026 SEC table](https://www.sec.gov/Archives/edgar/data/886982/000088698226000286/InfoTable_20260513_FinalV.html), [Q2 2026 SEC table](https://www.sec.gov/Archives/edgar/data/886982/000088698226000488/InfoTable_2026-08-13_Final_1.html), [Q3 2026 SEC table](https://www.sec.gov/Archives/edgar/data/886982/000088698226000647/InfoTable_2026-11-13_Final.html).
+A third-party Q3 13F aggregator reports 167 managers and $347.5M across five XRP ETFs; treat that total as an estimate, not a primary SEC aggregate. The April 2026 "actual capital" commentary claiming 84% retail / 15.9% institutional is stale relative to Q3 filings. The Coinbase/EY-Parthenon survey (351 institutional decision-makers) reported 18% current XRP exposure and 25% planned XRP allocation in 2026; 65% of planned increasers cited regulatory clarity as a driver, while 66% still cited regulatory uncertainty as a concern. This is self-reported intent, not deployed capital; the report itself restricts reliance and disclaims independent verification. [Survey PDF](https://www.coinbase.com/institutional/research-insights/reports/2026-institutional-investor-survey.pdf).
+
+### SBIC / ChatGPT exact-phrase context
+A primary Tokyo SBIC East course on 2025-06-12/13 explicitly taught ChatGPT use as part of a generative-AI / machine-learning course for investee companies; a separate SBIC Tokyo seminar on 2025-02-26 was titled “The present and future of generative AI (ChatGPT).” These are educational programs, not evidence of an OpenAI partnership, SBI Holdings relationship, or separate “ChatGPT SBIC” entity. [SBIC course](https://www.sbic.co.jp/training/20250612co/), [SBIC seminar PDF](https://www.sbic.co.jp/wordpress/file/20250226_%E7%94%9F%E6%88%90AI%E3%81%AE%E7%8F%BE%E5%9C%A8%E3%81%A8%E6%9C%AA%E6%9D%A5%E3%80%90%E6%8A%95%E8%B3%87%E8%82%B2%E8%AA%AC%E6%98%8E%E3%81%82%E3%82%8A%E3%80%91.pdf#page=1).
+
+### Audio license and soundfont-routing evidence
+The full-song FluidR3 bundle QC confirms MIT license notice included and the SoundFont binary not bundled. The routed comparison used two FreePats CC0-1.0 piano SoundFonts; license provenance was recorded but not independently legally audited. The keys stem changed (difference RMS 0.0398) while note events and section markers matched; level matching used linear gain only, with no EQ/compression/limiting. Listening was not performed and the native DAW project remains unavailable. This is a verified timbre-routing experiment, **not** verified artistic improvement. The sample-backed full-song pipeline remains internal-only because its seven sample rights receipts are unresolved.
+
+### CI correction and lesson
+The first run after adding the canonical handoff failed the documentation-index test because the new file was not listed in `docs/INDEX.md`. The index was updated. On exact head `42298ef6b4bd7dfb12df39c9a3c9978085336126`, the full suite passed **4,875 passed, 4 skipped, 11 warnings, 21 subtests; 74.86% coverage**, and Money audit, dependency audit, merge-tree, PR-event readiness and audio integration passed. The separate push-event readiness check failed closed because a push has no PR context; the PR-event check passed. This new handoff-only commit must receive its own exact-head checks.
