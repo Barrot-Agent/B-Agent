@@ -9,6 +9,8 @@
 
 This section is the current operational snapshot and supersedes older PR counts, SHAs, run statuses and "latest" claims in the historical sections below. Older evidence is retained as history, not silently rewritten.
 
+- The map update commit is `c0b8b4350e4103c86892340ca921a7980ab9da8f`; this handoff update commit is `f82d00cfe9cdeb7fa62747572e255829e1ee97e7`. The final validation commit is based on `f82d00cfe9cdeb7fa62747572e255829e1ee97e7`; its resulting PR head is returned by GitHub and must receive exact-head CI.
+
 ### Repository and integration state
 
 - **Main:** `3ec8b4e774bc4e6541a849451e747a211a211943`; tree `3e8702b1e6a4d2bd84fdc3a73c92aaf2c76d5f44`; 3,281 recursive entries; tree not truncated.

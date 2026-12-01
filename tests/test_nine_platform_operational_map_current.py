@@ -87,3 +87,17 @@ def test_three_missions_remain_coequal_active_and_round_robin() -> None:
         "long_horizon_continuity_capability_development",
     }
     assert all(item["priority"] == 1 and item["status"] == "active" for item in portfolio["missions"])
+
+
+def test_current_snapshot_inventory_and_priority_contract_are_self_consistent() -> None:
+    data = load_map()
+
+    assert data["repository"]["main_sha"] == data["current_main_sha"]
+    assert data["repository"]["current_main_evidence"]["main_sha"] == data["current_main_sha"]
+    assert data["open_pr_count"] == len(data["open_pr_inventory"])
+    assert data["current_open_pr_count"] == len(data["open_pr_inventory"])
+    assert data["repository"]["current_open_prs"] == data["open_pr_inventory"]
+    assert data["current_priority_contract"]["main_status"] == "THREE_PRIORITY_1_MISSIONS_VERIFIED_ON_MAIN"
+    assert data["current_priority_contract"]["merged_to_main"] is True
+    assert data["commercial"]["scope"] == "BARROT_TECHNOLOGY_ONLY"
+    assert data["commercial"]["outbound_sending"] == "PAUSED"
