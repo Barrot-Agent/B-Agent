@@ -142,6 +142,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/synthesis/paradigm-cycle-01.md - Paradigm cycle 01: cross-analysis, bounded
 
 ## docs/handoffs
+- docs/handoffs/BARROT_MISSION_HANDOFF_CURRENT.md - Canonical operational handoff: three co-equal missions, current integration state, evidence and blockers.
 
 - docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - Owner directive v3 (corrected): three co-equal primary missions, two priority-2 supporting programs, evidence contract, PR outcomes and open decisions.
 
