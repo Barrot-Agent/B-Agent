@@ -237,6 +237,134 @@ def test_pipeline_uses_resolved_samples_and_records_rights(monkeypatch, tmp_path
     assert all(item["sample_rate"] > 0 and item["channels"] in (1, 2) for item in receipts["samples"])
 
 
+
+def test_synth_fallback_covers_drums_lead_and_fx(tmp_path):
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data.update(
+        title="Synth Fallback Probe",
+        duration_bars=2,
+        sections=[{"name": "hook", "bars": 2}],
+        parts=[
+            {"name": "drums", "kind": "drums", "sample": None},
+            {"name": "lead", "kind": "lead", "sample": None},
+            {"name": "fx", "kind": "fx", "sample": None},
+        ],
+    )
+    brief = tmp_path / "synth-fallback.json"
+    brief.write_text(json.dumps(data), encoding="utf-8")
+    out = tmp_path / "synth-fallback-build"
+    production_pipeline.produce(brief, out)
+    receipts = json.loads((out / "sample_receipts.json").read_text(encoding="utf-8"))
+    assert receipts["samples"] == []
+    for name in ("drums", "lead", "fx"):
+        audio, _, _ = production_qc.read_wav(out / "stems" / f"{name}.wav")
+        assert float(np.max(np.abs(audio))) > 0.0
+
+
+@pytest.mark.parametrize(
+    ("part_index", "sample_value", "root_note", "message"),
+    [
+        (0, None, 60, "drum samples are one-shots"),
+        (1, None, 60, "requires a sample path"),
+        (1, "tracks/kits/pd/squelch_F1.wav", 128, "expected an integer in"),
+    ],
+)
+def test_brief_rejects_invalid_sample_root_note(
+    tmp_path, part_index, sample_value, root_note, message
+):
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data["parts"][part_index]["sample"] = sample_value
+    data["parts"][part_index]["sample_root_note"] = root_note
+    path = tmp_path / "bad-root-note.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(production_brief.BriefError, match=message):
+        production_brief.load_brief(path)
+
+
+@pytest.mark.parametrize(
+    ("sample_map", "message"),
+    [
+        ({}, "must not be empty"),
+        ({"tom": "tracks/kits/pd/kick_808.wav"}, "unknown drum sample role"),
+    ],
+)
+def test_brief_rejects_invalid_drum_sample_map(tmp_path, sample_map, message):
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data["parts"][0]["sample"] = sample_map
+    path = tmp_path / "bad-drum-map.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(production_brief.BriefError, match=message):
+        production_brief.load_brief(path)
+
+
+def test_sample_receipts_mark_external_samples_unverified(tmp_path):
+    sample_path = tmp_path / "caller-sample.wav"
+    production_pipeline._write_wav(sample_path, np.full((128, 2), 0.1))
+    receipts = production_pipeline._sample_receipts({
+        "parts": [{"name": "user-part", "sample": str(sample_path)}]
+    })
+    assert len(receipts) == 1
+    assert receipts[0]["rights_status"] == "CALLER_SUPPLIED_UNVERIFIED"
+    assert receipts[0]["sha256"]
+    assert "does not establish ownership or license" in receipts[0]["rights_note"]
+
+
+def test_sampled_renderer_falls_back_for_unmapped_drum_role(monkeypatch):
+    import types
+
+    frames = 128
+    expected = np.full((frames, 2), 0.125)
+    monkeypatch.setattr(
+        production_pipeline, "_render",
+        lambda *args, **kwargs: expected.copy(),
+    )
+    rendered = production_pipeline._render_sampled(
+        "drums",
+        [{"instrument": "snare", "beat": 0.0, "velocity": 100, "pitch": 38}],
+        frames, 120.0, types.SimpleNamespace(PAN={38: 0.0}),
+        {"kick": "not-read-because-this-role-is-unmapped.wav"},
+    )
+    assert np.allclose(rendered, expected)
+
+
+def test_sampled_renderer_duplicates_mono_wav_to_stereo(tmp_path):
+    import types
+
+    path = tmp_path / "mono.wav"
+    mono = (np.sin(np.linspace(0, 2 * np.pi, 256)) * 12000).astype("<i2")
+    with wave.open(str(path), "wb") as handle:
+        handle.setnchannels(1)
+        handle.setsampwidth(2)
+        handle.setframerate(production_pipeline.SR)
+        handle.writeframes(mono.tobytes())
+    rendered = production_pipeline._render_sampled(
+        "keys",
+        [{"instrument": "keys", "beat": 0.0, "velocity": 127, "pitch": 65}],
+        512, 120.0, types.SimpleNamespace(), str(path), 65,
+    )
+    assert rendered.shape == (512, 2)
+    assert float(np.max(np.abs(rendered))) > 0.0
+
+
+@pytest.mark.parametrize("channels", [0, 3])
+def test_sampled_renderer_rejects_empty_or_multichannel_wav(tmp_path, channels):
+    import types
+
+    path = tmp_path / f"invalid-{channels}.wav"
+    with wave.open(str(path), "wb") as handle:
+        handle.setnchannels(2 if channels == 0 else channels)
+        handle.setsampwidth(2)
+        handle.setframerate(production_pipeline.SR)
+        handle.writeframes(b"")
+        if channels != 0:
+            handle.writeframes(np.zeros((32, channels), dtype="<i2").tobytes())
+    with pytest.raises(ValueError, match="no audio" if channels == 0 else "mono or stereo"):
+        production_pipeline._render_sampled(
+            "keys",
+            [{"instrument": "keys", "beat": 0.0, "velocity": 100, "pitch": 60}],
+            512, 120.0, types.SimpleNamespace(), str(path),
+        )
+
 def test_pipeline_writes_24bit_stereo_pcm(tmp_path):
     out = tmp_path / "build"
     production_pipeline.produce(_small(tmp_path), out)
