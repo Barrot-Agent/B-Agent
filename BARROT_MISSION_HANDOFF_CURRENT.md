@@ -4081,3 +4081,70 @@ No merge, deployment, secret rotation, Space restart, Kaggle submission, externa
 - Five inline review threads are now resolved after evidence-backed replies. This is review-thread cleanup, **not an approval**. Reviews remain two bot/agent COMMENTED submissions; independent human approvals: zero.
 - #1721 remains the only open PR and is classified **blocked** (not duplicate or superseded). Merge remains prohibited until an independent human approval is present, effective branch-protection requirements are confirmed, and the automatic Pages publication side effect is explicitly resolved.
 - No merge, deployment, secret rotation, Space restart, Kaggle submission, external model transfer, outbound message, paper trade or real-money action was performed.
+
+
+## RUN 74 — 2026-12-01T05:52:02.543Z — exact-head integration verification and portfolio checkpoint
+
+### Repository and integration state — EXECUTED / VERIFIED
+
+- Main is `0211af16ce2661ce86f72f02875f6461d7e831b3`; recursive tree has **3,281 entries, not truncated**. Main is protected. The only open PR is **#1721**, the existing three-mission priority integration; no new branch or PR was created.
+- PR #1726 was merged at **2026-12-01T02:26:29Z** as main commit `0211af16ce2661ce86f72f02875f6461d7e831b3`. The merge commit signature verifies. Post-merge main CI [46561084691](https://github.com/Barrot-Agent/B-Agent/actions/runs/46561084691) passed **4,858 tests, 0 failed, 4 skipped, 11 warnings, 21 subtests; 74.76% coverage**. Dependency audit [46561084692](https://github.com/Barrot-Agent/B-Agent/actions/runs/46561084692) and money audit [46561084633](https://github.com/Barrot-Agent/B-Agent/actions/runs/46561084633) passed. The merge triggered automatic GitHub Pages publication [46561082712](https://github.com/Barrot-Agent/B-Agent/actions/runs/46561082712); that side effect was not separately authorized.
+- PR #1721 branch head before this Run74 handoff/map update: `0bc9150138753bb4e26c6d15e0d67abf4dd4d221`; comparison with current main: **55 ahead / 0 behind**, merge base `0211af16ce2661ce86f72f02875f6461d7e831b3`, **15 changed paths, 7,164 additions, 1,477 deletions**.
+- **Material PR diff discrepancy remains:** the PR API reports base SHA `74add0263b8e29b4a6f3db40dbf49fe9266cef93`, 99 changed files, 14,860 additions and 1,500 deletions; the PR diff endpoint also returns 99 files. Direct comparison against current main returns 15 paths. Do not merge until this stale-base/diff discrepancy is reconciled without rewriting branch history.
+
+### Exact-head checks on PR #1721 — VERIFIED on `0bc9150138753bb4e26c6d15e0d67abf4dd4d221`
+
+- CI [46583513396](https://github.com/Barrot-Agent/B-Agent/actions/runs/46583513396), full-suite job `142423648327`: **4,862 passed, 0 failed, 4 skipped, 11 warnings, 21 subtests; 74.77% coverage**. The run also passed the ordinary Tests job and Pages validation-only job; the XRP historical backfill replay job was skipped.
+- Dependency audit [46583513608](https://github.com/Barrot-Agent/B-Agent/actions/runs/46583513608): PASS.
+- Money audit [46583513355](https://github.com/Barrot-Agent/B-Agent/actions/runs/46583513355): PASS.
+- Conflict integrity/current-base merge-tree [46583513391](https://github.com/Barrot-Agent/B-Agent/actions/runs/46583513391): PASS.
+- Gated merge readiness [46583513436](https://github.com/Barrot-Agent/B-Agent/actions/runs/46583513436): PASS / READY_FOR_EXPLICIT_MERGE. Its own log states that it is read-only and does not impose approval or branch-protection settings.
+- All five inline review threads are resolved (four outdated, one current). Seven review submissions are all COMMENTED; **zero independent human approvals**.
+- Main branch protection is confirmed at the branch-summary endpoint; four required contexts are visible. The detailed branch-protection endpoint returns HTTP 403, so the effective required-approval count and several settings remain unknown. The visible `Fall Back` ruleset is disabled.
+- **Merge remains blocked.** Zero independent human approvals, unreadable effective approval count, the unresolved 99-vs-15 diff discrepancy, and the unauthorized automatic Pages publication side effect prevent merge. Do not treat READY_FOR_EXPLICIT_MERGE as a substitute for GitHub branch protection or human review.
+
+### Mission-priority state
+
+- Main manifest still contains **five** active priority-1 entries: XRP, professional audio, continuity, recursive self-improvement and transmutation.
+- PR #1721 branch manifest contains exactly **three** active priority-1 missions — XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development — and moves recursive self-improvement plus transmutation to priority 2. Barrot V3 remains the shared execution, orchestration, provenance, safety, authorization and verification foundation.
+- Therefore the correction is verified on the PR branch, **not yet live on main**. No mission has been silently dropped; the two supporting programs remain active but cannot displace the three primary missions.
+
+### XRP intelligence and prediction — EXECUTED; directional forecast withheld
+
+- Latest successful main ingestion [46582058392](https://github.com/Barrot-Agent/B-Agent/actions/runs/46582058392), cutoff **2026-12-01T05:19:37.603019Z**, snapshot `955ff97c60b0a96615ee8c58e8c4db0c9fc8cc03132ac7ef1ebec47d9d840a48`.
+- 34 source receipts: 21 retained raw payloads, 13 digest-only receipts, 18 source failures. Receipt chain continued at sequence 256; no independent external timestamp/WORM anchor exists. Feature-store integrity passed: 256 snapshots, 2,230 input records, 490 delta records, 123 eligible records. It restored from Run 46575151324's per-run checkpoint; GitHub Actions cache remains read-only because its write budget is exhausted.
+- Event timeline: 159 records, **0 retained raw event bytes, 0 raw hashes, 0 verified event-to-receipt links**. Daily event discovery was not due on this hourly run (daily schedule 00:15 UTC; hourly capture at minute 03). SEC capital-event capture remains configuration-blocked: zero filing events, zero raw receipts, three source/configuration failures.
+- Drift: 206 features listed, **0 evaluated**, status INSUFFICIENT_DATA. Walk-forward: 976 rows, PARTIAL_OR_BLOCKED. Forecast status **NOT_ISSUED**; model eligibility false. No paper trade or real-money action.
+- The only normalized quote is same-venue synchronized OKX top-of-book: mid **$0.9536568**, spread **1.1475 bps**, timestamp skew **0.698 seconds**, one publisher-independence group. This is not consolidated cross-venue price/depth.
+- Cross Analysis [46579099997](https://github.com/Barrot-Agent/B-Agent/actions/runs/46579099997) succeeded: 3,217 entity pairs, 990 profiled entities. XRP sentiment age **784.253 hours**, BTC **841.088 hours**; both stale and forecast-ineligible.
+- Run73 primary-source research remains the current research record: regional SBIC East/Central/West are distinct from SBI Holdings; the SBIC/ChatGPT course is educational, not evidence of partnership; ASK Coin remains unresolved (Permission ASK candidate only); “actual capital” remains phrase-context unresolved and not equivalent to observed equity; Camilla/Kamilah channel association is not civil-identity verification; Coinbase/Circle/Ripple/SBI relationships are separated by direct agreements, JVs, distribution and custody evidence. No new phrase/source research was performed in Run74.
+
+### Professional audio production — technical pipeline verified; artistic acceptance absent
+
+- Main code inventory confirms: deterministic offline brief-to-track pipeline; original constrained composition; optional FluidSynth/SoundFont WAV rendering; Standard MIDI export; aligned WAV bundle plus JSON metadata; deterministic technical QC; and level-matched comparison helper. Optional music dependencies are librosa, mido, pretty_midi, pyfluidsynth, scipy, soundfile and pyloudnorm. No `.rpp` or generic DAW-project generator was found in default-branch code search; `audio_bundle.py` explicitly says its MIDI + aligned WAV + JSON output is not a native DAW project.
+- Latest full-song render remains [Run 46567743961](https://github.com/Barrot-Agent/B-Agent/actions/runs/46567743961), on predecessor integration head `d3dbeb4b21b952cd2bd766970fbaf062781a7b2c`; artifacts: bundle 15448233919, QC 15448902616, level-matched comparison 15448837968, SoundFont routing QC 15448443987. It is 175.545 seconds, 80 bars, 110 BPM, D minor, 4/4, 44.1 kHz, nine aligned stereo WAV stems, 11 MIDI tracks and 10 markers. QC: zero clipped samples, peak -6.033 dBFS, true peak -6.000 dBTP, -22.462 LUFS, LRA 7.739 LU, stem-sum correlation 0.999978, relative RMS error 0.006586, mono fold-down loss -0.517 dB.
+- Technical QC is not musical acceptance. Listening remains NOT_PERFORMED; the prior user 3/10 rejection remains the quality baseline. Native DAW project is unavailable. SoundFont/sample rights remain CALLER_SUPPLIED_UNVERIFIED. No improved-quality claim is made.
+
+### Long-horizon continuity, platform map and commercial objective
+
+- Main verifies local versioned state and fresh-process recovery. Signed transfer envelopes/replay guards are implemented and tested across local independent workspaces; actual independent-host transfer, encrypted transport and automatic network sync remain NOT_VERIFIED/NOT_IMPLEMENTED. The three-mission round-robin scheduler is on PR #1721, not main.
+- Only ChatGPT-to-GitHub authentication and data flow are verified. Claude, Grok, Gemini, Copilot, Codex, Hugging Face authenticated model/data flow, Kaggle and Databricks remain untested. No external model-data transfer occurred.
+- Sellbird remains the exact upstream `ethanplusai/sellbird`, v0.5.0, AGPL-3.0-only. It is not installed, authenticated or prospecting-tested. Barrot-only pool: four candidates, zero qualified prospects, zero verified buyer contacts, zero paid lookups, zero approved/sent messages, zero replies, meetings, proposals or collected revenue. Outbound remains PAUSED. Music, songwriting/background vocals and TrekFlex remain excluded.
+
+### DESIGNED / EXECUTED / VERIFIED
+
+- **DESIGNED:** three co-equal priority-1 missions; two priority-2 supporting programs; shared Barrot V3 foundation; evidence-gated forecast abstention; professional audio workflow; long-horizon state and governance; Barrot-only customer acquisition.
+- **EXECUTED:** current main/tree/open-PR audit; current-main branch comparison and PR diff inspection; exact-head CI/security/gated-readiness log inspection; branch-protection and ruleset checks; latest XRP ingestion/cross-analysis log inspection; main audio-code/dependency inventory; PR #1726 merge-commit verification; append-only handoff/map update on existing #1721 branch.
+- **VERIFIED:** main SHA/tree and post-#1726 main CI/dependency/money checks; #1726 merge commit; #1721 pre-update exact-head suite/security/conflict/gated checks; five resolved review threads; current XRP ingestion success and forecast abstention; current audio code capabilities and prior technical render QC; local continuity tests; one verified ChatGPT-to-GitHub connection; Sellbird upstream identity/license and no-send state.
+- **NOT VERIFIED:** #1721 resulting documentation head's exact CI (required after this commit); independent human approval; effective approval count; PR API diff/base reconciliation; Pages publication authorization; XRP predictive edge/event receipt completeness/external anchor; audio artistic improvement/listening acceptance/native DAW project/independent rights audit; independent-host network continuity; eight other platform connections; Sellbird prospecting or revenue.
+
+### Next concrete actions
+
+1. Reconcile #1721's PR API base/diff discrepancy against current main without rewriting branch history; keep the existing branch and PR.
+2. Obtain independent human review/approval, confirm effective branch-protection requirements through an authorized path, and resolve Pages publication authorization before any merge.
+3. Continue XRP event-to-receipt capture, SEC contact configuration, raw-artifact feature-store rebuild, drift evaluation and leakage-safe walk-forward validation. Continue withholding forecasts.
+4. Conduct level-matched human listening, collect explicit acceptance/rejection, audit exact sample rights, and create a reproducible editable DAW project/interchange artifact.
+5. Demonstrate signed continuity recovery between genuinely independent hosts, including stale/conflict/replay tests.
+6. Keep Sellbird Barrot-only; qualify free/low-cost prospects separately from outreach, and keep sending paused until all compliance and user-approval gates pass.
+
+No merge, deployment, secret rotation, Space restart, Kaggle submission, external model transfer, outbound message, paper trade, funds transfer, real-money action or force-push occurred.
