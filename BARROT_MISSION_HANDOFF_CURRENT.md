@@ -4701,3 +4701,65 @@ The separate Audio Render Integration workflow uses FluidSynth and caller-suppli
 - No merge, deployment, workflow modification, secret operation, Space restart, Kaggle submission, external model transfer, outbound message, paper trade, funds transfer, real-money action or force-push occurred.
 
 **Postscript:** this handoff append itself creates a new documentation-only branch head. The exact-head results above certify the pre-append head `9e459372e80424b3fa4227adcc76fe86b5cc5788`; they do not certify the new commit. Fresh exact-head CI is required before any merge consideration.
+
+
+## Run 82 — 2026-12-01T09:40Z
+
+### Integration-first repository state
+
+**DESIGNED:** The proposed mission portfolio in this branch contains exactly three active priority-1 missions—XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development—and two active priority-2 support programs. The persisted scheduler is `priority_tier_round_robin_v1`; blocked or incomplete work still advances the cursor. Barrot V3 remains the shared execution, orchestration, provenance, safety and verification foundation.
+
+**EXECUTED:** Re-fetched the current main tree (3,281 entries), current code, open PR inventory, branch ancestry, changed paths, exact-head checks, CI jobs, dependencies, visible rulesets and this handoff. Current main is `0211af16ce2661ce86f72f02875f6461d7e831b3`. Main CI run [46561084691](https://github.com/Barrot-Agent/B-Agent/actions/runs/46561084691) passed 4,858 tests, 4 skipped, 11 warnings and 21 subtests at 74.76% coverage. No changes were made to main.
+
+**VERIFIED PR inventory (two open PRs; no duplicate objectives or overlapping changed paths):**
+
+- [#1721 — Correct three co-equal primary mission priority tier](https://github.com/Barrot-Agent/B-Agent/pull/1721): open, non-draft, mergeable, 71 commits ahead / 0 behind main, 15 files (8,411 additions / 1,381 deletions), head `2305abe0978549041933889e26a98740e81e1736`. Exact-head full suite [46614499877](https://github.com/Barrot-Agent/B-Agent/actions/runs/46614499877) passed 4,862 tests, 4 skipped, 11 warnings, 21 subtests, 74.77% coverage. Exact-head `pip-audit`, audit, merge-tree verification and read-only merge-readiness checks passed. Historical backfill replay was skipped to preserve real artifacts. **Classification: blocked on governance**—there are zero PR reviews; the readiness workflow explicitly does not enforce approvals or branch protection; the branch-protection API returned 403; the only visible repository ruleset is disabled. Do not merge until required approval/protection conditions can be verified.
+- [#1727 — Render brief-declared WAV samples and record rights receipts](https://github.com/Barrot-Agent/B-Agent/pull/1727): open draft, mergeable, 1 commit ahead / 0 behind main, 4 files (368 additions / 19 deletions), head `114dff9430453695e92fa5c1deee250856a50002`. Exact-head full suite [46617385751](https://github.com/Barrot-Agent/B-Agent/actions/runs/46617385751) passed 4,871 tests, 4 skipped, 11 warnings, 21 subtests, 74.84% coverage; audio-render integration passed. Merge-readiness correctly blocked because the PR is still draft. **Classification: unique/unreviewed and blocked** pending sample-backed end-to-end evaluation, listening/DAW acceptance and rights clearance. Keep it draft.
+- No PR was merged, no source PR was closed, no branch was rewritten, and no main workflow/deployment action was triggered.
+
+The mission manifest on main still has five priority-1 missions. The three-mission/two-supporting-program structure is therefore **implemented on #1721's branch, not yet live on main**.
+
+### XRP intelligence and prediction engine
+
+**EXECUTED / VERIFIED:** Main's scheduled XRP ingestion run [46615650116](https://github.com/Barrot-Agent/B-Agent/actions/runs/46615650116), adapter `xrp-public-market-v3.36`, captured at 2026-12-01T09:22:05Z. Data cutoff: 09:22:05.070184Z. Feature store: 59,599 history records across 260 snapshots; 2,230 input features, 490 deltas, 106 eligible and 384 excluded. The 34-receipt chain continued from sequence 259 to 260 and verified: 21 raw payloads retained, 13 digest-only receipts; cross-run chain SHA-256 `1624ac42d673a0205a45a8da572ccfc14de83d7e3337ad14ed56f10a951ebe57`; receipt-chain head `1145c5ea85342ae7f69dc63c408746c701f99addc28f830e84a170272d39e9d9`. Raw archive digest: `a0dca6f7e26eb4d0a0acf214078edda85f763b291825bac7ccee669222ecb24e`.
+
+- 18 source failures: 8 Binance spot/derivatives endpoints, 5 Bybit spot/derivatives endpoints, 2 ETF issuer pages and 3 SEC EDGAR submission requests. SEC capture for Evernorth, Coinbase and Circle remains `BLOCKED_CONFIGURATION` because a contact identity is not configured; no submissions were captured.
+- Three XRP Insights sources remain disabled under their stated redistribution terms pending written permission. Free non-commercial XRPL nodes remain excluded from scheduled collection.
+- 159 event-timeline entries were loaded, but all 159 lack raw-receipt hashes; event linkage is incomplete. Event discovery is `NOT_SCHEDULED`.
+- Drift evaluated 0 of 206 features and remains `INSUFFICIENT_DATA`. The 1-hour historical walk-forward report contains 992 evaluation rows but remains `PARTIAL_OR_BLOCKED`; no candidate or independent shadow cohort is ready. **Forecast status: `NOT_ISSUED`; no directional forecast or paper trade.**
+- The OKX-only synchronized top-of-book derivation was internally valid (0.604-second component skew; normalized mid approximately 0.955905 USD; spread 1.1448 bps), but both inputs share the OKX publisher group. It is not cross-venue corroboration or full-depth USD liquidity.
+- Morpho's cbXRP/Base snapshot remains research-only: market-state block 64,632,733 is ahead of Morpho's indexer tip 64,625,982, and no canonical Base block timestamp was captured. No inference of Coinbase ownership, native XRP redemption or native XRP spot flow is permitted.
+- External immutable timestamp anchoring is not configured. GitHub artifacts are retention-limited (raw/event receipts 90 days; feature-store checkpoint 7 days); the SQLite store verifies internally, but automatic rebuild from raw receipts is not implemented. The Actions cache budget is read-only; artifact uploads succeeded.
+
+Artifacts: [raw receipts](https://github.com/Barrot-Agent/B-Agent/actions/runs/46615650116/artifacts/15471175490), [receipt-chain index](https://github.com/Barrot-Agent/B-Agent/actions/runs/46615650116/artifacts/15471435188), [event timeline](https://github.com/Barrot-Agent/B-Agent/actions/runs/46615650116/artifacts/15469568893), [feature store](https://github.com/Barrot-Agent/B-Agent/actions/runs/46615650116/artifacts/15471615059), [research correction audit](https://github.com/Barrot-Agent/B-Agent/actions/runs/46615650116/artifacts/15469827505).
+
+### Professional audio production
+
+**EXECUTED / VERIFIED:** The existing audio-render integration run [46617385737](https://github.com/Barrot-Agent/B-Agent/actions/runs/46617385737) produced a technical full-song reference bundle: 80 bars, 110 BPM, D minor, 4/4, 175.545 seconds, 44.1 kHz stereo, nine sample-aligned WAV stems, Standard MIDI with section markers, metadata and QC. QC v1.2.0: no clipped samples; mix peak -6.03 dBFS; true peak -6.00 dBTP; integrated loudness -22.46 LUFS; LRA 7.74 LU; stem-sum correlation 0.999978 and relative RMS error 0.00659. FluidSynth/pyfluidsynth rendered the bundle using Debian FluidR3_GM (MIT notice included). The alternate keys comparison uses a FreePats Upright Piano KW preset whose source page states CC0.
+
+Artifacts: [technical QC](https://github.com/Barrot-Agent/B-Agent/actions/runs/46617385737/artifacts/15470239063), [full-song WAV/stem/MIDI bundle](https://github.com/Barrot-Agent/B-Agent/actions/runs/46617385737/artifacts/15470363957), [level-matched comparison bundle](https://github.com/Barrot-Agent/B-Agent/actions/runs/46617385737/artifacts/15471162287).
+
+This is a reproducible technical reference render, **not** a professional mix/master claim. The QC explicitly reports no native DAW project. No blind listening or user acceptance has occurred. PR #1727 adds brief-declared PCM WAV sample playback, role-based drum maps, deterministic root-note resampling and SHA-256 sample receipts; the full suite passes, but the audio-render workflow artifact is the existing full-song synth path, not a dedicated sample-backed full-song render. Bundled sample rights remain `UNVERIFIED_INTERNAL_EVALUATION_ONLY`; caller-supplied samples are `CALLER_SUPPLIED_UNVERIFIED`. No sample redistribution or commercial use is cleared.
+
+### Long-horizon continuity and platform coordination
+
+**DESIGNED / EXECUTED:** #1721 adds the three-mission priority-tier scheduler and tests for portfolio selection and fresh-process recovery. The branch manifest has three priority-1 missions and two priority-2 supporting programs; main still has five priority-1 missions until merge.
+
+**VERIFIED LIMIT:** Local fresh-process recovery is covered by the passing branch suite. Cross-host synchronization and recovery across independently authenticated model platforms have not been demonstrated. The nine-platform map currently has tested ChatGPT-to-GitHub access only. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks are not to be described as live connections. The GitHub permission snapshot includes admin and push capability; least privilege is not established. Branch-protection policy remains unreadable through the current integration.
+
+### Sellbird and Barrot-only commercial work
+
+**EXECUTED:** Audited the exact public repository [ethanplusai/sellbird](https://github.com/ethanplusai/sellbird), main SHA `8c743f1c475f61f7b2c04e50501cf6938a126ed6`, version 0.5.0, Python 3.11+, license `AGPL-3.0-only`. It is an AI sales prospecting/outreach platform, not a persistent-execution framework. Default discovery uses free OpenStreetMap; the README quotes approximately $0.37 per 1,000 searches for its cheapest paid provider. No paid lookup was made.
+
+**VERIFIED BLOCKER:** Sellbird main's SMTP/IMAP provider still catches IMAP errors and returns an empty reply list, which can make unread replies appear to be no new replies. Upstream [PR #302](https://github.com/ethanplusai/sellbird/pull/302) proposes fail-closed reply reading and a send hold, but remains open; its test workflow is `action_required`, with CLA and DCO checks successful and no reviews. Do not install or rely on it until the fix is merged and tested. Sellbird defaults to per-email approval, but autopilot can be enabled; its warmup `start_date` is blank by default (therefore no warmup ramp), the postal address is blank, and the suppression list is empty in the template. Mailbox authentication, domain health, SPF/DKIM/DMARC, warmup, suppression/opt-out, legal configuration and user campaign approval are absent/unverified. No installation, authentication, sending or deployment occurred.
+
+Commercial scope remains Barrot technology only. The fastest credible offer is a **hypothesis** for a bounded research-provenance pilot: one public-source dataset and one research question, with timestamped source receipts, data-quality checks and a reproducible evidence handoff. Do not sell directional forecasts, WORM storage, production readiness or cross-platform orchestration. Existing four organizations remain discovery candidates only; 0 qualified prospects, 0 verified decision-maker contacts, 0 approved campaigns, 0 sent, 0 replies, 0 meetings, 0 proposals and $0 collected. No music, vocal, TrekFlex or other separate venture prospecting.
+
+### Next bounded actions
+
+1. Keep #1721 blocked until an independent review and branch-protection/approval requirements are confirmed; do not merge on the green read-only gate alone.
+2. Keep #1727 draft. Produce a sample-backed full-song render, inspect its sample receipts and rights, then arrange level-matched listening and native DAW acceptance before readiness review.
+3. Keep XRP forecasts disabled. Address the SEC contact-identity configuration, Binance/Bybit availability, event-to-raw-receipt linkage, drift sample sufficiency and external anchoring without violating provider terms.
+4. Keep Sellbird outbound paused. Recheck upstream PR #302 and its tests before any installation; continue only free Barrot-prospect discovery until a deliverable pilot and campaign controls are validated.
+
+No merge, deployment, restart, secret rotation, paid lookup, external model transfer, outbound email, real-money action or paper trade was performed in this run.
