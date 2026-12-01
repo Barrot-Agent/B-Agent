@@ -133,3 +133,25 @@ def test_referenced_existing_paths_exist() -> None:
         "runs/B-ACES_TRANSMUTED_v1.1.md",
     ]:
         assert (ROOT / relative).exists(), relative
+
+
+def test_registry_rejects_recursive_self_improvement_substituting_for_canonical_xrp_root(tmp_path: Path) -> None:
+    """A supporting program must not redefine the canonical XRP root mission."""
+    manifest = _manifest()
+    manifest["mission_id"] = "recursive_self_improvement"
+    missions = manifest["mission_portfolio"]["missions"]
+    manifest["mission_portfolio"]["missions"] = [
+        item for item in missions
+        if item["mission_id"] != "xrp_intelligence_prediction_engine"
+    ]
+    recursive = next(
+        item for item in manifest["mission_portfolio"]["missions"]
+        if item["mission_id"] == "recursive_self_improvement"
+    )
+    recursive["workstream_source"] = "primary_mission"
+
+    with pytest.raises(
+        MissionRegistryError,
+        match="primary mission id must be xrp_intelligence_prediction_engine",
+    ):
+        MissionRegistry(_write(tmp_path, manifest))
