@@ -6690,7 +6690,19 @@ def _build_event_source_receipt_archive(
     current_count = 0
     if can_bind_current:
         for index, receipt in enumerate(current_receipts):
-            if not isinstance(receipt, Mapping) or receipt.get("source_id") not in EVENT_SOURCE_CAPTURE_BY_ID:
+            if not isinstance(receipt, Mapping):
+                continue
+            source_id = receipt.get("source_id")
+            if source_id not in EVENT_SOURCE_CAPTURE_BY_ID:
+                continue
+            # Marker failures are recorded in the normal raw receipt log, but they
+            # are not successful publisher captures and must not enter this archive.
+            if (
+                receipt.get("raw_bytes_retained") is not False
+                or receipt.get("raw_payload_path") is not None
+                or receipt.get("model_eligible_source") is not False
+                or receipt.get("raw_only_reason") != DIGEST_ONLY_RAW_SOURCE_REASONS[source_id]
+            ):
                 continue
             entry = _validate_event_source_receipt_archive_entry(
                 {
