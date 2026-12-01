@@ -26,6 +26,7 @@ from .production_qc import analyze_wav, read_wav
 SR = 44100
 BEATS_PER_BAR = 4
 BIT_DEPTH = 24
+PREMASTER_PEAK_DBFS_MAX = -6.0
 STEM_GAIN = {"drums": 1.00, "bass": 0.90, "keys": 0.60, "lead": 0.60, "fx": 0.40}
 STEM_PEAK = 0.5  # each stem is peak-normalised to -6 dBFS before its static gain
 SYNTH_KIND = {"bass": "bass", "keys": "pad", "lead": "pluck", "fx": "log"}
@@ -367,22 +368,32 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
     for stem in stems.values():
         mix += stem
     peak = float(np.max(np.abs(mix))) if mix.size else 0.0
-    if peak > 0.98:
-        mix *= 0.98 / peak
+    premaster_ceiling = 10.0 ** (PREMASTER_PEAK_DBFS_MAX / 20.0)
+    premaster_gain = min(1.0, premaster_ceiling / peak) if peak > 0.0 else 1.0
+    mix *= premaster_gain
     _write_wav(out / "instrumental.wav", mix)
 
     ceiling = 10.0 ** (brief["targets"]["peak_dbfs_max"] / 20.0)
-    peak = float(np.max(np.abs(mix))) if mix.size else 0.0
-    gain = min(1.0, ceiling / peak) if peak > 0.0 else 1.0
-    _write_wav(out / "final.wav", mix * gain)
+    premaster_peak = float(np.max(np.abs(mix))) if mix.size else 0.0
+    final_gain = min(1.0, ceiling / premaster_peak) if premaster_peak > 0.0 else 1.0
+    _write_wav(out / "final.wav", mix * final_gain)
 
     qc = analyze_wav(out / "final.wav")
+    premaster_qc = analyze_wav(out / "instrumental.wav")
     expected = round(brief["duration_bars"] * BEATS_PER_BAR * 60.0 / bpm, 6)
     qc.update(
         expected_duration_seconds=expected,
         duration_error_seconds=round(abs(qc["duration_seconds"] - expected), 6),
         peak_target_dbfs_max=brief["targets"]["peak_dbfs_max"],
         within_peak_target=qc["peak_dbfs"] <= brief["targets"]["peak_dbfs_max"],
+        mix_stage="premaster",
+        mastering_applied=False,
+        lufs_target_evaluated=False,
+        premaster_peak_dbfs=premaster_qc["peak_dbfs"],
+        premaster_true_peak_dbtp=premaster_qc["true_peak_dbtp"],
+        premaster_peak_dbfs_max=PREMASTER_PEAK_DBFS_MAX,
+        premaster_gain=round(premaster_gain, 6),
+        final_static_gain=round(final_gain, 6),
     )
     (out / "qc_report.json").write_text(json.dumps(qc, indent=2) + "\n", encoding="utf-8")
     (out / "sample_receipts.json").write_text(
@@ -407,7 +418,12 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
         "parts": brief["parts"],
         "sample_receipts": "sample_receipts.json",
         "sample_rights_status": "UNVERIFIED; not cleared for redistribution or commercial use",
-        "master_gain": round(gain, 6),
+        "mix_stage": "premaster",
+        "mastering_applied": False,
+        "premaster_peak_dbfs_max": PREMASTER_PEAK_DBFS_MAX,
+        "premaster_gain": round(premaster_gain, 6),
+        "final_static_gain": round(final_gain, 6),
+        "master_gain": round(final_gain, 6),
     }
     (out / "arrangement.json").write_text(
         json.dumps(arrangement, indent=2) + "\n", encoding="utf-8")
@@ -426,8 +442,8 @@ def _readme(brief: dict, arrangement: dict, qc: dict) -> str:
         "",
         "## Files",
         "",
-        "- `final.wav` - stereo 24-bit master, peak-limited to the brief target",
-        "- `instrumental.wav` - pre-master mix of all stems",
+        "- final.wav - stereo 24-bit premaster mix with static gain to the brief peak ceiling",
+        "- instrumental.wav - summed premaster mix at or below the -6 dBFS sample-peak ceiling",
         "- `stems/*.wav` - one stereo 24-bit stem per brief part",
         "- `midi/*.mid` - one Standard MIDI File per brief part",
         "- `arrangement.json` - resolved sections, parts, and master gain",
@@ -443,11 +459,15 @@ def _readme(brief: dict, arrangement: dict, qc: dict) -> str:
         f"- DC offset: {qc['dc_offset']}",
         f"- phase correlation: {qc['phase_correlation']}",
         f"- clipping samples: {qc['clipping_count']}",
+        f"- premaster sample peak: {qc['premaster_peak_dbfs']} dBFS (ceiling {qc['premaster_peak_dbfs_max']} dBFS)",
+        "- mastering: not applied; no master-bus processing or loudness normalization",
+        "- integrated LUFS target: not evaluated by this deterministic pipeline",
         f"- duration: {qc['duration_seconds']} s at {qc['sr']} Hz, {qc['bit_depth']}-bit",
         "",
         "Sample playback uses one-shot WAV files; pitched samples use deterministic linear resampling when sample_root_note is supplied.",
         "Sample rights are not established by the renderer. Do not redistribute or commercialize sample-derived output until rights are documented.",
         "",
+        "The mix is a premaster. Drum-stem compression is part of sound design; no master-bus processing or loudness normalization is applied.",
         "Technical QC only. It is not an artistic-quality score.",
         "",
         "## Reproduce",
