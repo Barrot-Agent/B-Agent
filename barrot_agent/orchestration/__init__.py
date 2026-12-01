@@ -1,6 +1,14 @@
 """Barrot orchestration components."""
 
 from .autonomous_state import AutonomousTaskStore
+from .cursor_store import (
+    CursorCorruptionError,
+    CursorIntegrityError,
+    CursorStateError,
+    CursorStore,
+    CursorStoreError,
+    MissionPortfolioCursorStore,
+)
 from .project_state import ProjectStateLedger, generate_transfer_keypair
 from .capability_cycle import (
     CapabilityCycleController,
@@ -81,6 +89,12 @@ from .repository_repair import (
 
 __all__ = [
     "AutonomousTaskStore",
+    "CursorCorruptionError",
+    "CursorIntegrityError",
+    "CursorStateError",
+    "CursorStore",
+    "CursorStoreError",
+    "MissionPortfolioCursorStore",
     "ProjectStateLedger",
     "generate_transfer_keypair",
     "CapabilityCycleController",

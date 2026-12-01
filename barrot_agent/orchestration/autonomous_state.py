@@ -78,6 +78,36 @@ class AutonomousTaskStore:
                 if fcntl is not None:
                     fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
 
+    def quarantine(self, task_id: str, reason: str = "corrupt") -> Path | None:
+        """Move an unreadable checkpoint aside without deleting its bytes."""
+        path = self.path_for(task_id)
+        lock_path = self._lock_path_for(task_id)
+        with lock_path.open("a+", encoding="utf-8") as lock:
+            if fcntl is not None:
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            try:
+                if not path.exists():
+                    return None
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+                suffix = re.sub(r"[^A-Za-z0-9_-]+", "-", reason).strip("-")[:32]
+                suffix = suffix or "corrupt"
+                target = (
+                    self.root / f"{task_id}.{suffix}-{stamp}-{digest[:12]}.json"
+                ).resolve()
+                target.relative_to(self.root)
+                os.replace(path, target)
+                if os.name != "nt":
+                    directory_fd = os.open(self.root, os.O_RDONLY)
+                    try:
+                        os.fsync(directory_fd)
+                    finally:
+                        os.close(directory_fd)
+                return target
+            finally:
+                if fcntl is not None:
+                    fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
     def save(self, task_id: str, state: dict[str, Any]) -> Path:
         path = self.path_for(task_id)
         if not isinstance(state, dict):

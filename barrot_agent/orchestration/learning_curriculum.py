@@ -4,17 +4,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .autonomous_state import AutonomousTaskStore
-from .verified_learning_store import VerifiedLearningStore
+from .cursor_store import MissionPortfolioCursorStore
 from .mission_registry import MissionRegistry
 from .project_state import ProjectStateLedger
+from .verified_learning_store import VerifiedLearningStore
 
 
 class LearningCurriculum:
     """Choose validated goals without starving any co-equal mission."""
 
     CURSOR_TASK_ID = "mission_portfolio"
-    CURSOR_SAVE_RETRIES = 3
+    CURSOR_SAVE_RETRIES = 16
 
     def __init__(
         self,
@@ -32,6 +32,18 @@ class LearningCurriculum:
             self.workspace = Path(".").resolve()
         self.mission_registry = mission_registry or MissionRegistry()
         self.project_state_ledger = ProjectStateLedger(self.workspace)
+        portfolio = self.mission_registry.manifest.get("mission_portfolio")
+        if isinstance(portfolio, dict):
+            self.cursor_store: MissionPortfolioCursorStore | None = MissionPortfolioCursorStore(
+                self.workspace,
+                config=self.mission_registry.portfolio_cursor_config,
+                mission_ids=[
+                    mission["mission_id"]
+                    for mission in self.mission_registry.portfolio_missions
+                ],
+            )
+        else:
+            self.cursor_store = None
 
     def _known_text(self) -> str:
         """Use only records that pass the store's current verification contract."""
@@ -51,61 +63,21 @@ class LearningCurriculum:
         )
 
     def _next_portfolio_goal(self, known: str) -> str | None:
-        """Advance a persistent round-robin cursor; corrupt state fails closed."""
+        """Advance the configured round-robin cursor; corrupt state fails closed."""
         missions = self.mission_registry.portfolio_missions
         mission_ids = [mission["mission_id"] for mission in missions]
-        if not mission_ids:
+        cursor = self.cursor_store
+        if not mission_ids or cursor is None:
             return None
 
-        cursor = AutonomousTaskStore(self.workspace)
-        for _ in range(self.CURSOR_SAVE_RETRIES):
-            state = cursor.load(self.CURSOR_TASK_ID) or {"history": []}
-            history = state.get("history")
-            if not isinstance(history, list):
-                raise ValueError("mission portfolio cursor history must be a list")
-            if len(history) > AutonomousTaskStore.MAX_HISTORY_ITEMS:
-                raise ValueError("mission portfolio cursor history exceeds its retained limit")
-
-            archived_count = state.get("history_archived_count", 0)
-            if type(archived_count) is not int or archived_count < 0:
-                raise ValueError("mission portfolio cursor archived history count is invalid")
-            archive_digest = state.get("history_archive_digest")
-            if archived_count:
-                if (
-                    not isinstance(archive_digest, str)
-                    or len(archive_digest) != 64
-                    or any(character not in "0123456789abcdef" for character in archive_digest)
-                ):
-                    raise ValueError("mission portfolio cursor archive digest is invalid")
-                if not history:
-                    raise ValueError("mission portfolio cursor retained history is missing")
-            elif archive_digest not in (None, ""):
-                raise ValueError("mission portfolio cursor has an archive digest without archived history")
-
-            selection_count = state.get("selection_count", 0)
-            if type(selection_count) is not int or selection_count < 0:
-                raise ValueError("mission portfolio cursor selection count is invalid")
-            if selection_count != archived_count + len(history):
-                raise ValueError("mission portfolio cursor selection count does not match retained history")
-
-            for offset, item in enumerate(history):
-                if not isinstance(item, dict):
-                    raise ValueError("mission portfolio cursor history entry is malformed")
-                history_mission_id = item.get("mission_id")
-                if history_mission_id not in mission_ids:
-                    raise ValueError("mission portfolio cursor history references an unknown mission")
-                expected_selection = archived_count + offset + 1
-                if type(item.get("selection")) is not int or item["selection"] != expected_selection:
-                    raise ValueError("mission portfolio cursor history selection sequence is invalid")
-
+        for _ in range(cursor.max_save_retries):
+            state = cursor.load_or_recover()
             last_selected = state.get("last_selected_mission_id")
-            if history:
-                if last_selected != history[-1]["mission_id"]:
-                    raise ValueError("mission portfolio cursor last selected mission does not match history")
-            elif last_selected is not None or selection_count != 0:
-                raise ValueError("mission portfolio cursor has selections without retained history")
-
-            start = (mission_ids.index(last_selected) + 1) % len(mission_ids) if last_selected else 0
+            start = (
+                (mission_ids.index(last_selected) + 1) % len(mission_ids)
+                if last_selected
+                else 0
+            )
             selected_goal = None
             selected_mission_id = None
             for offset in range(len(missions)):
@@ -119,15 +91,8 @@ class LearningCurriculum:
             if selected_goal is None or selected_mission_id is None:
                 return None
 
-            next_state = dict(state)
-            next_state["history"] = list(history) + [{
-                "mission_id": selected_mission_id,
-                "selection": selection_count + 1,
-            }]
-            next_state["last_selected_mission_id"] = selected_mission_id
-            next_state["selection_count"] = selection_count + 1
             try:
-                cursor.save(self.CURSOR_TASK_ID, next_state)
+                cursor.append_selection(state, selected_mission_id)
             except RuntimeError:
                 # Another worker advanced the cursor after our read. Reload
                 # and select the next mission; never overwrite its progress.

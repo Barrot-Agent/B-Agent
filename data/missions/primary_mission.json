@@ -142,6 +142,18 @@
   "mission_portfolio": {
     "schema_version": "barrot.mission-portfolio.v1",
     "scheduling_policy": "durable_round_robin_v1",
+    "cursor_store": {
+      "schema_version": "barrot.cursor-store.v1",
+      "component": "barrot_agent.orchestration.cursor_store.MissionPortfolioCursorStore",
+      "backend": "AutonomousTaskStore",
+      "task_id": "mission_portfolio",
+      "path": ".barrot/autonomous_tasks/mission_portfolio.json",
+      "owner": "LearningCurriculum",
+      "validation": "fail_closed_on_load_and_save",
+      "recovery": "quarantine_and_rebuild",
+      "migration": "autonomous_task_store_v1",
+      "max_save_retries": 16
+    },
     "priority_rule": "All five missions remain active at priority 1. Every curriculum selection advances the persisted round-robin cursor, including when the previous task is blocked or incomplete, so no mission waits for another mission to finish.",
     "missions": [
       {

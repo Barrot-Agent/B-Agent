@@ -1179,3 +1179,22 @@ Governance remains blocked: PR #1663 draft, zero formal reviews, zero review thr
 - Fixed during build: drum stem clipped at 0 dBFS -> per-hit normalisation + bus compressor; bass was subsonic (synth halves frequency) -> octave map per part.
 - Verify step 3 expectation is wrong for this tree: the two files contain 15 test functions total, so "43 passed" is impossible. Measured 12 passed, 3 skipped (all 3 skips need BARROT_TEST_SF2).
 - Not done: no listening QC (no playback path), no LUFS measurement (`lufs_integrated_range` is recorded but not enforced).
+
+## 2026-12-01 — cursor_store restoration (five-mission scheduler)
+- What changed: added `barrot_agent/orchestration/cursor_store.py`
+  (`MissionPortfolioCursorStore`), manifest config `mission_portfolio.cursor_store`
+  in both manifest copies, registry config validation, `LearningCurriculum`
+  wiring, `AutonomousTaskStore.quarantine`, docs/CURSOR_STORE.md, and
+  tests/test_cursor_store.py. Updated the old contract assertion that required
+  `cursor_store` to be absent.
+- What works now: cursor identity remains `mission_portfolio` at
+  `.barrot/autonomous_tasks/mission_portfolio.json`; five-mission round-robin
+  continues across processes; legacy state migrates without history loss;
+  unreadable JSON is quarantined with a recovery record; integrity-only damage
+  is repaired; semantic corruption fails closed untouched.
+- Evidence: `python3 -m pytest -q -c /dev/null --rootdir=. -p no:cacheprovider
+  tests/test_cursor_store.py ...` -> 107 passed; handoff/contract subset -> 36
+  passed; flake8 clean on the new module and test file.
+- What is broken: nothing known in the changed surface. Full suite not run.
+- Next step: run the full suite on the exact commit before any merge; do not
+  merge or push without owner authorization.

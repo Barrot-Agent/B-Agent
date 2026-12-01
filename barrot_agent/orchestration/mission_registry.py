@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from importlib.resources import files as package_files
 from pathlib import Path
@@ -183,6 +184,64 @@ class MissionRegistry:
                 "A versioned co-equal mission portfolio with durable round-robin scheduling is required."
             )
 
+        cursor_store = portfolio.get("cursor_store")
+        if not isinstance(cursor_store, dict):
+            raise MissionRegistryError(
+                "An explicit mission portfolio cursor store configuration is required."
+            )
+        if cursor_store.get("schema_version") != "barrot.cursor-store.v1":
+            raise MissionRegistryError(
+                "Unsupported mission portfolio cursor store schema."
+            )
+        if cursor_store.get("backend") != "AutonomousTaskStore":
+            raise MissionRegistryError(
+                "The mission portfolio cursor store must use AutonomousTaskStore."
+            )
+        cursor_task_id = cursor_store.get("task_id")
+        if (
+            not isinstance(cursor_task_id, str)
+            or not re.fullmatch(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$", cursor_task_id)
+        ):
+            raise MissionRegistryError(
+                "The mission portfolio cursor task id is invalid."
+            )
+        if cursor_task_id != "mission_portfolio":
+            raise MissionRegistryError(
+                "The mission portfolio cursor identity must remain mission_portfolio."
+            )
+        if cursor_store.get("owner") != "LearningCurriculum":
+            raise MissionRegistryError(
+                "LearningCurriculum must own the mission portfolio cursor store."
+            )
+        if cursor_store.get("validation") != "fail_closed_on_load_and_save":
+            raise MissionRegistryError(
+                "The mission portfolio cursor validation policy is invalid."
+            )
+        if cursor_store.get("recovery") != "quarantine_and_rebuild":
+            raise MissionRegistryError(
+                "The mission portfolio cursor recovery policy is invalid."
+            )
+        if cursor_store.get("migration") != "autonomous_task_store_v1":
+            raise MissionRegistryError(
+                "The mission portfolio cursor migration policy is invalid."
+            )
+        declared_path = cursor_store.get("path")
+        expected_path = f".barrot/autonomous_tasks/{cursor_task_id}.json"
+        if (
+            not isinstance(declared_path, str)
+            or Path(declared_path).is_absolute()
+            or ".." in Path(declared_path).parts
+            or Path(declared_path).as_posix() != expected_path
+        ):
+            raise MissionRegistryError(
+                "The mission portfolio cursor path must match its AutonomousTaskStore location."
+            )
+        cursor_retries = cursor_store.get("max_save_retries")
+        if type(cursor_retries) is not int or not 1 <= cursor_retries <= 100:
+            raise MissionRegistryError(
+                "The mission portfolio cursor retry limit is invalid."
+            )
+
         missions = portfolio.get("missions")
         expected_mission_ids = {
             payload["mission_id"],
@@ -288,6 +347,11 @@ class MissionRegistry:
     def portfolio_missions(self) -> list[dict[str, Any]]:
         """The five active priority-1 missions in their round-robin order."""
         return list(self.manifest["mission_portfolio"]["missions"])
+
+    @property
+    def portfolio_cursor_config(self) -> dict[str, Any]:
+        """The explicit cursor-store configuration declared by the portfolio."""
+        return dict(self.manifest["mission_portfolio"]["cursor_store"])
 
     def sync_project_state(self, ledger: Any) -> dict[str, Any]:
         """Persist the five co-equal mission definitions as versioned ledger records."""

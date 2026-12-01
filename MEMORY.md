@@ -376,3 +376,23 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 - Gap-detector correction: `gate._gaps` treated "improve" as proof of
   verification because `prove` was unanchored. Anchored the group; the demo
   request now reports the verification gap.
+
+## 2026-12-01 — cursor_store restored for the five-mission scheduler
+- Owner instruction for this session supersedes directive v3 §1 line 48:
+  `cursor_store` is back under `mission_portfolio` in both
+  `data/missions/primary_mission.json` and
+  `barrot_agent/data/missions/primary_mission.json`, byte-identical.
+- New `barrot_agent/orchestration/cursor_store.py` wraps the existing
+  `AutonomousTaskStore` under the same `mission_portfolio` task id. No second
+  scheduler and no second cursor ledger.
+- Cursor state now persists `cursor_position` (next index) and an `integrity`
+  SHA-256 block over retained history plus archive metadata. Legacy states are
+  normalized by filling absent fields only; explicit values are never
+  overwritten.
+- Recovery: missing -> empty; unreadable JSON -> quarantine plus a
+  `mission_portfolio.recovery` record; integrity-only damage -> quarantine and
+  repair while preserving history; semantic inconsistency -> fail closed with
+  the original file untouched.
+- Concurrency uses the existing flock plus optimistic `updated_at` check, with
+  a manifest-configured 16-attempt retry bound.
+- Evidence: 22 new cursor tests; 143 relevant mission/scheduler tests passed.
