@@ -119,6 +119,17 @@ jobs:
               echo "BARROT_PREVIOUS_RECEIPT_CHAIN_MANIFEST=$restore_dir/cross_run_receipt_chain.json" >> "$GITHUB_ENV"
               echo "BARROT_RECEIPT_CHAIN_CONTINUITY_STATUS=CONTINUED" >> "$GITHUB_ENV"
               echo "Restored receipt-chain index and confirmed its raw artifact still exists for run $previous_run_id."
+              event_restore_dir="$RUNNER_TEMP/xrp-event-receipt-restore"
+              mkdir -p "$event_restore_dir"
+              if gh run download "$previous_run_id" --name "xrp-public-event-receipts-${previous_run_id}" --dir "$event_restore_dir" >/dev/null 2>&1 && [[ -s "$event_restore_dir/event_source_receipts.json" ]]; then
+                echo "BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_PATH=$event_restore_dir/event_source_receipts.json" >> "$GITHUB_ENV"
+                echo "BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
+                echo "BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_STATUS=RESTORED" >> "$GITHUB_ENV"
+                echo "Restored the predecessor's cumulative digest-only primary event receipt archive."
+              else
+                echo "BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_STATUS=MISSING_PREDECESSOR_ARTIFACT" >> "$GITHUB_ENV"
+                echo "::warning::No predecessor event receipt archive exists; prior event-source receipt continuity is unavailable for this run."
+              fi
             else
               echo "BARROT_RECEIPT_CHAIN_CONTINUITY_STATUS=MISSING_PREDECESSOR_ARTIFACT" >> "$GITHUB_ENV"
               echo "::warning::The predecessor raw artifact is missing/expired or its index run identity does not match; continuity remains unverified."
@@ -212,6 +223,10 @@ jobs:
           if [[ -n "${BARROT_PREVIOUS_RECEIPT_CHAIN_MANIFEST:-}" ]]; then
             args+=(--previous-receipt-chain-manifest "$BARROT_PREVIOUS_RECEIPT_CHAIN_MANIFEST")
           fi
+          if [[ -n "${BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_PATH:-}" && -n "${BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_RUN_ID:-}" ]]; then
+            args+=(--previous-event-source-receipts "$BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_PATH")
+            args+=(--previous-event-source-receipts-run-id "$BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_RUN_ID")
+          fi
           if [[ "${CAPTURE_EVENT_SOURCES:-false}" == "true" ]]; then
             args+=(--capture-event-sources)
           fi
@@ -250,6 +265,7 @@ jobs:
             artifacts/xrp_ingestion/receipt_manifest.json
             artifacts/xrp_ingestion/receipt_chain_manifest.json
             artifacts/xrp_ingestion/cross_run_receipt_chain.json
+            artifacts/xrp_ingestion/event_source_receipts.json
             artifacts/xrp_ingestion/source_failures.json
             artifacts/xrp_ingestion/raw_only_sources.json
             artifacts/xrp_ingestion/disabled_sources.json
@@ -258,6 +274,15 @@ jobs:
             artifacts/xrp_ingestion/drift_report.json
           if-no-files-found: error
           retention-days: 90
+      - name: Upload cumulative primary event-source receipt archive (90-day GitHub artifact; not WORM)
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: xrp-public-event-receipts-${{ github.run_id }}
+          path: artifacts/xrp_ingestion/event_source_receipts.json
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Upload append-only cross-run receipt-chain index (90-day GitHub artifact; not WORM)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
