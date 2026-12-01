@@ -135,7 +135,39 @@
       "latest_audio_keys_routed_bundle": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46359023948/artifacts/15349627178",
       "latest_audio_level_matched_comparison": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46359023948/artifacts/15349762814"
     },
-    "branch_protection_summary": "Visible ruleset 10863829 (Fall Back) is disabled and deletion-only; branch-protection endpoint returned HTTP 403, so required approval/check configuration is unverified.",
+    "branch_protection_summary": {
+      "observed_at_utc": "2026-12-01T02:04:46Z",
+      "source": "GET /repos/Barrot-Agent/B-Agent/branches/main",
+      "branch_protected": true,
+      "protection_enabled": true,
+      "required_status_checks_enforcement_level": "non_admins",
+      "required_status_checks": [
+        "Full repository test suite",
+        "audit",
+        "pip-audit",
+        "Verify PR merge tree against current base"
+      ],
+      "detailed_endpoint_status": "HTTP_403_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION",
+      "required_approval_count": null,
+      "not_verified": [
+        "required approving review count",
+        "strict up-to-date requirement",
+        "administrator enforcement",
+        "force-push policy",
+        "branch-deletion policy"
+      ],
+      "visible_repository_rulesets": [
+        {
+          "id": 10863829,
+          "name": "Fall Back",
+          "enforcement": "disabled",
+          "rules": [
+            "deletion"
+          ]
+        }
+      ],
+      "interpretation": "Main is protected and four required contexts are visible. Approval count and detailed settings remain unknown. The connected PR author cannot provide independent approval."
+    },
     "current_main_evidence": {
       "main_sha": "74add0263b8e29b4a6f3db40dbf49fe9266cef93",
       "tree_sha": "33eff55b2e69267f3b0639e144b3c89c2d956f68",
