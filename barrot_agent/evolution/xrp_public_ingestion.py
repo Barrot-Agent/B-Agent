@@ -6687,15 +6687,16 @@ _LEGACY_EVENT_SOURCE_RECEIPT_SEED_EXPECTED = {
     },
     "entry_count": 7,
     "entries_sha256": "0a9cc1cb343f9b3d04ece7db99c2d096edfea627485290f75dd4627e71dfa1d8",
-    "receipt_ids_by_source": {
-        "sbi_remit_xrp_odl_corridor_expansion_20230906": "6ee54af46c7345992bd3133319359d57f2e495b7fa7e736f0574bc37bd3615ed",
-        "circle_usdc_xrpl_native_launch_20250612": "c12c17906cf98706603ccfc70fb31b2fe7079715c047ce5d93ae45709715c2f7",
-        "ripple_xrp_holdings_20260930": "efadf971f25352310a98d0ebfac5f3ab6635e0d2acb1302608cba9d80f38a081",
-        "occ_ripple_national_trust_bank_cas_20261026": "effaf6fdff0423c7c08a71893c75cf1e3550db2cba7da39943060f1f443e2d6a",
-        "ripple_coinbase_rlusd_partnership_20261028": "1a2f9c559da50e903a6a51bfc432ea1d867895ea002b074a39eff1c0d3fd71f0",
-        "occ_coinbase_national_trust_bank_20261106": "a7742ec06d3cd6761c985abe5788ca8cce54a80a1aac4de2e8764fb7e2109d2d",
-        "dbs_circle_usdc_access_20261118": "6810b1fa9ca977472965238d4e0b227a75128a86f5e129d2420712d0e73fd5d7",
-    },
+}
+
+_LEGACY_EVENT_SOURCE_RECEIPT_SEED_EXPECTED_RECEIPT_IDS_BY_SOURCE = {
+    "sbi_remit_xrp_odl_corridor_expansion_20230906": "6ee54af46c7345992bd3133319359d57f2e495b7fa7e736f0574bc37bd3615ed",
+    "circle_usdc_xrpl_native_launch_20250612": "c12c17906cf98706603ccfc70fb31b2fe7079715c047ce5d93ae45709715c2f7",
+    "ripple_xrp_holdings_20260930": "efadf971f25352310a98d0ebfac5f3ab6635e0d2acb1302608cba9d80f38a081",
+    "occ_ripple_national_trust_bank_cas_20261026": "effaf6fdff0423c7c08a71893c75cf1e3550db2cba7da39943060f1f443e2d6a",
+    "ripple_coinbase_rlusd_partnership_20261028": "1a2f9c559da50e903a6a51bfc432ea1d867895ea002b074a39eff1c0d3fd71f0",
+    "occ_coinbase_national_trust_bank_20261106": "a7742ec06d3cd6761c985abe5788ca8cce54a80a1aac4de2e8764fb7e2109d2d",
+    "dbs_circle_usdc_access_20261118": "6810b1fa9ca977472965238d4e0b227a75128a86f5e129d2420712d0e73fd5d7",
 }
 
 
@@ -6737,13 +6738,13 @@ def _load_legacy_event_source_receipt_seed(seed_path: str | Path) -> tuple[list[
         if (
             item["source_run_id"] != expected["source_run_id"]
             or item["source_cross_run_chain_sha256"] != expected["source_cross_run_chain_sha256"]
-            or expected["receipt_ids_by_source"].get(receipt["source_id"]) != receipt_id
+            or _LEGACY_EVENT_SOURCE_RECEIPT_SEED_EXPECTED_RECEIPT_IDS_BY_SOURCE.get(receipt["source_id"]) != receipt_id
             or receipt_id in seen
         ):
             raise XRPIngestionError("legacy event receipt seed entry provenance or identity is invalid")
         seen.add(receipt_id)
         validated.append(item)
-    if seen != set(expected["receipt_ids_by_source"].values()):
+    if seen != set(_LEGACY_EVENT_SOURCE_RECEIPT_SEED_EXPECTED_RECEIPT_IDS_BY_SOURCE.values()):
         raise XRPIngestionError("legacy event receipt seed does not contain the exact verified receipt set")
     return validated, {
         "status": "VERIFIED",
