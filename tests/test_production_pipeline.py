@@ -190,11 +190,24 @@ def test_pipeline_produces_every_artifact(tmp_path):
     assert qc["sr"] == production_pipeline.SR
     assert qc["within_peak_target"] is True
     assert qc["peak_dbfs"] <= qc["peak_target_dbfs_max"]
+    assert qc["mix_stage"] == "premaster"
+    assert qc["mastering_applied"] is False
+    assert qc["lufs_target_evaluated"] is False
+    assert qc["premaster_peak_dbfs_max"] == production_pipeline.PREMASTER_PEAK_DBFS_MAX
+    assert qc["premaster_peak_dbfs"] <= production_pipeline.PREMASTER_PEAK_DBFS_MAX
+    assert qc["premaster_true_peak_dbtp"] <= production_pipeline.PREMASTER_PEAK_DBFS_MAX
+    instrumental_qc = production_qc.analyze_wav(out / "instrumental.wav")
+    assert instrumental_qc["peak_dbfs"] <= production_pipeline.PREMASTER_PEAK_DBFS_MAX
 
     arrangement = json.loads((out / "arrangement.json").read_text(encoding="utf-8"))
     assert [section["start_bar"] for section in arrangement["sections"]] == [1, 2]
     assert sum(section["bars"] for section in arrangement["sections"]) == 2
     assert arrangement["title"] == "Small Brief"
+    assert arrangement["mix_stage"] == "premaster"
+    assert arrangement["mastering_applied"] is False
+    readme = (out / "README.md").read_text(encoding="utf-8").lower()
+    assert "premaster" in readme
+    assert "mastering: not applied" in readme
     assert result["qc"]["duration_seconds"] == pytest.approx(
         arrangement["duration_seconds"], abs=1e-5)
 
