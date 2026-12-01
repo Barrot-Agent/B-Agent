@@ -1,7 +1,8 @@
 # CAC-001 — Integrated cognitive architecture: implementation and measurement
 
 Date: 2026-12-01. Repository: `Barrot-Agent/B-Agent`, branch
-`phase1/digital-downloads-paid-issue-pr`. Follows
+`phase1/digital-downloads-paid-issue-pr`. Delivered on branch
+`cac-001-phase2`, pushed to `origin`. Follows
 `docs/research/CAC-001-CAPABILITY-MAP.md` (phase 1: capability map, graded
 source inventory, gap matrix, E0 calibration instrument).
 
