@@ -24,6 +24,8 @@ This section is the current operational snapshot and supersedes older PR counts,
 - Main branch protection is present. The connector cannot read full protection details (HTTP 403); required checks visible in the repository configuration include the full repository suite, dependency audit, pip-audit and merge-tree verification. Required approval count remains unknown. No bypass was attempted.
 - This reconciliation created no branch or PR and merged nothing. It fixed one test on #1730's existing branch and updated the current handoff and operational map on #1728's existing branch. Exact-head CI must be rerun after these two documentation/map commits change #1728's head.
 
+- **Validation correction on #1728:** exact-head full-suite run [46763634806](https://github.com/Barrot-Agent/B-Agent/actions/runs/46763634806) on `86f120e0345430cf4256a4e72774181993fa81d2` completed with 4,881 passed, 1 failed, 4 skipped, 11 warnings, 21 subtests and 74.86% coverage. The sole failure was the operational-map test detecting that the map shortened the required check context to `Verify PR merge tree`; the exact configured name is `Verify PR merge tree against current base`. This was a map-data mismatch, not a product-code failure. The current corrective commit restores the exact context in all map copies. A new exact-head full-suite run is required.
+
 ### XRP intelligence and prediction engine
 
 **EXECUTED / VERIFIED — ingestion is running; predictive eligibility is not established.**
