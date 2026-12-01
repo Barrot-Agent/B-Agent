@@ -17,6 +17,8 @@ DEFAULT_MISSION_PATH = (
     / "primary_mission.json"
 )
 
+XRP_MISSION_ID = "xrp_intelligence_prediction_engine"
+
 
 class MissionRegistryError(ValueError):
     """Raised when the primary mission manifest is missing or unsafe."""
@@ -95,8 +97,10 @@ class MissionRegistry:
             .replace("+00:00", "Z")
         )
 
-        if not isinstance(payload.get("mission_id"), str) or not payload["mission_id"].strip():
-            raise MissionRegistryError("Primary mission id is required.")
+        if payload.get("mission_id") != XRP_MISSION_ID:
+            raise MissionRegistryError(
+                f"The primary mission id must be {XRP_MISSION_ID}."
+            )
 
         if not isinstance(payload.get("title"), str) or not payload["title"].strip():
             raise MissionRegistryError("Primary mission title is required.")
@@ -185,7 +189,7 @@ class MissionRegistry:
 
         missions = portfolio.get("missions")
         primary_mission_ids = {
-            payload["mission_id"],
+            XRP_MISSION_ID,
             "professional_audio_production",
             "long_horizon_continuity_capability_development",
         }
@@ -226,7 +230,7 @@ class MissionRegistry:
             if not isinstance(mission.get("objective"), str) or not mission["objective"].strip():
                 raise MissionRegistryError(f"Mission objective is required for {mission_id}.")
 
-            if mission_id == payload["mission_id"]:
+            if mission_id == XRP_MISSION_ID:
                 if mission.get("workstream_source") != "primary_mission":
                     raise MissionRegistryError("The XRP mission must reuse the primary mission workstreams.")
             else:

@@ -312,6 +312,11 @@ def test_ask_barrot_reads_three_priority_one_and_two_supporting_programs(tmp_pat
     assert "Transmutation: Skill Synthesis and Domain/Specialist Shifting" in status
     assert "priority=1; status=active; role=co-equal primary" in status
     assert "priority=2; status=active; role=supporting" in status
+    assert "measured, reversible, independently evaluated cycles" in status
+    assert "never self-approve" in status
+    assert "never patch production models in place" in status
+    assert "must not displace the three priority-1 missions" in status
+    assert "never create a parallel skill system" in status
 
 
 def test_ask_barrot_fails_closed_on_mission_priority_demotion(tmp_path: Path) -> None:
@@ -589,3 +594,19 @@ def test_mission_manifest_revision_supersedes_prior_records_without_erasing_hist
     assert old_ids.issubset(superseded_ids)
     assert len(active) == 5
     assert after["conflicts"] == []
+
+
+def test_ask_barrot_fails_closed_on_noncanonical_primary_mission_id(tmp_path: Path) -> None:
+    path = tmp_path / "data" / "missions"
+    path.mkdir(parents=True)
+    manifest = _manifest()
+    manifest["mission_id"] = "unreviewed_primary_mission"
+    (path / "primary_mission.json").write_text(
+        json.dumps(manifest),
+        encoding="utf-8",
+    )
+
+    status = load_mission_portfolio_status(tmp_path)
+
+    assert "INVALID" in status
+    assert "top-level mission id must remain xrp_intelligence_prediction_engine" in status

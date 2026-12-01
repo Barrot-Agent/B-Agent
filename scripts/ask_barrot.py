@@ -163,6 +163,12 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
             "an object. Fail closed and do not silently demote any mission."
         )
 
+    if manifest.get("mission_id") != "xrp_intelligence_prediction_engine":
+        return (
+            "\n\nMission portfolio status: INVALID; the top-level mission id must remain "
+            "xrp_intelligence_prediction_engine. Fail closed and do not silently replace XRP."
+        )
+
     portfolio = manifest.get("mission_portfolio")
     foundation = manifest.get("foundation")
     if not isinstance(portfolio, dict) or not isinstance(foundation, dict):
@@ -200,6 +206,8 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
             or item.get("status") != "active"
             or not isinstance(item.get("title"), str)
             or not item["title"].strip()
+            or not isinstance(item.get("objective"), str)
+            or not item["objective"].strip()
             for item in missions
         )
         or foundation.get("id") != "barrot_v3"
@@ -219,6 +227,8 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         lines.append(
             f"- {item['title']}: priority={item['priority']}; status={item['status']}; role={role}"
         )
+        if item["priority"] == 2:
+            lines.append(f"  Supporting-program objective: {item['objective']}")
     lines.append(
         "Exactly three active priority-1 missions share the automatic round-robin equally. "
         "The two active priority-2 supporting programs cannot displace or starve them. "

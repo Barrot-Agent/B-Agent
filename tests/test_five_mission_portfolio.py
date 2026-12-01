@@ -68,6 +68,23 @@ def test_registry_rejects_substituted_mission_id(tmp_path: Path) -> None:
         MissionRegistry(_write(tmp_path, manifest))
 
 
+def test_registry_rejects_redefined_primary_mission_id_even_if_portfolio_matches(tmp_path: Path) -> None:
+    manifest = _manifest()
+    manifest["mission_id"] = "unreviewed_primary_mission"
+    xrp = next(
+        item
+        for item in manifest["mission_portfolio"]["missions"]
+        if item["mission_id"] == "xrp_intelligence_prediction_engine"
+    )
+    xrp["mission_id"] = "unreviewed_primary_mission"
+
+    with pytest.raises(
+        MissionRegistryError,
+        match="primary mission id must be xrp_intelligence_prediction_engine",
+    ):
+        MissionRegistry(_write(tmp_path, manifest))
+
+
 def test_registry_rejects_sixth_mission(tmp_path: Path) -> None:
     manifest = _manifest()
     extra = copy.deepcopy(manifest["mission_portfolio"]["missions"][4])
