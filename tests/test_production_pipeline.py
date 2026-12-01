@@ -29,9 +29,13 @@ def _small(tmp_path: Path, *, bars: int = 2) -> Path:
         duration_bars=bars,
         sections=[{"name": "intro", "bars": 1}, {"name": "hook", "bars": bars - 1}],
         parts=[
-            {"name": "drums", "kind": "drums", "sample": "tracks/kits/pd/kick_808.wav"},
-            {"name": "bass", "kind": "bass", "sample": "tracks/kits/pd/squelch_F1.wav"},
-            {"name": "keys", "kind": "keys", "sample": "tracks/kits/pd/harp_F4.wav"},
+            {"name": "drums", "kind": "drums", "sample": {
+                "kick": "tracks/kits/pd/kick_808.wav",
+                "snare": "tracks/kits/pd/snare_808.wav",
+                "hihat": "tracks/kits/pd/hihat_closed_808.wav",
+            }},
+            {"name": "bass", "kind": "bass", "sample": "tracks/kits/pd/squelch_F1.wav", "sample_root_note": 29},
+            {"name": "keys", "kind": "keys", "sample": "tracks/kits/pd/harp_F4.wav", "sample_root_note": 65},
         ],
     )
     target = tmp_path / "brief.json"
@@ -50,8 +54,10 @@ def test_example_brief_resolves_required_fields():
     assert sum(section["bars"] for section in brief["sections"]) == 32
     assert [part["kind"] for part in brief["parts"]] == ["drums", "bass", "keys", "lead", "fx"]
     for part in brief["parts"]:
-        assert Path(part["sample"]).is_file()
-        assert Path(part["sample"]).is_absolute()
+        sample = part["sample"]
+        paths = sample.values() if isinstance(sample, dict) else [sample]
+        assert all(Path(sample_path).is_file() for sample_path in paths)
+        assert all(Path(sample_path).is_absolute() for sample_path in paths)
 
 
 def test_brief_rejects_unknown_top_level_key(tmp_path):
@@ -167,7 +173,7 @@ def test_pipeline_produces_every_artifact(tmp_path):
     result = production_pipeline.produce(brief, out)
 
     for name in ("final.wav", "instrumental.wav", "arrangement.json",
-                 "qc_report.json", "brief_resolved.json", "README.md"):
+                 "qc_report.json", "sample_receipts.json", "brief_resolved.json", "README.md"):
         assert (out / name).is_file(), name
     stems = sorted(path.name for path in (out / "stems").glob("*.wav"))
     assert stems == ["bass.wav", "drums.wav", "keys.wav"]
@@ -196,6 +202,39 @@ def test_pipeline_produces_every_artifact(tmp_path):
     assert resolved["title"] == "Small Brief"
     assert resolved["seed"] == 9501
     assert "Small Brief" in (out / "README.md").read_text(encoding="utf-8")
+
+
+def test_brief_rejects_sample_map_for_pitched_part(tmp_path):
+    data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    data["parts"][1]["sample"] = {"kick": "tracks/kits/pd/kick_808.wav"}
+    path = tmp_path / "bad-map.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(production_brief.BriefError, match="only supported for drums"):
+        production_brief.load_brief(path)
+
+
+def test_pipeline_uses_resolved_samples_and_records_rights(monkeypatch, tmp_path):
+    brief = _small(tmp_path)
+    monkeypatch.setattr(
+        production_pipeline,
+        "_render",
+        lambda *args, **kwargs: pytest.fail("sample-backed parts must not silently use the synth"),
+    )
+    out = tmp_path / "sampled-build"
+    production_pipeline.produce(brief, out)
+    receipts = json.loads((out / "sample_receipts.json").read_text(encoding="utf-8"))
+    assert receipts["rights_status"] == "UNVERIFIED"
+    assert receipts["commercial_use"] == "NOT_CLEARED"
+    assert len(receipts["samples"]) == 5
+    assert {item["role"] for item in receipts["samples"] if item["part"] == "drums"} == {
+        "kick", "snare", "hihat"
+    }
+    assert all(item["sha256"] and item["size_bytes"] > 0 for item in receipts["samples"])
+    assert all(
+        item["rights_status"] == "UNVERIFIED_INTERNAL_EVALUATION_ONLY"
+        for item in receipts["samples"]
+    )
+    assert all(item["sample_rate"] > 0 and item["channels"] in (1, 2) for item in receipts["samples"])
 
 
 def test_pipeline_writes_24bit_stereo_pcm(tmp_path):
