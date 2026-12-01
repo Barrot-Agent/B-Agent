@@ -4148,3 +4148,12 @@ No merge, deployment, secret rotation, Space restart, Kaggle submission, externa
 6. Keep Sellbird Barrot-only; qualify free/low-cost prospects separately from outreach, and keep sending paused until all compliance and user-approval gates pass.
 
 No merge, deployment, secret rotation, Space restart, Kaggle submission, external model transfer, outbound message, paper trade, funds transfer, real-money action or force-push occurred.
+
+
+## RUN 74 POST-COMMIT / BASE-REFRESH SUPPLEMENT — 2026-12-01T06:04:35.634Z
+
+- The Run74 handoff/map commit `2a055d7e3a20747b819a3a22d4389921ed19a1aa` received exact-head pull-request CI: **4,862 passed, 0 failed, 4 skipped, 11 warnings, 21 subtests, 74.77% coverage**. Dependency audit, money audit, current-base merge-tree verification and read-only gated readiness all passed. Exact runs: CI [46586131559](https://github.com/Barrot-Agent/B-Agent/actions/runs/46586131559), dependency [46586131471](https://github.com/Barrot-Agent/B-Agent/actions/runs/46586131471), money [46586131603](https://github.com/Barrot-Agent/B-Agent/actions/runs/46586131603), conflict [46586131477](https://github.com/Barrot-Agent/B-Agent/actions/runs/46586131477), gate [46586131656](https://github.com/Barrot-Agent/B-Agent/actions/runs/46586131656).
+- The stale PR base/diff mismatch was **resolved without a branch rewrite** by refreshing the existing PR's base branch to `main`. The PR API now reports base SHA `0211af16ce2661ce86f72f02875f6461d7e831b3`, 15 changed files, 7,382 additions and 1,372 deletions; the PR diff endpoint returns 15 files and the direct current-main comparison agrees. Branch is 56 ahead / 0 behind.
+- Remaining merge blockers: zero independent human approvals; effective required approval count and detailed branch-protection settings remain unreadable because the branch-protection endpoint returns HTTP 403; automatic GitHub Pages publication after PR #1726 is not separately authorized. The gated workflow is read-only and cannot waive these requirements.
+- PR #1721 description was refreshed with the current head, exact-head checks, resolved diff and remaining blockers. No merge occurred.
+- This handoff/map update itself creates a new documentation-only head and therefore requires its own fresh exact-head checks before merge.
