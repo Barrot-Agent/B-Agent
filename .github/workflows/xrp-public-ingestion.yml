@@ -219,6 +219,7 @@ jobs:
             --coinbase-backfill-days "${{ github.event_name == 'workflow_dispatch' && inputs.coinbase_backfill_days || 0 }}"
             --include-sec-filings
             --receipt-chain-continuity-status "${BARROT_RECEIPT_CHAIN_CONTINUITY_STATUS:-BOOTSTRAP}"
+            --legacy-event-source-receipt-seed research/operations/xrp_legacy_event_source_receipt_seed_20261201.json
           )
           if [[ -n "${BARROT_PREVIOUS_RECEIPT_CHAIN_MANIFEST:-}" ]]; then
             args+=(--previous-receipt-chain-manifest "$BARROT_PREVIOUS_RECEIPT_CHAIN_MANIFEST")
@@ -266,6 +267,7 @@ jobs:
             artifacts/xrp_ingestion/receipt_chain_manifest.json
             artifacts/xrp_ingestion/cross_run_receipt_chain.json
             artifacts/xrp_ingestion/event_source_receipts.json
+            research/operations/xrp_legacy_event_source_receipt_seed_20261201.json
             artifacts/xrp_ingestion/source_failures.json
             artifacts/xrp_ingestion/raw_only_sources.json
             artifacts/xrp_ingestion/disabled_sources.json

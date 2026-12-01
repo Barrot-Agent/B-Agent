@@ -122,3 +122,15 @@ def test_primary_event_receipt_archive_is_restored_from_the_same_branch_predeces
     assert "retention-days: 90" in text
     assert "contents: write" not in text
     assert "git push" not in text
+
+
+def test_pinned_legacy_event_receipt_seed_is_passed_to_ingestion_and_uploaded():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    seed_path = "research/operations/xrp_legacy_event_source_receipt_seed_20261201.json"
+    assert f"--legacy-event-source-receipt-seed {seed_path}" in text
+    payload = yaml.load(text, Loader=yaml.BaseLoader)
+    upload = next(
+        step for step in payload["jobs"]["capture"]["steps"]
+        if step.get("name") == "Upload content-addressed raw-source receipts (90-day GitHub artifact; not WORM)"
+    )
+    assert seed_path in upload["with"]["path"].splitlines()

@@ -6652,6 +6652,109 @@ def _load_previous_event_source_receipt_archive(
     return validated, status
 
 
+
+_LEGACY_EVENT_SOURCE_RECEIPT_SEED_EXPECTED = {
+    "artifact_sha256": "166e5be4a15df69f97bf2d6089a454a3e49ae078b2463023dcfc3d71985c26bb",
+    "source_run_id": "46548912497",
+    "source_repository": "Barrot-Agent/B-Agent",
+    "source_branch": "main",
+    "source_commit": "74add0263b8e29b4a6f3db40dbf49fe9266cef93",
+    "source_cross_run_chain_sha256": "e0ba413701b083600cc6e1371805f8cb1c95b9952ef915d4b8a3c99fcad8a314",
+    "source_cross_run_sequence": 251,
+    "source_event_timeline_artifact_sha256": "8002fcc4be335755b006b56ac48dd9e4371e8c3d67a3e83c6a02210059796099",
+    "source_event_receipt_linkage": {
+        "digest_only_verified_count": 7,
+        "event_count": 159,
+        "raw_bytes_retained_verified_count": 0,
+        "receipt_complete": False,
+        "status": "INCOMPLETE",
+        "verified_receipt_count": 7,
+    },
+    "source_receipt_chain_manifest": {
+        "chain_head_sha256": "f892d5cec27d6e312ddc630240e27b51fdc7586f59a0f1c9759224454820da7e",
+        "chain_log_sha256": "d433a5e45b2aee0cdddcbbd635ffb1466ff57e3f6311602388fc6df157cabcbc",
+        "digest_only_receipt_count": 24,
+        "receipt_count": 45,
+        "receipt_log_sha256": "7a098b5ab60f4ede302bdb139a1293c5576077fefd2ddb48b515340312397f7c",
+        "retained_raw_payload_count": 21,
+        "verification_status": "PASS",
+        "verified": True,
+    },
+    "source_artifacts": {
+        "events": {"id": 15440143254, "name": "xrp-public-events-46548912497"},
+        "raw": {"id": 15439733544, "name": "xrp-public-raw-46548912497"},
+        "receipt_index": {"id": 15440332042, "name": "xrp-public-receipt-index-46548912497"},
+    },
+    "entry_count": 7,
+    "entries_sha256": "0a9cc1cb343f9b3d04ece7db99c2d096edfea627485290f75dd4627e71dfa1d8",
+    "receipt_ids_by_source": {
+        "sbi_remit_xrp_odl_corridor_expansion_20230906": "6ee54af46c7345992bd3133319359d57f2e495b7fa7e736f0574bc37bd3615ed",
+        "circle_usdc_xrpl_native_launch_20250612": "c12c17906cf98706603ccfc70fb31b2fe7079715c047ce5d93ae45709715c2f7",
+        "ripple_xrp_holdings_20260930": "efadf971f25352310a98d0ebfac5f3ab6635e0d2acb1302608cba9d80f38a081",
+        "occ_ripple_national_trust_bank_cas_20261026": "effaf6fdff0423c7c08a71893c75cf1e3550db2cba7da39943060f1f443e2d6a",
+        "ripple_coinbase_rlusd_partnership_20261028": "1a2f9c559da50e903a6a51bfc432ea1d867895ea002b074a39eff1c0d3fd71f0",
+        "occ_coinbase_national_trust_bank_20261106": "a7742ec06d3cd6761c985abe5788ca8cce54a80a1aac4de2e8764fb7e2109d2d",
+        "dbs_circle_usdc_access_20261118": "6810b1fa9ca977472965238d4e0b227a75128a86f5e129d2420712d0e73fd5d7",
+    },
+}
+
+
+def _load_legacy_event_source_receipt_seed(seed_path: str | Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Load the pinned one-time recovery seed for seven previously verified digest-only event receipts."""
+    try:
+        seed = json.loads(Path(seed_path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise XRPIngestionError("legacy event receipt seed is missing or invalid JSON") from exc
+    if (
+        not isinstance(seed, dict)
+        or seed.get("schema_version") != "1.0.0"
+        or seed.get("artifact_type") != "barrot.xrp.legacy_event_source_receipt_seed"
+    ):
+        raise XRPIngestionError("legacy event receipt seed schema is invalid")
+
+    expected = _LEGACY_EVENT_SOURCE_RECEIPT_SEED_EXPECTED
+    for key, value in expected.items():
+        if seed.get(key) != value:
+            raise XRPIngestionError(f"legacy event receipt seed has unexpected {key}")
+    entries = seed.get("entries")
+    if not isinstance(entries, list) or len(entries) != expected["entry_count"]:
+        raise XRPIngestionError("legacy event receipt seed entries are invalid")
+    entries_sha256 = hashlib.sha256(_canonical(entries).encode("utf-8")).hexdigest()
+    if entries_sha256 != expected["entries_sha256"]:
+        raise XRPIngestionError("legacy event receipt seed entries SHA-256 does not match")
+    artifact_sha256 = hashlib.sha256(
+        _canonical({key: value for key, value in seed.items() if key != "artifact_sha256"}).encode("utf-8")
+    ).hexdigest()
+    if artifact_sha256 != expected["artifact_sha256"]:
+        raise XRPIngestionError("legacy event receipt seed artifact SHA-256 does not match")
+
+    validated: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for index, entry in enumerate(entries):
+        item = _validate_event_source_receipt_archive_entry(entry, index)
+        receipt = item["receipt"]
+        receipt_id = receipt["receipt_id"]
+        if (
+            item["source_run_id"] != expected["source_run_id"]
+            or item["source_cross_run_chain_sha256"] != expected["source_cross_run_chain_sha256"]
+            or expected["receipt_ids_by_source"].get(receipt["source_id"]) != receipt_id
+            or receipt_id in seen
+        ):
+            raise XRPIngestionError("legacy event receipt seed entry provenance or identity is invalid")
+        seen.add(receipt_id)
+        validated.append(item)
+    if seen != set(expected["receipt_ids_by_source"].values()):
+        raise XRPIngestionError("legacy event receipt seed does not contain the exact verified receipt set")
+    return validated, {
+        "status": "VERIFIED",
+        "source_run_id": expected["source_run_id"],
+        "entry_count": len(validated),
+        "artifact_sha256": expected["artifact_sha256"],
+        "source_cross_run_chain_sha256": expected["source_cross_run_chain_sha256"],
+        "source_event_timeline_artifact_sha256": expected["source_event_timeline_artifact_sha256"],
+    }
+
+
 def _build_event_source_receipt_archive(
     previous_entries: Sequence[Mapping[str, Any]],
     current_receipts: Sequence[Mapping[str, Any]],
@@ -6890,6 +6993,7 @@ def run_ingestion(
     capture_event_sources: bool | None = None,
     previous_event_source_receipts_path: str | Path | None = None,
     previous_event_source_receipts_run_id: str | None = None,
+    legacy_event_source_receipt_seed_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Capture public XRP data; scheduled hourly runs use 1h and daily runs may evaluate the full horizon matrix."""
     if not isinstance(include_noncommercial_xrpl_nodes, bool):
@@ -7396,6 +7500,29 @@ def run_ingestion(
             expected_repository=os.getenv("GITHUB_REPOSITORY"),
         )
         previous_event_source_receipt_status = previous_event_source_receipt_state["status"]
+    previous_event_source_archive_entry_count = len(previous_event_source_entries)
+
+    legacy_event_source_seed_entries: list[dict[str, Any]] = []
+    legacy_event_source_seed_status: dict[str, Any] = {
+        "status": "NOT_PROVIDED",
+        "source_run_id": None,
+        "entry_count": 0,
+        "artifact_sha256": None,
+    }
+    if legacy_event_source_receipt_seed_path is not None:
+        legacy_event_source_seed_entries, legacy_event_source_seed_status = _load_legacy_event_source_receipt_seed(
+            legacy_event_source_receipt_seed_path
+        )
+
+    merged_event_source_entries: dict[str, dict[str, Any]] = {}
+    for index, entry in enumerate([*previous_event_source_entries, *legacy_event_source_seed_entries]):
+        validated_entry = _validate_event_source_receipt_archive_entry(entry, index)
+        receipt_id = validated_entry["receipt"]["receipt_id"]
+        existing = merged_event_source_entries.get(receipt_id)
+        if existing is not None and _canonical(existing) != _canonical(validated_entry):
+            raise XRPIngestionError("previous and legacy event receipt sources contain a conflicting receipt ID")
+        merged_event_source_entries[receipt_id] = validated_entry
+    previous_event_source_entries = list(merged_event_source_entries.values())
 
     current_event_source_receipts = [
         dict(receipt)
@@ -7746,7 +7873,12 @@ def run_ingestion(
     summary["event_source_receipt_archive"] = {
         "status": "WRITTEN",
         "previous_archive_status": previous_event_source_receipt_status,
-        "previous_entry_count": len(previous_event_source_entries),
+        "previous_archive_entry_count": previous_event_source_archive_entry_count,
+        "legacy_seed_status": legacy_event_source_seed_status["status"],
+        "legacy_seed_source_run_id": legacy_event_source_seed_status["source_run_id"],
+        "legacy_seed_entry_count": legacy_event_source_seed_status["entry_count"],
+        "legacy_seed_artifact_sha256": legacy_event_source_seed_status["artifact_sha256"],
+        "carried_forward_entry_count": len(previous_event_source_entries),
         "current_capture_receipt_count": current_event_source_receipt_count,
         "entry_count": event_source_receipt_archive["entry_count"],
         "source_run_id": event_source_receipt_archive["source_run_id"],
@@ -7801,6 +7933,11 @@ def main() -> None:
         help="Exact GitHub run ID that produced the restored event receipt archive.",
     )
     parser.add_argument(
+        "--legacy-event-source-receipt-seed",
+        default=None,
+        help="Pinned, verified recovery seed for seven digest-only primary event receipts from run 46548912497.",
+    )
+    parser.add_argument(
         "--include-sec-filings",
         action="store_true",
         help="Capture read-only SEC EDGAR submissions for Evernorth, Coinbase and Circle.",
@@ -7835,6 +7972,7 @@ def main() -> None:
         capture_event_sources=True if args.capture_event_sources else None,
         previous_event_source_receipts_path=args.previous_event_source_receipts,
         previous_event_source_receipts_run_id=args.previous_event_source_receipts_run_id,
+        legacy_event_source_receipt_seed_path=args.legacy_event_source_receipt_seed,
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
 
