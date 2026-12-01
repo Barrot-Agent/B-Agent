@@ -129,6 +129,7 @@ def test_pinned_legacy_event_receipt_seed_is_passed_to_ingestion_and_uploaded():
     seed_path = "research/operations/xrp_legacy_event_source_receipt_seed_20261201.json"
     assert f"--legacy-event-source-receipt-seed {seed_path}" in text
     payload = yaml.load(text, Loader=yaml.BaseLoader)
+    assert seed_path in payload["on"]["push"]["paths"]
     upload = next(
         step for step in payload["jobs"]["capture"]["steps"]
         if step.get("name") == "Upload content-addressed raw-source receipts (90-day GitHub artifact; not WORM)"
