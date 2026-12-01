@@ -4244,3 +4244,28 @@ No merge, deployment, secret rotation, Space restart, Kaggle submission, externa
 No merge, new branch/PR, force-push, deployment, secret rotation, Space restart, paid lookup, external-model transfer, Kaggle submission, outbound message, paper trade, funds transfer or real-money action occurred.
 
 **Run76 handoff append is documentation-only. Its resulting branch head requires fresh exact-head CI; prior checks must not be inherited.**
+
+
+## RUN 76 PRIMARY-SOURCE RESEARCH SUPPLEMENT — 2026-12-01T07:26Z
+
+### Evernorth actual-capital ledger — EXECUTED / PRIMARY-SEC EVIDENCE
+
+New source reviewed: Evernorth's November 13, 2026 Form 10-Q, attached to its 424B3 prospectus supplement, SEC accession **000162828026073933**:
+https://www.sec.gov/Archives/edgar/data/2092592/000162828026073933/evernorth424stickerposam-1.htm
+
+- **Actual warrant cash:** Between October 12 and November 9, 2026, holders exercised **3,073,366 warrants for cash**. Evernorth issued the same number of Class A shares and reported **$35.3 million gross proceeds**. The filing says **8,666,279 warrants remained outstanding** after those exercises. This is actual corporate cash from equity-warrant exercise; it is **not evidence that the proceeds were used to buy XRP**.
+- **Public-warrant capacity:** The prospectus supplement registers up to **11,499,992 Class A shares** issuable upon public-warrant exercise at **$11.50 per share**. The theoretical full-exercise amount is not realized capital; the filing expressly gives no assurance that holders will exercise any or all warrants. Keep the 10-Q's total remaining-warrant count distinct from the public-warrant share registration and sponsor-warrant category.
+- **Convertible debt:** The company issued **$30.0 million principal** of 4.00% senior unsecured PIK notes on October 13 and reported approximately **$29.0 million net cash proceeds** after a $1.0 million capital-markets-advisor fee. This is debt, not equity or XRP purchased; PIK interest accrues at 4.00% and the notes mature in 2031.
+- **Closing capital:** The filing reports approximately **$272.6 million gross cash** at the October 9 business-combination closing—about $224.6 million private-placement investments plus $48.0 million released from the trust account before transaction expenses—and approximately **388,910,554 XRP contributed in kind**. Non-cash XRP contributions must not be added to cash proceeds.
+- **Private-placement cash/use distinction:** Since inception, the filing separately reports $214.1 million cash and 261,919,096 XRP relating to private-placement subscription agreements; it says the $214.1 million cash proceeds were used to purchase 84,365,876 XRP. Do not count the same cash and the XRP bought with it as two independent capital inflows.
+- **ELOC is capacity, not proceeds:** The October 23 Cantor facility permits Evernorth, at its option, to direct purchases of up to **5,218,935 shares**; purchase pricing is generally **97% of VWAP**, with volume, price-threshold and 4.99% beneficial-ownership constraints. Registration became effective October 30. The company agreed to a non-refundable **approximately $0.5 million commitment fee**; the filing says actual proceeds depend on how often and at what prices shares are sold. Do not count the facility's headline capacity as cash received or XRP acquired.
+- **Research classification:** The 10-Q is primary-source research evidence, but this web retrieval did not preserve the raw HTTP response bytes in Barrot's receipt chain. Keep it research-only until the SEC collector captures the filing with raw bytes, hash, accession, filing date and point-in-time provenance. The SEC submissions collector remains configuration-blocked in the latest scheduled run.
+
+This resolves a useful capital-category distinction, not the exact phrase “actual capital” as a formal accounting term. No primary-source match for the exact phrase “SBIC, ChatGPT SBIC” or an XRP-linked “ASK Coin” was found in this search pass; the prior classifications remain unchanged. Do not infer an OpenAI/SBI partnership or an XRPL ASK asset from phrase similarity.
+
+### Kamilah Stevenson YouTube attribution gate
+
+- YouTube's own channel result identifies **Kamilah Stevenson**, handle **@drkamilahstevenson**, channel ID `UCqUPJMQdkCN6lsLVDnichPA`, with approximately **142K subscribers and 1.2K videos**; its profile links to `go.prescribewealth.com/yt-bio`. The public brand site `prescribewealth.com/the-inner-circle` refers to working directly with “Kamilah.”
+- This supports **channel-level self-attribution**, not civil identity, professional credentials or independent control of the channel. The linked bio page could not be independently opened, and no reciprocal identity proof was established. Therefore **no person-level video inventory was performed**. Any later inventory must remain attributed to the channel unless stronger identity evidence is obtained.
+
+No market feature, forecast, or XRP model input was created from this research supplement.
