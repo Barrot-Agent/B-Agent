@@ -143,7 +143,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 
 ## docs/handoffs
 
-- docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - Owner directive v3 for receiving models: five co-equal missions, evidence contract, PR outcomes and open decisions.
+- docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - Owner directive v3 (corrected): three co-equal primary missions, two priority-2 supporting programs, evidence contract, PR outcomes and open decisions.
 
 ## docs/handoffs/archive
 
