@@ -1171,3 +1171,11 @@ Governance remains blocked: PR #1663 draft, zero formal reviews, zero review thr
 - Wired into SmartAgent goal intake and the repository-task dispatcher before branch configuration or checkout.
 - The original source PR passed its recorded CI, full-suite, dependency-audit, and conflict-integrity checks; this rebased candidate must pass fresh exact-head checks before merge.
 - No deployment, secrets, external communication, or financial actions are authorized by this integration.
+
+## 2026-12-01 — TASK_008 production pipeline (brief -> track + stems + MIDI + QC)
+- Built `barrot_agent/creative/production_brief.py` (164L), `production_pipeline.py` (349L), `production_qc.py` (129L), `tests/test_production_pipeline.py` (213L, 15 tests), `examples/briefs/darkchild_fm_95.json`.
+- Touched `scripts/make_beats.py` (`--brief`, `--seed` unchanged) and `pyproject.toml` (`soundfile` added to the `music` extra).
+- Works: CLI renders 32-bar 95 BPM F minor brief to stereo 24-bit `final.wav`, `instrumental.wav`, 5 stems, 5 MIDI files, `arrangement.json`, `qc_report.json`, `brief_resolved.json`, `README.md`; exit 0; 80.842109 s; peak -1.0 dBFS; true peak -1.0 dBTP; RMS -21.08 dBFS; clipping 0.
+- Fixed during build: drum stem clipped at 0 dBFS -> per-hit normalisation + bus compressor; bass was subsonic (synth halves frequency) -> octave map per part.
+- Verify step 3 expectation is wrong for this tree: the two files contain 15 test functions total, so "43 passed" is impossible. Measured 12 passed, 3 skipped (all 3 skips need BARROT_TEST_SF2).
+- Not done: no listening QC (no playback path), no LUFS measurement (`lufs_integrated_range` is recorded but not enforced).

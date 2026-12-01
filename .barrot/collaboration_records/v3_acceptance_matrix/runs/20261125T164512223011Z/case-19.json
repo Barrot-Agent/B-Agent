@@ -1,0 +1,23 @@
+{
+  "COMMAND": "ScientificDiscoveryController.run(source-team only)",
+  "COMPONENTS_TESTED": [
+    "ScientificDiscoveryController",
+    "CompletionGate"
+  ],
+  "DESCRIPTION": "false mathematical proof does not satisfy acceptance",
+  "DESIGN_STATUS": "DESIGNED",
+  "EVIDENCE_PATH": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/.barrot/collaboration_records/v3_acceptance_matrix/runs/20261125T164512223011Z/case-19.json",
+  "EVIDENCE_SCOPE": "LOCAL_LIVE",
+  "EXECUTION_STATUS": "EXECUTED",
+  "EXECUTION_TIMESTAMP": "2026-11-25T16:45:22Z",
+  "LIMITATIONS": [],
+  "NEW_STATUS": "VERIFIED",
+  "PREVIOUS_STATUS": "VERIFIED",
+  "RESULT": {
+    "independent": "UNRESOLVED",
+    "status": "no_solution_claim"
+  },
+  "STATUS": "VERIFIED",
+  "TEST_ID": "case-19",
+  "VERIFICATION_LEVEL": "VERIFIED"
+}
