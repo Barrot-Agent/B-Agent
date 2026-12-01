@@ -1,0 +1,22 @@
+{
+  "COMMAND": "ScientificDiscoveryController.run(unsupported formal command)",
+  "COMPONENTS_TESTED": [
+    "LeanVerificationGateway"
+  ],
+  "DESCRIPTION": "failed formalization is recorded without verification",
+  "DESIGN_STATUS": "DESIGNED",
+  "EVIDENCE_PATH": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/.barrot/collaboration_records/v3_acceptance_matrix/runs/20261125T164512223011Z/case-21.json",
+  "EVIDENCE_SCOPE": "LOCAL_LIVE",
+  "EXECUTION_STATUS": "EXECUTED",
+  "EXECUTION_TIMESTAMP": "2026-11-25T16:45:22Z",
+  "LIMITATIONS": [],
+  "NEW_STATUS": "VERIFIED",
+  "PREVIOUS_STATUS": "VERIFIED",
+  "RESULT": {
+    "failure": "RepairError",
+    "status": "failed"
+  },
+  "STATUS": "VERIFIED",
+  "TEST_ID": "case-21",
+  "VERIFICATION_LEVEL": "VERIFIED"
+}

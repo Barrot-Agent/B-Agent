@@ -1,0 +1,24 @@
+{
+  "COMMAND": "CrossPollinationEngine.synthesize(invalid transfer)",
+  "COMPONENTS_TESTED": [
+    "CrossPollinationEngine"
+  ],
+  "DESCRIPTION": "invalid cross-pollination is preserved and blocked",
+  "DESIGN_STATUS": "DESIGNED",
+  "EVIDENCE_PATH": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/.barrot/collaboration_records/v3_acceptance_matrix/runs/20261125T164512223011Z/case-25.json",
+  "EVIDENCE_SCOPE": "LOCAL_LIVE",
+  "EXECUTION_STATUS": "EXECUTED",
+  "EXECUTION_TIMESTAMP": "2026-11-25T16:45:22Z",
+  "LIMITATIONS": [],
+  "NEW_STATUS": "VERIFIED",
+  "PREVIOUS_STATUS": "VERIFIED",
+  "RESULT": {
+    "results": [
+      "invalid_transfer",
+      "invalid_transfer"
+    ]
+  },
+  "STATUS": "VERIFIED",
+  "TEST_ID": "case-25",
+  "VERIFICATION_LEVEL": "VERIFIED"
+}

@@ -1,0 +1,22 @@
+{
+  "COMMAND": "RepositoryRepairController.run(missing old text)",
+  "COMPONENTS_TESTED": [
+    "PatchExecutor"
+  ],
+  "DESCRIPTION": "missing precondition blocks patch",
+  "DESIGN_STATUS": "DESIGNED",
+  "EVIDENCE_PATH": "/root/barrot/B-Agent-repair-20261125-113820/.barrot/collaboration_records/v3_acceptance_matrix/runs/20261127T223748Z/case-08.json",
+  "EVIDENCE_SCOPE": "LOCAL_LIVE",
+  "EXECUTION_STATUS": "EXECUTED",
+  "EXECUTION_TIMESTAMP": "2026-11-27T22:38:28Z",
+  "LIMITATIONS": [],
+  "NEW_STATUS": "VERIFIED",
+  "PREVIOUS_STATUS": "VERIFIED",
+  "RESULT": {
+    "failure": "ROLLED_BACK",
+    "status": "rolled_back"
+  },
+  "STATUS": "VERIFIED",
+  "TEST_ID": "case-08",
+  "VERIFICATION_LEVEL": "VERIFIED"
+}
