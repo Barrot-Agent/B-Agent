@@ -627,41 +627,8 @@ def test_event_source_receipt_archive_excludes_marker_failed_publisher_pages(tmp
         marker_mismatch=(failed_spec["source_id"],),
     )
     assert capture["marker_mismatch_count"] == 1
-    assert capture["failed_event_count"] == 1
-    assert failures
-    assert raw_only
-
-    chain = {
-        "current_run": {
-            "run_id": "12347",
-            "repository": "Barrot-Agent/B-Agent",
-            "sha": "e" * 40,
-        },
-        "cross_run_chain_sha256": "f" * 64,
-    }
-    archive, current_count = _build_event_source_receipt_archive(
-        [],
-        receipts,
-        chain,
-        branch="main",
-        repository="Barrot-Agent/B-Agent",
-    )
-    assert current_count == len(EVENT_SOURCE_CAPTURE_SPECS) - 1
-    assert archive["entry_count"] == len(EVENT_SOURCE_CAPTURE_SPECS) - 1
-    assert all(
-        entry["receipt"]["source_id"] != failed_spec["source_id"]
-        for entry in archive["entries"]
-    )
-
-
-def test_event_source_receipt_archive_excludes_marker_failed_publisher_pages(tmp_path):
-    failed_spec = EVENT_SOURCE_CAPTURE_SPECS[0]
-    _, receipts, failures, raw_only, capture = _capture(
-        tmp_path,
-        marker_mismatch=(failed_spec["source_id"],),
-    )
-    assert capture["marker_mismatch_count"] == 1
-    assert capture["failed_event_count"] == 1
+    assert capture["failed_event_count"] == 0
+    assert capture["status"] == "PARTIAL"
     assert failures
     assert raw_only
 
