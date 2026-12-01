@@ -46,7 +46,8 @@ def _small(tmp_path: Path, *, bars: int = 2) -> Path:
 # ------------------------------------------------------------------ brief
 def test_example_brief_resolves_required_fields():
     brief = production_brief.load_brief(EXAMPLE)
-    assert brief["title"] == "Darkchild FM 95"
+    assert brief["title"] == "90s R&B Groove FM 95"
+    assert brief["reference_family"] == "90s-rnb-syncopated-groove"
     assert brief["bpm"] == 95.0
     assert brief["key"] == "F minor"
     assert brief["time_signature"] == "4/4"
