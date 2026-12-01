@@ -18,7 +18,7 @@ from .midi_export import export_midi
 from .musical_dna import MusicalManifest
 
 
-AUDIO_QUALITY_BENCHMARK_VERSION = "1.1.0"
+AUDIO_QUALITY_BENCHMARK_VERSION = "1.2.0"
 
 
 @dataclass(frozen=True)
@@ -347,7 +347,7 @@ def _measure_stereo_integrity(
     audio,
     *,
     dc_offset_warning_dbfs: float = -60.0,
-    mono_fold_down_warning_db: float = -3.0,
+    mono_fold_down_warning_db: float = -2.5,
     chunk_frames: int = 262144,
 ) -> dict[str, object]:
     """Measure DC offset, inter-channel correlation, and mono fold-down loss.
@@ -451,7 +451,7 @@ def _measure_stereo_integrity(
 def _limit_stereo_side_for_mono_compatibility(
     audio,
     *,
-    mono_fold_down_warning_db: float = -3.0,
+    mono_fold_down_warning_db: float = -2.5,
     safety_margin: float = 0.05,
 ):
     """Reduce excessive side energy on one stem without changing its mono signal.
@@ -545,6 +545,7 @@ def render_audio(
     soundfont_path: str | Path,
     sample_rate: int = 44100,
     headroom_dbfs: float = -6.0,
+    program_map: Mapping[str, int] | None = None,
 ) -> AudioRenderResult:
     """Render a manifest to a new stereo WAV using a caller-provided SF2 SoundFont.
 
@@ -577,7 +578,7 @@ def render_audio(
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="barrot-render-") as temporary:
         midi_path = Path(temporary) / "composition.mid"
-        export_midi(manifest, midi_path)
+        export_midi(manifest, midi_path, program_map=program_map)
         try:
             midi = pretty_midi.PrettyMIDI(str(midi_path))
             audio = _render_midi_stereo(
