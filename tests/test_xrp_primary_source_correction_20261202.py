@@ -1,0 +1,142 @@
+from __future__ import annotations
+
+import json
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ARTIFACT = ROOT / "research" / "xrp_intelligence" / "20261202T011011Z-primary-source-capital-and-relationship-correction.json"
+PRIOR = ROOT / "research" / "xrp_intelligence" / "20261130T012846Z-sec-capital-circle-coinbase-sbi-correction.json"
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_primary_source_correction_preserves_web_capture_limitations() -> None:
+    data = load(ARTIFACT)
+    assert data["source_capture"]["raw_http_bytes_preserved"] is False
+    assert data["source_capture"]["immutable_raw_sha256"] is None
+    assert data["research_admission"]["model_eligible"] is False
+    assert data["research_admission"]["forecast_issued"] is False
+    ids = [source["source_id"] for source in data["source_registry"]]
+    assert len(ids) == len(set(ids))
+    assert all(source["raw_bytes_captured"] is False for source in data["source_registry"])
+
+
+def test_evernorth_gross_cash_and_in_kind_xrp_are_primary_source_supported() -> None:
+    data = load(ARTIFACT)["capital_reconciliation"]
+    cash = data["cash"]
+    assert cash["gross_closing_cash_usd_approx"] == "272600000"
+    assert cash["private_placement_cash_usd_reported_rounded"] == "224600000"
+    assert cash["trust_account_release_usd_approx"] == "48000000"
+    assert Decimal(cash["private_placement_cash_reconstructed_usd"]) + Decimal("48000000") == Decimal("272549995")
+    assert cash["gross_closing_cash_before_transaction_expenses"] is True
+    xrp = data["xrp"]
+    components = (
+        Decimal(xrp["advance_funding_in_kind"])
+        + Decimal(xrp["arrington_series_c_via_rippleworks"])
+        + Decimal(xrp["ripple_affiliated_contributor_entity"])
+        + Decimal(xrp["ripple_direct_contribution_to_pathfinder"])
+        + Decimal(xrp["delayed_funding_in_kind"])
+    )
+    assert components == Decimal(xrp["aggregate_in_kind_xrp_at_close"]) == Decimal("388910554")
+    assert Decimal(xrp["private_placement_xrp_subtotal"]) == Decimal("261919096")
+
+
+def test_evernorth_holdings_transfer_and_pathfinder_gross_bridge_are_not_double_counted() -> None:
+    xrp = load(ARTIFACT)["capital_reconciliation"]["xrp"]
+    assert Decimal(xrp["evernorth_holdings_at_2026_09_30"]) == (
+        Decimal(xrp["private_placement_xrp_subtotal"]) + Decimal("84365876")
+    )
+    assert Decimal(xrp["evernorth_transfer_to_pathfinder_at_close"]) == (
+        Decimal(xrp["evernorth_holdings_at_2026_09_30"]) + Decimal("200000")
+    )
+    assert Decimal(xrp["gross_pathfinder_treasury_subtotal"]) == (
+        Decimal(xrp["evernorth_transfer_to_pathfinder_at_close"])
+        + Decimal(xrp["ripple_direct_contribution_to_pathfinder"])
+    )
+    assert xrp["pubco_attributable_xrp"] == "NOT_COMPUTED"
+    assert Decimal(xrp["in_kind_minus_transfer_xrp"]) == Decimal("42425582")
+
+
+def test_pathfinder_company_facility_is_distinct_from_evernorth_facility_and_payable() -> None:
+    finance = load(ARTIFACT)["capital_reconciliation"]["financing"]
+    company = finance["pathfinder_company_facility"]
+    evernorth = finance["evernorth_facility"]
+    assert company["facility_limit_usd"] == "10000000"
+    assert company["drawn_usd_as_of_2026_10_07"] == "9700000"
+    assert company["postclose_repayment_status"] == "NOT_DISCLOSED"
+    assert company["borrower"] == "Pathfinder Digital Assets LLC"
+    assert evernorth["facility_limit_usd"] == "1000000"
+    assert evernorth["drawn_usd_as_of_2026_09_30"] == "0"
+    assert finance["related_party_payable_as_of_2026_09_30_usd"] == "3968993"
+    assert finance["related_party_payable_components_usd"] == {
+        "parent": "406875",
+        "pathfinder": "3562118",
+    }
+
+
+def test_ripple_coinbase_and_ripple_circle_partnerships_are_direct_but_not_xrp_demand_proofs() -> None:
+    data = load(ARTIFACT)
+    relationships = {item["relationship"]: item for item in data["relationship_corrections"]}
+    coinbase = relationships["Ripple ↔ Coinbase"]
+    circle = relationships["Ripple ↔ Circle"]
+    assert coinbase["status"] == "DIRECT_PUBLIC_PARTNERSHIP"
+    assert coinbase["effective_announcement_date"] == "2026-10-28"
+    assert "future phase" in coinbase["launch_limitations"][0]
+    assert "Not direct proof of native XRP spot demand" in coinbase["xrp_demand_interpretation"]
+    assert circle["status"] == "DIRECT_PUBLIC_PARTNERSHIP"
+    assert circle["effective_announcement_date"] == "2025-06-12"
+    assert "not equivalent to XRP token demand" in circle["limitations"][1]
+
+
+def test_circle_coinbase_and_circle_sbi_relationships_keep_financial_scopes_separate() -> None:
+    relationships = {
+        item["relationship"]: item
+        for item in load(ARTIFACT)["relationship_corrections"]
+    }
+    circle_coinbase = relationships["Circle ↔ Coinbase"]
+    assert circle_coinbase["reported_costs_usd"] == {
+        "q3_2026": "331300000",
+        "nine_months_2026": "986600000",
+    }
+    assert "not Coinbase revenue" in circle_coinbase["interpretation"]
+    circle_sbi = relationships["Circle ↔ SBI Holdings"]
+    assert circle_sbi["status"] == "50_PERCENT_JOINT_VENTURE"
+    assert "no significant operating results" in circle_sbi["capital_and_status"]
+
+
+def test_prior_nov30_false_negatives_are_corrected_without_overwriting_history() -> None:
+    data = load(ARTIFACT)
+    prior = load(PRIOR)
+    assert prior["source_capture"]["raw_http_bytes_preserved"] is False
+    corrections = {item["prior_claim"]: item for item in data["correction_log"]}
+    assert corrections[
+        "The Q3 filing does not support $272.6m gross closing cash or 388,910,554 XRP in kind."
+    ]["disposition"] == "SUPERSEDED_FALSE_NEGATIVE"
+    assert corrections[
+        "No direct Ripple-Coinbase commercial agreement established."
+    ]["disposition"] == "SUPERSEDED_FALSE_NEGATIVE"
+    assert corrections[
+        "No direct Circle-Ripple bilateral agreement established."
+    ]["disposition"] == "SUPERSEDED_FALSE_NEGATIVE"
+    assert corrections[
+        "The $9.7m Company Facility draw is not supported by the Q3 10-Q."
+    ]["disposition"] == "SCOPED_CLAIM_VALID_BUT_LEDGER_INCOMPLETE"
+
+
+def test_sbic_identity_and_exact_phrase_status_remain_separate_from_sbi_holdings() -> None:
+    status = load(ARTIFACT)["research_status"]
+    assert status["sbic_identity"] == "RESOLVED_AT_REGIONAL_ENTITY_LEVEL"
+    assert len(status["sbic_entities"]) == 3
+    assert "not SBI Holdings subsidiaries" in status["sbic_holdings_distinction"]
+    assert "no OpenAI partnership" in status["sbic_chatgpt_phrase"]
+    assert "remain unresolved" in status["ask_coin"]
+
+
+def test_research_correction_is_not_admitted_as_market_feature_or_forecast() -> None:
+    data = load(ARTIFACT)
+    assert data["research_admission"]["feature_store_admission"] == "NOT_ADMITTED"
+    assert data["research_admission"]["directional_features_created"] is False
+    assert data["research_admission"]["forecast_status"] == "NOT_ISSUED"
