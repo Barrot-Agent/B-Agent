@@ -126,7 +126,7 @@
       "id": "kamilah_camilla_stevenson_identity_gate",
       "status": "PARTIAL_SUPPORT_STRICT_IDENTITY_GATE_NOT_MET",
       "conclusion": "A June 11, 2026 iHeart episode is titled 'Crypto Panics! with Dr. Kamilah Stevenson'. Its auto-generated transcript has the guest refer to herself as 'doctor Camilla Stevenson' on YouTube and 'Kamilla Stevenson' on Instagram, and explicitly warns that fake pages exist. A YouTube channel search result for @drkamilahstevenson is titled 'Kamilah Stevenson' and reports approximately 142K subscribers and 1.2K videos. The podcast guest and this channel are a strong candidate match, but no direct first-party cross-link between the guest and that exact channel was verified in this capture.",
-      "handling": "No video inventory is authorized until a first-party link or other unambiguous evidence verifies that the candidate channel belongs to the podcast guest. Do not attribute videos to the guest before that identity check; exclude similarly named low-subscriber channels and namesake profiles.",
+      "handling": "no video inventory is authorized until a first-party link or other unambiguous evidence verifies that the candidate channel belongs to the podcast guest. Do not attribute videos to the guest before that identity check; exclude similarly named low-subscriber channels and namesake profiles.",
       "source_ids": [
         "iheart_kamilah_episode",
         "youtube_dr_kamilah_channel"
