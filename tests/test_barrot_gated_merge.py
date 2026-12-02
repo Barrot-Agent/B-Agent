@@ -102,6 +102,18 @@ def test_merge_gate_preserves_explicit_false_draft_state_and_fails_closed() -> N
         assert result.stdout.strip() == expected
 
 
+def test_gate_required_checks_run_on_integration_push_heads() -> None:
+    money_audit = (REPO_ROOT / ".github" / "workflows" / "money-audit.yml").read_text(encoding="utf-8")
+    conflict_integrity = (REPO_ROOT / ".github" / "workflows" / "barrot-conflict-integrity.yml").read_text(encoding="utf-8")
+    assert 'branches: [main, "integration/**"]' in money_audit
+    assert "audit (integration push is authoritative)" in money_audit
+    assert "if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'integration/') }}" in money_audit
+    assert 'branches: ["integration/**"]' in conflict_integrity
+    assert "github.event.pull_request.head.sha || github.sha" in conflict_integrity
+    assert "git fetch --no-tags origin main" in conflict_integrity
+    assert 'git merge-tree --write-tree "$base_sha" "$head_sha"' in conflict_integrity
+
+
 def test_skipped_integration_push_full_suite_has_a_distinct_check_name() -> None:
     ci_source = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     full_suite = ci_source.split("  full-suite:", 1)[1].split("  xrp-historical-backfill-replay:", 1)[0]
