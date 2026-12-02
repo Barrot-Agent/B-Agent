@@ -159,7 +159,7 @@ def test_acceptance_criteria_match_minimum_origins_per_source_cluster():
     assert "at least two origins per cluster" not in cluster_rule.lower()
 
 
-def test_five_missions_are_coequal_priority_one_and_commercialization_is_not_a_sixth() -> None:
+def test_three_primary_missions_are_coequal_and_supporting_programs_are_not_additional_missions() -> None:
     mission = json.loads(
         (ROOT / "barrot_agent" / "data" / "missions" / "primary_mission.json").read_text(
             encoding="utf-8"
@@ -183,16 +183,18 @@ def test_five_missions_are_coequal_priority_one_and_commercialization_is_not_a_s
         "xrp_intelligence_prediction_engine",
         "professional_audio_production",
         "long_horizon_continuity_capability_development",
+    }
+    assert {item["mission_id"] for item in supporting} == {
         "recursive_self_improvement",
         "transmutation_skill_synthesis",
     }
-    assert supporting == []
-    assert len(primary) == 5
+    assert len(primary) == 3
+    assert len(supporting) == 2
     assert all(item["status"] == "active" for item in missions)
-    assert "five co-equal" in mission["objective"]
+    assert "three co-equal" in mission["objective"]
     assert "None may be deferred behind the others" in mission["objective"]
     commercial = portfolio["cross_mission_objectives"][0]
     assert commercial["id"] == "barrot_only_revenue_customer_acquisition"
-    assert commercial["not_a_sixth_mission"] is True
+    assert commercial["not_a_fourth_mission"] is True
     assert "Barrot technology only" in commercial["scope"]
     assert "outbound sending paused" in commercial["state"]

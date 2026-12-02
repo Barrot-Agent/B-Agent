@@ -7,7 +7,7 @@ Detailed run history is preserved in research/operations/archive/.
 
 ## Mission priorities
 
-Five co-equal priority-1 missions: **XRP**, **professional audio**, **continuity**, **RSI/AGI**, and **transmutation** (skill synthesis/domain shifting). All five receive fair persistent round-robin scheduling; none may be deferred. Barrot V3 is their shared execution, orchestration, MMI, provenance, safety, authorization and verification foundation. Commercialization is a Mission 3 workstream, not a sixth mission.
+Three co-equal priority-1 missions: **XRP intelligence/prediction**, **professional editable audio**, and **long-horizon continuity/capability development**. None may be silently deferred. Barrot V3 is their shared execution, orchestration, MMI, provenance, safety, authorization and verification foundation. Commercial acquisition supports all three; it is not a fourth mission.
 
 ## Repository and integration state
 
@@ -44,7 +44,7 @@ Five co-equal priority-1 missions: **XRP**, **professional audio**, **continuity
 
 ## Long-horizon continuity
 
-MissionRegistry and LearningCurriculum record and rotate all five co-equal priorities. ProjectStateLedger/AutonomousTaskStore tests cover provenance, stale/conflict detection, dependency-aware selection, fresh-process recovery, signed transfer envelopes, sequence persistence and replay rejection. Independent-host network recovery, encrypted transport, automatic synchronization and actual cross-model recovery remain NOT VERIFIED. scripts/ask_barrot.py requires opt-in before sharing the handoff with Groq.
+MissionRegistry records the three co-equal priorities. ProjectStateLedger/AutonomousTaskStore tests cover provenance, stale/conflict detection, dependency-aware selection, fresh-process recovery, signed transfer envelopes, sequence persistence and replay rejection. Independent-host network recovery, encrypted transport, automatic synchronization and actual cross-model recovery remain NOT VERIFIED. scripts/ask_barrot.py requires opt-in before sharing the handoff with Groq.
 
 ## Nine-platform coordination
 
@@ -67,7 +67,7 @@ Map: research/operations/nine_platform_operational_map_current.json (captured 20
 
 ## State labels
 
-- **DESIGNED:** five co-equal missions; shared V3 foundation; separate domain acceptance standards; durable continuity; nine-platform scope; Mission 3 commercialization; Barrot-only Sellbird.
+- **DESIGNED:** three co-equal missions; shared V3 foundation; separate domain acceptance standards; durable continuity; nine-platform scope; Barrot-only Sellbird.
 - **EXECUTED:** main/tree/PR/ancestry/overlap audit; #1728 failure diagnosis and handoff compression; XRP ingestion/research review; audio QC review; platform and Sellbird source review.
 - **VERIFIED:** main SHA/tree and CI/audits; #1730 prior full suite/security; XRP receipt-chain continuation and SQLite integrity; SBIC/Circle/SBI distinctions in research artifacts; sample-backed audio QC; ChatGPT-to-GitHub connector.
 - **NOT VERIFIED:** new #1728 checks; Pages authorization/approval count; merge readiness; XRP predictive edge/event completeness/drift; audio artistic quality/listening acceptance/native DAW project/sample rights; independent-host/cross-model continuity; eight external platform auths; HF Space health; Sellbird prospects/outreach/revenue.
