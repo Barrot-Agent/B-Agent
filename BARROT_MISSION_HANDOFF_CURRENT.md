@@ -1,6 +1,6 @@
 # Barrot Mission Handoff — Current
 
-**Captured:** 2026-12-02 13:00 UTC. Evidence labels: DESIGNED / EXECUTED / VERIFIED / NOT VERIFIED.  
+**Captured:** 2026-12-02 13:16 UTC. Evidence labels: DESIGNED / EXECUTED / VERIFIED / NOT VERIFIED.  
 **History:** The prior 999 KB handoff remains at research/operations/archive/BARROT_MISSION_HANDOFF_HISTORY_20261202.md. BARROT_MISSION_HANDOFF_LATEST.md is legacy history.
 
 ## Mission priorities
@@ -22,13 +22,15 @@ All three remain active, co-equal priority 1. Barrot V3 is the shared execution,
 - Older main-push gate [46878784811](https://github.com/Barrot-Agent/B-Agent/actions/runs/46878784811) failed because it tried to resolve an open PR for a push to main. #1728 carries the corrected trigger scope and requires a human-applied pages-deploy-approved label.
 - No new branch or PR. This run repaired the existing #1728 branch. Code-tested head: 208a48edbe509c39943d0477bd90dfa919a5aaae. This handoff/map follow-up is documentation-only; no source or test code changes. Its new commit is a child of the tested head, so the live PR API is authoritative for the post-update branch SHA.
 
-### Open PRs
+### Open PRs and backlog classification
 
-- [#1728 audio + shared V3 continuity](https://github.com/Barrot-Agent/B-Agent/pull/1728): active, non-draft, mergeable, 24 paths, 70 ahead / 0 behind at the code-tested head, 0 reviews, no labels. Exact-head CI [46883152380](https://github.com/Barrot-Agent/B-Agent/actions/runs/46883152380) passed: **4,890 passed, 0 failed, 4 skipped, 11 warnings, 21 subtests, 74.86% total coverage**. All legacy and mission-critical coverage floors passed; creative package 91%, audio adapter 100%, audio bundle 93%, audio render 84%, MIDI export 91%. Core Tests, audit, pip-audit, merge-tree, conflict-integrity, Money audit and audio-render checks passed. Gate [46883152045](https://github.com/Barrot-Agent/B-Agent/actions/runs/46883152045) is BLOCKED **only** because pages-deploy-approved is absent. No independent review is recorded. Do not add the label or merge without explicit Pages authorization and required approval.
-- [#1730 XRP](https://github.com/Barrot-Agent/B-Agent/pull/1730): active unique XRP work, non-draft, 11 paths, head 828add88f3a99a8eeff05a5735d02f4d2a49bc17, 17 ahead / 0 behind, 0 reviews. Exact-head full suite, dependency audit and conflict-integrity passed. Its older gate predates the shared Pages-approval gate; synchronize and rerun before merge.
-- [#1727 predecessor](https://github.com/Barrot-Agent/B-Agent/pull/1727): draft, 2 ahead / 87 behind, 4 paths; superseded pending #1728 merge and main verification. Keep open until then.
-- #1728 and #1730 have no overlapping changed paths. Continuity is integrated as a merge parent in #1728, not a separate PR.
-- Merges this run: **none**. No force-push, branch rewrite, reset, cleanup or duplicate-PR closure.
+- [#1728 audio + continuity](https://github.com/Barrot-Agent/B-Agent/pull/1728): **active / blocked**; head `972e075a42b9bfde9e8bdbe6023c7f5cb18a7e1a`, 72 ahead / 0 behind, 24 paths. Exact-head full suite [46888262811](https://github.com/Barrot-Agent/B-Agent/actions/runs/46888262811): 4,890 passed, 0 failed, 4 skipped, 74.86% coverage. Exact-head audio render [46888262716](https://github.com/Barrot-Agent/B-Agent/actions/runs/46888262716), pip-audit, Money audit, conflict integrity, core tests and Pages validation passed. Gate [46888262779](https://github.com/Barrot-Agent/B-Agent/actions/runs/46888262779) failed only because `pages-deploy-approved` is absent. No independent review/approval. No merge without explicit Pages authorization and required approval.
+- [#1730 XRP](https://github.com/Barrot-Agent/B-Agent/pull/1730): **unique XRP integration / blocked**; head `828add88f3a99a8eeff05a5735d02f4d2a49bc17`, 17 ahead / 0 behind, 11 paths. Full suite [46878143579](https://github.com/Barrot-Agent/B-Agent/actions/runs/46878143579) tested merge tree `e8b5e86`: 4,885 passed, 0 failed, 4 skipped, 74.77% coverage. Older gate predates Pages approval; sync after #1728 gate reaches main, then rerun exact-head checks and obtain approval.
+- [#1732 continuity](https://github.com/Barrot-Agent/B-Agent/pull/1732): **superseded by #1728**. All 13 changed paths are included in #1728; this branch is its preserved merge parent. Keep open until #1728 is merged and verified on main, then close with a cross-reference.
+- [#1727 audio predecessor](https://github.com/Barrot-Agent/B-Agent/pull/1727): **superseded draft**. Keep open until #1728 is merged and verified, then close with a cross-reference.
+- [#1733 Databricks CLI 1.28.0](https://github.com/Barrot-Agent/B-Agent/pull/1733): **unique/unreviewed dependency update**; 1 path, no checks yet.
+- [#1734 huggingface-hub range to <2.6](https://github.com/Barrot-Agent/B-Agent/pull/1734): **unique/unreviewed dependency update**; 2 paths, no checks yet. Expands the prior <0.31 constraint across major versions; require API-compatibility and full security/test review.
+- #1728 and #1730 have no overlapping paths. This run created no branch or PR. Merges: **none**. No force-push, branch rewrite, reset, cleanup or premature duplicate closure.
 
 ## XRP intelligence and prediction
 
