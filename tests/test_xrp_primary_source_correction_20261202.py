@@ -28,7 +28,7 @@ def test_evernorth_gross_cash_and_in_kind_xrp_are_primary_source_supported() -> 
     data = load(ARTIFACT)["capital_reconciliation"]
     cash = data["cash"]
     assert cash["gross_closing_cash_usd_approx"] == "272600000"
-    assert cash["private_placement_cash_usd_reported_rounded"] == "224600000"
+    assert cash["private_placement_cash_reported_rounded_usd"] == "224600000"
     assert cash["trust_account_release_usd_approx"] == "48000000"
     assert Decimal(cash["private_placement_cash_reconstructed_usd"]) + Decimal("48000000") == Decimal("272549995")
     assert cash["gross_closing_cash_before_transaction_expenses"] is True
