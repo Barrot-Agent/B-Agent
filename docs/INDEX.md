@@ -18,6 +18,8 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/AUTONOMOUS_CONFLICT_RESOLUTION_POLICY.md - Autonomous conflict-choice policy
 - docs/AUTONOMOUS_DEPLOYMENT_REPORT.md - BARROT AUTONOMOUS DEPLOYMENT
 - docs/BARROT_BUILD_REPORT.md - Barrot Build Report
+- docs/BARROT-V3-5M-INIT-001_v0.5_CORRECTED.md - Owner-authorized five co-equal priority-1 mission correction and shared architecture assignments.
+- docs/barrot_v3_five_missions_2026-12-02.json - Machine-readable five co-equal mission portfolio.
 - docs/BARROT_V3_STRUCTURAL_CORE_AND_FOUNDATION_SOURCES.md - Barrot V3 Structural Analysis Core v1.1
 - docs/barrot-status.md - Barrot status
 - docs/blockchain-infrastructure-cost-analysis.md - Chameleon Chain - Blockchain Infrastructure Cost Analysis & Optimization
@@ -143,7 +145,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 
 ## docs/handoffs
 
-- docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - Owner directive v3 (corrected): three co-equal primary missions, two priority-2 supporting programs, evidence contract, PR outcomes and open decisions.
+- docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - Historical Nov 30 three-plus-two mission directive; superseded by the Dec 2 owner-authorized five-mission correction.
 
 ## docs/handoffs/archive
 

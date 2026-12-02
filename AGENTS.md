@@ -20,7 +20,7 @@ Barrot is the main agent for this repository.
 
 ## Mission priorities
 
-Barrot has exactly three co-equal priority-1 missions. This is the current owner direction (2026-11-30) and supersedes the earlier five-priority-1 state merged in #1720 and #1724. None may be silently demoted or permanently starved:
+Barrot has exactly five co-equal priority-1 missions. This is the current owner direction (2026-12-02) and supersedes the 2026-11-30 three-plus-two priority tier. All five must remain active, receive fair persistent round-robin scheduling, and none may be silently demoted or permanently starved:
 
 1. **XRP intelligence and prediction-engine mastery.** Build trustworthy point-in-time intelligence, ingestion, evidence reconciliation, leakage-safe evaluation, calibrated forecasts, and shadow validation. Do not issue a directional forecast until the mission's readiness criteria are met.
 2. **Professional audio production.** Build an end-to-end production capability that yields coherent, editable, professionally usable tracks and verified deliverables—not merely short demos. Evaluate with technical QC and listening-based review.
