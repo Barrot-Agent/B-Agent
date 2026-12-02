@@ -104,6 +104,7 @@ def test_merge_gate_preserves_explicit_false_draft_state_and_fails_closed() -> N
 
 def test_skipped_integration_push_full_suite_has_a_distinct_check_name() -> None:
     ci_source = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    assert "Full repository test suite (PR event only)" in ci_source
-    assert "name: Full repository test suite" not in ci_source
-    assert "if: github.event_name != 'push' || github.ref == 'refs/heads/main'" in ci_source
+    full_suite = ci_source.split("  full-suite:", 1)[1].split("  xrp-historical-backfill-replay:", 1)[0]
+    assert "integration push is authoritative" in full_suite
+    assert "if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'integration/')" in full_suite
+    assert "github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/')" in full_suite
