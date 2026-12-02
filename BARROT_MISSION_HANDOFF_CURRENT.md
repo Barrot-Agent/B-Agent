@@ -1,11 +1,12 @@
 # Barrot Mission Handoff — Current
 
-Captured: 2026-12-02T14:22:30Z
+Captured: 2026-12-02T14:27:00Z
 Repository: https://github.com/Barrot-Agent/B-Agent
 Main SHA: `1c66549f1d60dd037c7a75b30897e6885520a18b` (3,286-entry recursive tree; not truncated)
 Integration branch: `integration/audio-brief-sample-playback-successor-20261201`
+Current branch head at capture: `d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938` (76 ahead / 0 behind)
 Code-tested parent: `65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812`
-This is a docs-only child update. Exact-head checks for this documentation commit are pending; the parent passed its full suite and audio render.
+The documentation child is being corrected in this commit. Parent 65b9 passed its exact-head suite/audio render. First docs child d0257 passed core tests, audit, merge-tree and Pages validation; its full suite, pip-audit and audio render were still running.
 
 ## Mission contract
 
@@ -53,7 +54,7 @@ A separate sample-backed test rendered 32 bars at 95 BPM in F minor, 80.842 s, f
 
 ## Long-horizon continuity
 
-Main has the three-mission manifest and persisted round-robin cursor. PR #1728 consolidates audio and shared V3 safety/continuity work. Durable cross-run state is partial; cross-host recovery, full conflict reconciliation and model-to-model handoff remain unverified. Acceptance still requires fresh-process recovery of goals/evidence/dependencies and stale/conflict detection without overwriting.
+Main has the three-mission manifest, persisted round-robin cursor and `ProjectStateLedger` backed by `AutonomousTaskStore`. Its tests verify independent-workspace export/import, fresh-process recovery, Ed25519-signed transfer, sender-sequence persistence, replay rejection, stale-record detection and conflict preservation/resolution. Cross-host transport and real model-to-model handoff have not been executed; there is no automatic network sync. PR #1728 adds runtime handoff retrieval and shared V3 integration.
 
 ## Nine-platform coordination
 
@@ -67,7 +68,7 @@ Scope is **Barrot technology only**. Sellbird v0.5.0 / AGPL-3.0 source review is
 
 | PR | Head | Ahead/behind | Classification and exact status |
 |---|---|---:|---|
-| [#1728](https://github.com/Barrot-Agent/B-Agent/pull/1728) | `65b9f4e` | 75/0 | Active audio + V3 integration. Full suite 4,890 passed, 0 failed, 4 skipped, 11 warnings, 21 subtests, 74.86% coverage; audit, pip-audit, merge-tree and audio render passed. Gate blocked: Pages label absent; 0 independent reviews. |
+| [#1728](https://github.com/Barrot-Agent/B-Agent/pull/1728) | `d0257fe` | 76/0 | Active audio + V3 integration. Parent 65b9 full suite 4,890 passed and audio render passed. On d0257, core tests/audit/merge-tree/Pages validation passed; full suite, pip-audit and audio render were in progress at capture. Gate will remain blocked without Pages label; 0 independent reviews. |
 | [#1730](https://github.com/Barrot-Agent/B-Agent/pull/1730) | `4e4ecf8` | 19/0 | Active XRP integration. Full suite/security/merge-tree passed on its head; current shared Pages gate not revalidated; 0 independent reviews. |
 | [#1733](https://github.com/Barrot-Agent/B-Agent/pull/1733) | `2ae39ba` | 2/0 | Existing dependency PR repaired: official Databricks setup-cli v1.28.0 tag pin `e1dad86b08f6ea07707aea128ec4bfa76af8db55`, allowlist and fail-closed tests updated. Full suite 4,867 passed, 0 failed, 4 skipped, 11 warnings, 21 subtests; tests, pip-audit, audit, merge-tree and current gate passed. Do not merge while Pages publication is unauthorized. |
 | [#1734](https://github.com/Barrot-Agent/B-Agent/pull/1734) | `1ada2fe` | 1/0 | Unique/unreviewed dependency update. Tests/audit passed, but `huggingface_hub<2.6` contradicts the adjacent note that >=0.31 brings Rust `hf-xet`; Termux compatibility unverified. Keep blocked. |
@@ -89,7 +90,7 @@ The #1733 repair was committed to its existing branch; no new PR was created. Ma
 
 - **DESIGNED:** three-mission portfolio, XRP evidence/prediction architecture, audio workflow, continuity acceptance criteria, nine-platform map, Barrot-only funnel.
 - **EXECUTED:** repository/main/PR audit, primary-source corrections, exact-head tests, audio renders/QC, existing-PR Databricks pin repair, handoff/map refresh.
-- **VERIFIED:** main SHA/tree and priority manifest; #1728 parent full suite/audio render; #1733 full suite/current gate; audio technical QC and artifact hashes.
+- **VERIFIED:** main SHA/tree and priority manifest; ProjectStateLedger fresh-process/signed-transfer/replay tests; #1728 parent full suite/audio render; #1733 full suite/current gate; audio technical QC and artifact hashes.
 - **NOT VERIFIED:** artistic audio quality/user acceptance, native DAW project, sample commercial rights, XRP predictive edge/shadow cohort, raw-to-feature-store rebuild, eight external platform authentications, cross-host continuity, Sellbird deployment/outreach/revenue.
 
 No funds, trades, deployments, Space restarts, secret changes, paid lookups or outbound messages were performed.

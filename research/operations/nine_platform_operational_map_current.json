@@ -1,7 +1,7 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-12-02T14:22:30Z",
+  "captured_at_utc": "2026-12-02T14:27:00Z",
   "capture_basis": "GitHub API main/tree/open-PR inventory and exact-head CI, audio QC artifacts and primary-source research; connector writes were confined to existing PR branches.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
@@ -345,7 +345,7 @@
           "enforcement": "disabled"
         }
       },
-      "captured_at_utc": "2026-12-02T14:22:30Z",
+      "captured_at_utc": "2026-12-02T14:27:00Z",
       "tree_entry_count": 3286
     },
     "merged_prs": [
@@ -370,9 +370,9 @@
         "title": "Integrate full-song audio production and shared V3 continuity/safety foundation",
         "branch": "integration/audio-brief-sample-playback-successor-20261201",
         "base": "main",
-        "head_sha": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-        "head_sha_status": "EXACT_HEAD_FULL_SUITE_AND_AUDIO_RENDER_PASS; PAGES_LABEL_BLOCKS_MERGE",
-        "ahead_by": 75,
+        "head_sha": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+        "head_sha_status": "DOCS_ONLY_CHILD; PARENT_FULL_SUITE_AND_AUDIO_RENDER_PASS; CURRENT_CHILD_CHECKS_IN_PROGRESS",
+        "ahead_by": 76,
         "behind_by": 0,
         "changed_files": 24,
         "draft": false,
@@ -426,7 +426,18 @@
           "user_acceptance": "NOT_VERIFIED",
           "native_daw_project_available": false,
           "docs_only_handoff_update_parent_sha": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-          "docs_only_handoff_update_exact_head_status": "PENDING"
+          "docs_only_handoff_update_exact_head_status": "PENDING",
+          "current_head_sha": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+          "parent_verified_head": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
+          "parent_full_suite_status": "success",
+          "parent_audio_render_status": "success",
+          "current_child_core_tests": "success",
+          "current_child_audit": "success",
+          "current_child_merge_tree": "success",
+          "current_child_pages_validation": "success",
+          "current_child_full_suite": "in_progress",
+          "current_child_pip_audit": "in_progress",
+          "current_child_audio_render": "in_progress"
         }
       },
       {
@@ -5548,9 +5559,9 @@
       "title": "Integrate full-song audio production and shared V3 continuity/safety foundation",
       "branch": "integration/audio-brief-sample-playback-successor-20261201",
       "base": "main",
-      "head_sha": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-      "head_sha_status": "EXACT_HEAD_FULL_SUITE_AND_AUDIO_RENDER_PASS; PAGES_LABEL_BLOCKS_MERGE",
-      "ahead_by": 75,
+      "head_sha": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+      "head_sha_status": "DOCS_ONLY_CHILD; PARENT_FULL_SUITE_AND_AUDIO_RENDER_PASS; CURRENT_CHILD_CHECKS_IN_PROGRESS",
+      "ahead_by": 76,
       "behind_by": 0,
       "changed_files": 24,
       "draft": false,
@@ -5604,7 +5615,18 @@
         "user_acceptance": "NOT_VERIFIED",
         "native_daw_project_available": false,
         "docs_only_handoff_update_parent_sha": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-        "docs_only_handoff_update_exact_head_status": "PENDING"
+        "docs_only_handoff_update_exact_head_status": "PENDING",
+        "current_head_sha": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+        "parent_verified_head": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
+        "parent_full_suite_status": "success",
+        "parent_audio_render_status": "success",
+        "current_child_core_tests": "success",
+        "current_child_audit": "success",
+        "current_child_merge_tree": "success",
+        "current_child_pages_validation": "success",
+        "current_child_full_suite": "in_progress",
+        "current_child_pip_audit": "in_progress",
+        "current_child_audio_render": "in_progress"
       }
     },
     {
@@ -5807,7 +5829,7 @@
   "recursive_tree_entries": 3286,
   "tree_truncated": false,
   "open_pr_count": 6,
-  "open_pr_inventory_captured_at_utc": "2026-12-02T14:22:30Z",
+  "open_pr_inventory_captured_at_utc": "2026-12-02T14:27:00Z",
   "current_main_evidence": {
     "main_sha": "1c66549f1d60dd037c7a75b30897e6885520a18b",
     "tree_sha": "d5a5eecf34cfa287326b4ededdcb70eaf50c1062",
@@ -5991,8 +6013,8 @@
     "captured_at_utc": "2026-12-02T14:01:00Z"
   },
   "current_handoff_pr": 1728,
-  "current_handoff_pr_head": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-  "current_handoff_pr_ahead_by": 75,
+  "current_handoff_pr_head": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+  "current_handoff_pr_ahead_by": 76,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
   "current_handoff_pr_full_suite_passed": 4890,
@@ -6002,19 +6024,31 @@
   "current_handoff_pr_full_suite_subtests": 21,
   "current_handoff_pr_coverage_percent": 74.86,
   "current_handoff_pr_exact_checks": {
-    "head_sha": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-    "full_suite_run_id": 46899134656,
-    "full_suite_status": "success",
-    "audit_run_id": 46899134671,
-    "audit_status": "success",
-    "pip_audit_run_id": 46899135188,
-    "pip_audit_status": "success",
-    "merge_tree_run_id": 46900398308,
-    "merge_tree_status": "success",
-    "audio_render_run_id": 46899135130,
-    "audio_render_status": "success",
-    "gated_merge_run_id": 46900398518,
-    "gated_merge_status": "blocked_pages_label_absent"
+    "current_head_sha": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+    "parent_verified_head": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
+    "parent_full_suite": {
+      "run_id": 46899134656,
+      "status": "success",
+      "passed": 4890,
+      "failed": 0,
+      "skipped": 4,
+      "warnings": 11,
+      "subtests": 21
+    },
+    "parent_audio_render": {
+      "run_id": 46899135130,
+      "status": "success"
+    },
+    "current_child": {
+      "core_tests": "success",
+      "audit": "success",
+      "merge_tree": "success",
+      "pages_validation": "success",
+      "full_suite": "in_progress",
+      "pip_audit": "in_progress",
+      "audio_render": "in_progress",
+      "merge_readiness": "in_progress"
+    }
   },
   "current_handoff_pr_run13_update_status": "HANDOFF_AND_OPERATIONAL_MAP_APPENDED_ON_EXISTING_AUDIO_SUCCESSOR_BRANCH; NEW_HEAD_CHECKS_PENDING",
   "current_handoff_pr_merge_status": "BLOCKED: pages-deploy-approved label absent; zero independent human reviews; deployment authorization not granted.",
@@ -7585,9 +7619,9 @@
       "title": "Integrate full-song audio production and shared V3 continuity/safety foundation",
       "branch": "integration/audio-brief-sample-playback-successor-20261201",
       "base": "main",
-      "head_sha": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-      "head_sha_status": "EXACT_HEAD_FULL_SUITE_AND_AUDIO_RENDER_PASS; PAGES_LABEL_BLOCKS_MERGE",
-      "ahead_by": 75,
+      "head_sha": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+      "head_sha_status": "DOCS_ONLY_CHILD; PARENT_FULL_SUITE_AND_AUDIO_RENDER_PASS; CURRENT_CHILD_CHECKS_IN_PROGRESS",
+      "ahead_by": 76,
       "behind_by": 0,
       "changed_files": 24,
       "draft": false,
@@ -7641,7 +7675,18 @@
         "user_acceptance": "NOT_VERIFIED",
         "native_daw_project_available": false,
         "docs_only_handoff_update_parent_sha": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-        "docs_only_handoff_update_exact_head_status": "PENDING"
+        "docs_only_handoff_update_exact_head_status": "PENDING",
+        "current_head_sha": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+        "parent_verified_head": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
+        "parent_full_suite_status": "success",
+        "parent_audio_render_status": "success",
+        "current_child_core_tests": "success",
+        "current_child_audit": "success",
+        "current_child_merge_tree": "success",
+        "current_child_pages_validation": "success",
+        "current_child_full_suite": "in_progress",
+        "current_child_pip_audit": "in_progress",
+        "current_child_audio_render": "in_progress"
       }
     },
     {
@@ -7853,7 +7898,7 @@
     "coverage_percent": 74.77
   },
   "current_audio_pr": 1728,
-  "current_audio_pr_head": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
+  "current_audio_pr_head": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
   "current_audio_pr_full_suite": {
     "run_id": 46896632793,
     "head_sha": "7d3507f122af73ce457e943dad49921ab10eb479",
@@ -7866,17 +7911,16 @@
     "coverage_percent": 74.86
   },
   "current_audio_pr_render_run": {
-    "run_id": 46899135130,
-    "status": "success",
-    "qc_artifact_id": 15614853219,
-    "bundle_artifact_id": 15614923271,
-    "comparison_artifact_id": 15615213188,
+    "parent_run_id": 46899135130,
+    "parent_status": "success",
+    "current_head_run_id": 46902365822,
+    "current_head_status": "in_progress",
     "artistic_listening_evaluation": "NOT_PERFORMED"
   },
   "current_audio_pr_reviews": 0,
   "current_audio_pr_artistic_acceptance": "NOT_VERIFIED",
   "current_continuity_support_pr": 1728,
-  "current_continuity_support_pr_head": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
+  "current_continuity_support_pr_head": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
   "current_continuity_support_pr_ahead_by": 75,
   "current_continuity_support_pr_behind_by": 0,
   "current_continuity_support_pr_merge_readiness": "BLOCKED_PAGES_LABEL",
@@ -9237,19 +9281,24 @@
     "status": "VERIFIED_ON_MAIN",
     "missions": [
       {
-        "name": "XRP intelligence and prediction-engine mastery",
-        "priority": 1
+        "mission_id": "xrp_intelligence_prediction_engine",
+        "priority": 1,
+        "status": "active"
       },
       {
-        "name": "Professional audio production",
-        "priority": 1
+        "mission_id": "professional_audio_production",
+        "priority": 1,
+        "status": "active"
       },
       {
-        "name": "Long-horizon continuity/capability development",
-        "priority": 1
+        "mission_id": "long_horizon_continuity_capability_development",
+        "priority": 1,
+        "status": "active"
       }
     ],
-    "shared_foundation": "Barrot V3"
+    "shared_foundation": "Barrot V3",
+    "main_status": "THREE_PRIORITY_1_MISSIONS_VERIFIED_ON_MAIN",
+    "merged_to_main": true
   },
   "run53_evidence": {
     "captured_at_utc": "2026-11-30T12:44:03.748Z",
@@ -11451,7 +11500,7 @@
       "outbound": "paused"
     }
   },
-  "last_checked_at_utc": "2026-12-02T14:22:30Z",
+  "last_checked_at_utc": "2026-12-02T14:27:00Z",
   "current_handoff_pr_head_before_run71_update": "d3dbeb4b21b952cd2bd766970fbaf062781a7b2c",
   "current_handoff_pr_run71_update_status": "OPERATIONAL_MAP_SCHEMA_AND_CURRENT_EVIDENCE_REFRESHED; FULL_SUITE_RETEST_PENDING",
   "current_handoff_pr_review_findings_addressed_in_run71": [
@@ -14973,7 +15022,7 @@
       }
     }
   },
-  "current_handoff_pr_head_before_run11_final_update": "494ddd92069e7fc900144655271b78c2119ae879",
+  "current_handoff_pr_head_before_run11_final_update": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
   "current_audio_pr_render_status": "SUCCESS",
   "previous_latest_research_update_20261201": {
     "captured_at_utc": "2026-12-01T22:46:33.305Z",
@@ -18323,7 +18372,7 @@
     }
   },
   "current_handoff_pr_head_before_handoff_update": "65b9f4e3a9c586da8dadbf70ef1d34eb5dda3812",
-  "current_handoff_pr_update_child_exact_head_status": "PENDING",
+  "current_handoff_pr_update_child_exact_head_status": "IN_PROGRESS",
   "branch_inventory_status": "Not re-enumerated this run; prior complete inventory count 832 remains the last recorded full branch count. Main tree and all six open PRs rechecked.",
   "current_audio_sample_pipeline": {
     "run_id": 46899135130,
