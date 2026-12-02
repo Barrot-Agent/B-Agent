@@ -106,6 +106,7 @@ jobs:
               echo "No prior ingestion runs exist; starting the initial cross-run receipt chain."
             else
               echo "BARROT_RECEIPT_CHAIN_CONTINUITY_STATUS=MISSING_PREDECESSOR_ARTIFACT" >> "$GITHUB_ENV"
+              echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=UNKNOWN_PREDECESSOR" >> "$GITHUB_ENV"
               echo "::warning::Prior ingestion runs exist but no successful predecessor could be found; refusing to bootstrap a new chain."
             fi
           elif gh run download "$previous_run_id" --name "xrp-public-receipt-index-${previous_run_id}" --dir "$restore_dir" >/dev/null 2>&1 && [[ -s "$restore_dir/cross_run_receipt_chain.json" ]]; then
@@ -131,12 +132,33 @@ jobs:
                 echo "BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_STATUS=MISSING_PREDECESSOR_ARTIFACT" >> "$GITHUB_ENV"
                 echo "::warning::No predecessor event receipt archive exists; prior event-source receipt continuity is unavailable for this run."
               fi
+              candidate_history_restore_dir="$RUNNER_TEMP/xrp-event-discovery-history-restore"
+              mkdir -p "$candidate_history_restore_dir"
+              if gh run download "$previous_run_id" --name "xrp-public-raw-${previous_run_id}" --dir "$candidate_history_restore_dir" >/dev/null 2>&1; then
+                if [[ -s "$candidate_history_restore_dir/candidate_history.jsonl" ]]; then
+                  cp "$candidate_history_restore_dir/candidate_history.jsonl" artifacts/xrp_ingestion/candidate_history.jsonl
+                  echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_PATH=$candidate_history_restore_dir/candidate_history.jsonl" >> "$GITHUB_ENV"
+                  echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
+                  if [[ -s "$candidate_history_restore_dir/candidate_history_manifest.json" ]]; then
+                    cp "$candidate_history_restore_dir/candidate_history_manifest.json" artifacts/xrp_ingestion/candidate_history_manifest.json
+                  fi
+                  echo "Restored the predecessor's append-only candidate observation ledger."
+                else
+                  echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
+                  echo "::notice::Predecessor predates candidate-history persistence; the new ledger will record an explicit legacy gap."
+                fi
+              else
+                echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
+                echo "::warning::Predecessor raw artifact could not be restored; candidate-history continuity will be marked as a gap."
+              fi
             else
               echo "BARROT_RECEIPT_CHAIN_CONTINUITY_STATUS=MISSING_PREDECESSOR_ARTIFACT" >> "$GITHUB_ENV"
+              echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
               echo "::warning::The predecessor raw artifact is missing/expired or its index run identity does not match; continuity remains unverified."
             fi
           else
             echo "BARROT_RECEIPT_CHAIN_CONTINUITY_STATUS=MISSING_PREDECESSOR_ARTIFACT" >> "$GITHUB_ENV"
+            echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=UNKNOWN_PREDECESSOR" >> "$GITHUB_ENV"
             echo "::warning::Latest successful ingestion run $previous_run_id has no receipt-index artifact; continuity remains unverified."
           fi
       - name: Apply XRP research timestamp corrections in memory
@@ -252,7 +274,15 @@ jobs:
         id: event_discovery
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 0 * * *' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/integration/'))
         continue-on-error: true
-        run: python -m barrot_agent.evolution.event_discovery --output-dir artifacts/xrp_ingestion/event_discovery
+        run: |
+          args=(--output-dir artifacts/xrp_ingestion/event_discovery)
+          if [[ -n "${BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_PATH:-}" ]]; then
+            args+=(--previous-history-path "$BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_PATH")
+          fi
+          if [[ -n "${BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID:-}" ]]; then
+            args+=(--previous-history-run-id "$BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID")
+          fi
+          python -m barrot_agent.evolution.event_discovery "${args[@]}"
       - name: Record event-discovery runtime failure
         if: steps.event_discovery.outcome == 'failure'
         run: |
@@ -264,6 +294,8 @@ jobs:
           path: |
             artifacts/xrp_ingestion/raw/**
             artifacts/xrp_ingestion/event_discovery/**
+            artifacts/xrp_ingestion/candidate_history.jsonl
+            artifacts/xrp_ingestion/candidate_history_manifest.json
             artifacts/xrp_ingestion/receipt_manifest.json
             artifacts/xrp_ingestion/receipt_chain_manifest.json
             artifacts/xrp_ingestion/cross_run_receipt_chain.json

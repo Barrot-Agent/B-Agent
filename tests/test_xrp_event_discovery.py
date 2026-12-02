@@ -298,3 +298,104 @@ def test_publication_cutoff_uses_feed_receive_time_not_run_start(tmp_path):
     candidates = json.loads((tmp_path / "discovery" / "candidates.json").read_text())["candidates"]
     assert summary["candidate_count"] == 1
     assert candidates[0]["captured_at_utc"] == "2026-11-30T16:00:00.000000Z"
+
+
+def test_candidate_history_is_hash_chained_and_tracks_reobservations(tmp_path):
+    spec = FEED_SPECS[0]
+    payload = _rss(_item(
+        "Federal Reserve reviews stablecoin payment and banking supervision",
+        "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261130a.htm",
+        "Mon, 30 Nov 2026 15:00:00 GMT",
+    ))
+    history_path = tmp_path / "candidate_history.jsonl"
+    first = capture_event_discovery(
+        tmp_path / "first",
+        captured=CAPTURED,
+        fetcher=_fetcher_for(spec, payload),
+        feed_specs=(spec,),
+    )
+    first_entries = [json.loads(line) for line in history_path.read_text().splitlines()]
+    assert first["candidate_history"]["status"] == "BOOTSTRAP"
+    assert first["candidate_history"]["chain_verified"] is True
+    assert first["candidate_history"]["continuity_verified"] is False
+    assert len(first_entries) == 1
+    first_entry = first_entries[0]
+
+    second_time = "2026-11-30T17:00:00Z"
+    second_response = _response(payload, received_at=second_time)
+    second = capture_event_discovery(
+        tmp_path / "second",
+        captured=datetime(2026, 11, 30, 17, 0, tzinfo=timezone.utc),
+        fetcher=lambda *_args: second_response,
+        feed_specs=(spec,),
+        previous_history_path=history_path,
+        previous_history_run_id="12345",
+    )
+    entries = [json.loads(line) for line in history_path.read_text().splitlines()]
+    assert second["candidate_history"]["status"] == "CONTINUED"
+    assert second["candidate_history"]["continuity_verified"] is True
+    assert second["candidate_history"]["record_count"] == 2
+    assert second["candidate_history"]["unique_candidate_count"] == 1
+    assert entries[1]["sequence"] == 2
+    assert entries[1]["previous_entry_sha256"] == first_entry["entry_sha256"]
+    assert entries[1]["candidate_id"] == first_entry["candidate_id"]
+    assert entries[1]["observation_status"] == "REOBSERVED"
+    assert entries[1]["observation_count"] == 2
+    assert entries[1]["first_seen_at_utc"] == first_entry["first_seen_at_utc"]
+    assert entries[1]["observed_at_utc"] == second_time.replace("Z", ".000000Z")
+    assert entries[1]["model_eligible"] is False
+    assert entries[1]["event_registry_admission"] is False
+
+
+def test_candidate_history_tampering_blocks_append_and_preserves_predecessor(tmp_path):
+    spec = FEED_SPECS[0]
+    payload = _rss(_item(
+        "Federal Reserve reviews stablecoin payment and banking supervision",
+        "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261130a.htm",
+        "Mon, 30 Nov 2026 15:00:00 GMT",
+    ))
+    history_path = tmp_path / "candidate_history.jsonl"
+    capture_event_discovery(
+        tmp_path / "first",
+        captured=CAPTURED,
+        fetcher=_fetcher_for(spec, payload),
+        feed_specs=(spec,),
+    )
+    tampered = history_path.read_text().replace("Federal Reserve reviews", "Tampered publisher claim")
+    history_path.write_text(tampered, encoding="utf-8")
+    preserved = history_path.read_bytes()
+
+    result = capture_event_discovery(
+        tmp_path / "second",
+        captured=datetime(2026, 11, 30, 17, 0, tzinfo=timezone.utc),
+        fetcher=_fetcher_for(spec, payload),
+        feed_specs=(spec,),
+        previous_history_path=history_path,
+        previous_history_run_id="12345",
+    )
+    assert result["candidate_history"]["status"] == "BLOCKED_INVALID_PREDECESSOR"
+    assert result["candidate_history"]["chain_verified"] is False
+    assert history_path.read_bytes() == preserved
+    assert result["candidate_history"]["event_registry_admission"] is False
+
+
+def test_candidate_history_records_legacy_gap_instead_of_silent_bootstrap(tmp_path):
+    spec = FEED_SPECS[0]
+    payload = _rss(_item(
+        "Federal Reserve reviews stablecoin payment and banking supervision",
+        "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261130a.htm",
+        "Mon, 30 Nov 2026 15:00:00 GMT",
+    ))
+    result = capture_event_discovery(
+        tmp_path / "discovery",
+        captured=CAPTURED,
+        fetcher=_fetcher_for(spec, payload),
+        feed_specs=(spec,),
+        previous_history_path=tmp_path / "missing-candidate-history.jsonl",
+        previous_history_run_id="98765",
+    )
+    assert result["candidate_history"]["status"] == "BOOTSTRAP_WITH_LEGACY_GAP"
+    assert result["candidate_history"]["previous_history_run_id"] == "98765"
+    assert result["candidate_history"]["continuity_verified"] is False
+    assert result["candidate_history"]["chain_verified"] is True
+    assert result["candidate_history"]["record_count"] == 1

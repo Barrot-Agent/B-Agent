@@ -304,12 +304,208 @@ def _candidate_identity(
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+
+_HISTORY_ENTRY_SCHEMA = "barrot.xrp.event-discovery-history-entry.v1"
+_HISTORY_MANIFEST_SCHEMA = "barrot.xrp.event-discovery-history.v1"
+_HISTORY_ZERO_SHA256 = "0" * 64
+
+
+def _history_canonical_bytes(value: Mapping[str, Any]) -> bytes:
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    ).encode("utf-8")
+
+
+def _history_timestamp(value: Any, field: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be a timezone-aware ISO-8601 string")
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"{field} must be a timezone-aware ISO-8601 string") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError(f"{field} must include a timezone")
+    return _iso(parsed)
+
+
+def _load_candidate_history(path: Path) -> tuple[bytes, list[dict[str, Any]], dict[str, int], dict[str, str], str]:
+    raw = path.read_bytes()
+    if not raw or not raw.endswith(b"\x0a"):
+        raise ValueError("candidate history must be non-empty newline-terminated JSONL")
+    records: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    first_seen: dict[str, str] = {}
+    previous_sha256 = _HISTORY_ZERO_SHA256
+    for sequence, line in enumerate(raw.splitlines(), start=1):
+        if not line:
+            raise ValueError(f"candidate history line {sequence} is empty")
+        try:
+            entry = json.loads(line)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"candidate history line {sequence} is invalid JSON") from exc
+        if not isinstance(entry, dict):
+            raise ValueError(f"candidate history line {sequence} is not an object")
+        if entry.get("schema_version") != _HISTORY_ENTRY_SCHEMA:
+            raise ValueError(f"candidate history line {sequence} has an unknown schema")
+        if entry.get("sequence") != sequence:
+            raise ValueError(f"candidate history line {sequence} has a non-contiguous sequence")
+        if entry.get("previous_entry_sha256") != previous_sha256:
+            raise ValueError(f"candidate history line {sequence} breaks the hash chain")
+        entry_sha256 = entry.get("entry_sha256")
+        payload = {key: value for key, value in entry.items() if key != "entry_sha256"}
+        calculated = hashlib.sha256(_history_canonical_bytes(payload)).hexdigest()
+        if not isinstance(entry_sha256, str) or entry_sha256 != calculated:
+            raise ValueError(f"candidate history line {sequence} has an invalid entry hash")
+        candidate_id = entry.get("candidate_id")
+        if not isinstance(candidate_id, str) or not re.fullmatch(r"[0-9a-f]{64}", candidate_id):
+            raise ValueError(f"candidate history line {sequence} has an invalid candidate ID")
+        observed_at = _history_timestamp(entry.get("observed_at_utc"), "observed_at_utc")
+        first_seen_at = _history_timestamp(entry.get("first_seen_at_utc"), "first_seen_at_utc")
+        expected_count = counts.get(candidate_id, 0) + 1
+        expected_first_seen = first_seen.get(candidate_id, observed_at)
+        if entry.get("observation_count") != expected_count:
+            raise ValueError(f"candidate history line {sequence} has an invalid observation count")
+        if first_seen_at != expected_first_seen:
+            raise ValueError(f"candidate history line {sequence} changes first-seen time")
+        expected_status = "FIRST_SEEN" if expected_count == 1 else "REOBSERVED"
+        if entry.get("observation_status") != expected_status:
+            raise ValueError(f"candidate history line {sequence} has an invalid observation status")
+        if entry.get("model_eligible") is not False or entry.get("event_registry_admission") is not False:
+            raise ValueError(f"candidate history line {sequence} improperly promotes a research candidate")
+        counts[candidate_id] = expected_count
+        first_seen[candidate_id] = expected_first_seen
+        records.append(entry)
+        previous_sha256 = entry_sha256
+    return raw, records, counts, first_seen, previous_sha256
+
+
+def _append_candidate_history(
+    output_dir: Path,
+    candidates: list[dict[str, Any]],
+    *,
+    previous_history_path: str | Path | None,
+    previous_history_run_id: str | None,
+) -> dict[str, Any]:
+    history_path = output_dir.parent / "candidate_history.jsonl"
+    manifest_path = output_dir.parent / "candidate_history_manifest.json"
+    previous_bytes = b""
+    records: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    first_seen: dict[str, str] = {}
+    previous_sha256 = _HISTORY_ZERO_SHA256
+    predecessor_present = False
+
+    if previous_history_path:
+        predecessor = Path(previous_history_path)
+        if predecessor.is_file():
+            predecessor_present = True
+            previous_bytes = predecessor.read_bytes()
+            try:
+                previous_bytes, records, counts, first_seen, previous_sha256 = _load_candidate_history(predecessor)
+            except (OSError, ValueError) as exc:
+                if not history_path.exists():
+                    history_path.write_bytes(previous_bytes)
+                manifest = {
+                    "schema_version": _HISTORY_MANIFEST_SCHEMA,
+                    "artifact_type": "barrot.xrp.event_discovery_history_manifest",
+                    "status": "BLOCKED_INVALID_PREDECESSOR",
+                    "previous_history_run_id": previous_history_run_id,
+                    "previous_history_present": True,
+                    "continuity_verified": False,
+                    "chain_verified": False,
+                    "record_count": 0,
+                    "unique_candidate_count": 0,
+                    "history_sha256": hashlib.sha256(previous_bytes).hexdigest(),
+                    "predecessor_error": str(exc)[:400],
+                    "model_eligible": False,
+                    "event_registry_admission": False,
+                }
+                _write_json(manifest_path, manifest)
+                return manifest
+
+    continuity_verified = predecessor_present
+    status = (
+        "CONTINUED" if continuity_verified
+        else "BOOTSTRAP_WITH_LEGACY_GAP" if previous_history_run_id
+        else "BOOTSTRAP"
+    )
+    new_lines: list[bytes] = []
+    first_seen_count = 0
+    reobserved_count = 0
+    for candidate in candidates:
+        candidate_id = candidate["candidate_id"]
+        observed_at = _history_timestamp(candidate["captured_at_utc"], "candidate.captured_at_utc")
+        observation_count = counts.get(candidate_id, 0) + 1
+        first_seen_at = first_seen.get(candidate_id, observed_at)
+        observation_status = "FIRST_SEEN" if observation_count == 1 else "REOBSERVED"
+        if observation_status == "FIRST_SEEN":
+            first_seen_count += 1
+        else:
+            reobserved_count += 1
+        payload = {
+            "schema_version": _HISTORY_ENTRY_SCHEMA,
+            "sequence": len(records) + len(new_lines) + 1,
+            "previous_entry_sha256": previous_sha256,
+            "candidate_id": candidate_id,
+            "observation_status": observation_status,
+            "first_seen_at_utc": first_seen_at,
+            "observed_at_utc": observed_at,
+            "observation_count": observation_count,
+            "feed_source_id": candidate["feed_source_id"],
+            "publisher": candidate["publisher"],
+            "publisher_independence_group": candidate["publisher_independence_group"],
+            "title": candidate["title"],
+            "source_uri": candidate["source_uri"],
+            "source_published_at_utc": candidate["source_published_at_utc"],
+            "source_published_date": candidate["source_published_date"],
+            "matched_topics": candidate["matched_topics"],
+            "feed_raw_sha256": candidate["feed_raw_sha256"],
+            "receipt_id": candidate["receipt_id"],
+            "review_status": "UNREVIEWED",
+            "research_only": True,
+            "event_registry_admission": False,
+            "model_eligible": False,
+        }
+        entry_sha256 = hashlib.sha256(_history_canonical_bytes(payload)).hexdigest()
+        entry = {**payload, "entry_sha256": entry_sha256}
+        new_lines.append(_history_canonical_bytes(entry) + b"\x0a")
+        counts[candidate_id] = observation_count
+        first_seen[candidate_id] = first_seen_at
+        previous_sha256 = entry_sha256
+
+    combined = previous_bytes + b"".join(new_lines)
+    if combined:
+        history_path.write_bytes(combined)
+    manifest = {
+        "schema_version": _HISTORY_MANIFEST_SCHEMA,
+        "artifact_type": "barrot.xrp.event_discovery_history_manifest",
+        "status": status,
+        "previous_history_run_id": previous_history_run_id,
+        "previous_history_present": predecessor_present,
+        "continuity_verified": continuity_verified,
+        "chain_verified": True,
+        "record_count": len(records) + len(new_lines),
+        "unique_candidate_count": len(counts),
+        "new_observation_count": len(new_lines),
+        "first_seen_count": first_seen_count,
+        "reobserved_count": reobserved_count,
+        "chain_head_sha256": previous_sha256,
+        "history_sha256": hashlib.sha256(combined).hexdigest(),
+        "model_eligible": False,
+        "event_registry_admission": False,
+    }
+    _write_json(manifest_path, manifest)
+    return manifest
+
+
 def capture_event_discovery(
     output_dir: str | Path,
     *,
     captured: datetime,
     fetcher: Callable[[str, str], Mapping[str, Any]] = fetch_public_xml,
     feed_specs: tuple[Mapping[str, str], ...] = FEED_SPECS,
+    previous_history_path: str | Path | None = None,
+    previous_history_run_id: str | None = None,
 ) -> dict[str, Any]:
     """Capture official feeds and emit stable-ID, unreviewed candidate records."""
     captured_s = _utc_capture(captured)
@@ -507,6 +703,12 @@ def capture_event_discovery(
         if len(candidates) >= MAX_CANDIDATES:
             break
 
+    candidate_history = _append_candidate_history(
+        output,
+        candidates,
+        previous_history_path=previous_history_path,
+        previous_history_run_id=previous_history_run_id,
+    )
     receipt_manifest = archive.write_manifest(
         output / "receipt_chain_manifest.json",
         cross_run_path=output / "cross_run_receipt_chain.json",
@@ -536,6 +738,7 @@ def capture_event_discovery(
         "event_registry_admission": False,
         "model_eligible": False,
         "forecast_status": "NOT_ISSUED",
+        "candidate_history": candidate_history,
         "receipt_chain_verification": {
             "verification_status": receipt_manifest["verification_status"],
             "receipt_count": receipt_manifest["receipt_count"],
@@ -549,7 +752,8 @@ def capture_event_discovery(
             "Descriptions are used in memory for keyword matching and are not persisted.",
             "Feed bytes are digest-only because publisher redistribution terms have not been reviewed.",
             "Candidates are not inserted into the curated event registry or point-in-time market features.",
-            "Stable candidate IDs support downstream deduplication; this first version does not merge a durable cross-run candidate database.",
+            "Candidate observations are kept in a SHA-256 hash-chained cross-run JSONL ledger; GitHub artifact retention is 90 days and is not WORM or an external timestamp anchor.",
+            "Candidate history remains research-only, unreviewed and ineligible for curated event-registry admission or model features.",
             "CFTC RSS feeds are omitted because the publisher currently reports them temporarily disabled.",
         ],
     }
@@ -584,6 +788,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Discover research-only XRP event candidates from official public feeds.")
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--captured-at-utc")
+    parser.add_argument("--previous-history-path")
+    parser.add_argument("--previous-history-run-id")
     args = parser.parse_args()
     if args.captured_at_utc:
         try:
@@ -594,7 +800,12 @@ def main() -> None:
             raise SystemExit("--captured-at-utc must include a timezone")
     else:
         captured = datetime.now(timezone.utc)
-    capture_event_discovery(args.output_dir, captured=captured)
+    capture_event_discovery(
+        args.output_dir,
+        captured=captured,
+        previous_history_path=args.previous_history_path,
+        previous_history_run_id=args.previous_history_run_id,
+    )
 
 
 if __name__ == "__main__":
