@@ -44,6 +44,7 @@ DEFAULT_TIMEOUT = 60
 HELP = """Barrot Telegram bridge
 
 /status              bridge + orchestrator state
+/report [topic]      read-only GitHub status report
 /run <command>       run a command through BarrotExecutor
 /confirm <token>     execute a pending consequential command
 /cancel <token>      drop a pending command
@@ -108,6 +109,16 @@ def _setting(name: str, env_file: Path) -> str:
     return read_env_file(env_file).get(name, "").strip()
 
 
+def _github_report(topic: str) -> str:
+    """Default /report implementation. Reuses the workflow's report builder."""
+    from barrot_agent.telegram.report import build_report
+
+    repo = os.getenv("GITHUB_REPOSITORY", "").strip() or "Barrot-Agent/B-Agent"
+    token = (os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN") or "").strip()
+    report_file = os.getenv("BARROT_REPORT_FILE", "").strip() or None
+    return build_report(repo, token, topic, report_file=report_file)
+
+
 class Executor(Protocol):
     def run(self, command: str, *, timeout: int = ...) -> Any: ...
 
@@ -148,6 +159,7 @@ class TelegramCommander:
         output_limit: int = DEFAULT_OUTPUT_LIMIT,
         timeout: int = DEFAULT_TIMEOUT,
         clock: Callable[[], float] = time.monotonic,
+        reporter: Callable[[str], str] | None = None,
     ) -> None:
         chat = str(authorized_chat_id).strip() if authorized_chat_id is not None else ""
         if not chat:
@@ -163,6 +175,7 @@ class TelegramCommander:
         self.output_limit = max(200, int(output_limit))
         self.timeout = int(timeout)
         self.clock = clock
+        self.reporter = reporter or _github_report
         self.pending: dict[str, Pending] = {}
         self.started = clock()
         self.counts = {"handled": 0, "denied": 0, "rejected": 0, "failed": 0}
@@ -223,6 +236,8 @@ class TelegramCommander:
             return HELP
         if head == "/status":
             return self._status()
+        if head == "/report":
+            return self._report(arg)
         if head == "/run":
             return self._run(arg)
         if head == "/confirm":
@@ -230,6 +245,44 @@ class TelegramCommander:
         if head == "/cancel":
             return self._cancel(arg)
         return "unknown command. /help"
+
+    def _report(self, topic: str) -> str:
+        topic = " ".join(topic.split())[:80] or "status"
+        safe_topic = redact(topic)[:80]
+        self._log_safe({"event": "report", "stage": "started", "topic": safe_topic})
+        try:
+            body = self.reporter(topic)
+        except Exception as exc:  # noqa: BLE001 - a failed report must not kill the loop
+            self.counts["failed"] += 1
+            self.last = "report FAIL"
+            self._log_safe(
+                {
+                    "event": "report",
+                    "stage": "result",
+                    "ok": False,
+                    "topic": safe_topic,
+                    "error": type(exc).__name__,
+                }
+            )
+            return f"report failed: {type(exc).__name__}"
+
+        body = redact(str(body))
+        if len(body) > self.output_limit:
+            body = body[: self.output_limit] + "\n... truncated"
+        self.counts["handled"] += 1
+        self.last = "report OK"
+        # Log the outcome, not the report body: repository metadata is not
+        # needed in the command audit log, and the body can be long.
+        self._log_safe(
+            {
+                "event": "report",
+                "stage": "result",
+                "ok": True,
+                "topic": safe_topic,
+                "chars": len(body),
+            }
+        )
+        return body
 
     def _run(self, command: str) -> str:
         if not command:
@@ -467,32 +520,98 @@ class TelegramClient:
         base_url: str = "https://api.telegram.org",
         timeout: float = 35.0,
         http: Any | None = None,
+        max_retries: int = 3,
+        sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         if not token or not token.strip():
             raise ValueError("telegram bot token is required")
         self.token = token.strip()
         self.base_url = base_url.rstrip("/")
         self.timeout = float(timeout)
+        self.max_retries = max(0, int(max_retries))
+        self.sleep = sleep
         if http is None:
             import httpx
 
             http = httpx.Client(timeout=self.timeout)
         self.http = http
 
+    MAX_RETRY_AFTER = 60.0
+
+    @staticmethod
+    def _retry_after(data: Any) -> float | None:
+        if not isinstance(data, dict):
+            return None
+        parameters = data.get("parameters")
+        if isinstance(parameters, dict) and parameters.get("retry_after") is not None:
+            try:
+                return float(parameters["retry_after"])
+            except (TypeError, ValueError):
+                return None
+        if data.get("retry_after") is not None:
+            try:
+                return float(data["retry_after"])
+            except (TypeError, ValueError):
+                return None
+        return None
+
+    def _backoff(self, attempt: int) -> float:
+        return min(2.0**attempt, 30.0)
+
     def _call(self, method: str, payload: dict[str, Any]) -> Any:
-        response = self.http.post(
-            f"{self.base_url}/bot{self.token}/{method}",
-            json=payload,
-            timeout=self.timeout,
-        )
-        try:
-            data = response.json()
-        except ValueError as exc:
-            raise TelegramError(f"{method}: non-JSON response") from exc
-        if not data.get("ok"):
-            description = str(data.get("description", "unknown error"))
-            raise TelegramError(f"{method}: {description}")
-        return data.get("result")
+        last = f"{method}: request failed"
+        for attempt in range(self.max_retries + 1):
+            try:
+                response = self.http.post(
+                    f"{self.base_url}/bot{self.token}/{method}",
+                    json=payload,
+                    timeout=self.timeout,
+                )
+            except Exception as exc:  # noqa: BLE001 - transport failures are retryable
+                last = f"{method}: {type(exc).__name__}"
+                if attempt >= self.max_retries:
+                    raise TelegramError(last) from exc
+                self.sleep(self._backoff(attempt))
+                continue
+
+            status = int(getattr(response, "status_code", 200) or 200)
+            try:
+                data = response.json()
+            except ValueError as exc:
+                last = f"{method}: non-JSON response"
+                if status >= 500 and attempt < self.max_retries:
+                    self.sleep(self._backoff(attempt))
+                    continue
+                raise TelegramError(last) from exc
+
+            error_code = data.get("error_code") if isinstance(data, dict) else None
+            if status == 429 or str(error_code) == "429":
+                last = f"{method}: rate limited"
+                if attempt >= self.max_retries:
+                    break
+                wait = self._retry_after(data)
+                if wait is None:
+                    wait = self._backoff(attempt)
+                self.sleep(max(0.0, min(wait, self.MAX_RETRY_AFTER)))
+                continue
+
+            if status >= 500:
+                last = f"{method}: HTTP {status}"
+                if attempt >= self.max_retries:
+                    break
+                self.sleep(self._backoff(attempt))
+                continue
+
+            if not isinstance(data, dict) or not data.get("ok"):
+                description = (
+                    str(data.get("description", "unknown error"))
+                    if isinstance(data, dict)
+                    else "non-object response"
+                )
+                raise TelegramError(f"{method}: {description}")
+            return data.get("result")
+
+        raise TelegramError(last)
 
     def get_updates(self, offset: int, *, poll_timeout: int = 25) -> list[dict[str, Any]]:
         result = self._call(
@@ -546,7 +665,15 @@ class TelegramBridge:
         updates = self.client.get_updates(self.offset, poll_timeout=self.poll_timeout)
         for update in updates:
             update_id = int(update.get("update_id", 0))
+            if update_id < self.offset:
+                # The API is authoritative, but a duplicate inside one response
+                # must not execute twice.
+                continue
             chat = ((update.get("message") or {}).get("chat") or {}).get("id")
+            # Claim the update before executing. A crash can lose one command,
+            # but a restart cannot replay a command that already ran.
+            self.offset = max(self.offset, update_id + 1)
+            self._save_offset()
             try:
                 reply = self.commander.handle(update)
             except Exception:  # noqa: BLE001 - keep polling
@@ -557,8 +684,6 @@ class TelegramBridge:
                         self.client.send_message(chat, chunk)
                     except Exception:  # noqa: BLE001 - reply loss beats replay
                         break
-            self.offset = max(self.offset, update_id + 1)
-            self._save_offset()
         return len(updates)
 
     @staticmethod
@@ -591,21 +716,35 @@ class TelegramBridge:
                 backoff = min(backoff * 2, 60.0)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    unknown = [arg for arg in args if arg != "--check"]
+    if unknown:
+        print("usage: python -m barrot_agent.telegram [--check]", file=sys.stderr)
+        return 2
+
     env_file = Path(os.getenv("BARROT_ENV_FILE", ".env"))
     token = _setting("TELEGRAM_BOT_TOKEN", env_file)
-    chat = _setting("TELEGRAM_AUTHORIZED_CHAT_ID", env_file)
+    # TELEGRAM_CHAT_ID is accepted for compatibility with the existing GitHub
+    # reporting workflow; the dedicated allowlist wins when both are set.
+    chat = _setting("TELEGRAM_AUTHORIZED_CHAT_ID", env_file) or _setting(
+        "TELEGRAM_CHAT_ID", env_file
+    )
     missing = [
         name
         for name, value in (
             ("TELEGRAM_BOT_TOKEN", token),
-            ("TELEGRAM_AUTHORIZED_CHAT_ID", chat),
+            ("TELEGRAM_AUTHORIZED_CHAT_ID (or TELEGRAM_CHAT_ID)", chat),
         )
         if not value
     ]
     if missing:
         print("missing: " + ", ".join(missing), file=sys.stderr)
         return 2
+
+    if "--check" in args:
+        print(f"telegram: configuration ok (chat {mask_chat(chat)})")
+        return 0
 
     commander = TelegramCommander(
         chat,

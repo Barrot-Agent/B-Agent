@@ -137,8 +137,15 @@ without writing to `os.environ`, so other processes are unaffected. Do not
 export the token globally: `network_guard` aborts a guarded call when a live
 credential is present in the environment.
 
-Commands: `/status`, `/help`, `/run <command>`, `/confirm <token>`,
-`/cancel <token>`.
+Commands: `/status`, `/report [topic]`, `/help`, `/run <command>`,
+`/confirm <token>`, `/cancel <token>`.
+
+`/report` is read-only GitHub metadata (HEAD, open PRs, open issues) built by
+the same `barrot_agent.telegram.report` module that
+`scripts/barrot_telegram_report.py` and the manual reporting workflow use.
+`TELEGRAM_CHAT_ID` is accepted as a fallback for
+`TELEGRAM_AUTHORIZED_CHAT_ID`, so the bridge and the reporting workflow can
+share one secret. The dedicated allowlist still wins when both are set.
 
 `/run` is scanned by `barrot_agent.inbound.gate` before anything executes.
 DENY is final. APPROVE (delete, CI or permission change, install, outbound
@@ -146,6 +153,18 @@ network) does not run: it returns a single-use token with a 120s TTL, and only
 `/confirm` executes it. Every command and result is appended to
 `data/telegram/command_log.jsonl` with credentials redacted. If that log cannot
 be written, the command is refused.
+
+Background service:
+
+```bash
+scripts/barrot_telegram_service.sh start|stop|restart|status|logs
+```
+
+The PID and log default to `data/telegram/`; override them with
+`BARROT_TELEGRAM_PID` and `BARROT_TELEGRAM_SERVICE_LOG`. `start` runs
+`python -m barrot_agent.telegram --check` first, so a missing token or chat id
+fails before a process is spawned. The polling loop retries transport failures
+and honours Telegram's `retry_after` on HTTP 429.
 
 ## Compliance
 

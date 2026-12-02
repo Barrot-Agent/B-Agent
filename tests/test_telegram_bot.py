@@ -27,6 +27,7 @@ from barrot_agent.telegram.bot import (
     TelegramBridge,
     TelegramClient,
     TelegramCommander,
+    TelegramError,
     _setting,
     main,
     mask_chat,
@@ -143,11 +144,61 @@ def test_main_exits_2_when_the_token_is_missing(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("BARROT_ENV_FILE", str(env_file))
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     monkeypatch.delenv("TELEGRAM_AUTHORIZED_CHAT_ID", raising=False)
-    assert main() == 2
+    assert main([]) == 2
     error = capsys.readouterr().err
     assert "TELEGRAM_BOT_TOKEN" in error
     assert "TELEGRAM_AUTHORIZED_CHAT_ID" not in error
     assert "1234567890" not in error
+
+
+def test_main_accepts_telegram_chat_id_for_compatibility(tmp_path, monkeypatch, capsys):
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "TELEGRAM_BOT_TOKEN=123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghi\n"
+        "TELEGRAM_CHAT_ID=777\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("BARROT_ENV_FILE", str(env_file))
+    for name in (
+        "TELEGRAM_BOT_TOKEN",
+        "TELEGRAM_AUTHORIZED_CHAT_ID",
+        "TELEGRAM_CHAT_ID",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+    assert main(["--check"]) == 0
+    output = capsys.readouterr().out
+    assert "***777" in output
+    assert "ABCDEFGHIJKLMNOPQRSTUVWXYZ" not in output
+
+
+def test_main_prefers_the_dedicated_allowlist(tmp_path, monkeypatch, capsys):
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "TELEGRAM_BOT_TOKEN=123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghi\n"
+        "TELEGRAM_AUTHORIZED_CHAT_ID=42424242\n"
+        "TELEGRAM_CHAT_ID=99999999\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("BARROT_ENV_FILE", str(env_file))
+    for name in (
+        "TELEGRAM_BOT_TOKEN",
+        "TELEGRAM_AUTHORIZED_CHAT_ID",
+        "TELEGRAM_CHAT_ID",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+    assert main(["--check"]) == 0
+    output = capsys.readouterr().out
+    assert "***4242" in output
+    assert "***9999" not in output
+
+
+def test_main_rejects_unknown_arguments(monkeypatch, capsys):
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123456789:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghi")
+    monkeypatch.setenv("TELEGRAM_AUTHORIZED_CHAT_ID", str(CHAT))
+    assert main(["--poll"]) == 2
+    assert "usage" in capsys.readouterr().err
 
 
 # --- identity -----------------------------------------------------------------
@@ -222,8 +273,40 @@ def test_non_text_message_does_not_dispatch(tmp_path):
 
 def test_help_lists_every_command(tmp_path):
     reply = build(tmp_path).handle(update("/help"))
-    for command in ("/status", "/run", "/confirm", "/cancel", "/help"):
+    for command in ("/status", "/report", "/run", "/confirm", "/cancel", "/help"):
         assert command in reply
+
+
+def test_report_uses_the_injected_reporter_and_does_not_log_the_body(tmp_path):
+    commander = build(tmp_path, reporter=lambda topic: f"report for {topic}")
+    reply = commander.handle(update("/report prs"))
+    assert reply == "report for prs"
+    raw = (tmp_path / "log.jsonl").read_text(encoding="utf-8")
+    events = log_lines(tmp_path)
+    assert events[-1]["event"] == "report"
+    assert events[-1]["ok"] is True
+    assert events[-1]["topic"] == "prs"
+    assert "report for prs" not in raw
+
+
+def test_report_defaults_to_status_when_no_topic_is_given(tmp_path):
+    seen: list[str] = []
+
+    def reporter(topic: str) -> str:
+        seen.append(topic)
+        return "ok"
+
+    assert build(tmp_path, reporter=reporter).handle(update("/report")) == "ok"
+    assert seen == ["status"]
+
+
+def test_report_failure_is_reported_not_raised(tmp_path):
+    def boom(topic: str) -> str:
+        raise RuntimeError("github down")
+
+    reply = build(tmp_path, reporter=boom).handle(update("/report"))
+    assert reply == "report failed: RuntimeError"
+    assert log_lines(tmp_path)[-1]["ok"] is False
 
 
 def test_status_reports_executor_and_masks_the_chat(tmp_path):
@@ -435,8 +518,9 @@ def test_mask_chat_keeps_only_the_tail():
 
 
 class FakeResponse:
-    def __init__(self, payload: dict) -> None:
+    def __init__(self, payload: dict, status_code: int = 200) -> None:
         self.payload = payload
+        self.status_code = status_code
 
     def json(self) -> dict:
         return self.payload
@@ -477,6 +561,85 @@ def test_client_rejects_ok_false():
         TelegramClient("123:abc", http=Failing()).get_updates(0)
 
 
+def test_client_honours_retry_after_on_rate_limit():
+    class RateLimited:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def post(self, url, json, timeout):
+            self.calls += 1
+            if self.calls == 1:
+                return FakeResponse(
+                    {
+                        "ok": False,
+                        "error_code": 429,
+                        "parameters": {"retry_after": 7},
+                    },
+                    status_code=429,
+                )
+            return FakeResponse({"ok": True, "result": True})
+
+    http = RateLimited()
+    sleeps: list[float] = []
+    client = TelegramClient("123:abc", http=http, sleep=sleeps.append)
+
+    assert client.send_message(CHAT, "hi") is True
+    assert http.calls == 2
+    assert sleeps == [7.0]
+
+
+def test_client_retries_a_transport_failure():
+    class Flaky:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def post(self, url, json, timeout):
+            self.calls += 1
+            if self.calls == 1:
+                raise OSError("network down")
+            return FakeResponse({"ok": True, "result": True})
+
+    http = Flaky()
+    sleeps: list[float] = []
+    client = TelegramClient("123:abc", http=http, sleep=sleeps.append, max_retries=2)
+
+    assert client.send_message(CHAT, "hi") is True
+    assert http.calls == 2
+    assert sleeps == [1.0]
+
+
+def test_client_gives_up_after_the_retry_budget():
+    class Broken:
+        def post(self, url, json, timeout):
+            raise OSError("still down")
+
+    sleeps: list[float] = []
+    client = TelegramClient(
+        "123:abc", http=Broken(), sleep=sleeps.append, max_retries=2
+    )
+
+    with pytest.raises(TelegramError):
+        client.send_message(CHAT, "hi")
+    assert sleeps == [1.0, 2.0]
+
+
+def test_client_retries_server_errors():
+    class ServerError:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def post(self, url, json, timeout):
+            self.calls += 1
+            if self.calls == 1:
+                return FakeResponse({"ok": False}, status_code=503)
+            return FakeResponse({"ok": True, "result": True})
+
+    http = ServerError()
+    client = TelegramClient("123:abc", http=http, sleep=lambda _: None)
+    assert client.send_message(CHAT, "hi") is True
+    assert http.calls == 2
+
+
 def test_poll_once_replies_and_advances_the_offset(tmp_path):
     http = FakeHTTP(results=[[update("/status")], []])
     client = TelegramClient("123:abc", http=http)
@@ -507,6 +670,37 @@ def test_offset_survives_a_restart(tmp_path):
     bridge = TelegramBridge(TelegramClient("123:abc", http=FakeHTTP()), build(tmp_path),
                             state_path=state)
     assert bridge.offset == 77
+
+
+def test_duplicate_update_in_one_response_executes_once(tmp_path):
+    executor = FakeExecutor()
+    commander = build(tmp_path, executor)
+    duplicated = update("/run echo hi")
+    http = FakeHTTP(results=[[duplicated, duplicated]])
+    bridge = TelegramBridge(TelegramClient("123:abc", http=http), commander,
+                            state_path=tmp_path / "state.json")
+
+    bridge.poll_once()
+
+    assert executor.calls == ["echo hi"]
+    methods = [call[0].rsplit("/", 1)[-1] for call in http.calls]
+    assert methods == ["getUpdates", "sendMessage"]
+
+
+def test_offset_is_claimed_before_execution(tmp_path):
+    class ExplodingCommander:
+        def handle(self, payload):
+            raise RuntimeError("crashed mid-command")
+
+    http = FakeHTTP(results=[[update("/run echo hi")]])
+    bridge = TelegramBridge(TelegramClient("123:abc", http=http), ExplodingCommander(),
+                            state_path=tmp_path / "state.json")
+
+    bridge.poll_once()
+
+    assert bridge.offset == 2
+    assert json.loads((tmp_path / "state.json").read_text())["offset"] == 2
+    assert http.calls[-1][1]["text"] == "internal error"
 
 
 def test_long_replies_are_split_under_the_telegram_limit(tmp_path):

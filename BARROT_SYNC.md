@@ -1549,3 +1549,35 @@
   dirty paths left untouched. Branch not merged to main.
 - Next: add a residual finding code (prediction vs outcome) and re-run E1 to see
   whether error detection becomes non-zero.
+
+## 2026-12-02 — Telegram two-way bridge completion
+- Read the build spec from the repair clone and implemented the missing pieces in
+  the main tree. Kept the existing bridge architecture (policy gate, single-use
+  confirmation tokens, controlled executor, redacted audit log).
+- Added `/report [topic]`: read-only GitHub report through the shared builder in
+  `barrot_agent/telegram/report.py`. The bot and
+  `scripts/barrot_telegram_report.py` now call one implementation; the report
+  body is not written to the command log.
+- Added `TELEGRAM_CHAT_ID` as a fallback for `TELEGRAM_AUTHORIZED_CHAT_ID`; the
+  dedicated allowlist wins. This lets the bridge and the reporting workflow
+  share one secret without inferring a recipient.
+- Telegram client now retries transport failures and HTTP 5xx, and honours
+  `retry_after` on HTTP 429 (bounded, injected sleep for tests).
+- Offset is persisted before execution. A crash can lose one command; a restart
+  cannot replay a command that already ran. Duplicate update ids inside one
+  response are skipped.
+- Added `python -m barrot_agent.telegram --check` and
+  `scripts/barrot_telegram_service.sh start|stop|restart|status|logs` with a
+  preflight, PID file, and log file.
+- Restored the manual GitHub reporting workflow
+  `.github/workflows/barrot-telegram-report.yml` (workflow_dispatch,
+  confirm_send, explicit TELEGRAM_CHAT_ID).
+- Tests: 72 passed across `tests/test_telegram_bot.py`,
+  `tests/test_barrot_telegram_report.py`,
+  `tests/test_barrot_telegram_service.py`; flake8 clean on changed Python.
+- Not verified live: real Telegram getUpdates/sendMessage (no token/network
+  used); real GitHub API report (no token used). Service lifecycle was exercised
+  with a fake interpreter.
+- Next: Sean adds the token/chat id, runs
+  `scripts/barrot_telegram_service.sh start`, then sends `/status` and
+  `/report` from the authorized chat.

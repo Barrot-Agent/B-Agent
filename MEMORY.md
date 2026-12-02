@@ -938,3 +938,20 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 - Negative results: 8 wrong verified predictions, 0 flagged by metacognition (no residual check exists yet). Cross-domain candidate rejected: r -0.3709, consistency 0.62.
 - Validation: 23 tests pass, flake8 clean, determinism check passes (everything stable except state.digest + timings). ~8 s, 0 tokens, ~36 MB RSS.
 - Docs: `docs/research/CAC-001-INTEGRATION.md`, `experiments/cac001/README.md`. Not merged to main.
+
+## 2026-12-02 — Telegram two-way bridge facts
+- Bridge lives in `barrot_agent/telegram/bot.py`; report builder is
+  `barrot_agent/telegram/report.py`; CLI is `scripts/barrot_telegram_report.py`;
+  manual workflow is `.github/workflows/barrot-telegram-report.yml`.
+- `TELEGRAM_CHAT_ID` is accepted as a fallback for
+  `TELEGRAM_AUTHORIZED_CHAT_ID`. The dedicated allowlist wins.
+- `/report` is read-only GitHub metadata. The report body is not written to the
+  command audit log; only topic/ok/chars are logged.
+- The bridge claims and persists each update offset before execution, so a
+  restart cannot replay a command. A crash can lose one command by design.
+- Telegram client retries transport/5xx failures and honours HTTP 429
+  `retry_after`; `max_retries=3` by default.
+- Background service: `scripts/barrot_telegram_service.sh
+  start|stop|restart|status|logs`; preflight is
+  `python -m barrot_agent.telegram --check`.
+- Baseline: 72 Telegram tests pass, flake8 clean.
