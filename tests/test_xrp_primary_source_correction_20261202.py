@@ -140,3 +140,67 @@ def test_research_correction_is_not_admitted_as_market_feature_or_forecast() -> 
     assert data["research_admission"]["feature_store_admission"] == "NOT_ADMITTED"
     assert data["research_admission"]["directional_features_created"] is False
     assert data["research_admission"]["forecast_status"] == "NOT_ISSUED"
+
+
+ASK_SBI_IDENTITY_UPDATE = (
+    ROOT / "research" / "xrp_intelligence"
+    / "20261202T020138Z-primary-source-ask-sbic-creator-identity-update.json"
+)
+YOUTUBE_LOCATOR_CORRECTION = (
+    ROOT / "research" / "xrp_intelligence"
+    / "20261202T020800Z-youtube-channel-locator-correction.json"
+)
+
+
+def test_ask_sbic_and_relationship_update_remains_research_only() -> None:
+    data = load(ASK_SBI_IDENTITY_UPDATE)
+    admission = data["admission"]
+    assert admission["raw_http_bytes_preserved"] is False
+    assert admission["immutable_raw_sha256"] is None
+    assert admission["feature_store_admission"] == "NOT_ADMITTED"
+    assert admission["model_eligible"] is False
+    assert admission["forecast_issued"] is False
+
+    sources = [item["source_id"] for item in data["source_registry"]]
+    assert len(sources) == len(set(sources))
+
+    findings = {item["id"]: item for item in data["findings"]}
+    ask = findings["permission_ask_coin_candidate"]
+    assert ask["status"] == "CANDIDATE_IDENTIFIED_XRP_LINK_UNRESOLVED"
+    assert "0xBB146326778227A8498b105a18f84E0987A684b4" in ask["facts"][1]
+    assert "No primary evidence" in ask["facts"][3]
+
+    sbic = findings["sbic_entity_resolution"]
+    assert sbic["status"] == "RESOLVED_REGIONAL_ENTITIES_DISTINCT_FROM_SBI_HOLDINGS"
+    assert [item["established"] for item in sbic["entities"]] == [
+        "1963-11-15", "1963-11-18", "1963-11-20"
+    ]
+    assert "not SBI Holdings" in sbic["separate_entity"]
+    assert "does not evidence an OpenAI partnership" in sbic["chatgpt_phrase"]
+
+    circle_sbi = findings["circle_sbi_japan_not_sbic"]
+    assert circle_sbi["status"] == "SEC_CONFIRMED_JOINT_VENTURE"
+    assert "no significant operating results to date" in " ".join(circle_sbi["facts"])
+
+    sbi = findings["sbi_ripple_and_xrp_capital"]
+    assert sbi["status"] == "PRIMARY_CORPORATE_DISCLOSURE_WITH_SCOPE_LIMITS"
+    assert any("Current Ripple equity percentage" in item for item in sbi["unresolved"])
+
+    creator = findings["kamilah_camilla_stevenson_identity_gate"]
+    assert creator["status"] == "PARTIAL_SUPPORT_STRICT_IDENTITY_GATE_NOT_MET"
+    assert "no direct first-party cross-link" in creator["conclusion"]
+    assert "no video inventory" in creator["handling"]
+
+    assert findings["actual_capital_phrase"]["status"] == "UNRESOLVED_CONTEXT_REQUIRED"
+    assert findings["sbic_chatgpt_phrase"]["status"] == "NO_PARTNERSHIP_EVIDENCE"
+
+
+def test_youtube_locator_correction_keeps_creator_identity_gate_closed() -> None:
+    data = load(YOUTUBE_LOCATOR_CORRECTION)
+    correction = data["correction"]
+    assert correction["use_url"] == "https://www.youtube.com/@drkamilahstevenson"
+    assert correction["prior_locator_status"] == "UNVERIFIED"
+    assert correction["identity_status"] == "PARTIAL_SUPPORT_STRICT_IDENTITY_GATE_NOT_MET"
+    assert "Do not attribute or inventory channel videos" in correction["handling"]
+    assert data["admission"]["raw_bytes_preserved"] is False
+    assert data["admission"]["model_eligible"] is False
