@@ -29,5 +29,4 @@ tau = 0.707 — QUARANTINED. Not used, not referenced in any skill, test, or log
 
 ## Scope note
 
-v1.0 spec text was never transmitted (see `B-ACES_v1.0_SPEC.md`). This document
-defines v1.1 from operator instructions alone.
+The original B-ACES v1.0 source PDF was recovered on 2026-12-02 and transcribed into runs/B-ACES_v1.0_SPEC.md (SHA-256: a61e1a7895b868086d6d6c48f69149c34da4051b0f20cb53839eb5d13ad036ec). v1.1 remains a minimal partial adaptation, not the full system and not a replacement for v1.0. Its KILLED list records the earlier adaptation scope only; it does not supersede current Barrot V3 owner direction.
