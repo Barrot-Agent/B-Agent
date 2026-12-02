@@ -15,5 +15,10 @@ def test_expensive_audio_render_is_gated_by_latest_commit_audio_changes():
 
 def test_manual_audio_render_dispatch_is_never_skipped_by_change_gate():
     content = WORKFLOW.read_text(encoding="utf-8")
-    assert 'EVENT_NAME == "workflow_dispatch"' in content
-    assert 'echo "audio_changed=true" >> "$GITHUB_OUTPUT"' in content
+    trigger_section = content.split("permissions:", 1)[0]
+    assert "  workflow_dispatch:" in trigger_section
+    assert (
+        'if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then\n'
+        '            echo "audio_changed=true" >> "$GITHUB_OUTPUT"\n'
+        "            exit 0"
+    ) in content
