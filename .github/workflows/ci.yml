@@ -120,11 +120,13 @@ jobs:
           test ! -e ./_site/GLOBAL_STATE_MANIFEST.md
 
   full-suite:
-    name: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/integration/') && 'Full repository test suite (PR event only)' || 'Full repository test suite' }}
-    # The PR event is the authoritative full-suite gate for integration branches.
-    # Main pushes and manual dispatches still run the full suite; integration pushes
-    # keep core tests and validation without launching a duplicate full-suite job.
-    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+    name: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/') && 'Full repository test suite (integration push is authoritative)' || 'Full repository test suite' }}
+    # Internal integration branches are updated through Git pushes and GitHub REST
+    # ref/content writes. Those writes may emit push without a pull_request synchronize
+    # event, so the exact-head full suite runs on integration pushes. The PR event
+    # remains the full-suite path for non-integration branches; manual dispatch and
+    # main pushes also run it. This avoids a skipped full-suite gate on API updates.
+    if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'integration/')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
