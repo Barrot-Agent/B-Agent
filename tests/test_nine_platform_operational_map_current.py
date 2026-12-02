@@ -50,7 +50,7 @@ def test_chatgpt_connector_scope_is_verified_without_inflating_admin_access() ->
     protection = data["repository"]["branch_protection_summary"]
     assert protection["branch_protected"] is True
     assert protection["protection_enabled"] is True
-    assert protection["required_status_checks_enforcement_level"] == "UNKNOWN"
+    assert protection["required_status_checks_enforcement_level"] == "non_admins"
     assert "HTTP_403" in protection["required_status_checks_enforcement_level_note"]
     assert protection["detailed_endpoint_status"].startswith("HTTP_403")
     assert "required approving review count" in protection["not_verified"]
@@ -73,7 +73,7 @@ def test_unverified_platforms_remain_unknown_and_no_cross_platform_transfer_is_c
         assert platform["data_flow"]["external_transfer_occurred"] is False
         assert platform["task_assignment_status"] == "DESIGNED_NOT_EXECUTED"
     coordination = data["coordination"]
-    assert coordination["status"] == "DESIGNED_NOT_EXECUTED"
+    assert coordination["status"] == "PARTIAL; CHATGPT_GITHUB_CONNECTOR_VERIFIED; EIGHT_OTHER_PLATFORMS_UNVERIFIED"
     assert coordination["structured_evidence_exchange_across_nine_platforms"] is False
     assert coordination["external_model_data_transfer_occurred"] is False
 
