@@ -204,3 +204,45 @@ def test_youtube_locator_correction_keeps_creator_identity_gate_closed() -> None
     assert "Do not attribute or inventory channel videos" in correction["handling"]
     assert data["admission"]["raw_bytes_preserved"] is False
     assert data["admission"]["model_eligible"] is False
+
+YOUTUBE_IDENTITY_INVENTORY = (
+    ROOT / "research" / "xrp_intelligence"
+    / "20261202T133300Z-youtube-channel-identity-and-public-video-inventory.json"
+)
+
+
+def test_youtube_channel_brand_link_and_public_video_inventory_are_verified_but_bounded() -> None:
+    data = load(YOUTUBE_IDENTITY_INVENTORY)
+    identity = data["identity_resolution"]
+    assert identity["status"] == "VERIFIED_CHANNEL_TO_BRAND_ASSOCIATION"
+    assert identity["channel_id"] == "UCqUPJMQdkCN6lsLVDnichPA"
+    assert identity["channel_handle"] == "@drkamilahstevenson"
+    assert identity["channel_supplied_brand_link"].startswith("https://go.prescribewealth.com/")
+    assert identity["civil_identity_status"] == "NOT_VERIFIED"
+    assert identity["professional_credentials_status"] == "NOT_INDEPENDENTLY_VERIFIED"
+
+    inventory = data["public_video_inventory"]
+    records = inventory["records"]
+    assert inventory["category_listing_count"] == 68
+    assert inventory["unique_title_count"] == 67
+    assert len(records) == 67
+    assert inventory["members_only_excluded"] is True
+    assert inventory["exhaustive"] is False
+    direct = [item for item in records if item["direct_video_url"]]
+    assert len(direct) == 1
+    assert direct[0]["video_id"] == "qtT2hLeFkM0"
+    assert all("members_only" not in item["categories"] for item in records)
+
+    bank_claim = data["claim_reviews"][0]
+    assert bank_claim["status"] == "RLUSD_CUSTODY_LIVE_RLUSD_COLLATERAL_PLANNED_NO_XRP_COLLATERAL_EVIDENCE"
+    assert "not proof of XRP collateral adoption" in bank_claim["interpretation"]
+
+    flare_claim = data["claim_reviews"][1]
+    assert "not permanently removed or burned" in " ".join(flare_claim["findings"])
+
+    admission = data["admission"]
+    assert admission["raw_bytes_preserved"] is False
+    assert admission["feature_store_admission"] == "NOT_ADMITTED"
+    assert admission["model_eligible"] is False
+    assert admission["forecast_issued"] is False
+
