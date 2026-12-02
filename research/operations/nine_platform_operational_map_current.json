@@ -340,7 +340,7 @@
         "status": "success",
         "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
         "data_cutoff_utc": "2026-12-02T04:21:42.281Z",
-        "snapshot_id": "4de9186a7e4f2c6cdb4d4e20b0c9a5a0c1a1c7f0a6f6b1d4a1c8c4d3f0e2b5a7",
+        "snapshot_id": "4de9186a710636059116409a744e24ec3699f56611cb5f681aafea32c7534d2b",
         "source_receipts": 34,
         "raw_payloads_retained": 21,
         "raw_payload_hashes_verified": 21,
@@ -5524,7 +5524,7 @@
       "status": "success",
       "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
       "data_cutoff_utc": "2026-12-02T04:21:42.281Z",
-      "snapshot_id": "4de9186a7e4f2c6cdb4d4e20b0c9a5a0c1a1c7f0a6f6b1d4a1c8c4d3f0e2b5a7",
+      "snapshot_id": "4de9186a710636059116409a744e24ec3699f56611cb5f681aafea32c7534d2b",
       "source_receipts": 34,
       "raw_payloads_retained": 21,
       "raw_payload_hashes_verified": 21,
@@ -7958,7 +7958,7 @@
   "latest_xrp_ingestion_run": 46809240495,
   "latest_xrp_ingestion_run_status": "SUCCESS",
   "latest_xrp_ingestion_data_cutoff_utc": "2026-12-02T04:21:42.281Z",
-  "latest_xrp_ingestion_snapshot_id": "4de9186a7e4f2c6cdb4d4e20b0c9a5a0c1a1c7f0a6f6b1d4a1c8c4d3f0e2b5a7",
+  "latest_xrp_ingestion_snapshot_id": "4de9186a710636059116409a744e24ec3699f56611cb5f681aafea32c7534d2b",
   "run47_evidence": {
     "captured_at_utc": "2026-11-29T17:18:25.922Z",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -13360,7 +13360,11 @@
       "east": "Tokyo Small and Medium Business Investment & Consultation Co., Ltd. (established 1963-11-15)",
       "central": "Nagoya Small and Medium Business Investment & Consultation Co., Ltd. (established 1963-11-18)",
       "west": "Osaka Small and Medium Business Investment & Consultation Co., Ltd. (established 1963-11-20)",
-      "relationship": "Three regional sister companies under Japan's SME investment-and-consultation framework; not SBI Holdings or SBI Group subsidiaries."
+      "relationship": "Three regional sister companies under Japan's SME investment-and-consultation framework; not SBI Holdings or SBI Group subsidiaries.",
+      "training": {
+        "date": "2025-06-12",
+        "finding": "SBIC East's investee-company course included ChatGPT and Copilot; this is training, not OpenAI partnership or procurement."
+      }
     },
     "capital_reconciliation": {
       "gross_closing_cash_usd": 272600000,
@@ -13469,7 +13473,11 @@
       "official_site": "https://prescribewealth.com/",
       "status": "PARTIAL_ONE_WAY_BRAND_LINK_STRICT_IDENTITY_GATE_NOT_MET",
       "lookalike_channels_present": true,
-      "video_inventory": "NOT_STARTED"
+      "video_inventory": "NOT_STARTED",
+      "additional_evidence": {
+        "finding": "The candidate channel links to go.prescribewealth.com/yt-bio, which resolves to the official Prescribe Wealth site identifying Dr. Kamilah Stevenson; no reciprocal first-party link from the site or podcast guest to the exact channel was found, and lookalike channels remain.",
+        "status": "PARTIAL_ONE_WAY_BRAND_LINK_STRICT_GATE_NOT_MET"
+      }
     },
     "sources": [
       "https://www.sec.gov/Archives/edgar/data/2092592/000162828026073871/xrpn-20260930.htm",
@@ -13481,7 +13489,29 @@
       "https://docs.permission.ai/ask-token",
       "https://www.permission.ai/blog/ask-wallet-update",
       "https://www.sbic.co.jp/training/20250612co/"
-    ]
+    ],
+    "xrp_supply_reconciliation": {
+      "as_of": "2026-10-28",
+      "source": "SBI Holdings H1 FY2026 investor presentation",
+      "reported_circulation_xrp": "63.35 billion",
+      "reported_ripple_holdings_xrp": "5.23 billion",
+      "reported_escrow_xrp": "31.4 billion",
+      "status": "ISSUER_PRESENTATION_FIGURES_NOT_INDEPENDENTLY_ON_CHAIN_VERIFIED"
+    },
+    "sbi_bitbank_update": {
+      "effective_date": "2026-10-01",
+      "finding": "Bitbank became a wholly owned SBI Holdings subsidiary.",
+      "sbi_group_crypto_accounts_as_of_2026_09_30": 3050000,
+      "combined_deposits_jpy_as_of_2026_09_30": 1111600000000,
+      "source": "SBI Holdings H1 FY2026 investor presentation",
+      "modeling_note": "Keep venue-level order-book independence separate from corporate-parent independence; group-level flows and issuer claims must cluster under SBI Holdings."
+    },
+    "sbi_ai_adoption_signal": {
+      "finding": "SBI Holdings' November 2, 2026 presentation describes group-wide Claude Mythos/Claude Security adoption and multiple AI tools at SBI Securities.",
+      "status": "PUBLIC_MARKET_SIGNAL_ONLY",
+      "barrot_connection": "NONE_VERIFIED",
+      "commercial_qualification": "UNQUALIFIED_RESEARCH_LEAD"
+    }
   },
   "latest_reconciliation": {
     "captured_at_utc": "2026-12-01T22:54:24.433Z",
@@ -14660,7 +14690,7 @@
         "status": "success",
         "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
         "data_cutoff_utc": "2026-12-02T04:21:42.281Z",
-        "snapshot_id": "4de9186a7e4f2c6cdb4d4e20b0c9a5a0c1a1c7f0a6f6b1d4a1c8c4d3f0e2b5a7",
+        "snapshot_id": "4de9186a710636059116409a744e24ec3699f56611cb5f681aafea32c7534d2b",
         "source_receipts": 34,
         "raw_payloads_retained": 21,
         "raw_payload_hashes_verified": 21,
@@ -15021,7 +15051,11 @@
       "east": "Tokyo Small and Medium Business Investment & Consultation Co., Ltd. (established 1963-11-15)",
       "central": "Nagoya Small and Medium Business Investment & Consultation Co., Ltd. (established 1963-11-18)",
       "west": "Osaka Small and Medium Business Investment & Consultation Co., Ltd. (established 1963-11-20)",
-      "relationship": "Three regional sister companies under Japan's SME investment-and-consultation framework; not SBI Holdings or SBI Group subsidiaries."
+      "relationship": "Three regional sister companies under Japan's SME investment-and-consultation framework; not SBI Holdings or SBI Group subsidiaries.",
+      "training": {
+        "date": "2025-06-12",
+        "finding": "SBIC East's investee-company course included ChatGPT and Copilot; this is training, not OpenAI partnership or procurement."
+      }
     },
     "capital_reconciliation": {
       "gross_closing_cash_usd": 272600000,
@@ -15130,7 +15164,11 @@
       "official_site": "https://prescribewealth.com/",
       "status": "PARTIAL_ONE_WAY_BRAND_LINK_STRICT_IDENTITY_GATE_NOT_MET",
       "lookalike_channels_present": true,
-      "video_inventory": "NOT_STARTED"
+      "video_inventory": "NOT_STARTED",
+      "additional_evidence": {
+        "finding": "The candidate channel links to go.prescribewealth.com/yt-bio, which resolves to the official Prescribe Wealth site identifying Dr. Kamilah Stevenson; no reciprocal first-party link from the site or podcast guest to the exact channel was found, and lookalike channels remain.",
+        "status": "PARTIAL_ONE_WAY_BRAND_LINK_STRICT_GATE_NOT_MET"
+      }
     },
     "sources": [
       "https://www.sec.gov/Archives/edgar/data/2092592/000162828026073871/xrpn-20260930.htm",
@@ -15142,7 +15180,29 @@
       "https://docs.permission.ai/ask-token",
       "https://www.permission.ai/blog/ask-wallet-update",
       "https://www.sbic.co.jp/training/20250612co/"
-    ]
+    ],
+    "xrp_supply_reconciliation": {
+      "as_of": "2026-10-28",
+      "source": "SBI Holdings H1 FY2026 investor presentation",
+      "reported_circulation_xrp": "63.35 billion",
+      "reported_ripple_holdings_xrp": "5.23 billion",
+      "reported_escrow_xrp": "31.4 billion",
+      "status": "ISSUER_PRESENTATION_FIGURES_NOT_INDEPENDENTLY_ON_CHAIN_VERIFIED"
+    },
+    "sbi_bitbank_update": {
+      "effective_date": "2026-10-01",
+      "finding": "Bitbank became a wholly owned SBI Holdings subsidiary.",
+      "sbi_group_crypto_accounts_as_of_2026_09_30": 3050000,
+      "combined_deposits_jpy_as_of_2026_09_30": 1111600000000,
+      "source": "SBI Holdings H1 FY2026 investor presentation",
+      "modeling_note": "Keep venue-level order-book independence separate from corporate-parent independence; group-level flows and issuer claims must cluster under SBI Holdings."
+    },
+    "sbi_ai_adoption_signal": {
+      "finding": "SBI Holdings' November 2, 2026 presentation describes group-wide Claude Mythos/Claude Security adoption and multiple AI tools at SBI Securities.",
+      "status": "PUBLIC_MARKET_SIGNAL_ONLY",
+      "barrot_connection": "NONE_VERIFIED",
+      "commercial_qualification": "UNQUALIFIED_RESEARCH_LEAD"
+    }
   },
   "run12_commercial_update": {
     "scope": "BARROT_TECHNOLOGY_ONLY",
