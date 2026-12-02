@@ -21,7 +21,7 @@ All three remain active, co-equal priority 1. Barrot V3 is their shared executio
 - GitHub Pages published automatically after a prior main push ([run 46876288680](https://github.com/Barrot-Agent/B-Agent/actions/runs/46876288680)). No deployment was initiated here; do not trigger another without authorization.
 - Main is protected. Branch summary reports enforcement level non_admins and four required contexts: Full repository test suite, audit, pip-audit, merge-tree verification. Detailed protection returns HTTP 403; approval count and other settings remain unknown. Visible Fall Back ruleset is disabled. The connected GitHub principal cannot independently approve its own PR.
 - Older main-push gate [46878784811](https://github.com/Barrot-Agent/B-Agent/actions/runs/46878784811) failed because it tried to resolve an open PR for a push to main. #1728 carries the corrected trigger scope and requires a human-applied pages-deploy-approved label.
-- One consolidated repair was committed to existing #1728; no new branch or PR. The first repair commit is bac3bada281f2b86ccccc7b3faec91dd0e381c8d. This size correction advances the same branch again; read the live PR API for its final head. New exact-head CI is pending.
+- A consolidated repair and two handoff corrections were committed to existing #1728; no new branch or PR. The repair commit is bac3bada281f2b86ccccc7b3faec91dd0e381c8d; subsequent commits keep the handoff within its size contract and align the required section heading. Read the live PR API for the final head. New exact-head CI is pending.
 
 ### Open PRs
 
@@ -66,7 +66,7 @@ Sellbird is https://github.com/ethanplusai/sellbird, release v0.5.0 (2026-11-25)
 
 Last verified: four Barrot-only discovery candidates; zero qualified prospects/verified buyer contacts/paid lookups/approved campaigns/sent/replies/meetings/proposals; $0 collected. No new prospecting this run. The fastest offer remains an unvalidated supervised read-only provenance/reconciliation assessment; no price approved. Sending PAUSED. Music, vocals/songwriting and TrekFlex remain excluded from Sellbird.
 
-## Authorization and next bounded actions
+## Authorization and Next bounded actions
 
 No merge, deployment, secret rotation, Space restart, Kaggle submission, paper trade, real-money action, funds transfer, paid lookup or outbound message occurred.
 
