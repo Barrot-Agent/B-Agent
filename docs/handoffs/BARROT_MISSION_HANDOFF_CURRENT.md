@@ -1403,3 +1403,47 @@ No merge, deployment, GitHub Pages publication, secret operation, Space restart,
 5. Sellbird: keep sending paused. Independently validate the upstream IMAP fail-closed fix and AGPL/security requirements before any installation or Barrot-only pilot outreach.
 
 Run 96: no merge, no force-push, no Pages-label change, no deployment, no secret rotation, no paid lookup, no outbound message, no Kaggle submission, no paper trade, no funds movement and no real-money action.
+
+
+## Run 97 — 2026-12-02T09:58Z
+
+### Main, portfolio and integration — EXECUTED / VERIFIED
+
+- Main remains `3ec8b4e774bc4e6541a849451e747a211a211943`; recursive tree is complete at 3,281 entries. Main CI [46672890588](https://github.com/Barrot-Agent/B-Agent/actions/runs/46672890588) passed 4,867 tests, 4 skipped, 11 warnings and 21 subtests at 74.77% coverage. Main dependency audit [46672890383](https://github.com/Barrot-Agent/B-Agent/actions/runs/46672890383) and Money audit [46672890441](https://github.com/Barrot-Agent/B-Agent/actions/runs/46672890441) passed. Prior merged PRs #1721, #1726 and #1729 remain represented on main; no merge occurred in this run.
+- Re-read both packaged and root mission manifests, `MissionRegistry`, and the portfolio contract tests on main. Exactly three active priority-1 missions are verified: XRP intelligence/prediction, professional audio, and long-horizon continuity/capability development. Recursive self-improvement and transmutation remain priority-2 supporting programs. Barrot V3 remains the shared foundation.
+- Current open PR inventory is exactly #1728, #1730 and #1727. #1728 and #1730 have no overlapping changed paths.
+
+### PR state and exact-head evidence — EXECUTED / VERIFIED
+
+- [PR #1728](https://github.com/Barrot-Agent/B-Agent/pull/1728), audio integration: head `019792e1613697db60766c08c9eb91fcbc132d7b`, 59 commits ahead / 0 behind, non-draft and mergeable. Exact-head full repository suite [46847569451](https://github.com/Barrot-Agent/B-Agent/actions/runs/46847569451): 4,882 passed, 4 skipped, 11 warnings, 21 subtests, 74.86% coverage. Audio render [46847569416](https://github.com/Barrot-Agent/B-Agent/actions/runs/46847569416) passed. The first dependency-audit attempt hit a transient PyPI timeout; the targeted rerun completed successfully across all dependency manifests. Gated readiness [46847569444](https://github.com/Barrot-Agent/B-Agent/actions/runs/46847569444) remains failed: the human-applied `pages-deploy-approved` label is absent. Do not add it. No independent review exists; detailed branch-protection requirements remain unreadable (HTTP 403). No merge.
+- [PR #1730](https://github.com/Barrot-Agent/B-Agent/pull/1730), XRP integration: head `cda585dfc64226976fbcc2eb439156173c93f956`, 13 ahead / 0 behind, non-draft and mergeable. Exact-head full suite [46796869267](https://github.com/Barrot-Agent/B-Agent/actions/runs/46796869267): 4,881 passed, 4 skipped, 11 warnings, 21 subtests, 74.76% coverage; dependency audit, Money audit and merge-tree checks passed. Its older gated-merge workflow passed but explicitly does not impose approval or branch-protection settings and predates the Pages-label guard. No independent review exists and Pages publication is not authorized. No merge.
+- [PR #1727](https://github.com/Barrot-Agent/B-Agent/pull/1727) remains the exact superseded draft predecessor of #1728. Keep it open until #1728 merges and equivalent content is verified on main; then close only #1727 with a cross-reference. No other PRs were closed.
+
+### XRP intelligence and prediction — EXECUTED / VERIFIED
+
+- Scheduled main ingestion [46849907503](https://github.com/Barrot-Agent/B-Agent/actions/runs/46849907503) succeeded on the current main SHA. Data cutoff: 2026-12-02 09:20:45 UTC. Adapter v3.36 / parser v3.32; 34 source receipts, 21 retained raw payloads, 13 digest-only receipts; cross-run receipt-chain sequence 285 verified. No independent external timestamp anchor or WORM archive is configured.
+- Feature store: 63,742 history records across 285 snapshots; 123 current records eligible and 367 excluded. Five independent spot publisher groups were captured: Coinbase, Kraken, Bitstamp, Bitbank and OKX. The timestamped snapshot showed USD top-of-book mids around $0.94349–$0.94389; Coinbase 100-bps bid depth was about $4.44m versus $1.94m ask depth, while the 10-bps imbalance reversed. This is one venue-specific snapshot, not a consolidated book or directional signal. Bitbank remains JPY-denominated; OKX depth remains USDT-denominated.
+- There were 18 source failures: Binance endpoints returned HTTP 451, Bybit returned HTTP 403, Grayscale was rate-limited, the Franklin XRPZ page failed required-marker validation, and SEC submissions for Evernorth/Coinbase/Circle lack an authorized monitored-contact User-Agent. Three XRP Insights feeds remain disabled under their terms. Morpho cbXRP normalization was withheld because the observation exceeded the API indexer tip.
+- Event timeline: 159 events, 7 receipt-linked, 152 missing canonical raw-receipt hashes, zero retained raw event bytes. Event capture was not due on this hourly run; dynamic event discovery remains unimplemented/not admitted.
+- Drift: 0 of 206 features evaluable; status `INSUFFICIENT_DATA`. Walk-forward: 1,088 stored forecast rows but only the 1-hour horizon is represented in this scheduled run; evaluation remains `PARTIAL_OR_BLOCKED`. Forecast eligibility is false and no directional forecast was issued.
+- Cross-analysis [46855631806](https://github.com/Barrot-Agent/B-Agent/actions/runs/46855631806) succeeded but used the checked-in snapshot: XRP sentiment input is 813.244 hours old, BTC 870.079 hours old, and both are marked stale; no fresh 24-hour records exist. Output remains descriptive and forecast-ineligible.
+
+### Audio production — EXECUTED / VERIFIED
+
+- Full-song technical bundle from [audio render run 46847569416](https://github.com/Barrot-Agent/B-Agent/actions/runs/46847569416): 80 bars, 110 BPM, D minor, 4/4, 175.545 seconds, 44.1 kHz stereo, 9 aligned stems, 11 MIDI tracks and 10 section markers. Zero clipped samples; integrated loudness -22.46 LUFS; sample peak -6.03 dBFS; true peak -6.00 dBTP; stem-sum reconstruction correlation 0.999978. FluidSynth/pyfluidsynth rendered the bundle. SoundFont source/license metadata is recorded (MIT); the FreePats CC0 source claims are recorded but not independently legally audited.
+- The separate sample-backed pipeline is 32 bars, 95 BPM, F minor, 80.842 seconds, 5 stems and 5 MIDI parts. Seven sample receipts remain `UNVERIFIED_INTERNAL_EVALUATION_ONLY`; sample-derived audio was not published and commercial use is not cleared.
+- No native DAW project is available. Human listening and user acceptance remain `NOT_PERFORMED` / `PENDING`. Technical render success is not a professional-quality or artistic-improvement claim.
+
+### Continuity, platforms and commercial scope — EXECUTED / VERIFIED
+
+- The main mission registry verifies the three priority-1 missions and priority-2 supporting programs. Receipt-chain continuity is verified through sequence 285, but independent-host synchronization and external timestamp anchoring remain unverified.
+- Only ChatGPT-to-GitHub authentication and repository/PR/workflow/artifact read plus existing-PR-branch write have been tested. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain unauthenticated/untested; no cross-platform data transfer or red-team exchange is claimed.
+- Sellbird main remains `8c743f1c475f61f7b2c04e50501cf6938a126ed6`, AGPL-3.0-only. Upstream [PR #302](https://github.com/ethanplusai/sellbird/pull/302) remains open and unreviewed. Main's SMTP/IMAP adapter still converts IMAP exceptions and non-OK UNSEEN searches into an empty reply list; the fail-open defect is therefore still present. The connected repository permission is read-only, so no upstream changes were made. Sellbird is not installed; prospecting and sending remain paused. The last recorded funnel is 4 discovery candidates, 0 qualified prospects, 0 verified contacts, 0 sends, 0 replies, 0 meetings, 0 proposals and $0 collected. The supervised read-only provenance/source-quality assessment remains an unvalidated offer hypothesis only. Music and TrekFlex remain excluded.
+
+### Next concrete actions
+
+1. Keep #1728 and #1730 unmerged until independent review, required approvals and the specific Pages-publication authorization are verified; do not add the approval label or bypass protection.
+2. Improve canonical event receipt coverage and fresh sentiment ingestion; resolve SEC User-Agent configuration only with an authorized monitored project contact. Do not bypass Binance/Bybit regional restrictions or source licensing.
+3. Obtain human, level-matched audio evaluation; resolve sample rights and native DAW interchange before claiming production readiness.
+4. Demonstrate independent-host continuity recovery and stale/conflict detection.
+5. Keep Sellbird outbound disabled until upstream IMAP fail-closed behavior is merged or independently corrected, mailbox/domain/compliance checks pass, and the user approves the Barrot-only audience, offer, message and sending setup.
