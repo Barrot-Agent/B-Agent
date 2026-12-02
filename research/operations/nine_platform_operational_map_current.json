@@ -1,8 +1,8 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-12-02T07:59:20Z",
-  "capture_basis": "Run 94 reconciliation: current main SHA and complete tree verified; all open PR heads compared with current main; exact-head checks refreshed; current XRP ingestion, cross-analysis and audio render artifacts inspected. One operational-map snapshot mismatch is being repaired on existing audio integration branch #1728.",
+  "captured_at_utc": "2026-12-02T08:16:00Z",
+  "capture_basis": "Run 94 final reconciliation: main/tree and open PR ancestry refreshed; exact-head full suite and audio render verified on #1728 head b14a389; source evidence and current XRP ingestion artifacts independently inspected.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
     "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
@@ -1093,12 +1093,12 @@
         "title": "feat(audio): add brief-driven sample production and full-song validation",
         "branch": "integration/audio-brief-sample-playback-successor-20261201",
         "base": "main",
-        "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
-        "ahead_by": 54,
+        "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+        "ahead_by": 56,
         "behind_by": 0,
         "changed_files": 12,
-        "additions": 9646,
-        "deletions": 1425,
+        "additions": 9571,
+        "deletions": 1149,
         "api_changed_files": 17,
         "draft": false,
         "mergeable": true,
@@ -1112,68 +1112,71 @@
           "current": 0
         },
         "classification": "blocked",
-        "classification_reason": "Exact-head full suite failed one operational-map snapshot-consistency test because repository.current_open_prs did not match open_pr_inventory. Audio render, pip-audit, audit and merge-tree checks passed. Gated readiness failed on the full-suite failure and missing pages-deploy-approved label. No independent review; detailed branch-protection approval count remains unknown (HTTP 403).",
+        "classification_reason": "All exact-head full-suite, Tests, dependency audit, audit, merge-tree and audio-render checks passed. Gated readiness fails closed solely because the human-applied pages-deploy-approved label is absent. No independent review exists; branch-protection approval requirements remain unreadable (HTTP 403). Automatic Pages publication on main pushes is not authorized.",
         "full_suite": {
-          "verified_head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
-          "run_id": 46831883567,
+          "verified_head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+          "run_id": 46838714267,
           "passed": 4881,
-          "failed": 1,
+          "failed": 0,
           "skipped": 4,
           "warnings": 11,
           "subtests": 21,
-          "coverage_percent": 74.86,
-          "status": "failure",
-          "failing_tests": [
-            "tests/test_nine_platform_operational_map_current.py::test_current_snapshot_inventory_and_priority_contract_are_self_consistent"
-          ]
+          "coverage_percent": 82,
+          "status": "success"
         },
         "exact_checks": [
           {
             "name": "Full repository test suite",
-            "run_id": 46831883567,
-            "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
-            "status": "failure"
+            "run_id": 46838714267,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+            "status": "success"
           },
           {
             "name": "Tests",
-            "run_id": 46831883567,
-            "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+            "run_id": 46838714267,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
             "status": "success"
           },
           {
             "name": "Audio Render Integration",
-            "run_id": 46831883377,
-            "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+            "run_id": 46838714383,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
             "status": "success"
           },
           {
             "name": "pip-audit",
-            "run_id": 46831883442,
-            "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+            "run_id": 46838714241,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
             "status": "success"
           },
           {
             "name": "audit",
-            "run_id": 46831883427,
-            "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+            "run_id": 46838714315,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
             "status": "success"
           },
           {
             "name": "Verify PR merge tree against current base",
-            "run_id": 46831883581,
-            "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+            "run_id": 46838714649,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
             "status": "success"
           },
           {
             "name": "Merge readiness",
-            "run_id": 46831883562,
-            "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+            "run_id": 46838714454,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
             "status": "failure"
           },
           {
-            "name": "Merge readiness",
-            "run_id": 46831875281,
-            "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+            "name": "Push CI",
+            "run_id": 46838702634,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+            "status": "success"
+          },
+          {
+            "name": "Push merge readiness",
+            "run_id": 46838702664,
+            "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
             "status": "failure"
           }
         ],
@@ -1181,9 +1184,10 @@
         "head_sha_note": "Current branch head was checked against current main; 54 commits ahead and 0 behind. One map snapshot mismatch is being repaired on this same branch.",
         "changed_files_vs_current_main": 12,
         "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728",
-        "mergeable_state": "blocked",
+        "mergeable_state": "unstable",
         "labels": [],
-        "pages_deploy_approved": false
+        "pages_deploy_approved": false,
+        "automatic_pages_side_effect": true
       },
       {
         "number": 1730,
@@ -1209,7 +1213,7 @@
           "current": 0
         },
         "classification": "blocked",
-        "classification_reason": "Exact-head full suite, pip-audit, audit and merge-tree checks passed; the prior gated-readiness run passed on this head. No independent review exists and branch-protection approval requirements cannot be read (HTTP 403). A merge would trigger the repository's automatic GitHub Pages publication, which has not been authorized.",
+        "classification_reason": "Exact-head full suite, dependency audit, audit and merge-tree checks passed; the previously recorded gated-readiness run passed on this head. No independent review exists and branch-protection approvals are unknown (HTTP 403). A merge would trigger automatic GitHub Pages publication without the required human label; do not merge.",
         "full_suite": {
           "verified_head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
           "run_id": 46796869267,
@@ -1286,7 +1290,7 @@
           "current": 0
         },
         "classification": "superseded",
-        "classification_reason": "Draft predecessor to #1728. Its four changed paths are exactly contained in #1728's current-main diff. Keep open until #1728 merges and the equivalent files are verified on main; then close only this exact source PR with a cross-reference.",
+        "classification_reason": "Draft predecessor; its four changed paths are contained in successor #1728. Keep open until #1728 merges and equivalent content is verified on main, then close only this exact source PR with a cross-reference.",
         "full_suite": {
           "verified_head_sha": "d3dbeb4b21b952cd2bd766970fbaf062781a7b2c",
           "run_id": 46567753821,
@@ -6160,12 +6164,12 @@
       "title": "feat(audio): add brief-driven sample production and full-song validation",
       "branch": "integration/audio-brief-sample-playback-successor-20261201",
       "base": "main",
-      "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
-      "ahead_by": 54,
+      "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+      "ahead_by": 56,
       "behind_by": 0,
       "changed_files": 12,
-      "additions": 9646,
-      "deletions": 1425,
+      "additions": 9571,
+      "deletions": 1149,
       "api_changed_files": 17,
       "draft": false,
       "mergeable": true,
@@ -6179,68 +6183,71 @@
         "current": 0
       },
       "classification": "blocked",
-      "classification_reason": "Exact-head full suite failed one operational-map snapshot-consistency test because repository.current_open_prs did not match open_pr_inventory. Audio render, pip-audit, audit and merge-tree checks passed. Gated readiness failed on the full-suite failure and missing pages-deploy-approved label. No independent review; detailed branch-protection approval count remains unknown (HTTP 403).",
+      "classification_reason": "All exact-head full-suite, Tests, dependency audit, audit, merge-tree and audio-render checks passed. Gated readiness fails closed solely because the human-applied pages-deploy-approved label is absent. No independent review exists; branch-protection approval requirements remain unreadable (HTTP 403). Automatic Pages publication on main pushes is not authorized.",
       "full_suite": {
-        "verified_head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
-        "run_id": 46831883567,
+        "verified_head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+        "run_id": 46838714267,
         "passed": 4881,
-        "failed": 1,
+        "failed": 0,
         "skipped": 4,
         "warnings": 11,
         "subtests": 21,
-        "coverage_percent": 74.86,
-        "status": "failure",
-        "failing_tests": [
-          "tests/test_nine_platform_operational_map_current.py::test_current_snapshot_inventory_and_priority_contract_are_self_consistent"
-        ]
+        "coverage_percent": 82,
+        "status": "success"
       },
       "exact_checks": [
         {
           "name": "Full repository test suite",
-          "run_id": 46831883567,
-          "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
-          "status": "failure"
+          "run_id": 46838714267,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+          "status": "success"
         },
         {
           "name": "Tests",
-          "run_id": 46831883567,
-          "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+          "run_id": 46838714267,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
           "status": "success"
         },
         {
           "name": "Audio Render Integration",
-          "run_id": 46831883377,
-          "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+          "run_id": 46838714383,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
           "status": "success"
         },
         {
           "name": "pip-audit",
-          "run_id": 46831883442,
-          "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+          "run_id": 46838714241,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
           "status": "success"
         },
         {
           "name": "audit",
-          "run_id": 46831883427,
-          "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+          "run_id": 46838714315,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
           "status": "success"
         },
         {
           "name": "Verify PR merge tree against current base",
-          "run_id": 46831883581,
-          "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+          "run_id": 46838714649,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
           "status": "success"
         },
         {
           "name": "Merge readiness",
-          "run_id": 46831883562,
-          "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+          "run_id": 46838714454,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
           "status": "failure"
         },
         {
-          "name": "Merge readiness",
-          "run_id": 46831875281,
-          "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+          "name": "Push CI",
+          "run_id": 46838702634,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+          "status": "success"
+        },
+        {
+          "name": "Push merge readiness",
+          "run_id": 46838702664,
+          "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
           "status": "failure"
         }
       ],
@@ -6248,9 +6255,10 @@
       "head_sha_note": "Current branch head was checked against current main; 54 commits ahead and 0 behind. One map snapshot mismatch is being repaired on this same branch.",
       "changed_files_vs_current_main": 12,
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728",
-      "mergeable_state": "blocked",
+      "mergeable_state": "unstable",
       "labels": [],
-      "pages_deploy_approved": false
+      "pages_deploy_approved": false,
+      "automatic_pages_side_effect": true
     },
     {
       "number": 1730,
@@ -6276,7 +6284,7 @@
         "current": 0
       },
       "classification": "blocked",
-      "classification_reason": "Exact-head full suite, pip-audit, audit and merge-tree checks passed; the prior gated-readiness run passed on this head. No independent review exists and branch-protection approval requirements cannot be read (HTTP 403). A merge would trigger the repository's automatic GitHub Pages publication, which has not been authorized.",
+      "classification_reason": "Exact-head full suite, dependency audit, audit and merge-tree checks passed; the previously recorded gated-readiness run passed on this head. No independent review exists and branch-protection approvals are unknown (HTTP 403). A merge would trigger automatic GitHub Pages publication without the required human label; do not merge.",
       "full_suite": {
         "verified_head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
         "run_id": 46796869267,
@@ -6353,7 +6361,7 @@
         "current": 0
       },
       "classification": "superseded",
-      "classification_reason": "Draft predecessor to #1728. Its four changed paths are exactly contained in #1728's current-main diff. Keep open until #1728 merges and the equivalent files are verified on main; then close only this exact source PR with a cross-reference.",
+      "classification_reason": "Draft predecessor; its four changed paths are contained in successor #1728. Keep open until #1728 merges and equivalent content is verified on main, then close only this exact source PR with a cross-reference.",
       "full_suite": {
         "verified_head_sha": "d3dbeb4b21b952cd2bd766970fbaf062781a7b2c",
         "run_id": 46567753821,
@@ -6411,7 +6419,7 @@
   "recursive_tree_entries": 3281,
   "tree_truncated": false,
   "open_pr_count": 3,
-  "open_pr_inventory_captured_at_utc": "2026-12-02T07:59:20Z",
+  "open_pr_inventory_captured_at_utc": "2026-12-02T08:16:00Z",
   "current_main_evidence": {
     "captured_at_utc": "2026-12-02T07:03:17Z",
     "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
@@ -17464,11 +17472,6 @@
       "archive_sha256": "f49a7f3adfb7b657a7a6f32e55e7e8845e34b03cbbdbcd22e510524f237a53d0",
       "retention_days": 90
     },
-    "event_discovery_metadata_conflict": {
-      "ingestion_summary_event_discovery_implemented": false,
-      "event_discovery_summary_event_discovery_implemented": true,
-      "status": "UNRESOLVED_METADATA_CONFLICT"
-    },
     "quote_basis": {
       "venue": "OKX",
       "mid_usd": 0.943760007,
@@ -17556,19 +17559,66 @@
       "status": "NOT_ISSUED",
       "model_eligible": false,
       "paper_trade": false
+    },
+    "event_discovery_stages": {
+      "feed_candidate_discovery": {
+        "implemented": true,
+        "latest_run_id": 46782021812,
+        "status": "CAPTURED",
+        "candidate_count": 34,
+        "feed_count": 3,
+        "failed_feed_count": 0,
+        "excluded_count": 45,
+        "receipt_count": 3,
+        "registry_admission": false,
+        "model_eligible": false
+      },
+      "curated_primary_page_capture": {
+        "implemented": true,
+        "latest_run_id": 46782021812,
+        "status": "PARTIAL",
+        "requested": 13,
+        "captured": 7,
+        "digest_only_receipts": 11,
+        "failed": 2,
+        "marker_mismatches": 4,
+        "registry_mismatches": 0,
+        "model_eligible": false
+      },
+      "current_ingestion_run": {
+        "run_id": 46832286061,
+        "status": "NOT_SCHEDULED",
+        "reason": "The 07:24 UTC ingestion run was outside the daily capture window.",
+        "current_capture_receipts": 0,
+        "archive_entries": 14
+      }
     }
   },
   "latest_daily_event_discovery": {
     "run_id": 46782021812,
-    "status": "CAPTURED",
     "captured_at_utc": "2026-12-02T00:58:14.260818Z",
+    "status": "CAPTURED",
+    "feed_count": 3,
+    "successful_feed_count": 3,
+    "failed_feed_count": 0,
     "candidate_count": 34,
-    "failed_feeds": 0,
+    "excluded_item_count": 45,
+    "duplicate_count": 0,
+    "sources": [
+      "Federal Reserve Board",
+      "Bank of Japan",
+      "European Central Bank"
+    ],
+    "receipt_count": 3,
     "registry_admission": false,
     "model_eligible": false,
-    "event_timeline_events": 159,
-    "receipt_linked_events": 7,
-    "missing_raw_event_hashes": 152
+    "forecast_status": "NOT_ISSUED",
+    "limitations": [
+      "Candidates are headlines/source links, not verified XRP events.",
+      "Publication time is not assumed to be event time.",
+      "Feed payloads are digest-only pending redistribution-rights review.",
+      "No durable cross-run candidate database or point-in-time feature promotion."
+    ]
   },
   "latest_cross_analysis": {
     "run_id": 46836677746,
@@ -17581,9 +17631,9 @@
     "forecast_eligible": false
   },
   "latest_audio_render": {
-    "run_id": 46831883377,
+    "run_id": 46838714383,
     "status": "success",
-    "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
+    "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
     "duration_seconds": 175.545465,
     "bars": 80,
     "bpm": 110,
@@ -17594,6 +17644,7 @@
     "stems": 9,
     "midi_tracks": 11,
     "markers": 10,
+    "benchmark_version": "1.2.0",
     "peak_dbfs": -6.033,
     "true_peak_dbtp": -6,
     "integrated_lufs": -22.462,
@@ -17603,9 +17654,26 @@
     "mono_fold_down_loss_db": 0.517,
     "stem_sum_correlation": 0.999978,
     "stem_sum_relative_rms_error": 0.006586,
+    "stem_alignment": "PASS",
+    "level_matched_soundfont_variant": "PASS",
+    "eq_applied": false,
+    "compression_applied": false,
+    "limiting_applied": false,
+    "mastering_applied": false,
     "native_daw_project_available": false,
     "listening_evaluation": "NOT_PERFORMED",
     "user_acceptance": "NOT_VERIFIED",
+    "soundfont_assets": {
+      "FluidR3_GM": {
+        "license_claim": "MIT",
+        "status": "CALLER_SUPPLIED_UNVERIFIED"
+      },
+      "UprightPianoKW": {
+        "license_claim": "CC0-1.0",
+        "status": "CALLER_SUPPLIED_UNVERIFIED"
+      },
+      "independent_legal_audit": false
+    },
     "sample_backed_validation": {
       "duration_seconds": 80.842109,
       "bars": 32,
@@ -17617,12 +17685,6 @@
       "rights_status": "UNVERIFIED_INTERNAL_EVALUATION_ONLY",
       "commercial_use": "NOT_CLEARED",
       "audio_published": false
-    },
-    "soundfont_routing_variant": {
-      "status": "VERIFIED_FULL_SONG_TIMBRAL_VARIANT",
-      "level_matched_comparison": "PASS",
-      "artistic_quality_improvement_claimed": false,
-      "license_evidence": "MIT/CC0 source claims recorded; independent legal audit not performed."
     }
   },
   "run93_evidence": {
@@ -17728,38 +17790,40 @@
       "status": "success",
       "head_sha": "3ec8b4e774bc4e6541a849451e747a211a211943"
     },
+    "audio_pr_1728": {
+      "head_sha": "b14a389f901cd893ca6ba5b4ee1e3a745c11bdc2",
+      "ahead_by": 56,
+      "behind_by": 0,
+      "full_suite": "4881 passed, 0 failed, 4 skipped; 82% total coverage",
+      "audio_render": "PASS",
+      "pip_audit": "PASS",
+      "audit": "PASS",
+      "merge_tree": "PASS",
+      "merge_readiness": "BLOCKED_ONLY_BY_MISSING_PAGES_LABEL"
+    },
+    "xrp_pr_1730": {
+      "head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
+      "ahead_by": 13,
+      "behind_by": 0,
+      "full_suite": "PASS",
+      "dependency_audit": "PASS",
+      "audit": "PASS",
+      "merge_tree": "PASS",
+      "merge": "BLOCKED_NO_REVIEW_AND_UNAUTHORIZED_PAGES_SIDE_EFFECT"
+    },
+    "superseded_audio_pr_1727": {
+      "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
+      "classification": "SUPERSEDED"
+    },
     "branch_protection": {
       "main_protected": true,
       "details_status": "HTTP_403",
       "required_approval_count": "UNKNOWN",
       "no_bypass_attempted": true
     },
-    "audio_pr_1728": {
-      "head_sha": "755b561ac49f26e30a662d3ba2c08fb641c0ad3e",
-      "full_suite": "1 failure; operational-map inventory mismatch",
-      "render": "PASS",
-      "dependency_audit": "PASS",
-      "audit": "PASS",
-      "merge_tree": "PASS",
-      "merge_readiness": "BLOCKED"
-    },
-    "xrp_pr_1730": {
-      "head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
-      "full_suite": "PASS",
-      "dependency_audit": "PASS",
-      "audit": "PASS",
-      "merge_tree": "PASS",
-      "prior_merge_readiness": "PASS",
-      "merge": "BLOCKED_NO_REVIEW_AND_UNAUTHORIZED_PAGES_SIDE_EFFECT"
-    },
-    "superseded_audio_pr_1727": {
-      "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
-      "classification": "SUPERSEDED",
-      "reason": "4 changed paths overlap successor #1728"
-    },
     "three_priority_1_missions_verified_on_main": true,
     "nine_platforms": {
-      "chatgpt_github_read_access": "VERIFIED_CURRENT_SESSION",
+      "chatgpt_github_read_write_existing_pr_branch": "VERIFIED_CURRENT_SESSION",
       "other_eight_platforms": "NOT_TESTED_THIS_SESSION"
     },
     "sellbird": {
@@ -17770,6 +17834,89 @@
       "qualified_prospects": 0,
       "outbound": "PAUSED",
       "revenue_collected_usd": 0
+    }
+  },
+  "latest_event_source_capture": {
+    "run_id": 46782021812,
+    "captured_at_utc": "2026-12-02T00:49:13.336372Z",
+    "status": "PARTIAL",
+    "requested_event_count": 13,
+    "captured_event_count": 7,
+    "digest_only_receipt_count": 11,
+    "failed_event_count": 2,
+    "marker_mismatch_count": 4,
+    "registry_event_mismatch_count": 0,
+    "model_eligible": false,
+    "receipt_chain_verification": "PASS"
+  },
+  "cache_budget_status": {
+    "status": "READ_ONLY",
+    "evidence": "The full-suite workflow emitted a cache reservation failure: configured cache budget reached; cache is read-only to prevent additional charges.",
+    "action": "No cache deletion or configuration change made."
+  },
+  "primary_source_research": {
+    "captured_at_utc": "2026-12-02T08:16:00Z",
+    "sbic_identity": {
+      "conclusion": "SBIC East Japan, SBIC Central Japan and SBIC West Japan are separate regional venture-capital companies, not SBI Holdings. Official profiles identify distinct legal entities and regional mandates.",
+      "sources": [
+        "https://www.sbic.co.jp/company/profile/",
+        "https://www.sbic-cj.co.jp/company/about/",
+        "https://www.sbic-wj.co.jp/profiles/profile/"
+      ],
+      "chatgpt": "SBIC East's official portfolio-company course listing includes ChatGPT/Copilot training; this is not evidence of an OpenAI partnership.",
+      "source": "https://www.sbic.co.jp/training/20250612co/"
+    },
+    "sbi_holdings_ripple": {
+      "conclusion": "SBI Holdings is a separate financial group and a Ripple investee/shareholder. Its 2026 presentation identifies Ripple as an investee company but does not disclose a current Ripple ownership percentage.",
+      "sources": [
+        "https://www.sbigroup.co.jp/english/investors/disclosure/presentation/pdf/261102presentations.pdf",
+        "https://ripple.com/ripple-press/ripple-launches-on-demand-liquidity-with-sbi-remit-to-accelerate-and-grow-cross-border-payments-from-japan/"
+      ],
+      "distinction": "The 36.1% voting-rights and 20.5% economic-interest figures in the SBI presentation refer to SBI Group's stake in Evernorth, not Ripple.",
+      "evernorth_xrp": "SBI's slide reports Evernorth at approximately 473m XRP as of the cited October 2026 snapshot."
+    },
+    "sbi_ripple_asia": {
+      "conclusion": "SBI Ripple Asia sells RippleNet software/services and does not itself handle XRP. SBI Remit's ODL corridor with Coins.ph and SBI VC Trade uses XRP as a bridge asset.",
+      "sources": [
+        "https://ripple.com/company/sbi-ripple-asia/",
+        "https://ripple.com/ripple-press/ripple-launches-on-demand-liquidity-with-sbi-remit-to-accelerate-and-grow-cross-border-payments-from-japan/"
+      ]
+    },
+    "circle_sbi_japan": {
+      "conclusion": "Circle SBI Japan K.K. is separate from the regional SBIC firms. Circle's Q3 2026 10-Q says Circle and SBI Holdings each contributed about $1.5m; Circle owns 50%, consolidates the VIE, and reports no significant operating results to date.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm"
+    },
+    "coinbase_circle": {
+      "conclusion": "Circle's 2026 10-Q describes the Coinbase Collaboration Agreement: Coinbase allocations depend on USDC held on its platform and a share of broader ecosystem-growth amounts. Circle reported $331.3m Q3 and $986.6m nine-month 2026 distribution costs tied to Coinbase agreements.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm",
+      "caution": "These are Circle distribution costs, not XRP purchases or proof of XRP demand."
+    },
+    "ripple_coinbase_circle_rails": {
+      "ripple_coinbase": "Ripple announced RLUSD access on Coinbase retail, Prime and Exchange on 2026-10-28; Coinbase Global Exchange collateral support was described as a later phase. Ripple said it would provide RLUSD liquidity on Base.",
+      "ripple_coinbase_source": "https://ripple.com/ripple-press/ripple-and-coinbase-partner-to-expand-access-to-rlusd/",
+      "circle_xrpl": "Circle announced native USDC on XRPL on 2025-06-12. USDC is a separate stablecoin asset, not XRP.",
+      "circle_xrpl_source": "https://www.circle.com/blog/now-available-usdc-on-the-xrpl"
+    },
+    "evernorth_capital_reconciliation": {
+      "conclusion": "Separate cash, in-kind XRP, purchases and credit facilities; do not add overlapping figures.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/2092592/000162828026073871/xrpn-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/2092592/000162828026072223/evernorth-424b3.htm"
+      ],
+      "facts": [
+        "Q3 2026 10-Q: $272.6m aggregate gross cash proceeds (about $224.6m private-placement proceeds plus $48.0m trust-account release before transaction expenses) and approximately 388,910,554 XRP contributed in kind.",
+        "The $214.1m advance-funding cash is part of the private-placement funding and was used to buy 84,365,876 XRP; it is not additional to the $272.6m.",
+        "346,284,972 XRP held at 2026-09-30; 346,484,972 XRP subsequently transferred to Pathfinder after the business combination; the 424B3 reports approximately 473m XRP held as of 2026-10-09.",
+        "The Pathfinder Company Facility from Ripple was increased to $10m; $9.7m was borrowed as of 2026-10-07. The separate $1m Evernorth Facility was undrawn at 2026-09-30."
+      ]
+    },
+    "exact_phrase_research": {
+      "actual_capital": "Exact phrase search did not identify a primary XRP metric called 'actual capital'. SBI's 2026 slide instead labels approximately 5.23bn XRP as 'Actual XRP' (Ripple holdings not in escrow) and separately shows 31.4bn under escrow.",
+      "ask_coin": "Permission's ASK token is described as a data-consent/rewards token on Base, with Coinbase Wallet access; no XRPL/XRP relationship was established.",
+      "ask_source": "https://www.permission.ai/blog/ask-is-now-live-on-base-eeaba",
+      "sbic_chatgpt": "Exact phrase 'SBIC, ChatGPT SBIC' produced no primary-source hit. The official SBIC East course listing documents ChatGPT training for investee companies only.",
+      "youtube_identity": "A public channel @drkamilahstevenson was identified (142K subscribers, about 1.2K videos) and links to Prescribe Wealth, but no first-party cross-link to the iHeart podcast guest was established. No video inventory attributed to that guest was produced.",
+      "youtube_candidate": "https://www.youtube.com/@drkamilahstevenson"
     }
   }
 }
