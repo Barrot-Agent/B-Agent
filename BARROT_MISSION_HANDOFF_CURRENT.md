@@ -5352,3 +5352,52 @@ This is a reproducible render, not yet a professional mastered deliverable. The 
 6. Sellbird: continue source-only Barrot prospect discovery. Do not deploy or send until the inbox-failure fix, authentication, compliance safeguards and explicit campaign approvals are verified.
 
 Run 92 actions: no merge, no force-push, no deployment, no Pages publication, no secret rotation, no paid lookup, no outbound message, no paper trade, no funds movement and no real-money action.
+
+
+### Run 93 — 2026-12-02T07:03:17Z
+
+**Repository baseline — VERIFIED**
+- Current main: `3ec8b4e774bc4e6541a849451e747a211a211943`; recursive tree `3e870215090d38264edeffa014b95c725b1392d5`, 3,281 entries, not truncated. All 828 branches were enumerated across nine populated pages. Three PRs are open.
+- Main full-suite run 46672890588: 4,867 passed, 0 failed, 4 skipped, 11 warnings, 21 subtests; 74.77% coverage. Main dependency audit run 46672890383 passed. Main is protected; required contexts are Full repository test suite, audit, pip-audit and Verify PR merge tree. Detailed protection/approval settings still return HTTP 403.
+- Merged and verified on main: #1721 (three co-equal priority-1 missions), #1726 (continuity/state invalidation), and #1729 (XRP receipt continuity). No main changes were made in this run.
+- Main manifest, MissionRegistry and LearningCurriculum verify exactly three active priority-1 missions: XRP intelligence/prediction, professional audio production and long-horizon continuity/capability development. Recursive self-improvement and transmutation remain priority-2 supporting programs. The persistent round-robin cursor selects among the three primary missions; Barrot V3 remains the shared execution, orchestration, safety and verification foundation.
+
+**XRP intelligence — EXECUTED / PARTIALLY VERIFIED**
+- Main ingestion run 46825107397 completed on the current main SHA at data cutoff 2026-12-02T06:30:39.820270Z. Adapter v3.36, parser v3.32. It retained 34 receipts: 21 raw payloads and 13 digest-only. I independently recomputed all 21 retained payload SHA-256 values: 21/21 matched. SQLite `PRAGMA integrity_check` returned `ok`; the feature store contains 282 snapshots, 63,389 history records and 3,313 source snapshots. Latest snapshot: 123 records across 12 sources.
+- Cross-run receipt chain sequence 282 verifies; chain SHA-256 `43a4e9be9199bfead0fe6e50b2f8ea82b81e9c37fc36cc83368cecb171a47d02`. This is tamper-evident within the retained GitHub artifact chain, not WORM storage or an external timestamp anchor; artifacts retain for 90 days.
+- Drift remains INSUFFICIENT_DATA (0/206 features evaluated). Walk-forward evaluation has 1,076 one-hour candidate rows but remains PARTIAL_OR_BLOCKED. Forecast status is NOT_ISSUED; model eligibility is false. No paper trade was made.
+- At the 06:30 UTC snapshot, Coinbase, Kraken, Bitstamp and same-venue-normalized OKX mids ranged from about $0.944060 to $0.944295, a 2.49 bps cross-venue range. Depth imbalances disagreed by venue and band: Coinbase was -17.5% at 10 bps but +37.0% at 100 bps; Bitstamp was +1.6% at 10 bps and +9.2% at 100 bps; Kraken was +3.0% at 10 bps with only 50 bps depth coverage; OKX was +7.8% at 10 bps and +3.3% at 100 bps in USDT; Bitbank was +27.8%/+35.9% in JPY. These are asynchronous single REST snapshots with mixed quote currencies, not consolidated liquidity or a directional signal.
+- Eighteen source failures remain: eight Binance HTTP 451, five Bybit HTTP 403, one Grayscale HTTP 429, one Franklin marker mismatch and three SEC User-Agent configuration failures. Bybit restrictions are not bypassed. Three XRP Insights endpoints remain disabled pending written permission. SEC capital capture remains BLOCKED_CONFIGURATION with no configured contact identity and zero companyfacts/submissions sources. RLUSD is secondary-dashboard research only (Ethereum and XRPL coverage, not global supply); Morpho is blocked by an indexer-block mismatch; derivatives remain unvalidated.
+- Daily event discovery run 46782021812 captured 34 candidates with zero failed feeds, but none were admitted to the event registry or model. The current timeline has 159 events; only 7 have verified digest-only receipt links, 152 lack raw receipt hashes, and zero linked raw event bytes are retained. The hourly ingestion run did not schedule event discovery. A metadata conflict remains: the run manifest says event discovery is not implemented, while the separate event-discovery summary says implemented=true but status NOT_SCHEDULED.
+
+**Professional audio — EXECUTED / TECHNICALLY VERIFIED; HUMAN ACCEPTANCE PENDING**
+- Full-song render run 46823158555 on PR #1728 produced an 80-bar, 110 BPM, D-minor, 4/4 reference arrangement: 175.545 seconds, 44.1 kHz stereo, nine aligned WAV stems, 11 MIDI tracks and ten section markers.
+- QC: peak -6.033 dBFS, true peak -6.0 dBTP, -22.462 LUFS integrated, 7.739 LU loudness range, zero clipped samples, +0.776 stereo correlation, 0.517 dB mono fold-down loss, 0.999978 stem-sum correlation and 0.006586 relative RMS error. This is a premaster technical reference, not a mastered or professionally accepted track.
+- A separate sample-backed validation produced a 32-bar, 95 BPM, F-minor pipeline with five stems, five MIDI parts and seven sample receipts. Sample-derived audio was not published because sample rights remain unresolved. No native DAW project exists. Human comparative listening and user acceptance have not been performed; no artistic-quality improvement is claimed.
+
+**Long-horizon continuity — VERIFIED LOCALLY; CROSS-HOST NOT VERIFIED**
+- Main contains the versioned ProjectStateLedger, provenance/timestamps/confidence, dependency-aware selection, stale/supersession/conflict handling, signed Ed25519 bundle envelopes and replay guards. Fresh-process round-robin recovery is covered by main tests.
+- Actual authenticated transfer between independent hosts, encrypted transport and automatic network synchronization remain NOT_EXECUTED/NOT_VERIFIED. Signed bundles authenticate and detect tampering; they do not encrypt or create a network connection.
+
+**Nine-platform coordination — PARTIAL**
+- Only the current ChatGPT-to-GitHub connector path is authenticated and tested. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain untested for authentication, permissions and data flow. Hugging Face has only a public runtime-status probe showing BUILD_ERROR; no authenticated model inference or data transfer occurred.
+
+**Commercial execution — BARROT TECHNOLOGY ONLY**
+- Sellbird main remains `ethanplusai/sellbird` commit `8c743f1c475f61f7b2c04e50501cf6938a126ed6`, v0.5.0, AGPL-3.0-only, Python >=3.11, beta. Current main's SMTP/IMAP reader still turns IMAP errors and failed UNSEEN searches into empty reply lists.
+- Upstream PR #302 remains open from fork `listhelm/sellbird-contrib`, head `3b151359ddcf01d37c6e4d10e9130696c041ed3d`, three commits ahead/zero behind. Only CLA and DCO checks pass on that head; no current test workflow or review is present. Its description's 3,710-test result is self-reported, not independently verified.
+- Sellbird remains uninstalled, mailbox authentication is absent, dynamic security testing and prospecting have not been run. Four discovery candidates remain unqualified: zero qualified prospects, zero verified contacts, zero paid lookups, zero approved/sent messages, zero replies/meetings/proposals and $0 collected. The read-only provenance assessment and its price remain unvalidated hypotheses. Outbound stays paused; music, songwriting, background vocals, TrekFlex and other separate ventures remain excluded.
+
+**Open PR classification and merge decision**
+- #1728 — active audio integration, head `9268d645f55783fa37b6c85e5a2d1835f845159e`, 52 ahead/0 behind current main, 12 current-main paths. Exact-head suite: 4,882 passed, 0 failed, 4 skipped, 11 warnings, 21 subtests, 74.86%. Audio render, pip-audit, audit and merge-tree checks pass. Merge-readiness fails closed because `pages-deploy-approved` is absent. Zero independent reviews; branch-protection approval count is unknown. **BLOCKED.**
+- #1730 — active XRP research/receipt integration, head `cda585dfc64226976fbcc2eb439156173c93f956`, 13 ahead/0 behind, nine current-main paths, no path overlap with #1728. Exact-head suite: 4,881 passed, 0 failed, 4 skipped, 11 warnings, 21 subtests, 74.77%; dependency, money, conflict, merge-tree and merge-readiness checks pass. Zero independent reviews; branch-protection approval count is unknown. Merging would trigger the previously observed automatic Pages publication, which is not authorized. **BLOCKED.**
+- #1727 — draft predecessor, two commits ahead/82 behind main, exactly four changed paths overlapping #1728. **SUPERSEDED, not closed**; close only after #1728 merges and equivalent content is verified on main.
+- No merge was performed. No Pages publication, deployment, secret change, branch rewrite, paid lookup, outreach, paper trade, funds movement or real-money action was initiated. The #1728 map/handoff documentation update is being committed to its existing branch; exact-head CI after that documentation commit remains pending.
+
+**Next concrete actions**
+1. Reconcile the event-discovery metadata conflict and make the daily event capture/receipt path produce complete, timestamped evidence before registry admission.
+2. Run the manual 365-day Coinbase backfill and curated event capture when a workflow-dispatch action is available; the current GitHub connector exposes no dispatch action, so it was not run.
+3. Restore SEC User-Agent configuration only through an authorized repository-variable path; keep restricted sources disabled and do not bypass Bybit access controls.
+4. Improve drift coverage and complete leakage-safe multi-horizon chronological evaluation before any forecast.
+5. Perform level-matched human audio listening, capture explicit acceptance/rejection, resolve sample rights and produce a reproducible DAW project/interchange deliverable.
+6. Demonstrate authenticated encrypted transfer between independent continuity hosts.
+7. Keep Sellbird outbound paused until the IMAP safety fix is independently tested/merged, licensing/security and mailbox safeguards are verified, and a Barrot-only campaign is explicitly approved.
