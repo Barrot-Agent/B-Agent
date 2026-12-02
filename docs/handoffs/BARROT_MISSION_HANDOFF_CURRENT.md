@@ -822,3 +822,108 @@ Commercial state remains Barrot-only: 4 discovery candidates, 0 verified or qual
 6. Obtain level-matched human listening, improve audio against that feedback, clear all sample rights, and add a native DAW project/interchange path.
 7. Verify ProjectStateLedger recovery between independent workspaces over an explicitly authorized encrypted channel.
 8. Require Sellbird PR #302 exact-head CI and fail-closed behavior, then complete security/compliance and mailbox readiness; keep all outbound paused.
+
+
+## Run 18 — 2026-12-02T02:10:19.241Z (UTC)
+
+### Mission priority and execution status
+
+XRP intelligence and prediction-engine mastery, professional audio production, and long-horizon continuity/capability development remain **three co-equal highest-priority missions**. None is subordinate to the others. Barrot V3 remains the shared execution, orchestration, provenance, safety and verification foundation. Revenue/customer acquisition is a cross-mission operational objective, not a fourth technical mission. Sellbird remains restricted to Barrot technology only.
+
+- **DESIGNED:** the three-mission portfolio, common V3 governance, evidence/experiment ledger, and mission-specific evaluation standards remain the operating architecture.
+- **EXECUTED:** fetched current main, recursive tree, current dependencies/workflows, open PR inventory, branch comparisons/diffs, latest durable handoff, exact-head CI/workflow artifacts, the current XRP ingestion/event artifacts, audio QC artifacts, ProjectStateLedger code/tests, Sellbird upstream repository and selected primary corporate filings/pages.
+- **VERIFIED:** the evidence below is tied to the stated commit/run/artifact IDs. No merge, Pages deployment, Sellbird deployment, outbound message, paid lookup, Kaggle submission, paper trade, transfer or real-money action occurred.
+
+### Repository and integration baseline
+
+- **Main SHA:** `3ec8b4e774bc4e6541a849451e747a211a211943`; recursive tree: **3,281 entries**, not truncated. Main contains the already-merged #1729 work.
+- **Main post-merge checks:** CI [46672890588](https://github.com/Barrot-Agent/B-Agent/actions/runs/46672890588), dependency audit [46672890383](https://github.com/Barrot-Agent/B-Agent/actions/runs/46672890383), and money audit [46672890441](https://github.com/Barrot-Agent/B-Agent/actions/runs/46672890441) all completed successfully on the exact main SHA. The last durable run record reports 4,867 passed, 4 skipped, 11 warnings, 21 subtests and 74.77% coverage for the full main suite.
+- **CI scope:** the full-suite job discovers tracked active `test_*.py` modules, explicitly requires legacy and autonomous-task tests, and excludes only disabled tests, quarantined tests and fixtures. It is separate from the hand-selected core subset. The dependency audit covers root, development, integration, Hugging Face Space, legacy, PEP 621 runtime and optional dependency groups.
+- **Dependencies:** Python >=3.10. The project declares core PyTorch/Transformers/runtime dependencies; optional `integrations` include Databricks, Hugging Face, Kaggle, pandas/scikit-learn and related SDKs; optional `music` includes librosa, MIDI, FluidSynth, SciPy, soundfile and loudness analysis. Native FluidSynth and a separately sourced SF2 asset are required for the current local renderer.
+- **Branch-protection visibility:** the detailed main branch-protection endpoint returned HTTP 403 to the connected GitHub integration. The only visible repository ruleset, “Fall Back”, is disabled. Required review counts and effective branch rules therefore remain **unverified**; no bypass was attempted. The Actions permissions endpoint was not accessible through this connector.
+- The latest canonical handoff remains on the existing #1728 branch and is not yet on main. No new branch or PR was created. Two append-only XRP research artifacts were committed to the existing #1730 branch.
+
+### Open PR inventory and classifications
+
+| PR | Current-main comparison | Classification | Current evidence and disposition |
+|---|---:|---|---|
+| [#1728 audio successor](https://github.com/Barrot-Agent/B-Agent/pull/1728) | 41 ahead / 0 behind; 12 changed paths | **Blocked / ready-for-review candidate** | Head `c4539ed771e99fd1b31381747a476c4ef74396f8`, non-draft, mergeable, zero reviews. Exact-head CI [46789535819](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535819): 4,882 passed, 4 skipped, 11 warnings, 21 subtests, 74.86% coverage. Dependency [46789535894](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535894), money [46789535888](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535888), conflict integrity [46789535874](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535874), and Audio Render Integration [46789535805](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535805) passed on this head. Merge gate [46789535701](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535701) failed closed because `pages-deploy-approved` is absent. The push gate [46789528859](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789528859) also failed for the same missing approval. Do **not** add that label: it authorizes the Pages publication side effect. No review approvals are present. Do not merge. |
+| [#1730 XRP receipt-seed successor](https://github.com/Barrot-Agent/B-Agent/pull/1730) | 9 ahead / 0 behind; 9 changed paths | **Unique / blocked / draft** | Current head `92ad22fd12566e3a6ca1cb1dc456183c6e9d5a49`, draft, mergeable, zero reviews. It now includes the legacy event-receipt seed, the primary-source capital/relationship correction, the ASK/SBIC/creator-identity update and a separate YouTube-locator correction. Exact-head CI [46792843321](https://github.com/Barrot-Agent/B-Agent/actions/runs/46792843321), dependency audit [46792843358](https://github.com/Barrot-Agent/B-Agent/actions/runs/46792843358), conflict integrity [46792843450](https://github.com/Barrot-Agent/B-Agent/actions/runs/46792843450), money audit [46792843535](https://github.com/Barrot-Agent/B-Agent/actions/runs/46792843535), and gated merge [46792843511](https://github.com/Barrot-Agent/B-Agent/actions/runs/46792843511) were still running at capture. Earlier predecessor-head tests passed, but they are not evidence for this current head. Keep draft until current-head checks and independent review complete. |
+| [#1727 audio source branch](https://github.com/Barrot-Agent/B-Agent/pull/1727) | 2 ahead / 82 behind; 4 changed paths | **Superseded** | Its audio paths overlap the #1728 successor. Keep it open until #1728 is merged and the successor content is verified on main; then close only this exact superseded source with a cross-reference. |
+
+The #1728 merge gate is deliberately fail-closed. Adding `pages-deploy-approved` would authorize an external publication side effect and is not authorized. The lack of independent review is also unresolved. The #1730 draft is a distinct XRP workstream and must not be bulk-closed or folded into the audio PR.
+
+### XRP intelligence and prediction-engine status
+
+**Latest successful hourly main ingestion:** [run 46787168088](https://github.com/Barrot-Agent/B-Agent/actions/runs/46787168088), data cutoff `2026-12-02T01:26:40.631190Z`, snapshot `388d674eaca2a1075ff7e7eeb48df2d83ddfb6b7e1301a01a65732a7f4200abc`, adapter v3.36 / parser v3.32.
+
+- Feature store: 62,808 history records, 277 snapshots, 2,230 input records, 123 eligible and 367 excluded records, and 490 delta records. The run restored from the successful predecessor checkpoint.
+- Ingestion reported 34 source receipts and 18 source failures. The prior run record breaks those failures down as 8 HTTP 451 responses, 5 HTTP 403 responses, 1 HTTP 429, 1 Franklin XRPZ marker mismatch and 3 SEC EDGAR User-Agent configuration failures. No proxy or restriction bypass was attempted. XRP Insights endpoints remain disabled pending permission for automated/commercial use.
+- Last captured OKX same-venue XRP-USDT / USDT-USD top-of-book snapshot: mid approximately **$0.94371684**, bid **$0.94366218**, ask **$0.94377150**, spread approximately **1.1584 bps**, captured around 01:26:32 UTC. This is one publisher-independence group and top-of-book only, not consolidated depth or independent corroboration.
+- Bitbank's last-60-trade sample covered approximately 334.5 seconds and showed net taker buys of about 5,337 XRP. This is a short variable-duration sample, not a normalized exchange-flow measure.
+- Morpho cbXRP/Base market normalization remains blocked because market-state blocks 64,922,112/64,922,114 were ahead of the Morpho indexer tip 64,921,243. No model feature was admitted from that observation.
+- The RLUSD cross-chain dashboard snapshot was research-only: approximately $2.828bn across Ethereum and XRPL, with about $747.5m on XRPL (26.43%). It is not a global supply measure, a net capital-flow measure or independent corroboration.
+- The curated event timeline has 159 events: 7 verified digest-only receipt links and 152 events missing raw-source hashes. The cumulative event archive has 14 receipt entries across 7 source IDs and 8 distinct hashes. Raw event-page bytes were not retained; receipt completeness remains false.
+- Daily event discovery [run 46782021812](https://github.com/Barrot-Agent/B-Agent/actions/runs/46782021812) returned 34 research-only candidates, 45 exclusions, 0 duplicates and 0 feed failures from the Federal Reserve, Bank of Japan and ECB feeds. Candidates remain headlines/links, not verified XRP events; none was admitted to model features.
+- The broader receipt chain reached sequence 277 with hash `3c333cdd4a401d8616f7fb809d010e39137de417f97b20bc201827a8ad3465b4`. It is not externally anchored. GitHub raw artifacts expire; general raw-artifact-to-feature-store rebuild is not implemented.
+- Walk-forward history contains 1,056 forecast rows, but report status remains `PARTIAL_OR_BLOCKED`; drift evaluation is 0/206 features and `INSUFFICIENT_DATA`; model eligibility is false; forecast status is `NOT_ISSUED`. No directional forecast or paper trade was issued.
+- SEC capital-event ingestion remains blocked because `BARROT_SEC_USER_AGENT` is not configured. The filing research below is independent manual source review, not a repair of scheduled ingestion.
+
+**New append-only research in draft PR #1730:**
+
+- `research/xrp_intelligence/20261202T011011Z-primary-source-capital-and-relationship-correction.json` reconciles Evernorth's Q3 10-Q and 424B3 disclosures. It separates approximately $272.6m gross closing cash before expenses, $224.6m private-placement cash, $48m trust release, 388,910,554 XRP in-kind contributions, 84,365,876 XRP bought with approximately $214.05m cash, the 346,484,972 XRP Pathfinder transfer, and the separate $9.7m Pathfinder Company Facility draw disclosed as of October 7. Post-close repayment, cash balance and Pubco-attributable XRP remain unresolved. These amounts must not be collapsed into a single “actual capital” number.
+- `research/xrp_intelligence/20261202T020138Z-primary-source-ask-sbic-creator-identity-update.json` identifies Permission.io ASK Coin as a strong candidate for “ASK Coin”, with a Permission-published Base contract and a September 2026 Coinbase embedded-wallet integration. No Ripple/XRP Ledger link was found. The intended ASK referent remains unresolved if the user's phrase points to another asset.
+- The same artifact distinguishes SBIC East, Central and West as three separate regional companies, not SBI Holdings. SBIC East's 2025 ChatGPT course is training for investee companies, not evidence of an OpenAI partnership. Circle SBI Japan K.K. is a separate 50/50 Circle/SBI Holdings USDC-distribution JV; Circle's Q3 2026 10-Q says each party contributed about $1.5m equivalent and there were no significant operating results to date.
+- SBI Holdings' November 2, 2026 investor presentation calls Ripple an SBI Holdings investee company but does not restate a current ownership percentage. Its October 28 XRP supply figures (63.35bn circulating, 5.23bn actual XRP held by Ripple and 31.4bn in escrow) are corporate presentation figures, not independent on-chain proof. The same presentation's 473m XRP / 36.1% voting rights / 20.5% economic interest figures relate to Evernorth and must not be attributed to Ripple.
+- SBI Ripple Asia's February 2026 tokenized-deposit PoC contemplates Money Tap and an XRPL token-issuance platform; it is a concept proof, not production volume or evidence that XRP is the bridge asset in that PoC. Separately, SBI Remit ODL announcements in 2021 and 2023 explicitly describe XRP bridge-asset use in remittances, but do not disclose current volume.
+- Ripple/Coinbase RLUSD access, Circle USDC on XRPL and Circle/Coinbase distribution economics are distinct relationships. Circle reported $331.3m Q3 2026 and $986.6m for the first nine months of 2026 as Coinbase-related distribution costs; those are Circle expenses, not Coinbase revenue. RLUSD and USDC activity on XRPL is not itself proof of XRP-token demand.
+- The iHeart episode identifies a guest as Dr. Kamilah Stevenson, while its auto-generated transcript uses Camilla/Kamilla variants and the guest warns about fake pages. The public `@drkamilahstevenson` channel is a strong candidate, but no direct first-party cross-link to the guest was verified. The strict identity gate remains closed; no video inventory is admitted.
+- `research/xrp_intelligence/20261202T020800Z-youtube-channel-locator-correction.json` corrects the channel locator to the visible handle URL and marks the numeric channel ID from the preceding artifact as unverified.
+- “Actual capital” remains unresolved as a phrase/claim; no XRP-specific definition was established. “SBIC, ChatGPT SBIC” is not evidence of an OpenAI partnership. These rendered-page artifacts have no byte-complete raw-source receipts, are research-only and are not model-eligible.
+
+Primary sources inspected include the Evernorth SEC 10-Q and 424B3, Circle Q3 2026 SEC 10-Q, Ripple/Coinbase's October 28 RLUSD announcement, Circle's June 12, 2025 USDC-on-XRPL announcement, SBI Holdings' November 2, 2026 investor presentation, SBI's 2016 SBI Ripple Asia JV release, SBI's February 2026 tokenized-deposit PoC, SBI Remit's ODL releases, the three official SBIC profiles, SBIC East's training listing, Permission's ASK token/wallet announcements, and the iHeart episode transcript. The research artifact records the exact URLs and limitations.
+
+### Professional audio production
+
+On exact #1728 head `c4539ed771e99fd1b31381747a476c4ef74396f8`, Audio Render Integration [run 46789535805](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535805) completed and produced:
+
+- **Full-song technical bundle:** 80 bars, 110 BPM, D minor, 4/4, 175.545 seconds, 44.1 kHz stereo, 9 aligned WAV stems, Standard MIDI File and 10 section markers (intro, verses, pre-choruses, choruses, bridge, final chorus, outro).
+- Mix peak **−6.033 dBFS**, true peak **−6.000 dBTP**, integrated loudness **−22.462 LUFS**, LRA **7.739 LU**, crest factor **18.785 dB**, zero clipped samples. Stems are sample-aligned; stem-sum correlation is **0.999978** with relative RMS error **0.006586**.
+- A keys timbral variant passed level-matched technical comparison. No EQ, compression, limiting or mastering was applied. Listening evaluation was **NOT PERFORMED**; no artistic improvement is claimed.
+- Native DAW project availability is **false**. The bundle is WAV stems + MIDI + metadata, not a native editable DAW session.
+- A separate 32-bar sample-backed pipeline (95 BPM, F minor, 4/4, 80.842 seconds) generated QC for 5 stems, 5 MIDI parts and 7 sample receipts. Sample rights remain `UNVERIFIED_INTERNAL_EVALUATION_ONLY`; sample-derived WAVs were not published and commercial use is not cleared.
+- FluidR3_GM is identified by its source distribution as MIT; the supplied binary was not independently rights-audited. FreePats pages state CC0, but no independent legal audit is complete.
+- The user's prior rejection of track quality remains an open acceptance gap. No blind or user listening approval has occurred.
+
+Artifacts on the PR branch: [production bundle](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535805/artifacts/15560926959), [QC reports](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535805/artifacts/15561575936), [level-matched comparison](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535805/artifacts/15561687300), [SoundFont routing QC](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535805/artifacts/15561243206), and [keys-routed bundle](https://github.com/Barrot-Agent/B-Agent/actions/runs/46789535805/artifacts/15560862133). These artifacts are not on main.
+
+### Long-horizon continuity and capability development
+
+Main contains `barrot_agent/orchestration/project_state.py` and `tests/test_project_state_ledger.py`. The implementation uses atomic local persistence, hash-verified export/import bundles, Ed25519 signed-transfer envelopes, monotonic sender sequences, replay guards, stale-record detection, conflict preservation/history and dependency-aware task selection. The test module contains 17 focused tests, including independent-workspace/process transfer, tamper rejection, replay rejection and conflict/supersession behavior.
+
+This verifies local ledger behavior and explicit signed bundle exchange under tests; it does **not** establish live network synchronization, independent-host transfer over an authorized encrypted channel, external anchoring, or automatic recovery from expired GitHub artifacts. The feature-store checkpoint restore is a successful predecessor-checkpoint recovery, not a general raw-source rebuild.
+
+### Nine-platform coordination
+
+The current map on #1728 records only the ChatGPT-to-GitHub connector as tested: repository reads, existing branch writes, PR inventory, workflow status and artifact retrieval were exercised. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks authentication/data flow remain untested. No nine-platform data exchange, shared credentials or independent model red-team review is claimed. Least privilege remains the rule.
+
+### Sellbird and Barrot-only commercial state
+
+The exact upstream [Sellbird repository](https://github.com/ethanplusai/sellbird) was inspected. Current main identifies v0.5.0, AGPL-3.0, Python 3.11+ and beta status. It remains uninstalled and unauthenticated.
+
+- Upstream PR #302 proposes fail-closed IMAP error handling; it is still open, has no reviews, and its workflow is `action_required`. Its author-reported local test count is not exact-head CI evidence.
+- Default configuration includes manual approval and a 50/day cap, but the warmup date/send window are blank or disabled, the postal address is blank, the do-not-contact list is empty, Precleared is disabled and LinkedIn is disabled. Mailbox authentication, domain health, sending-domain reputation, security testing and Android/Termux compatibility are unverified.
+- AGPL-3.0 obligations and source-disclosure implications require review before any modified network deployment. No deployment, mailbox connection or outbound sending was attempted.
+- Fastest offer hypothesis: a **supervised, read-only public-data provenance assessment** for a small AI/research/fintech team that needs source lineage, quality checks and reproducible evidence. This is not yet a marketed or validated service; pricing and willingness to pay are unknown.
+- Target-customer hypothesis: research/data leads, CTOs or model-risk owners at small teams operating public-data pipelines with weak provenance/replay controls. No customer claims or production-readiness claims are authorized.
+- Last durable prospect record: 4 discovery candidates, 0 verified/qualified prospects, 0 paid lookups, 0 approved or sent messages, 0 replies, 0 meetings, 0 proposals, **$0 collected**. No new prospect was qualified in this run.
+- Sellbird scope remains Barrot technology only. No music, songwriting, finished tracks, TrekFlex or other venture may be prospected.
+
+### Next concrete actions
+
+1. Let the current #1730 exact-head CI, dependency audit, conflict-integrity and money-audit runs complete on `92ad22fd12566e3a6ca1cb1dc456183c6e9d5a49`; inspect their results, then independently review the seed and research corrections. Keep the PR draft until review and branch-rule requirements are known.
+2. Re-run exact-head checks on #1728 after this handoff-only commit. Do not add `pages-deploy-approved`, publish Pages or merge without the required independent approval and explicit publication authorization.
+3. Improve event raw-byte receipt coverage, external anchoring and raw-artifact replay/rebuild; recover SEC EDGAR ingestion only with a compliant configured User-Agent and permitted provider access.
+4. Complete human, level-matched audio listening against prior Barrot outputs; capture explicit user acceptance/rejection; clear all sample rights; then build a native DAW/interchange project path. Do not market music until finished tracks exist.
+5. Verify ProjectStateLedger transfer between independent hosts over an explicitly authorized encrypted channel; do not add unattended network sync or bypass conflict review.
+6. Complete Sellbird's exact-head fail-closed review, AGPL/security/compliance review and mailbox/domain readiness before considering a user-approved Barrot-only pilot campaign. Keep outbound paused.
