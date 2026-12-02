@@ -23,6 +23,7 @@ def _load(name, monkeypatch, tmp_path, title="Repair issue", body="Fix the repro
     monkeypatch.setenv("ISSUE_NUMBER", "77")
     monkeypatch.setenv("BRANCH", "barrot/task-77")
     monkeypatch.setenv("GROQ_API_KEY", "mocked-not-a-real-key")
+    monkeypatch.setenv("BARROT_LLM_PROVIDER", "groq")
     spec = importlib.util.spec_from_file_location(name, SCRIPT_PATH)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
