@@ -119,6 +119,15 @@ else:
 GROQ_ENDPOINT = LLM_ENDPOINT
 GROQ_KEY = LLM_KEY
 
+
+def _active_provider_key() -> str:
+    """Resolve only the credential for the explicitly selected provider."""
+    if LLM_PROVIDER == "deepseek":
+        return os.environ.get("BARROT_LLM_API_KEY") or os.environ.get("DEEPSEEK_API_KEY") or LLM_KEY
+    if LLM_PROVIDER == "groq":
+        return os.environ.get("BARROT_LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or GROQ_KEY or LLM_KEY
+    return os.environ.get("BARROT_LLM_API_KEY") or LLM_KEY
+
 MAX_REQUEST_TOKENS = int(os.environ.get("BARROT_MAX_REQUEST_TOKENS", "6500"))
 MAX_TPM_TOKENS = int(os.environ.get("BARROT_TPM_TOKEN_BUDGET", "7000"))
 MAX_TOOL_RESULT_CHARS = int(os.environ.get("BARROT_MAX_TOOL_RESULT_CHARS", "1800"))
@@ -450,13 +459,15 @@ def _send_zero_cost_fallback(
                 raise RuntimeError("provider returned an incompatible chat-completions response")
             return result
 
-        client = ProviderClient(
-            name=spec["name"],
-            send=send,
-            retry_policy=RetryPolicy(max_attempts=1),
-            sleep_fn=lambda _delay: None,
-            watchdog=watchdog,
-        )
+        client_kwargs = {
+            "name": spec["name"],
+            "send": send,
+            "retry_policy": RetryPolicy(max_attempts=1),
+            "sleep_fn": lambda _delay: None,
+        }
+        if watchdog is not None:
+            client_kwargs["watchdog"] = watchdog
+        client = ProviderClient(**client_kwargs)
         response, records, failure = client.request(candidate)
         if record_sink is not None:
             for record in records:
@@ -634,7 +645,8 @@ def _send_groq_request(
         )
     if request_sender is not None:
         return request_sender(payload)
-    if LLM_PROVIDER != "local" and not LLM_KEY:
+    api_key = _active_provider_key()
+    if LLM_PROVIDER != "local" and not api_key:
         raise RuntimeError(f"LLM_AUTHENTICATION_FAILED: {LLM_PROVIDER.upper()} API key not set")
 
     request_payload = dict(payload)
@@ -644,10 +656,11 @@ def _send_groq_request(
     def send(candidate: dict[str, Any]) -> dict[str, Any]:
         headers = {
             "Content-Type": "application/json",
+            "Accept": "application/json",
             "User-Agent": "Barrot-Agent/1.0",
         }
-        if LLM_KEY:
-            headers["Authorization"] = "Bearer " + LLM_KEY
+        if api_key:
+            headers["Authorization"] = "Bearer " + api_key
         request = urllib.request.Request(
             LLM_ENDPOINT,
             data=json.dumps(candidate).encode("utf-8"),
@@ -680,13 +693,17 @@ def _send_groq_request(
             raise RuntimeError(f"{LLM_PROVIDER} returned an incompatible chat-completions response")
         return result
 
-    client = ProviderClient(
-        name=LLM_PROVIDER,
-        send=send,
-        retry_policy=RetryPolicy(max_attempts=3),
-        sleep_fn=sleep_fn,
-        watchdog=watchdog,
-    )
+    client_kwargs = {
+        "name": LLM_PROVIDER,
+        "send": send,
+        # Groq's known TPM/TPD limits should fail once; DeepSeek transient
+        # per-minute limits use the shared bounded exponential retry policy.
+        "retry_policy": RetryPolicy(max_attempts=1 if LLM_PROVIDER == "groq" else 3),
+        "sleep_fn": sleep_fn,
+    }
+    if watchdog is not None:
+        client_kwargs["watchdog"] = watchdog
+    client = ProviderClient(**client_kwargs)
     response, records, failure = client.request(request_payload)
     if record_sink is not None:
         for record in records:
@@ -713,7 +730,7 @@ def _send_groq_request(
                 sleep_fn=sleep_fn,
             )
         if (
-            failure.code == "LLM_DAILY_QUOTA_EXHAUSTED"
+            failure.code == "LLM_RATE_LIMITED_DAILY"
             and LLM_PROVIDER == "groq"
             and _explicit_yes("BARROT_ENABLE_FREE_FALLBACKS")
         ):
@@ -726,6 +743,9 @@ def _send_groq_request(
     if response is None:
         raise RuntimeError(f"{LLM_PROVIDER} returned no response and no explicit failure record.")
     return response
+
+
+_DEFAULT_SEND_GROQ_REQUEST = _send_groq_request
 
 
 class ScriptBrain:
@@ -880,12 +900,18 @@ class ScriptBrain:
             self.last_budget_stats["retained_messages"] = budget_stats["retained_messages"]
             self.last_budget_stats["total_dropped_messages"] += budget_stats["dropped_messages"]
             messages = bounded_messages
-            data = _send_groq_request(
-                payload,
-                request_sender=self.request_sender,
-                watchdog=self.watchdog,
-                record_sink=self._record_provider_execution,
-            )
+            if _send_groq_request is _DEFAULT_SEND_GROQ_REQUEST:
+                data = _send_groq_request(
+                    payload,
+                    request_sender=self.request_sender,
+                    watchdog=self.watchdog,
+                    record_sink=self._record_provider_execution,
+                )
+            elif self.request_sender is not None:
+                data = _send_groq_request(payload, request_sender=self.request_sender)
+            else:
+                # Keep compatibility with test doubles and older injected senders.
+                data = _send_groq_request(payload)
             try:
                 reply = data["choices"][0]["message"]
             except (KeyError, IndexError, TypeError) as exc:
@@ -1827,7 +1853,8 @@ def _is_provider_rate_limit_error(error: BaseException) -> bool:
         marker in rendered
         for marker in (
             "llm_rate_limited",
-            "llm_daily_quota_exhausted",
+            "llm_rate_limited_daily",
+            "llm_rate_limited_tpm",
             "http 413",
             "http 429",
             "rate_limit_exceeded",
@@ -1998,7 +2025,7 @@ def main() -> None:
         )
         return
 
-    if LLM_PROVIDER != "local" and not LLM_KEY:
+    if LLM_PROVIDER != "local" and not _active_provider_key():
         raise SystemExit(f"{LLM_PROVIDER.upper()}_API_KEY not set")
 
     brain = ScriptBrain(watchdog=watchdog, provider_record_sink=provider_record_sink)

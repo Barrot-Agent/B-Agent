@@ -44,7 +44,8 @@ class FailureCode(str, Enum):
     PROVIDER_AUTH = "LLM_AUTHENTICATION_FAILED"
     PROVIDER_NETWORK = "LLM_NETWORK_ERROR"
     PROVIDER_API = "LLM_API_ERROR"
-    PROVIDER_DAILY_QUOTA = "LLM_DAILY_QUOTA_EXHAUSTED"
+    PROVIDER_DAILY_QUOTA = "LLM_RATE_LIMITED_DAILY"
+    PROVIDER_RATE_LIMITED_TPM = "LLM_RATE_LIMITED_TPM"
     PROVIDER_JSON_MODE_UNSUPPORTED = "LLM_JSON_MODE_UNSUPPORTED"
     RETRY_EXHAUSTED = "RETRY_EXHAUSTED"
     UNCHANGED_INPUT = "UNCHANGED_INPUT"
@@ -993,7 +994,7 @@ def normalize_provider_failure(error: Exception | str, *, request_payload: dict[
         code = FailureCode.PROVIDER_DAILY_QUOTA.value
         decision = "abort"
     elif "tokens per minute" in lowered or "per-minute token limit" in lowered or "tpm" in lowered:
-        code = FailureCode.PROVIDER_RATE_LIMITED.value
+        code = FailureCode.PROVIDER_RATE_LIMITED_TPM.value
         decision = "retry"
     elif "429" in lowered or "rate limit" in lowered:
         code = FailureCode.PROVIDER_RATE_LIMITED.value

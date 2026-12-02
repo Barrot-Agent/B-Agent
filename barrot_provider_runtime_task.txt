@@ -36,7 +36,7 @@ Do not pretend the provider succeeded.
 ## Owner update — 2026-12-02 (supersedes conflicting older provider constraints)
 
 - Keep the existing ProviderClient as the only provider abstraction; do not create a second one.
-- DeepSeek is now an owner-approved provider option through that existing ProviderClient. The default runtime provider is DeepSeek; its key is read from DEEPSEEK_API_KEY or BARROT_LLM_API_KEY and must never be logged.
-- Groq remains optional and must never be assumed operational. The historical Groq daily-quota 429 is real; daily quota exhaustion must abort without retrying or fabricating a response.
+- DeepSeek is now an owner-approved provider option through that existing ProviderClient. DeepSeek is the preferred default when selected; its key is read from DEEPSEEK_API_KEY or BARROT_LLM_API_KEY and must never be logged.
+- Groq remains optional and must never be assumed operational. The historical Groq daily-quota 429 is real; daily quota exhaustion must abort without retrying or fabricating a response (legacy failure code LLM_RATE_LIMITED_DAILY). Groq TPM/TPD throttling remains fail-once; DeepSeek transient TPM failures use the shared bounded retry policy.
 - OpenCode's configured DeepSeek V4.1 Flash Free model remains a separate no-API route; do not confuse its model identifier with the direct DeepSeek API model.
 - Commit and push completed, tested changes on a feature branch under the current Operating Charter. Do not merge without required reviews, safety gates, and publication authorization.

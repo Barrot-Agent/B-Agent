@@ -8,6 +8,7 @@ import urllib.error
 import pytest
 
 os.environ.setdefault("REPO", "Barrot-Agent/B-Agent")
+os.environ.setdefault("BARROT_LLM_PROVIDER", "deepseek")
 
 from scripts import barrot_agent as agent
 from barrot_agent.orchestration.bundle_lifecycle import BundleLifecycleStore
@@ -137,7 +138,7 @@ def test_daily_quota_failure_aborts_without_retry_or_fabricated_response(
 
     monkeypatch.setattr(agent.urllib.request, "urlopen", fail_daily)
     records = []
-    with pytest.raises(RuntimeError, match="LLM_DAILY_QUOTA_EXHAUSTED"):
+    with pytest.raises(RuntimeError, match="LLM_RATE_LIMITED_DAILY"):
         agent._send_groq_request(_payload(), record_sink=records.append, sleep_fn=lambda _: pytest.fail("daily quota must not retry"))
 
     assert len(calls) == 1
