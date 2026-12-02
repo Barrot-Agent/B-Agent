@@ -135,22 +135,33 @@ jobs:
               candidate_history_restore_dir="$RUNNER_TEMP/xrp-event-discovery-history-restore"
               mkdir -p "$candidate_history_restore_dir"
               if gh run download "$previous_run_id" --name "xrp-public-raw-${previous_run_id}" --dir "$candidate_history_restore_dir" >/dev/null 2>&1; then
+                history_source=""
                 if [[ -s "$candidate_history_restore_dir/candidate_history.jsonl" ]]; then
-                  cp "$candidate_history_restore_dir/candidate_history.jsonl" artifacts/xrp_ingestion/candidate_history.jsonl
-                  echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_PATH=$candidate_history_restore_dir/candidate_history.jsonl" >> "$GITHUB_ENV"
+                  history_source="$candidate_history_restore_dir/candidate_history.jsonl"
+                elif [[ -s "$candidate_history_restore_dir/artifacts/xrp_ingestion/candidate_history.jsonl" ]]; then
+                  history_source="$candidate_history_restore_dir/artifacts/xrp_ingestion/candidate_history.jsonl"
+                fi
+                history_manifest_source=""
+                if [[ -s "$candidate_history_restore_dir/candidate_history_manifest.json" ]]; then
+                  history_manifest_source="$candidate_history_restore_dir/candidate_history_manifest.json"
+                elif [[ -s "$candidate_history_restore_dir/artifacts/xrp_ingestion/candidate_history_manifest.json" ]]; then
+                  history_manifest_source="$candidate_history_restore_dir/artifacts/xrp_ingestion/candidate_history_manifest.json"
+                fi
+                if [[ -n "$history_source" ]]; then
+                  cp "$history_source" artifacts/xrp_ingestion/candidate_history.jsonl
+                  echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_PATH=$history_source" >> "$GITHUB_ENV"
                   echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
-                  if [[ -s "$candidate_history_restore_dir/candidate_history_manifest.json" ]]; then
-                    cp "$candidate_history_restore_dir/candidate_history_manifest.json" artifacts/xrp_ingestion/candidate_history_manifest.json
+                  if [[ -n "$history_manifest_source" ]]; then
+                    cp "$history_manifest_source" artifacts/xrp_ingestion/candidate_history_manifest.json
+                    echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_MANIFEST_PATH=$history_manifest_source" >> "$GITHUB_ENV"
+                  else
+                    echo "::warning::Candidate-history manifest is missing; the next append will fail closed."
                   fi
-                  echo "Restored the predecessor's append-only candidate observation ledger."
+                  echo candidate_history_and_manifest_restored
                 else
                   echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
                   echo "::notice::Predecessor predates candidate-history persistence; the new ledger will record an explicit legacy gap."
                 fi
-              else
-                echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
-                echo "::warning::Predecessor raw artifact could not be restored; candidate-history continuity will be marked as a gap."
-              fi
             else
               echo "BARROT_RECEIPT_CHAIN_CONTINUITY_STATUS=MISSING_PREDECESSOR_ARTIFACT" >> "$GITHUB_ENV"
               echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
@@ -278,6 +289,9 @@ jobs:
           args=(--output-dir artifacts/xrp_ingestion/event_discovery)
           if [[ -n "${BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_PATH:-}" ]]; then
             args+=(--previous-history-path "$BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_PATH")
+          fi
+          if [[ -n "${BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_MANIFEST_PATH:-}" ]]; then
+            args+=(--previous-history-manifest-path "$BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_MANIFEST_PATH")
           fi
           if [[ -n "${BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID:-}" ]]; then
             args+=(--previous-history-run-id "$BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID")

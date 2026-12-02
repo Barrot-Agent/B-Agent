@@ -329,6 +329,7 @@ def test_candidate_history_is_hash_chained_and_tracks_reobservations(tmp_path):
         fetcher=lambda *_args: second_response,
         feed_specs=(spec,),
         previous_history_path=history_path,
+        previous_history_manifest_path=tmp_path / "candidate_history_manifest.json",
         previous_history_run_id="12345",
     )
     entries = [json.loads(line) for line in history_path.read_text().splitlines()]
@@ -399,3 +400,44 @@ def test_candidate_history_records_legacy_gap_instead_of_silent_bootstrap(tmp_pa
     assert result["candidate_history"]["continuity_verified"] is False
     assert result["candidate_history"]["chain_verified"] is True
     assert result["candidate_history"]["record_count"] == 1
+
+
+def test_candidate_history_manifest_detects_truncation(tmp_path):
+    spec = FEED_SPECS[0]
+    payload = _rss(
+        _item(
+            "Federal Reserve updates stablecoin payment supervision",
+            "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261130a.htm",
+            "Mon, 30 Nov 2026 15:00:00 GMT",
+        )
+        + _item(
+            "Federal Reserve announces bank liquidity and settlement policy",
+            "https://www.federalreserve.gov/newsevents/pressreleases/other20261130b.htm",
+            "Mon, 30 Nov 2026 15:15:00 GMT",
+        )
+    )
+    history_path = tmp_path / "candidate_history.jsonl"
+    manifest_path = tmp_path / "candidate_history_manifest.json"
+    capture_event_discovery(
+        tmp_path / "first",
+        captured=CAPTURED,
+        fetcher=_fetcher_for(spec, payload),
+        feed_specs=(spec,),
+    )
+    original_lines = history_path.read_text(encoding="utf-8").splitlines()
+    assert len(original_lines) == 2
+    history_path.write_text(original_lines[0] + "\\n", encoding="utf-8")
+    truncated_bytes = history_path.read_bytes()
+
+    result = capture_event_discovery(
+        tmp_path / "second",
+        captured=datetime(2026, 11, 30, 17, 0, tzinfo=timezone.utc),
+        fetcher=_fetcher_for(spec, payload),
+        feed_specs=(spec,),
+        previous_history_path=history_path,
+        previous_history_manifest_path=manifest_path,
+        previous_history_run_id="12345",
+    )
+    assert result["candidate_history"]["status"] == "BLOCKED_INVALID_PREDECESSOR"
+    assert result["candidate_history"]["chain_verified"] is False
+    assert history_path.read_bytes() == truncated_bytes

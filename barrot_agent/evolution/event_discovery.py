@@ -328,7 +328,10 @@ def _history_timestamp(value: Any, field: str) -> str:
     return _iso(parsed)
 
 
-def _load_candidate_history(path: Path) -> tuple[bytes, list[dict[str, Any]], dict[str, int], dict[str, str], str]:
+def _load_candidate_history(
+    path: Path,
+    manifest_path: Path,
+) -> tuple[bytes, list[dict[str, Any]], dict[str, int], dict[str, str], str, dict[str, Any]]:
     raw = path.read_bytes()
     if not raw or not raw.endswith(b"\x0a"):
         raise ValueError("candidate history must be non-empty newline-terminated JSONL")
@@ -376,7 +379,33 @@ def _load_candidate_history(path: Path) -> tuple[bytes, list[dict[str, Any]], di
         first_seen[candidate_id] = expected_first_seen
         records.append(entry)
         previous_sha256 = entry_sha256
-    return raw, records, counts, first_seen, previous_sha256
+
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("candidate history predecessor manifest is missing or invalid") from exc
+    if not isinstance(manifest, dict):
+        raise ValueError("candidate history predecessor manifest is not an object")
+    if manifest.get("schema_version") != _HISTORY_MANIFEST_SCHEMA:
+        raise ValueError("candidate history predecessor manifest has an unknown schema")
+    if manifest.get("chain_verified") is not True:
+        raise ValueError("candidate history predecessor manifest does not attest a verified chain")
+    if manifest.get("history_sha256") != hashlib.sha256(raw).hexdigest():
+        raise ValueError("candidate history bytes do not match the predecessor manifest hash")
+    if manifest.get("record_count") != len(records):
+        raise ValueError("candidate history record count does not match the predecessor manifest")
+    if manifest.get("unique_candidate_count") != len(counts):
+        raise ValueError("candidate history unique-candidate count does not match the predecessor manifest")
+    if manifest.get("chain_head_sha256") != previous_sha256:
+        raise ValueError("candidate history chain head does not match the predecessor manifest")
+    if manifest.get("model_eligible") is not False or manifest.get("event_registry_admission") is not False:
+        raise ValueError("candidate history predecessor manifest improperly promotes research candidates")
+    if manifest.get("status") not in {"BOOTSTRAP", "BOOTSTRAP_WITH_LEGACY_GAP", "CONTINUED"}:
+        raise ValueError("candidate history predecessor manifest has a blocked or unknown status")
+    expected_continuity = manifest.get("status") == "CONTINUED"
+    if manifest.get("continuity_verified") is not expected_continuity:
+        raise ValueError("candidate history predecessor continuity status is inconsistent")
+    return raw, records, counts, first_seen, previous_sha256, manifest
 
 
 def _append_candidate_history(
@@ -384,6 +413,7 @@ def _append_candidate_history(
     candidates: list[dict[str, Any]],
     *,
     previous_history_path: str | Path | None,
+    previous_history_manifest_path: str | Path | None,
     previous_history_run_id: str | None,
 ) -> dict[str, Any]:
     history_path = output_dir.parent / "candidate_history.jsonl"
@@ -394,6 +424,7 @@ def _append_candidate_history(
     first_seen: dict[str, str] = {}
     previous_sha256 = _HISTORY_ZERO_SHA256
     predecessor_present = False
+    previous_manifest: dict[str, Any] | None = None
 
     if previous_history_path:
         predecessor = Path(previous_history_path)
@@ -401,7 +432,11 @@ def _append_candidate_history(
             predecessor_present = True
             previous_bytes = predecessor.read_bytes()
             try:
-                previous_bytes, records, counts, first_seen, previous_sha256 = _load_candidate_history(predecessor)
+                if not previous_history_manifest_path:
+                    raise ValueError("candidate history predecessor manifest path is missing")
+                previous_bytes, records, counts, first_seen, previous_sha256, previous_manifest = _load_candidate_history(
+                    predecessor, Path(previous_history_manifest_path)
+                )
             except (OSError, ValueError) as exc:
                 if not history_path.exists():
                     history_path.write_bytes(previous_bytes)
@@ -416,6 +451,7 @@ def _append_candidate_history(
                     "record_count": 0,
                     "unique_candidate_count": 0,
                     "history_sha256": hashlib.sha256(previous_bytes).hexdigest(),
+                    "history_coverage_status": "BLOCKED_INVALID_PREDECESSOR",
                     "predecessor_error": str(exc)[:400],
                     "model_eligible": False,
                     "event_registry_admission": False,
@@ -424,6 +460,20 @@ def _append_candidate_history(
                 return manifest
 
     continuity_verified = predecessor_present
+    if previous_manifest is not None:
+        history_coverage_status = previous_manifest.get("history_coverage_status")
+        if not history_coverage_status:
+            history_coverage_status = (
+                "LEGACY_GAP_BEFORE_FIRST_CAPTURE"
+                if previous_manifest.get("status") == "BOOTSTRAP_WITH_LEGACY_GAP"
+                else "FROM_FIRST_CAPTURE"
+                if previous_manifest.get("status") == "BOOTSTRAP"
+                else "UNKNOWN_LEGACY_COVERAGE"
+            )
+    else:
+        history_coverage_status = (
+            "LEGACY_GAP_BEFORE_FIRST_CAPTURE" if previous_history_run_id else "FROM_FIRST_CAPTURE"
+        )
     status = (
         "CONTINUED" if continuity_verified
         else "BOOTSTRAP_WITH_LEGACY_GAP" if previous_history_run_id
@@ -483,6 +533,7 @@ def _append_candidate_history(
         "previous_history_run_id": previous_history_run_id,
         "previous_history_present": predecessor_present,
         "continuity_verified": continuity_verified,
+        "history_coverage_status": history_coverage_status,
         "chain_verified": True,
         "record_count": len(records) + len(new_lines),
         "unique_candidate_count": len(counts),
@@ -505,6 +556,7 @@ def capture_event_discovery(
     fetcher: Callable[[str, str], Mapping[str, Any]] = fetch_public_xml,
     feed_specs: tuple[Mapping[str, str], ...] = FEED_SPECS,
     previous_history_path: str | Path | None = None,
+    previous_history_manifest_path: str | Path | None = None,
     previous_history_run_id: str | None = None,
 ) -> dict[str, Any]:
     """Capture official feeds and emit stable-ID, unreviewed candidate records."""
@@ -707,6 +759,7 @@ def capture_event_discovery(
         output,
         candidates,
         previous_history_path=previous_history_path,
+        previous_history_manifest_path=previous_history_manifest_path,
         previous_history_run_id=previous_history_run_id,
     )
     receipt_manifest = archive.write_manifest(
@@ -789,6 +842,7 @@ def main() -> None:
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--captured-at-utc")
     parser.add_argument("--previous-history-path")
+    parser.add_argument("--previous-history-manifest-path")
     parser.add_argument("--previous-history-run-id")
     args = parser.parse_args()
     if args.captured_at_utc:
@@ -804,6 +858,7 @@ def main() -> None:
         args.output_dir,
         captured=captured,
         previous_history_path=args.previous_history_path,
+        previous_history_manifest_path=args.previous_history_manifest_path,
         previous_history_run_id=args.previous_history_run_id,
     )
 
