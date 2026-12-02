@@ -1,8 +1,8 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-12-02T02:31:00Z",
-  "capture_basis": "Run 11 full repository/branch inventory, PR ancestry and overlap review, current main ingestion and artifact inspection, exact-head audio QC, continuity and Sellbird source audit. This single handoff/map commit is created on the existing #1728 branch; its resulting head requires fresh exact-head checks.",
+  "captured_at_utc": "2026-12-02T02:40:00Z",
+  "capture_basis": "Run 11 current reconciliation: full branch inventory, PR ancestry, corrected map schema, exact-head test failures and fixes, current main XRP ingestion, daily event capture/discovery, audio QC, primary-source exact-phrase research, continuity, nine-platform and Sellbird audits.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
     "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
@@ -162,7 +162,7 @@
       "required_status_checks_enforcement_level_note": "The branch summary endpoint confirms protected=true, but the detailed branch-protection endpoint returns HTTP_403_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION. Enforcement scope is not independently readable and is not inferred."
     },
     "current_main_evidence": {
-      "captured_at_utc": "2026-12-02T01:28:19Z",
+      "captured_at_utc": "2026-12-02T02:40:00Z",
       "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
       "tree_sha": "3e870215090d38264edeffa014b95c725b1392d5",
       "recursive_tree_entries": 3281,
@@ -172,63 +172,53 @@
       "open_pr_count": 3,
       "open_pr_inventory": [
         {
-          "number": 1730,
-          "title": "Restore legacy primary event-source receipts from pinned digest seed",
-          "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
-          "head_sha": "f65483f3a1d2b5034de30f1011967cef7f9b82f6",
-          "base_branch": "main",
-          "ahead_by": 7,
-          "behind_by": 0,
-          "changed_files_vs_current_main": 7,
-          "draft": true,
-          "mergeable": true,
-          "review_count": 0,
-          "classification": "blocked",
-          "reason": "Draft; exact-head suite and security checks pass. Gated merge refuses until marked ready. Keep draft for independent review. Contains a durable legacy event-receipt seed fallback and a primary-source capital/relationship correction; do not close.",
-          "checks": {
-            "ci_run": 46786085754,
-            "full_suite": "4,879 passed; 0 failed; 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
-            "dependency_audit_run": 46786085574,
-            "dependency_audit": "success",
-            "money_audit_run": 46786085517,
-            "money_audit": "success",
-            "conflict_integrity_run": 46786085676,
-            "conflict_integrity": "success",
-            "merge_gate_run": 46786085640,
-            "merge_gate": "blocked: PR is still draft"
-          },
-          "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
-        },
-        {
           "number": 1728,
           "title": "feat(audio): add brief-driven sample production and full-song validation",
           "branch": "integration/audio-brief-sample-playback-successor-20261201",
-          "head_sha": "fc614d4ab7feb1cc4dec2371d8bae18248754842",
+          "head_sha": "494ddd92069e7fc900144655271b78c2119ae879",
+          "head_sha_note": "pre-final handoff/map update parent; this commit advances the branch",
           "base_branch": "main",
-          "ahead_by": 40,
+          "ahead_by": 43,
           "behind_by": 0,
           "changed_files_vs_current_main": 12,
           "draft": false,
           "mergeable": true,
           "review_count": 0,
           "classification": "blocked",
-          "reason": "Exact-head full suite and audio render passed on the captured head. Merge gate requires the explicit pages-deploy-approved label; adding it authorizes automatic GitHub Pages publication. No independent review; branch-protection details remain unreadable. Do not add the label or merge.",
+          "reason": "Audio render passed on this parent head; full suite failed one operational-map schema assertion. This update restores open_pr_inventory as the required three-item list; exact-head checks must rerun. Pages publication label is absent and no independent review exists.",
           "checks": {
-            "ci_run": 46784386755,
-            "full_suite": "4,879 passed; 0 failed; 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
-            "dependency_audit_run": 46784386722,
-            "dependency_audit": "success",
-            "money_audit_run": 46784386789,
-            "money_audit": "success",
-            "conflict_integrity_run": 46784386718,
-            "conflict_integrity": "success",
-            "audio_render_run": 46784386888,
+            "ci_run": 46796131347,
+            "full_suite": "4,881 passed; 1 failed (open-pr inventory schema); 4 skipped; 11 warnings; 21 subtests; 74.86% coverage",
+            "audio_render_run": 46796131464,
             "audio_render": "success",
-            "merge_gate_run": 46784387003,
-            "merge_gate": "blocked: explicit pages-deploy-approved label missing"
+            "merge_gate_run": 46796131328,
+            "merge_gate": "blocked: full suite failed; Pages publication approval absent"
           },
-          "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728",
-          "head_snapshot_basis": "verified before the run-80 handoff/map commit; exact-head checks must be rerun on the resulting commit"
+          "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
+        },
+        {
+          "number": 1730,
+          "title": "Restore legacy primary event-source receipts from pinned digest seed",
+          "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+          "head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
+          "base_branch": "main",
+          "ahead_by": 13,
+          "behind_by": 0,
+          "changed_files_vs_current_main": 9,
+          "draft": true,
+          "mergeable": true,
+          "review_count": 0,
+          "classification": "blocked",
+          "reason": "Prior full suite failed only because the video-inventory guard used uppercase initial N; the current source record begins with the exact lowercase phrase required by the test. New exact-head CI is pending. Keep draft.",
+          "checks": {
+            "previous_full_suite_run": 46796183058,
+            "previous_full_suite": "4,880 passed; 1 failed (case-sensitive video-inventory phrase); 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
+            "current_head": "cda585dfc64226976fbcc2eb439156173c93f956",
+            "current_exact_head_suite": "pending",
+            "merge_gate_run": 46796182960,
+            "merge_gate": "blocked: prior full suite failed; draft"
+          },
+          "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
         },
         {
           "number": 1727,
@@ -243,7 +233,7 @@
           "mergeable": true,
           "review_count": 0,
           "classification": "superseded",
-          "reason": "The current #1728 successor contains the sample-playback/full-song implementation on current main. This source branch is stale and diverged. Keep open until #1728 merges and its content is verified on main.",
+          "reason": "Sample-playback work is reworked in #1728; branch history diverges. Keep open until #1728 merges and equivalent content is verified on main; then close only this source PR with a cross-reference.",
           "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
         }
       ],
@@ -384,63 +374,53 @@
     ],
     "current_open_prs": [
       {
-        "number": 1730,
-        "title": "Restore legacy primary event-source receipts from pinned digest seed",
-        "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
-        "head_sha": "f65483f3a1d2b5034de30f1011967cef7f9b82f6",
-        "base_branch": "main",
-        "ahead_by": 7,
-        "behind_by": 0,
-        "changed_files_vs_current_main": 7,
-        "draft": true,
-        "mergeable": true,
-        "review_count": 0,
-        "classification": "blocked",
-        "reason": "Draft; exact-head suite and security checks pass. Gated merge refuses until marked ready. Keep draft for independent review. Contains a durable legacy event-receipt seed fallback and a primary-source capital/relationship correction; do not close.",
-        "checks": {
-          "ci_run": 46786085754,
-          "full_suite": "4,879 passed; 0 failed; 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
-          "dependency_audit_run": 46786085574,
-          "dependency_audit": "success",
-          "money_audit_run": 46786085517,
-          "money_audit": "success",
-          "conflict_integrity_run": 46786085676,
-          "conflict_integrity": "success",
-          "merge_gate_run": 46786085640,
-          "merge_gate": "blocked: PR is still draft"
-        },
-        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
-      },
-      {
         "number": 1728,
         "title": "feat(audio): add brief-driven sample production and full-song validation",
         "branch": "integration/audio-brief-sample-playback-successor-20261201",
-        "head_sha": "fc614d4ab7feb1cc4dec2371d8bae18248754842",
+        "head_sha": "494ddd92069e7fc900144655271b78c2119ae879",
+        "head_sha_note": "pre-final handoff/map update parent; this commit advances the branch",
         "base_branch": "main",
-        "ahead_by": 40,
+        "ahead_by": 43,
         "behind_by": 0,
         "changed_files_vs_current_main": 12,
         "draft": false,
         "mergeable": true,
         "review_count": 0,
         "classification": "blocked",
-        "reason": "Exact-head full suite and audio render passed on the captured head. Merge gate requires the explicit pages-deploy-approved label; adding it authorizes automatic GitHub Pages publication. No independent review; branch-protection details remain unreadable. Do not add the label or merge.",
+        "reason": "Audio render passed on this parent head; full suite failed one operational-map schema assertion. This update restores open_pr_inventory as the required three-item list; exact-head checks must rerun. Pages publication label is absent and no independent review exists.",
         "checks": {
-          "ci_run": 46784386755,
-          "full_suite": "4,879 passed; 0 failed; 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
-          "dependency_audit_run": 46784386722,
-          "dependency_audit": "success",
-          "money_audit_run": 46784386789,
-          "money_audit": "success",
-          "conflict_integrity_run": 46784386718,
-          "conflict_integrity": "success",
-          "audio_render_run": 46784386888,
+          "ci_run": 46796131347,
+          "full_suite": "4,881 passed; 1 failed (open-pr inventory schema); 4 skipped; 11 warnings; 21 subtests; 74.86% coverage",
+          "audio_render_run": 46796131464,
           "audio_render": "success",
-          "merge_gate_run": 46784387003,
-          "merge_gate": "blocked: explicit pages-deploy-approved label missing"
+          "merge_gate_run": 46796131328,
+          "merge_gate": "blocked: full suite failed; Pages publication approval absent"
         },
-        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728",
-        "head_snapshot_basis": "verified before the run-80 handoff/map commit; exact-head checks must be rerun on the resulting commit"
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
+      },
+      {
+        "number": 1730,
+        "title": "Restore legacy primary event-source receipts from pinned digest seed",
+        "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+        "head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
+        "base_branch": "main",
+        "ahead_by": 13,
+        "behind_by": 0,
+        "changed_files_vs_current_main": 9,
+        "draft": true,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "blocked",
+        "reason": "Prior full suite failed only because the video-inventory guard used uppercase initial N; the current source record begins with the exact lowercase phrase required by the test. New exact-head CI is pending. Keep draft.",
+        "checks": {
+          "previous_full_suite_run": 46796183058,
+          "previous_full_suite": "4,880 passed; 1 failed (case-sensitive video-inventory phrase); 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
+          "current_head": "cda585dfc64226976fbcc2eb439156173c93f956",
+          "current_exact_head_suite": "pending",
+          "merge_gate_run": 46796182960,
+          "merge_gate": "blocked: prior full suite failed; draft"
+        },
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
       },
       {
         "number": 1727,
@@ -455,7 +435,7 @@
         "mergeable": true,
         "review_count": 0,
         "classification": "superseded",
-        "reason": "The current #1728 successor contains the sample-playback/full-song implementation on current main. This source branch is stale and diverged. Keep open until #1728 merges and its content is verified on main.",
+        "reason": "Sample-playback work is reworked in #1728; branch history diverges. Keep open until #1728 merges and equivalent content is verified on main; then close only this source PR with a cross-reference.",
         "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
       }
     ],
@@ -497,8 +477,8 @@
       "no_merge": true
     },
     "current_xrp_research_pr": 1730,
-    "current_xrp_research_pr_head": "1d0fc585cefa8ce6ed18c29cc58e10f2c8fee9c4",
-    "current_xrp_research_pr_ahead_by": 10,
+    "current_xrp_research_pr_head": "cda585dfc64226976fbcc2eb439156173c93f956",
+    "current_xrp_research_pr_ahead_by": 13,
     "current_xrp_research_pr_behind_by": 0,
     "current_xrp_research_pr_changed_files": 9,
     "current_xrp_research_pr_additions": 4211,
@@ -518,10 +498,10 @@
       "gated_merge_run_id": 46100978313,
       "all_conclusions": "success"
     },
-    "current_xrp_research_pr_merge_status": "DRAFT; exact-head full repository suite still in progress; targeted tests, audit, pip-audit, Money audit and conflict/tree checks pass; zero reviews; do not mark ready or merge yet.",
+    "current_xrp_research_pr_merge_status": "DRAFT; exact-head full suite pending after phrase correction; no independent review; do not mark ready or merge.",
     "current_handoff_pr": 1728,
-    "current_handoff_pr_head": "1c26c5871679b703b58e817b15f1e6d3f70cdd61",
-    "current_handoff_pr_ahead_by": 42,
+    "current_handoff_pr_head": "494ddd92069e7fc900144655271b78c2119ae879",
+    "current_handoff_pr_ahead_by": 43,
     "current_handoff_pr_behind_by": 0,
     "current_handoff_pr_reviews": 0,
     "current_handoff_pr_full_suite_passed": 4882,
@@ -568,7 +548,7 @@
         "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46515971823"
       }
     ],
-    "current_handoff_pr_merge_status": "BLOCKED: pages-deploy-approved label absent; label authorizes automatic Pages publication; zero independent reviews; branch-protection approval count unknown (HTTP 403). Do not add label or merge.",
+    "current_handoff_pr_merge_status": "BLOCKED: full suite failed on parent head; Pages-publication approval label absent; zero independent reviews; branch-protection approval count unknown (HTTP 403).",
     "current_handoff_pr_run9_update_status": "CREATED_ON_EXISTING_BRANCH; EXACT_HEAD_CHECKS_PENDING",
     "current_main_merge_readiness_failure": {
       "run_id": 46066224273,
@@ -905,9 +885,10 @@
     "current_open_pr_count": 3,
     "integration_branch_count": 40,
     "relevant_keyword_branch_count": 167,
-    "current_xrp_research_pr_full_suite_status": "IN_PROGRESS",
-    "current_handoff_pr_head_note": "This handoff/map commit advances #1728 from this parent; query the PR API for the resulting head SHA.",
-    "current_dependency_security_pr_note": "No separate dependency/security PR is open; exact-head dependency and security audits passed on #1728 and passed on #1730's current head."
+    "current_xrp_research_pr_full_suite_status": "PENDING_ON_HEAD_cda585",
+    "current_handoff_pr_head_note": "Pre-update parent; this commit advances #1728.",
+    "current_dependency_security_pr_note": "No separate dependency/security PR is open; exact-head dependency and security audits passed on #1728 and passed on #1730's current head.",
+    "current_handoff_pr_full_suite_status": "FAILED_ON_PARENT_HEAD; SCHEMA FIX IN THIS COMMIT; RERUN PENDING"
   },
   "mission_portfolio": {
     "schema_version": "barrot.mission-portfolio.v1",
@@ -1659,18 +1640,19 @@
     }
   },
   "next_actions": [
-    "Wait for PR #1730 head 1d0fc585cefa8ce6ed18c29cc58e10f2c8fee9c4 full repository test suite to finish; keep draft until exact-head results and independent review are available.",
-    "Keep PR #1728 blocked; do not add pages-deploy-approved or merge without explicit authorization for automatic GitHub Pages publication and required independent review.",
-    "Keep PR #1727 open as superseded until #1728 is merged and its equivalent sample-playback content is verified on main; then close only #1727 with a cross-reference.",
-    "After any authorized XRP integration, verify all seven legacy receipt IDs are restored in the main event archive while remaining model-ineligible; improve 152 missing event receipt links and capture scheduling.",
-    "Preserve no-forecast status until walk-forward baselines, calibration, data quality and independent shadow evaluation support a candidate.",
-    "Obtain level-matched human listening, native DAW import and sample-rights clearance before audio-quality or commercial claims.",
-    "Demonstrate encrypted, authenticated ProjectStateLedger transfer between independent hosts.",
-    "Keep Sellbird outbound paused until upstream PR #302's IMAP fail-closed fix is merged/tested, AGPL review is complete, and mailbox, deliverability, privacy, suppression and user-approval gates pass."
+    "Run exact-head full repository tests on the corrected #1728 handoff/map commit and #1730 lowercase-phrase commit; keep #1730 draft.",
+    "Keep #1728 blocked; do not add pages-deploy-approved or merge without explicit Pages-publication approval and required independent review.",
+    "Keep #1727 open as superseded until #1728 is merged and its content is verified on main; then close only #1727 with a cross-reference.",
+    "After any authorized XRP integration, verify the seven legacy receipt IDs are restored on main without making them model-eligible.",
+    "Resolve the four dynamic SBI-page marker mismatches and two HTTP 403 event sources only through lawful first-party static sources; do not bypass provider restrictions.",
+    "Resolve the SEC user-agent variable only with a monitored project contact; do not invent an address.",
+    "Preserve no-forecast status until walk-forward baselines, calibration, data quality and shadow evaluation support a candidate.",
+    "Obtain human listening, native DAW import and sample-rights clearance; demonstrate encrypted independent-host continuity.",
+    "Keep Sellbird outbound paused until PR #302, AGPL, mailbox, deliverability, privacy, suppression and user-approval gates pass."
   ],
   "xrp_research_branch": {
     "pr": 1730,
-    "head_sha": "1d0fc585cefa8ce6ed18c29cc58e10f2c8fee9c4",
+    "head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
     "compare_to_main": {
       "status": "ahead",
       "ahead_by": 28,
@@ -2140,7 +2122,7 @@
         "delta_reconciliation": "CLOSE_MATCH_TO_TRM_ROUNDED_40.5M_NOT_WALLET_LEVEL_PROOF"
       }
     },
-    "ahead_by": 10,
+    "ahead_by": 13,
     "behind_by": 0,
     "restricted_source_remediation": {
       "disabled_source_ids": [
@@ -2616,7 +2598,44 @@
     ],
     "walk_forward_status": "PARTIAL_OR_BLOCKED",
     "sentiment_age_hours": 805.318,
-    "last_reconciled_at_utc": "2026-12-02T02:31:00Z"
+    "last_reconciled_at_utc": "2026-12-02T02:40:00Z",
+    "daily_event_capture": {
+      "scheduled_utc": "00:15",
+      "runs": [
+        46781217256,
+        46782021812
+      ],
+      "latest_run": 46782021812,
+      "status": "PARTIAL",
+      "requested": 13,
+      "captured": 7,
+      "marker_mismatches": 4,
+      "failed": 2,
+      "digest_only_receipts": 11,
+      "failed_sources": [
+        "coinbase_rlusd_listing_20261028",
+        "pnc_coinbase_usdc_pilot_20261109"
+      ],
+      "marker_mismatch_sources": [
+        "sbi_holdings_circle_investment_release_20250609",
+        "sbi_circle_holdings_jv_establishment_20250822",
+        "sbi_startale_open_standard_jpysc_ousd_20261016",
+        "sbi_vc_trade_ripple_rlusd_japan_launch_2026_06_24"
+      ]
+    },
+    "daily_event_discovery": {
+      "run": 46782021812,
+      "status": "CAPTURED",
+      "feeds": 3,
+      "candidates": 34,
+      "excluded": 45,
+      "duplicates": 0,
+      "feed_failures": 0,
+      "registry_admission": false,
+      "model_eligible": false,
+      "disabled_feed": "CFTC RSS disabled by publisher"
+    },
+    "hourly_event_capture_status": "NOT_SCHEDULED_AS_EXPECTED"
   },
   "audio_production": {
     "status": "TECHNICAL_FULL_SONG_BUNDLE_VERIFIED; ARTISTIC_ACCEPTANCE_AND_NATIVE_DAW_PROJECT_NOT_VERIFIED",
@@ -3045,8 +3064,8 @@
       ]
     },
     "active_pr": 1728,
-    "active_pr_head": "1c26c5871679b703b58e817b15f1e6d3f70cdd61",
-    "active_pr_ahead_by": 42,
+    "active_pr_head": "494ddd92069e7fc900144655271b78c2119ae879",
+    "active_pr_ahead_by": 43,
     "active_pr_behind_by": 0,
     "exact_head_suite": {
       "run_id": 46784386755,
@@ -3058,7 +3077,7 @@
       "coverage_percent": 74.76,
       "status": "SUCCESS_ON_CAPTURED_HEAD"
     },
-    "latest_audio_render_run": 46793022980,
+    "latest_audio_render_run": 46796131464,
     "run30_evidence": {
       "render_run_id": 46166904570,
       "duration_seconds": 175.545,
@@ -3468,7 +3487,7 @@
         "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46784386888/artifacts/15559500095"
       }
     ],
-    "latest_render_run": 46793022980,
+    "latest_render_run": 46796131464,
     "latest_render_status": "VERIFIED_FULL_SONG_TECHNICAL_BUNDLE",
     "duration_seconds": 175.5454648526,
     "bars": 80,
@@ -3490,7 +3509,7 @@
     "artistic_quality_improvement_claimed": false,
     "latest_verified_render": "VERIFIED_FULL_SONG_TECHNICAL_BUNDLE",
     "latest_render_run_id": 46784386888,
-    "latest_render_head_sha": "1c26c5871679b703b58e817b15f1e6d3f70cdd61",
+    "latest_render_head_sha": "494ddd92069e7fc900144655271b78c2119ae879",
     "latest_artifacts": [
       {
         "name": "audio-production-bundle-46784386888",
@@ -3597,7 +3616,7 @@
       }
     },
     "brief_pipeline_sample_support": "EXECUTED_IN_CI; 7 sample receipts; sample rights unverified.",
-    "last_reconciled_at_utc": "2026-12-02T02:31:00Z",
+    "last_reconciled_at_utc": "2026-12-02T02:40:00Z",
     "latest_audio_render_status": "success",
     "latest_render_bars": 80,
     "latest_render_bpm": 110,
@@ -3704,8 +3723,8 @@
       "listening": "NOT_PERFORMED",
       "native_daw_project": false
     },
-    "active_pr_merge_status": "BLOCKED: pages-deploy-approved missing; zero independent reviews; do not authorize Pages publication implicitly.",
-    "latest_audio_render_run_head_sha": "1c26c5871679b703b58e817b15f1e6d3f70cdd61",
+    "active_pr_merge_status": "BLOCKED: full suite failed on parent head; Pages-publication approval label absent; zero independent reviews; branch-protection approval count unknown (HTTP 403).",
+    "latest_audio_render_run_head_sha": "494ddd92069e7fc900144655271b78c2119ae879",
     "bit_depth": 24,
     "stereo_correlation": 0.77606415565,
     "mono_fold_down_loss_db": -0.5166821706,
@@ -3979,7 +3998,7 @@
     "autonomous_state_fresh_process_tests": "PASS_IN_MAIN_FULL_SUITE",
     "priority_round_robin": "THREE_PRIMARY_PRIORITY_1_VERIFIED_ON_MAIN",
     "network_sync": "NOT_VERIFIED",
-    "last_reconciled_at_utc": "2026-12-02T02:31:00Z",
+    "last_reconciled_at_utc": "2026-12-02T02:40:00Z",
     "exact_head_suite": {
       "run_id": 46560397287,
       "status": "success",
@@ -4662,7 +4681,7 @@
       "pricing": "UNVALIDATED; conflicting $500-$750 and $750-$1,500 notes; no quote approved",
       "scope_restriction": "BARROT TECHNOLOGY ONLY; MUSIC AND TREKFLEX EXCLUDED"
     },
-    "sellbird_pr_302_status": "OPEN; CLA/DCO PASS; EXACT-HEAD TEST RUN NOT PRESENT; SAFETY FIX NOT MERGED",
+    "sellbird_pr_302_status": "OPEN; CLA/DCO PASS; EXACT-HEAD TEST RUN NOT PRESENT; IMAP SAFETY FIX NOT MERGED",
     "sellbird_pr_255_status": "DRAFT; SECURITY HARDENING NOT MERGED; LATEST FULL TEST MATRIX REQUIRES FRESH VALIDATION",
     "run43_evidence": {
       "scope": "BARROT_TECHNOLOGY_ONLY",
@@ -4839,7 +4858,7 @@
     "verified_buyer_contacts": 0,
     "paid_lookups": 0,
     "outbound": "PAUSED_BARROT_ONLY",
-    "last_reconciled_at_utc": "2026-12-02T02:31:00Z",
+    "last_reconciled_at_utc": "2026-12-02T02:40:00Z",
     "paid_lookup_spend_usd": 0,
     "run80_evidence": {
       "repository": "ethanplusai/sellbird",
@@ -5055,31 +5074,81 @@
       }
     }
   ],
-  "open_pr_inventory": {
-    "captured_at_utc": "2026-12-02T02:31:00Z",
-    "count": 3,
-    "classifications": {
-      "blocked": [
-        1728,
-        1730
-      ],
-      "superseded": [
-        1727
-      ],
-      "duplicate": [],
-      "ready": [],
-      "unique_unreviewed": []
+  "open_pr_inventory": [
+    {
+      "number": 1728,
+      "title": "feat(audio): add brief-driven sample production and full-song validation",
+      "branch": "integration/audio-brief-sample-playback-successor-20261201",
+      "head_sha": "494ddd92069e7fc900144655271b78c2119ae879",
+      "head_sha_note": "pre-final handoff/map update parent; this commit advances the branch",
+      "base_branch": "main",
+      "ahead_by": 43,
+      "behind_by": 0,
+      "changed_files_vs_current_main": 12,
+      "draft": false,
+      "mergeable": true,
+      "review_count": 0,
+      "classification": "blocked",
+      "reason": "Audio render passed on this parent head; full suite failed one operational-map schema assertion. This update restores open_pr_inventory as the required three-item list; exact-head checks must rerun. Pages publication label is absent and no independent review exists.",
+      "checks": {
+        "ci_run": 46796131347,
+        "full_suite": "4,881 passed; 1 failed (open-pr inventory schema); 4 skipped; 11 warnings; 21 subtests; 74.86% coverage",
+        "audio_render_run": 46796131464,
+        "audio_render": "success",
+        "merge_gate_run": 46796131328,
+        "merge_gate": "blocked: full suite failed; Pages publication approval absent"
+      },
+      "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
     },
-    "note": "#1727 is superseded by #1728 but remains open until #1728 is merged and equivalent content is verified on main."
-  },
+    {
+      "number": 1730,
+      "title": "Restore legacy primary event-source receipts from pinned digest seed",
+      "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+      "head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
+      "base_branch": "main",
+      "ahead_by": 13,
+      "behind_by": 0,
+      "changed_files_vs_current_main": 9,
+      "draft": true,
+      "mergeable": true,
+      "review_count": 0,
+      "classification": "blocked",
+      "reason": "Prior full suite failed only because the video-inventory guard used uppercase initial N; the current source record begins with the exact lowercase phrase required by the test. New exact-head CI is pending. Keep draft.",
+      "checks": {
+        "previous_full_suite_run": 46796183058,
+        "previous_full_suite": "4,880 passed; 1 failed (case-sensitive video-inventory phrase); 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
+        "current_head": "cda585dfc64226976fbcc2eb439156173c93f956",
+        "current_exact_head_suite": "pending",
+        "merge_gate_run": 46796182960,
+        "merge_gate": "blocked: prior full suite failed; draft"
+      },
+      "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
+    },
+    {
+      "number": 1727,
+      "title": "Render brief-declared WAV samples and record rights receipts",
+      "branch": "integration/audio-brief-sample-playback-20261201",
+      "head_sha": "114dff9430453695e92fa5c1deee250856a50002",
+      "base_branch": "main",
+      "ahead_by": 2,
+      "behind_by": 82,
+      "changed_files_vs_current_main": 4,
+      "draft": true,
+      "mergeable": true,
+      "review_count": 0,
+      "classification": "superseded",
+      "reason": "Sample-playback work is reworked in #1728; branch history diverges. Keep open until #1728 merges and equivalent content is verified on main; then close only this source PR with a cross-reference.",
+      "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
+    }
+  ],
   "current_main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
   "tree_entry_count": 3281,
   "recursive_tree_entries": 3281,
   "tree_truncated": false,
   "open_pr_count": 3,
-  "open_pr_inventory_captured_at_utc": "2026-12-02T01:28:19Z",
+  "open_pr_inventory_captured_at_utc": "2026-12-02T02:40:00Z",
   "current_main_evidence": {
-    "captured_at_utc": "2026-12-02T01:28:19Z",
+    "captured_at_utc": "2026-12-02T02:40:00Z",
     "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
     "tree_sha": "3e870215090d38264edeffa014b95c725b1392d5",
     "recursive_tree_entries": 3281,
@@ -5089,63 +5158,53 @@
     "open_pr_count": 3,
     "open_pr_inventory": [
       {
-        "number": 1730,
-        "title": "Restore legacy primary event-source receipts from pinned digest seed",
-        "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
-        "head_sha": "f65483f3a1d2b5034de30f1011967cef7f9b82f6",
-        "base_branch": "main",
-        "ahead_by": 7,
-        "behind_by": 0,
-        "changed_files_vs_current_main": 7,
-        "draft": true,
-        "mergeable": true,
-        "review_count": 0,
-        "classification": "blocked",
-        "reason": "Draft; exact-head suite and security checks pass. Gated merge refuses until marked ready. Keep draft for independent review. Contains a durable legacy event-receipt seed fallback and a primary-source capital/relationship correction; do not close.",
-        "checks": {
-          "ci_run": 46786085754,
-          "full_suite": "4,879 passed; 0 failed; 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
-          "dependency_audit_run": 46786085574,
-          "dependency_audit": "success",
-          "money_audit_run": 46786085517,
-          "money_audit": "success",
-          "conflict_integrity_run": 46786085676,
-          "conflict_integrity": "success",
-          "merge_gate_run": 46786085640,
-          "merge_gate": "blocked: PR is still draft"
-        },
-        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
-      },
-      {
         "number": 1728,
         "title": "feat(audio): add brief-driven sample production and full-song validation",
         "branch": "integration/audio-brief-sample-playback-successor-20261201",
-        "head_sha": "fc614d4ab7feb1cc4dec2371d8bae18248754842",
+        "head_sha": "494ddd92069e7fc900144655271b78c2119ae879",
+        "head_sha_note": "pre-final handoff/map update parent; this commit advances the branch",
         "base_branch": "main",
-        "ahead_by": 40,
+        "ahead_by": 43,
         "behind_by": 0,
         "changed_files_vs_current_main": 12,
         "draft": false,
         "mergeable": true,
         "review_count": 0,
         "classification": "blocked",
-        "reason": "Exact-head full suite and audio render passed on the captured head. Merge gate requires the explicit pages-deploy-approved label; adding it authorizes automatic GitHub Pages publication. No independent review; branch-protection details remain unreadable. Do not add the label or merge.",
+        "reason": "Audio render passed on this parent head; full suite failed one operational-map schema assertion. This update restores open_pr_inventory as the required three-item list; exact-head checks must rerun. Pages publication label is absent and no independent review exists.",
         "checks": {
-          "ci_run": 46784386755,
-          "full_suite": "4,879 passed; 0 failed; 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
-          "dependency_audit_run": 46784386722,
-          "dependency_audit": "success",
-          "money_audit_run": 46784386789,
-          "money_audit": "success",
-          "conflict_integrity_run": 46784386718,
-          "conflict_integrity": "success",
-          "audio_render_run": 46784386888,
+          "ci_run": 46796131347,
+          "full_suite": "4,881 passed; 1 failed (open-pr inventory schema); 4 skipped; 11 warnings; 21 subtests; 74.86% coverage",
+          "audio_render_run": 46796131464,
           "audio_render": "success",
-          "merge_gate_run": 46784387003,
-          "merge_gate": "blocked: explicit pages-deploy-approved label missing"
+          "merge_gate_run": 46796131328,
+          "merge_gate": "blocked: full suite failed; Pages publication approval absent"
         },
-        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728",
-        "head_snapshot_basis": "verified before the run-80 handoff/map commit; exact-head checks must be rerun on the resulting commit"
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
+      },
+      {
+        "number": 1730,
+        "title": "Restore legacy primary event-source receipts from pinned digest seed",
+        "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
+        "head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
+        "base_branch": "main",
+        "ahead_by": 13,
+        "behind_by": 0,
+        "changed_files_vs_current_main": 9,
+        "draft": true,
+        "mergeable": true,
+        "review_count": 0,
+        "classification": "blocked",
+        "reason": "Prior full suite failed only because the video-inventory guard used uppercase initial N; the current source record begins with the exact lowercase phrase required by the test. New exact-head CI is pending. Keep draft.",
+        "checks": {
+          "previous_full_suite_run": 46796183058,
+          "previous_full_suite": "4,880 passed; 1 failed (case-sensitive video-inventory phrase); 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
+          "current_head": "cda585dfc64226976fbcc2eb439156173c93f956",
+          "current_exact_head_suite": "pending",
+          "merge_gate_run": 46796182960,
+          "merge_gate": "blocked: prior full suite failed; draft"
+        },
+        "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
       },
       {
         "number": 1727,
@@ -5160,7 +5219,7 @@
         "mergeable": true,
         "review_count": 0,
         "classification": "superseded",
-        "reason": "The current #1728 successor contains the sample-playback/full-song implementation on current main. This source branch is stale and diverged. Keep open until #1728 merges and its content is verified on main.",
+        "reason": "Sample-playback work is reworked in #1728; branch history diverges. Keep open until #1728 merges and equivalent content is verified on main; then close only this source PR with a cross-reference.",
         "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
       }
     ],
@@ -5266,12 +5325,12 @@
     }
   },
   "current_handoff_pr": 1728,
-  "current_handoff_pr_head": "fc614d4ab7feb1cc4dec2371d8bae18248754842",
-  "current_handoff_pr_ahead_by": 40,
+  "current_handoff_pr_head": "494ddd92069e7fc900144655271b78c2119ae879",
+  "current_handoff_pr_ahead_by": 43,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
-  "current_handoff_pr_full_suite_passed": 4879,
-  "current_handoff_pr_full_suite_failed": 0,
+  "current_handoff_pr_full_suite_passed": 4881,
+  "current_handoff_pr_full_suite_failed": 1,
   "current_handoff_pr_full_suite_skipped": 4,
   "current_handoff_pr_full_suite_warnings": 11,
   "current_handoff_pr_full_suite_subtests": 21,
@@ -5286,7 +5345,7 @@
     "merge_gate": "BLOCKED_MISSING_PAGES_DEPLOY_APPROVAL_LABEL"
   },
   "current_handoff_pr_run13_update_status": "HANDOFF_AND_OPERATIONAL_MAP_APPENDED_ON_EXISTING_AUDIO_SUCCESSOR_BRANCH; NEW_HEAD_CHECKS_PENDING",
-  "current_handoff_pr_merge_status": "BLOCKED_MISSING_PAGES_DEPLOY_APPROVAL_LABEL; ZERO_REVIEWS; BRANCH_PROTECTION_DETAILS_HTTP_403; DO_NOT_MERGE",
+  "current_handoff_pr_merge_status": "BLOCKED: full suite failed on parent head; Pages-publication approval label absent; zero independent reviews; branch-protection approval count unknown (HTTP 403).",
   "run13_evidence": {
     "captured_at_utc": "2026-12-01T18:19:07.020Z",
     "repository": {
@@ -6087,16 +6146,7 @@
     }
   },
   "current_handoff_pr_head_scope": "PRE_SUPPLEMENT_HEAD_562318; resulting handoff/map-only commit requires fresh exact-head checks",
-  "current_handoff_pr_full_suite_result": {
-    "run_id": 46700796370,
-    "head_sha": "9211de918e5007bcdc537fce3e76cd1b95877e46",
-    "passed": 4881,
-    "failed": 0,
-    "skipped": 4,
-    "warnings": 11,
-    "subtests": 21,
-    "coverage_percent": 74.86
-  },
+  "current_handoff_pr_full_suite_result": "FAILED_ON_PARENT_HEAD: one map-schema assertion; open_pr_inventory corrected to array equal to repository.current_open_prs; new exact-head run pending.",
   "current_handoff_pr_run19_update_status": "CHECKPOINT_AND_MAP_REFRESH_COMMITTED_ON_EXISTING_BRANCH; EXACT_HEAD_CHECKS_PENDING",
   "run19_evidence": {
     "captured_at_utc": "2026-11-28T14:01:31Z",
@@ -6605,8 +6655,8 @@
     }
   },
   "current_xrp_research_pr": 1730,
-  "current_xrp_research_pr_head": "f65483f3a1d2b5034de30f1011967cef7f9b82f6",
-  "current_xrp_research_pr_ahead_by": 7,
+  "current_xrp_research_pr_head": "cda585dfc64226976fbcc2eb439156173c93f956",
+  "current_xrp_research_pr_ahead_by": 13,
   "current_xrp_research_pr_behind_by": 0,
   "current_xrp_research_pr_reviews": 0,
   "current_xrp_research_pr_exact_checks": {
@@ -6616,7 +6666,7 @@
     "merge_gate_run": 46786085640,
     "merge_gate": "BLOCKED_DRAFT"
   },
-  "current_xrp_research_pr_merge_status": "BLOCKED_DRAFT; ZERO_REVIEWS; KEEP_UNIQUE_RESEARCH_WORK",
+  "current_xrp_research_pr_merge_status": "DRAFT; exact-head full suite pending after phrase correction; no independent review; do not mark ready or merge.",
   "current_dependency_security_pr": null,
   "current_dependency_security_pr_head": "719c2c3",
   "current_dependency_security_pr_full_suite": {
@@ -6836,30 +6886,24 @@
       "number": 1728,
       "title": "feat(audio): add brief-driven sample production and full-song validation",
       "branch": "integration/audio-brief-sample-playback-successor-20261201",
-      "head_sha": "1c26c5871679b703b58e817b15f1e6d3f70cdd61",
-      "head_sha_note": "pre-handoff update parent; this commit advances the branch",
+      "head_sha": "494ddd92069e7fc900144655271b78c2119ae879",
+      "head_sha_note": "pre-final handoff/map update parent; this commit advances the branch",
       "base_branch": "main",
-      "ahead_by": 42,
+      "ahead_by": 43,
       "behind_by": 0,
       "changed_files_vs_current_main": 12,
       "draft": false,
       "mergeable": true,
       "review_count": 0,
       "classification": "blocked",
-      "reason": "Exact-head full suite, dependency/security checks, conflict integrity, merge-tree verification and Audio Render Integration passed on the parent head. Gated readiness blocks on pages-deploy-approved; do not add it or merge without explicit Pages-publication approval and independent review.",
+      "reason": "Audio render passed on this parent head; full suite failed one operational-map schema assertion. This update restores open_pr_inventory as the required three-item list; exact-head checks must rerun. Pages publication label is absent and no independent review exists.",
       "checks": {
-        "ci_run": 46793023263,
-        "full_suite": "4,882 passed; 0 failed; 4 skipped; 11 warnings; 21 subtests; 74.86% coverage",
-        "dependency_audit_run": 46793023033,
-        "dependency_audit": "success",
-        "money_audit_run": 46793022993,
-        "money_audit": "success",
-        "conflict_integrity_run": 46793023220,
-        "conflict_integrity": "success",
-        "audio_render_run": 46793022980,
+        "ci_run": 46796131347,
+        "full_suite": "4,881 passed; 1 failed (open-pr inventory schema); 4 skipped; 11 warnings; 21 subtests; 74.86% coverage",
+        "audio_render_run": 46796131464,
         "audio_render": "success",
-        "merge_gate_run": 46793022981,
-        "merge_gate": "blocked: pages-deploy-approved missing"
+        "merge_gate_run": 46796131328,
+        "merge_gate": "blocked: full suite failed; Pages publication approval absent"
       },
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1728"
     },
@@ -6867,28 +6911,23 @@
       "number": 1730,
       "title": "Restore legacy primary event-source receipts from pinned digest seed",
       "branch": "integration/xrp-event-receipt-seed-recovery-20261201",
-      "head_sha": "1d0fc585cefa8ce6ed18c29cc58e10f2c8fee9c4",
+      "head_sha": "cda585dfc64226976fbcc2eb439156173c93f956",
       "base_branch": "main",
-      "ahead_by": 10,
+      "ahead_by": 13,
       "behind_by": 0,
       "changed_files_vs_current_main": 9,
       "draft": true,
       "mergeable": true,
       "review_count": 0,
       "classification": "blocked",
-      "reason": "One failing SBIC wording assertion was corrected on the existing branch. Targeted tests, audit, pip-audit, Money audit and conflict/tree checks pass; exact-head full repository suite remains in progress. Keep draft until it completes and independent review occurs.",
+      "reason": "Prior full suite failed only because the video-inventory guard used uppercase initial N; the current source record begins with the exact lowercase phrase required by the test. New exact-head CI is pending. Keep draft.",
       "checks": {
-        "previous_head_failed_run": 46793405679,
-        "current_ci_run": 46794884523,
-        "full_suite": "in progress at last poll",
-        "dependency_audit_run": 46794884447,
-        "dependency_audit": "success",
-        "money_audit_run": 46794884527,
-        "money_audit": "success",
-        "conflict_integrity_run": 46794884449,
-        "conflict_integrity": "success",
-        "merge_gate_run": 46794884607,
-        "merge_gate": "in progress"
+        "previous_full_suite_run": 46796183058,
+        "previous_full_suite": "4,880 passed; 1 failed (case-sensitive video-inventory phrase); 4 skipped; 11 warnings; 21 subtests; 74.76% coverage",
+        "current_head": "cda585dfc64226976fbcc2eb439156173c93f956",
+        "current_exact_head_suite": "pending",
+        "merge_gate_run": 46796182960,
+        "merge_gate": "blocked: prior full suite failed; draft"
       },
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1730"
     },
@@ -6905,7 +6944,7 @@
       "mergeable": true,
       "review_count": 0,
       "classification": "superseded",
-      "reason": "Sample playback code is reworked/included in #1728; branch history diverges. Keep open until #1728 merges and the equivalent content is verified on main; then close only this source PR with a cross-reference.",
+      "reason": "Sample-playback work is reworked in #1728; branch history diverges. Keep open until #1728 merges and equivalent content is verified on main; then close only this source PR with a cross-reference.",
       "url": "https://github.com/Barrot-Agent/B-Agent/pull/1727"
     }
   ],
@@ -6923,7 +6962,7 @@
     "status": "SUCCESS"
   },
   "current_audio_pr": 1728,
-  "current_audio_pr_head": "fc614d4ab7feb1cc4dec2371d8bae18248754842",
+  "current_audio_pr_head": "494ddd92069e7fc900144655271b78c2119ae879",
   "current_audio_pr_full_suite": {
     "run_id": 46784386755,
     "passed": 4879,
@@ -6934,84 +6973,7 @@
     "coverage_percent": 74.76,
     "status": "SUCCESS_ON_CAPTURED_HEAD"
   },
-  "current_audio_pr_render_run": {
-    "run_id": 46784386888,
-    "head_sha": "fc614d4ab7feb1cc4dec2371d8bae18248754842",
-    "status": "VERIFIED_FULL_SONG_TECHNICAL_BUNDLE",
-    "bars": 80,
-    "bpm": 110,
-    "key": "D minor",
-    "time_signature": "4/4",
-    "duration_seconds": 175.5454648526,
-    "sample_rate_hz": 44100,
-    "bit_depth": 24,
-    "channels": 2,
-    "aligned_wav_stems": 9,
-    "midi_tracks": 11,
-    "section_markers": 10,
-    "clip_sample_count": 0,
-    "peak_dbfs": -6.0332466454,
-    "true_peak_dbtp": -5.9999994577,
-    "integrated_lufs": -22.4623484774,
-    "loudness_range_lu": 7.7392448065,
-    "crest_factor_db": 18.7845767133,
-    "mono_fold_down_loss_db": -0.5166821706,
-    "stereo_correlation": 0.7760641557,
-    "stem_sum_correlation": 0.9999783115,
-    "stem_sum_relative_rms_error": 0.006586323,
-    "loudness_measurement_only": true,
-    "normalization_applied": false,
-    "mastering_applied": false,
-    "native_daw_project_available": false,
-    "listening_evaluation": "NOT_PERFORMED",
-    "artistic_acceptance": "NOT_VERIFIED",
-    "artistic_quality_improvement_claimed": false,
-    "renderer": "FluidSynth via pyfluidsynth 1.4.0",
-    "soundfont": "FluidR3_GM; source distribution reports MIT; binary caller-supplied and not independently rights-audited",
-    "artifacts": [
-      {
-        "name": "audio-production-bundle-46784386888",
-        "artifact_id": 15557499968,
-        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46784386888/artifacts/15557499968"
-      },
-      {
-        "name": "audio-render-qc-46784386888",
-        "artifact_id": 15558607963,
-        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46784386888/artifacts/15558607963"
-      },
-      {
-        "name": "audio-level-matched-comparison-46784386888",
-        "artifact_id": 15557624597,
-        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46784386888/artifacts/15557624597"
-      },
-      {
-        "name": "audio-soundfont-routing-qc-46784386888",
-        "artifact_id": 15558343758,
-        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46784386888/artifacts/15558343758"
-      },
-      {
-        "name": "audio-keys-routed-bundle-46784386888",
-        "artifact_id": 15559500095,
-        "url": "https://github.com/Barrot-Agent/B-Agent/actions/runs/46784386888/artifacts/15559500095"
-      }
-    ],
-    "sample_backed_pipeline": {
-      "status": "VERIFIED_FULL_SONG_SAMPLE_PIPELINE",
-      "bars": 32,
-      "bpm": 95,
-      "key": "F minor",
-      "duration_seconds": 80.842109,
-      "stems": 5,
-      "midi": 5,
-      "sample_receipts": 7,
-      "rights_status": "UNVERIFIED_INTERNAL_EVALUATION_ONLY",
-      "commercial_use": "NOT_CLEARED",
-      "sample_audio_published": false,
-      "clipping_count": 0,
-      "mastering_applied": false,
-      "lufs_target_evaluated": false
-    }
-  },
+  "current_audio_pr_render_run": 46796131464,
   "current_audio_pr_reviews": 0,
   "current_audio_pr_artistic_acceptance": "NOT_PERFORMED",
   "current_continuity_support_pr": null,
@@ -7201,7 +7163,7 @@
   "current_handoff_pr_head_before_run41_correction": "8c3541d784e37ee56c1b8bc647e130ce76a3970d",
   "current_handoff_pr_run41_correction_status": "APPEND_ONLY_CORRECTION_COMMIT_ON_EXISTING_BRANCH; EXACT_HEAD_CHECKS_PENDING",
   "branch_inventory_count": 828,
-  "branch_inventory_captured_at_utc": "2026-12-02T01:28:19Z",
+  "branch_inventory_captured_at_utc": "2026-12-02T02:31:00Z",
   "current_handoff_pr_run42_update_status": "COMMITTED_ON_EXISTING_PR_1715; exact-head checks in progress.",
   "current_handoff_pr_head_before_run42": "f22f5a8436ee1c56bee8f8743caf7a61827c7790",
   "run42_evidence": {
@@ -7494,7 +7456,7 @@
   },
   "current_handoff_pr_head_at_capture": "fc614d4ab7feb1cc4dec2371d8bae18248754842",
   "current_handoff_pr_run44_update_status": "COMMITTED_TO_EXISTING_BRANCH; NEW_HEAD_EXACT_HEAD_CI_PENDING",
-  "current_audio_pr_ahead_by": 40,
+  "current_audio_pr_ahead_by": 43,
   "current_audio_pr_behind_by": 0,
   "current_handoff_pr_head_before_run44": "714fcee10ada92add737e2499042863262ead675",
   "run43_evidence": {
@@ -7577,10 +7539,10 @@
   },
   "current_handoff_pr_head_before_run47": "2dd4f8bafb1dd27346f0d3d5ba8375942e6f7303",
   "current_handoff_pr_run47_update_status": "APPEND_ONLY_UPDATE_ON_EXISTING_BRANCH; new commit advances PR head; exact-head checks must rerun; no merge.",
-  "latest_xrp_ingestion_run": 46787168088,
+  "latest_xrp_ingestion_run": 46794868204,
   "latest_xrp_ingestion_run_status": "success",
-  "latest_xrp_ingestion_data_cutoff_utc": "2026-12-02T01:26:40.631190Z",
-  "latest_xrp_ingestion_snapshot_id": "388d674eaca2a1075ff7e7eeb48df2d83ddfb6b7e1301a01a65732a7f4200abc",
+  "latest_xrp_ingestion_data_cutoff_utc": "2026-12-02T02:25:34.090536Z",
+  "latest_xrp_ingestion_snapshot_id": "7df82b5bd6ec7396d87cde8b3b4149cff54bdf5d162e72a9a447c0a6608d0b51",
   "run47_evidence": {
     "captured_at_utc": "2026-11-29T17:18:25.922Z",
     "main_sha": "afe0c00141f8c369ddfefdc4b31d848060ae59f1",
@@ -7693,7 +7655,7 @@
       "outbound": "PAUSED"
     }
   },
-  "current_open_pr_inventory_captured_at_utc": "2026-12-02T01:28:19Z",
+  "current_open_pr_inventory_captured_at_utc": "2026-12-02T02:40:00Z",
   "handoff_snapshot_semantics": "Run 48 map and handoff update are based on the inspected pre-update #1715 head 17c3e0f17851b8bedea1d3de94c35783f9dd3be5; this update advances the existing branch and requires fresh exact-head CI. Do not transfer pre-update checks to the new head.",
   "current_handoff_pr_head_before_run48": "17c3e0f17851b8bedea1d3de94c35783f9dd3be5",
   "current_handoff_pr_run48_update_status": "PENDING_EXACT_HEAD_CHECKS_AFTER_RUN48_MAP_AND_HANDOFF_COMMIT",
@@ -8180,41 +8142,15 @@
     "no_external_model_transfer": true,
     "no_forecast": true
   },
-  "last_verified_at_utc": "2026-12-02T01:28:19Z",
+  "last_verified_at_utc": "2026-12-02T02:40:00Z",
   "current_main_tree_sha": "3e870215090d38264edeffa014b95c725b1392d5",
   "main_tree_entry_count": 3281,
   "branch_inventory_pages": 10,
   "current_open_pr_count": 3,
   "current_handoff_pr_run52_update_status": "Current head ba8e3e exact full suite, dependency audit, money audit, conflict integrity and gated readiness passed. No independent review; effective branch-protection approval rules unreadable; Pages publication not authorized.",
-  "current_xrp_research_pr_full_suite_result": {
-    "run_id": 46336024926,
-    "job_id": 141576432774,
-    "passed": 4763,
-    "failed": 0,
-    "skipped": 1,
-    "warnings": 11,
-    "subtests": 21,
-    "coverage_percent": 74.52,
-    "test_modules": 548,
-    "head": "a4e634c222f82693c309927915ee53e13278ec85",
-    "dependency_audit_run_id": 46336024933,
-    "gated_merge_run_id": 46336024843,
-    "conflict_integrity_run_id": 46336024823,
-    "money_audit_run_id": 46336024811
-  },
-  "current_audio_pr_full_suite_result": {
-    "run_id": 46277597578,
-    "job_id": 141493770001,
-    "passed": 4731,
-    "failed": 0,
-    "skipped": 1,
-    "warnings": 11,
-    "subtests": 21,
-    "coverage_percent": 74.45,
-    "head": "b9206ef98bf2efd93f56f2d2a9e66e0a35becf33",
-    "audio_render_run_id": 46277597675
-  },
-  "current_audio_pr_render_run_id": 46277597675,
+  "current_xrp_research_pr_full_suite_result": "FAILED_ON_PREVIOUS_HEAD: one case-sensitive lowercase video-inventory assertion; fixed on cda585dfc64226976fbcc2eb439156173c93f956; new exact-head suite pending.",
+  "current_audio_pr_full_suite_result": "FAILED_ON_PARENT_HEAD: one map-schema assertion; corrected in this update; exact-head rerun pending.",
+  "current_audio_pr_render_run_id": 46796131464,
   "current_audio_pr_native_daw_project_available": false,
   "current_dependency_security_pr_full_suite_result": {
     "run_id": 46106321086,
@@ -8462,7 +8398,7 @@
       "main CI 46672890588"
     ],
     "main_manifest_updated_at_utc": "2026-11-30T07:04:44Z",
-    "verified_at_utc": "2026-12-02T01:28:19Z",
+    "verified_at_utc": "2026-12-02T02:40:00Z",
     "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
     "run80_evidence": {
       "primary_missions": [
@@ -9642,8 +9578,8 @@
   },
   "current_handoff_pr_head_before_run64_update": "468cffe35e4753e28a29003946a0b1cfa194df7b",
   "current_handoff_pr_run64_update_status": "HANDOFF APPEND COMMITTED; MAP SCHEMA CONTRACT CORRECTED IN FOLLOW-UP COMMIT; EXACT-HEAD CHECKS PENDING",
-  "latest_cross_analysis_run": 46784892414,
-  "latest_cross_analysis_status": "success; checked-in snapshot, not live",
+  "latest_cross_analysis_run": 46791432357,
+  "latest_cross_analysis_status": "success",
   "run64_evidence": {
     "captured_at_utc": "2026-11-30T22:14:59.229Z",
     "main_sha": "74add0263b8e29b4a6f3db40dbf49fe9266cef93",
@@ -10674,7 +10610,7 @@
       "outbound": "paused"
     }
   },
-  "last_checked_at_utc": "2026-12-02T01:28:19Z",
+  "last_checked_at_utc": "2026-12-02T02:40:00Z",
   "current_handoff_pr_head_before_run71_update": "d3dbeb4b21b952cd2bd766970fbaf062781a7b2c",
   "current_handoff_pr_run71_update_status": "OPERATIONAL_MAP_SCHEMA_AND_CURRENT_EVIDENCE_REFRESHED; FULL_SUITE_RETEST_PENDING",
   "current_handoff_pr_review_findings_addressed_in_run71": [
@@ -13872,16 +13808,16 @@
       "For Sellbird, require PR #302's exact-head CI and fail-closed behavior, then finish security/compliance and mailbox readiness; keep all outbound paused."
     ]
   },
-  "last_reconciled_at_utc": "2026-12-02T01:28:19Z",
+  "last_reconciled_at_utc": "2026-12-02T02:40:00Z",
   "latest_daily_event_discovery_run": 46782021812,
   "latest_daily_event_discovery_status": "CAPTURED",
   "latest_daily_event_discovery_candidate_count": 34,
   "latest_audio_render_head_sha": "fc614d4ab7feb1cc4dec2371d8bae18248754842",
   "nine_platform_coordination": {
-    "captured_at_utc": "2026-12-02T02:31:00Z",
+    "captured_at_utc": "2026-12-02T02:40:00Z",
     "verified": {
-      "ChatGPT": "Current ChatGPT session active; GitHub connector used for Barrot-Agent/B-Agent repository and branch writes.",
-      "GitHub": "Separate connector verified read/write on existing Barrot-Agent/B-Agent integration branches; repository principal is Barrot-Agent."
+      "ChatGPT": "Current ChatGPT session active; GitHub connector used for Barrot-Agent/B-Agent.",
+      "GitHub": "Separate connector verified read/write on existing Barrot-Agent/B-Agent integration branches; principal is Barrot-Agent."
     },
     "unverified": [
       "Claude",
@@ -13893,10 +13829,10 @@
       "Kaggle",
       "Databricks"
     ],
-    "policy": "No live connection is claimed without tested authentication, permissions and data-flow evidence. No external data transfer occurred in this run."
+    "policy": "No live connection is claimed without tested authentication, permissions and data-flow evidence. No external model transfer occurred."
   },
   "run11_current_snapshot": {
-    "captured_at_utc": "2026-12-02T02:31:00Z",
+    "captured_at_utc": "2026-12-02T02:40:00Z",
     "main_sha": "3ec8b4e774bc4e6541a849451e747a211a211943",
     "tree_entries": 3281,
     "tree_truncated": false,
@@ -13925,7 +13861,6 @@
       "run": 46794868204,
       "conclusion": "success",
       "data_cutoff_utc": "2026-12-02T02:25:34.090536Z",
-      "snapshot_id": "7df82b5bd6ec7396d87cde8b3b4149cff54bdf5d162e72a9a447c0a6608d0b51",
       "source_receipts": 34,
       "raw_payloads": 21,
       "digest_only": 13,
@@ -13946,21 +13881,18 @@
     },
     "audio": {
       "pr": 1728,
-      "head": "1c26c5871679b703b58e817b15f1e6d3f70cdd61",
-      "full_suite_passed": 4882,
-      "full_suite_skipped": 4,
-      "coverage_percent": 74.86,
-      "render_run": 46793022980,
+      "head": "494ddd92069e7fc900144655271b78c2119ae879",
+      "full_suite": "FAILED_ONE_MAP_SCHEMA_ASSERTION; FIXED IN THIS UPDATE; RERUN PENDING",
+      "render_run": 46796131464,
       "render_status": "success",
       "native_daw_project": false,
       "listening": "NOT_PERFORMED"
     },
     "xrp_pr": {
       "pr": 1730,
-      "head": "1d0fc585cefa8ce6ed18c29cc58e10f2c8fee9c4",
+      "head": "cda585dfc64226976fbcc2eb439156173c93f956",
       "draft": true,
-      "full_suite_status": "IN_PROGRESS",
-      "security_and_targeted_checks": "PASS"
+      "full_suite": "FAILED_ONE_CASE_SENSITIVE_PHRASE_ASSERTION_ON_PREVIOUS_HEAD; FIXED; RERUN PENDING"
     },
     "continuity": {
       "three_priority_1_missions_verified": true,
@@ -13976,6 +13908,27 @@
       "qualified_prospects": 0,
       "revenue_usd": 0
     },
-    "status": "DESIGNED_AND_EXECUTED; exact #1730 full suite pending; #1728 merge blocked by explicit Pages publication label and zero reviews."
-  }
+    "status": "DESIGNED_AND_EXECUTED; exact #1730 full suite pending; #1728 merge blocked by explicit Pages publication label and zero reviews.",
+    "audio_pr_parent_head": "494ddd92069e7fc900144655271b78c2119ae879",
+    "xrp_pr_head": "cda585dfc64226976fbcc2eb439156173c93f956",
+    "daily_event_capture": {
+      "latest_run": 46782021812,
+      "status": "PARTIAL",
+      "captured": 7,
+      "requested": 13,
+      "marker_mismatches": 4,
+      "http_403_failures": 2
+    },
+    "daily_event_discovery": {
+      "run": 46782021812,
+      "status": "CAPTURED",
+      "feeds": 3,
+      "candidates": 34,
+      "excluded": 45,
+      "registry_admission": false,
+      "model_eligible": false
+    }
+  },
+  "current_handoff_pr_head_before_run11_final_update": "494ddd92069e7fc900144655271b78c2119ae879",
+  "current_audio_pr_render_status": "success on parent head 494ddd92069e7fc900144655271b78c2119ae879"
 }
