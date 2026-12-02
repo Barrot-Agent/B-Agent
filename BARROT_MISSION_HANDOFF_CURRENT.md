@@ -1,6 +1,6 @@
 # Barrot Mission Handoff — Current
 
-**Captured:** 2026-12-02 12:46 UTC. Evidence labels: DESIGNED / EXECUTED / VERIFIED / NOT VERIFIED.  
+**Captured:** 2026-12-02 13:00 UTC. Evidence labels: DESIGNED / EXECUTED / VERIFIED / NOT VERIFIED.  
 **History:** The prior 999 KB handoff remains at research/operations/archive/BARROT_MISSION_HANDOFF_HISTORY_20261202.md. BARROT_MISSION_HANDOFF_LATEST.md is legacy history.
 
 ## Mission priorities
@@ -34,11 +34,11 @@ All three remain active, co-equal priority 1. Barrot V3 is the shared execution,
 
 Latest main ingestion [46880916964](https://github.com/Barrot-Agent/B-Agent/actions/runs/46880916964), cutoff 2026-12-02T12:25:52.868435Z, evaluation 12:26:03.994701Z, snapshot a86f71e1f450f2e4f4cbe412730652238e4bdd95de4bd30de94ab1d6f5ea2d30:
 - 34 source receipts, 21 retained raw payloads, 18 source failures. Receipt-chain verification passed; no independent external/WORM anchor. GitHub artifacts have finite retention; cache writes are read-only after budget exhaustion.
-- Feature store: 288 snapshots, 2,230 inputs, 490 deltas, 106 eligible / 384 excluded. Trusted per-run checkpoint used as fallback.
-- Timeline: 159 events, receipt completeness false. Daily event discovery was not scheduled on this hourly run.
+- Feature store: 288 snapshots and 64,078 historical SQLite feature records (`integrity_check=ok`); latest snapshot 106 eligible / 384 excluded from 2,230 inputs, 490 deltas. Restored the trusted per-run checkpoint from run 46869682493; cache save failed because the Actions cache budget is read-only. Automatic rebuild from raw receipts is not implemented.
+- Timeline: 159 events; 7/159 linked to verified digest-only receipts, zero event raw bytes retained, 152 missing raw receipt hashes. Daily event discovery/capture was not scheduled on this hourly run.
 - Drift INSUFFICIENT_DATA (0/206 evaluated); walk-forward PARTIAL_OR_BLOCKED (1,100 rows); forecast NOT_ISSUED.
 - OKX same-venue top-of-book only: bid $0.941165456, ask $0.941274750, mid $0.941220103, spread 1.1612 bps, skew 0.12 s, one publisher-independence group. Not independent market consensus, full-depth liquidity or a signal.
-- SEC capital-event capture BLOCKED_CONFIGURATION: zero filing events/receipts, three failures. Cross-analysis [46875490326](https://github.com/Barrot-Agent/B-Agent/actions/runs/46875490326) produced 3,217 entity pairs; XRP sentiment is stale.
+- SEC capital-event capture BLOCKED_CONFIGURATION: zero filing events/receipts, three failures. Latest Cross-analysis [46886486498](https://github.com/Barrot-Agent/B-Agent/actions/runs/46886486498) succeeded and produced 3,217 entity pairs. XRP sentiment remains stale (latest 2026-10-29 13:23Z; 815.6 hours old at 12:58Z); BTC is 873.2 hours old. Both outputs are descriptive and `forecast_eligible=false`.
 
 Primary-source corrections remain on #1730, not main: SBIC East/Central/West are regional SME investment companies, not SBI Holdings; Circle SBI Japan K.K. is a separate 50/50 Circle/SBI Holdings JV; SBI Ripple Asia is a separate SBI/Ripple JV. Permission.io ASK is only a candidate ASK Coin referent; no XRP/Ripple/SBI link is established. “Actual capital” remains unresolved. Kamilah/Camilla Stevenson identity evidence is partial, with no first-party cross-link or verified video inventory. Evernorth cash, in-kind XRP, Pathfinder treasury and credit facilities must not be double-counted. Circle-reported Coinbase distribution costs are not Coinbase revenue. RLUSD/USDC are stablecoins, not XRP. Research JSON is rendered evidence, not raw-byte-preserved primary-source archives.
 
