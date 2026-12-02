@@ -60,12 +60,16 @@ def test_answer_artifact_writer_never_overwrites_existing_user_files(tmp_path):
     assert existing.read_text(encoding="utf-8") == "user-owned answer"
 
 
-def test_current_mission_handoff_loader_injects_canonical_state(tmp_path):
+def test_current_mission_handoff_requires_explicit_groq_sharing_opt_in(tmp_path, monkeypatch):
     (tmp_path / "BARROT_MISSION_HANDOFF_CURRENT.md").write_text(
-        "# Current state\nthree co-equal missions\n", encoding="utf-8"
+        "# Current state\\nthree co-equal missions\\n", encoding="utf-8"
     )
+    monkeypatch.delenv("BARROT_ALLOW_GROQ_HANDOFF_CONTEXT", raising=False)
+    withheld = ask_barrot.load_current_mission_handoff(tmp_path)
+    assert "three co-equal missions" not in withheld
+    assert "withheld from Groq" in withheld
+
+    monkeypatch.setenv("BARROT_ALLOW_GROQ_HANDOFF_CONTEXT", "1")
     loaded = ask_barrot.load_current_mission_handoff(tmp_path)
     assert "three co-equal missions" in loaded
     assert "Canonical current Barrot mission handoff" in loaded
-
-
