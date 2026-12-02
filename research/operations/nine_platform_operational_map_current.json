@@ -1,8 +1,8 @@
 {
   "schema_version": "barrot.nine-platform-operational-map.v1",
   "artifact_type": "nine_platform_operational_capability_authentication_permission_dataflow_map",
-  "captured_at_utc": "2026-12-02T12:18:49Z",
-  "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence. Run 44: refreshed main SHA/tree and all 13 open PRs with branch ancestry; verified exact-head #1715/#1716/#1718 tests; inspected latest XRP ingestion and cross-analysis artifacts, audio A/B/QC, Hugging Face BUILD_ERROR, Sellbird #302/#255 and four Barrot-only discovery candidates. Updated the existing #1715 handoff and map only; no merge/deployment/outreach. Run 49: re-fetched main SHA/tree, all 13 open PRs and ancestry; verified main CI/security, exact-head checks for #1715/#1716/#1717/#1718, latest XRP raw receipt hashes/depth/event/drift/walk-forward/forecast gates, #1718 audio QC artifact, continuity ledger and Sellbird upstream. Appended a Run49 handoff checkpoint on existing #1715; no new PR, merge, deployment, outbound message or external-model transfer.\nRun52: refreshed main tree, 724-branch inventory, 13-open-PR inventory, exact PR heads/checks, latest scheduled XRP ingestion and cross-analysis; re-tested ChatGPT GitHub connector only. Other eight platform authentication/data flows remain unverified. Run53: refreshed current main SHA/tree, verified merges #1715-#1719 and main CI/dependency/Pages side effect; inspected only remaining open PRs #1721/#1711 and exact #1721 head checks; updated primary-source XRP relationship evidence for RLUSD Japan launch, SBI Visa Crypto Card, Open Standard and Kamilah identity gate; appended current handoff and platform map on the existing #1721 branch.\nRun 54: re-fetched main SHA/tree and all open PRs; verified #1721 exact-head full suite/security/merge-tree checks; parsed latest main XRP ingestion and Cross Analysis; inspected the latest full-song audio QC and level-matched comparison artifacts; verified ProjectStateLedger and cross-process scheduler tests; no merge, deployment, outbound, model transfer, forecast, or financial action.\nRun 61 (2026-11-30T19:49Z): re-fetched current main tree and all open PRs; inspected exact #1721 head and current checks; independently verified all 21 retained raw XRP payload hashes, parsed cross-venue spot/derivatives depth and sentiment freshness; re-inspected merged audio renderer/QC, Sellbird PR #302, and confirmed main-push Pages deployment. No merge, deployment, outbound or external-model transfer.\nRun 64: refreshed main SHA/tree, branch and open-PR inventory, exact-head tests/security, latest XRP and audio artifacts, continuity branch overlap, and Sellbird upstream safety PR. This snapshot records the #1721 parent head before the append-only handoff/map commit; the new head requires fresh exact-head checks.\nRun65 (2026-11-30T23:08:37Z): refreshed main tree, 823-branch inventory, sole open PR #1721, exact parent-head CI/security gates, latest main XRP ingestion and Cross Analysis logs, mission registry/scheduler/runtime prompt, audio/continuity/commercial state. Updated the existing handoff and operational map in one append-only commit on #1721; no merge, deployment, external model transfer, prospecting or outreach. Run69: refreshed current main/tree, 823-branch inventory, both open PRs and exact-head checks; inspected current XRP ingestion/cross-analysis logs, full-song audio QC artifacts, and Sellbird upstream v0.5.0/#302. Appended Run69 handoff and reconciled the map on the existing #1721 branch. No merge, deployment, outreach, forecast, or real-money action.\nRun75: verified main SHA/tree, the sole #1721 PR after base/diff reconciliation, exact-head full-suite/security/conflict/gated checks on 2841549e, latest main XRP ingestion #46582058392 and Cross Analysis #46586329496, raw/event/feature-store artifacts, latest audio QC #46567743961, continuity and Sellbird status. Appended Run75 handoff and refreshed this map on the existing #1721 branch; the resulting documentation head requires fresh exact-head checks. No merge, deployment, outreach, forecast, paper trade or funds action.; 2026-12-02 checkpoint: current main tree, exact open PR ancestry, latest XRP ingestion/cross-analysis artifacts, exact-head audio QC, mission scheduler/state tests, Sellbird main and upstream safety PRs rechecked.; continuity branch integrated into existing PR #1728 as shared V3 foundation; no extra PR created.",
+  "captured_at_utc": "2026-12-02T12:25:00Z",
+  "capture_basis": "Run 40: GitHub repository metadata, complete recursive tree, open PRs/branch ancestry/changed paths, exact-head check runs, latest main XRP ingestion and Cross Analysis logs, current mission manifests, audio render artifacts, and exact Sellbird upstream repository metadata. Run 41: refreshed current main SHA/tree and all 13 open PRs; verified exact-head CI/security/gated checks; inspected latest main XRP ingestion #46246339292, its raw receipts and feature-store SQLite; verified 21/21 retained raw hashes and receipt-chain sequence 210; inspected full-song audio QC artifact #15271443715; re-audited Sellbird v0.5.0. No merge, deployment, external model transfer, prospecting or outbound sending. Run 41 correction: found and inspected successful #1716 ancestor ingestion run #46198658771; 7/160 event receipts linked, not 0/160. Compared ancestor to current #1716 head and verified ingestion workflow/parser/event registry unchanged across nine intervening commits. Reconciled SBIC, ASK Coin, actual-capital, Kamilah channel and Coinbase/Circle/Ripple/SBI primary-source evidence. Run 44: refreshed main SHA/tree and all 13 open PRs with branch ancestry; verified exact-head #1715/#1716/#1718 tests; inspected latest XRP ingestion and cross-analysis artifacts, audio A/B/QC, Hugging Face BUILD_ERROR, Sellbird #302/#255 and four Barrot-only discovery candidates. Updated the existing #1715 handoff and map only; no merge/deployment/outreach. Run 49: re-fetched main SHA/tree, all 13 open PRs and ancestry; verified main CI/security, exact-head checks for #1715/#1716/#1717/#1718, latest XRP raw receipt hashes/depth/event/drift/walk-forward/forecast gates, #1718 audio QC artifact, continuity ledger and Sellbird upstream. Appended a Run49 handoff checkpoint on existing #1715; no new PR, merge, deployment, outbound message or external-model transfer.\nRun52: refreshed main tree, 724-branch inventory, 13-open-PR inventory, exact PR heads/checks, latest scheduled XRP ingestion and cross-analysis; re-tested ChatGPT GitHub connector only. Other eight platform authentication/data flows remain unverified. Run53: refreshed current main SHA/tree, verified merges #1715-#1719 and main CI/dependency/Pages side effect; inspected only remaining open PRs #1721/#1711 and exact #1721 head checks; updated primary-source XRP relationship evidence for RLUSD Japan launch, SBI Visa Crypto Card, Open Standard and Kamilah identity gate; appended current handoff and platform map on the existing #1721 branch.\nRun 54: re-fetched main SHA/tree and all open PRs; verified #1721 exact-head full suite/security/merge-tree checks; parsed latest main XRP ingestion and Cross Analysis; inspected the latest full-song audio QC and level-matched comparison artifacts; verified ProjectStateLedger and cross-process scheduler tests; no merge, deployment, outbound, model transfer, forecast, or financial action.\nRun 61 (2026-11-30T19:49Z): re-fetched current main tree and all open PRs; inspected exact #1721 head and current checks; independently verified all 21 retained raw XRP payload hashes, parsed cross-venue spot/derivatives depth and sentiment freshness; re-inspected merged audio renderer/QC, Sellbird PR #302, and confirmed main-push Pages deployment. No merge, deployment, outbound or external-model transfer.\nRun 64: refreshed main SHA/tree, branch and open-PR inventory, exact-head tests/security, latest XRP and audio artifacts, continuity branch overlap, and Sellbird upstream safety PR. This snapshot records the #1721 parent head before the append-only handoff/map commit; the new head requires fresh exact-head checks.\nRun65 (2026-11-30T23:08:37Z): refreshed main tree, 823-branch inventory, sole open PR #1721, exact parent-head CI/security gates, latest main XRP ingestion and Cross Analysis logs, mission registry/scheduler/runtime prompt, audio/continuity/commercial state. Updated the existing handoff and operational map in one append-only commit on #1721; no merge, deployment, external model transfer, prospecting or outreach. Run69: refreshed current main/tree, 823-branch inventory, both open PRs and exact-head checks; inspected current XRP ingestion/cross-analysis logs, full-song audio QC artifacts, and Sellbird upstream v0.5.0/#302. Appended Run69 handoff and reconciled the map on the existing #1721 branch. No merge, deployment, outreach, forecast, or real-money action.\nRun75: verified main SHA/tree, the sole #1721 PR after base/diff reconciliation, exact-head full-suite/security/conflict/gated checks on 2841549e, latest main XRP ingestion #46582058392 and Cross Analysis #46586329496, raw/event/feature-store artifacts, latest audio QC #46567743961, continuity and Sellbird status. Appended Run75 handoff and refreshed this map on the existing #1721 branch; the resulting documentation head requires fresh exact-head checks. No merge, deployment, outreach, forecast, paper trade or funds action.; 2026-12-02 checkpoint: current main tree, exact open PR ancestry, latest XRP ingestion/cross-analysis artifacts, exact-head audio QC, mission scheduler/state tests, Sellbird main and upstream safety PRs rechecked.; continuity branch integrated into existing PR #1728 as shared V3 foundation; no extra PR created.; audio and continuity branches reconciled in one merge commit; 24-path shared audio/V3 integration now on PR #1728.",
   "repository": {
     "full_name": "Barrot-Agent/B-Agent",
     "main_sha": "1c66549f1d60dd037c7a75b30897e6885520a18b",
@@ -3130,8 +3130,8 @@
       ]
     },
     "active_pr": 1728,
-    "active_pr_head": "a61c7ce34aa2d4821bfadddce96fea50f78657f8",
-    "active_pr_ahead_by": 65,
+    "active_pr_head": "d99bce4027ea3b2eedcc4565c5cce57d524ccaaf",
+    "active_pr_ahead_by": 66,
     "active_pr_behind_by": 0,
     "exact_head_suite": {
       "core_tests": "PENDING_ON_MERGED_HEAD",
@@ -3877,7 +3877,7 @@
     "user_acceptance": "NOT_VERIFIED",
     "native_daw_project": false,
     "sample_rights": "BUNDLED EVALUATION SAMPLES RESTRICTED; CALLER-SUPPLIED SAMPLE RIGHTS UNVERIFIED; NO COMMERCIAL CLEARANCE CLAIM",
-    "changed_paths": 23
+    "changed_paths": 24
   },
   "continuity": {
     "status": "INTEGRATED_IN_PR_1728_SHARED_AUDIO_V3_FOUNDATION; EXACT_HEAD_CHECKS_PENDING",
@@ -5357,21 +5357,21 @@
       "title": "Add complete full-song production path and audio-quality validation",
       "branch": "integration/audio-brief-sample-playback-successor-20261201",
       "base": "main",
-      "head_sha": "a61c7ce34aa2d4821bfadddce96fea50f78657f8",
-      "ahead_by": 65,
+      "head_sha": "d99bce4027ea3b2eedcc4565c5cce57d524ccaaf",
+      "ahead_by": 66,
       "behind_by": 0,
-      "changed_files": 23,
+      "changed_files": 24,
       "draft": false,
       "mergeable": true,
       "reviews": 0,
-      "classification": "active_audio_integration",
+      "classification": "active_audio_and_shared_v3_continuity_integration",
       "exact_head": {
         "tests": "pending",
         "full_suite": "pending",
         "dependency_audit": "pending",
         "merge_tree": "pending",
         "audio_render": "pending",
-        "gated_readiness": "pending_pages_approval"
+        "gated_readiness": "pending_pages_approval_label"
       },
       "head_sha_status": "MERGE_COMMIT_HEAD_REFRESH_PENDING"
     },
@@ -5544,8 +5544,8 @@
     }
   },
   "current_handoff_pr": 1728,
-  "current_handoff_pr_head": "a61c7ce34aa2d4821bfadddce96fea50f78657f8",
-  "current_handoff_pr_ahead_by": 62,
+  "current_handoff_pr_head": "d99bce4027ea3b2eedcc4565c5cce57d524ccaaf",
+  "current_handoff_pr_ahead_by": 66,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
   "current_handoff_pr_full_suite_passed": 4881,
@@ -7192,21 +7192,21 @@
       "title": "Add complete full-song production path and audio-quality validation",
       "branch": "integration/audio-brief-sample-playback-successor-20261201",
       "base": "main",
-      "head_sha": "a61c7ce34aa2d4821bfadddce96fea50f78657f8",
-      "ahead_by": 65,
+      "head_sha": "d99bce4027ea3b2eedcc4565c5cce57d524ccaaf",
+      "ahead_by": 66,
       "behind_by": 0,
-      "changed_files": 23,
+      "changed_files": 24,
       "draft": false,
       "mergeable": true,
       "reviews": 0,
-      "classification": "active_audio_integration",
+      "classification": "active_audio_and_shared_v3_continuity_integration",
       "exact_head": {
         "tests": "pending",
         "full_suite": "pending",
         "dependency_audit": "pending",
         "merge_tree": "pending",
         "audio_render": "pending",
-        "gated_readiness": "pending_pages_approval"
+        "gated_readiness": "pending_pages_approval_label"
       },
       "head_sha_status": "MERGE_COMMIT_HEAD_REFRESH_PENDING"
     },
@@ -7261,7 +7261,7 @@
     "status": "success"
   },
   "current_audio_pr": 1728,
-  "current_audio_pr_head": "a61c7ce34aa2d4821bfadddce96fea50f78657f8",
+  "current_audio_pr_head": "d99bce4027ea3b2eedcc4565c5cce57d524ccaaf",
   "current_audio_pr_full_suite": {
     "run_id": 46865120062,
     "head_sha": "a05dba5a9a3b79b1989e8958914c9ea38e05f7f1",
@@ -7758,7 +7758,7 @@
   },
   "current_handoff_pr_head_at_capture": "7c3d81279b05a14d0e657b9ab8c209fd75ecc657",
   "current_handoff_pr_run44_update_status": "COMMITTED_TO_EXISTING_BRANCH; NEW_HEAD_EXACT_HEAD_CI_PENDING",
-  "current_audio_pr_ahead_by": 62,
+  "current_audio_pr_ahead_by": 66,
   "current_audio_pr_behind_by": 0,
   "current_handoff_pr_head_before_run44": "714fcee10ada92add737e2499042863262ead675",
   "run43_evidence": {
@@ -10184,7 +10184,7 @@
       "outbound": "PAUSED; BARROT TECHNOLOGY ONLY"
     }
   },
-  "current_handoff_pr_changed_files": 12,
+  "current_handoff_pr_changed_files": 24,
   "current_handoff_pr_additions": 9798,
   "current_handoff_pr_deletions": 1210,
   "current_handoff_pr_head_before_run68_update": "59290ea8d5c95c51cebee7e0aa590d32bbf19ca2",
@@ -17368,8 +17368,12 @@
     "continuity_source_branch_integrated_into_pr_1728": true,
     "continuity_source_branch": "integration/long-horizon-current-state-v3-safety-20261202",
     "active_audio_continuity_pr": 1728,
-    "open_pr_count": 3
+    "open_pr_count": 3,
+    "active_audio_pr_head": "d99bce4027ea3b2eedcc4565c5cce57d524ccaaf",
+    "active_audio_pr_ahead_by": 66,
+    "active_audio_pr_changed_files": 24
   },
   "current_handoff_branch": "integration/audio-brief-sample-playback-successor-20261201",
-  "current_handoff_pr_head_status": "MERGE_COMMIT_HEAD_REFRESH_PENDING"
+  "current_handoff_pr_head_status": "EXACT_HEAD_CI_PENDING",
+  "current_audio_pr_changed_files": 24
 }
