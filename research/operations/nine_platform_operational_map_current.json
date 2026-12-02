@@ -467,15 +467,15 @@
         "title": "Integrate full-song audio production and shared V3 continuity/safety foundation",
         "branch": "integration/audio-brief-sample-playback-successor-20261201",
         "base": "main",
-        "head_sha": "8b88473f677a99af3dc2648168179373ec7995cf",
-        "ahead_by": 83,
+        "head_sha": "eb77482a0a780ed018e0c0b7f1837d38fbbe98ee",
+        "ahead_by": 84,
         "behind_by": 0,
         "changed_files": 25,
         "draft": false,
         "mergeable": true,
         "reviews": 0,
         "classification": "active_audio_and_shared_v3_continuity_integration",
-        "head_sha_status": "ONE_FULL_SUITE_FAILURE_HANDOFF_LENGTH; COMPRESSION_COMMITTED; EXACT_HEAD_RECHECK_PENDING"
+        "head_sha_status": "HANDOFF_REFRESH_COMMITTED; PUSH_CORE_TESTS_AND_PAGES_VALIDATION_PASS; FULL_SUITE_PR_EVENT_NOT_YET_VISIBLE"
       },
       {
         "number": 1730,
@@ -5524,15 +5524,15 @@
       "title": "Integrate full-song audio production and shared V3 continuity/safety foundation",
       "branch": "integration/audio-brief-sample-playback-successor-20261201",
       "base": "main",
-      "head_sha": "8b88473f677a99af3dc2648168179373ec7995cf",
-      "ahead_by": 83,
+      "head_sha": "eb77482a0a780ed018e0c0b7f1837d38fbbe98ee",
+      "ahead_by": 84,
       "behind_by": 0,
       "changed_files": 25,
       "draft": false,
       "mergeable": true,
       "reviews": 0,
       "classification": "active_audio_and_shared_v3_continuity_integration",
-      "head_sha_status": "ONE_FULL_SUITE_FAILURE_HANDOFF_LENGTH; COMPRESSION_COMMITTED; EXACT_HEAD_RECHECK_PENDING"
+      "head_sha_status": "HANDOFF_REFRESH_COMMITTED; PUSH_CORE_TESTS_AND_PAGES_VALIDATION_PASS; FULL_SUITE_PR_EVENT_NOT_YET_VISIBLE"
     },
     {
       "number": 1730,
@@ -5896,8 +5896,8 @@
     ]
   },
   "current_handoff_pr": 1728,
-  "current_handoff_pr_head": "8b88473f677a99af3dc2648168179373ec7995cf",
-  "current_handoff_pr_ahead_by": 83,
+  "current_handoff_pr_head": "eb77482a0a780ed018e0c0b7f1837d38fbbe98ee",
+  "current_handoff_pr_ahead_by": 84,
   "current_handoff_pr_behind_by": 0,
   "current_handoff_pr_reviews": 0,
   "current_handoff_pr_full_suite_passed": 4891,
@@ -7497,15 +7497,15 @@
       "title": "Integrate full-song audio production and shared V3 continuity/safety foundation",
       "branch": "integration/audio-brief-sample-playback-successor-20261201",
       "base": "main",
-      "head_sha": "8b88473f677a99af3dc2648168179373ec7995cf",
-      "ahead_by": 83,
+      "head_sha": "eb77482a0a780ed018e0c0b7f1837d38fbbe98ee",
+      "ahead_by": 84,
       "behind_by": 0,
       "changed_files": 25,
       "draft": false,
       "mergeable": true,
       "reviews": 0,
       "classification": "active_audio_and_shared_v3_continuity_integration",
-      "head_sha_status": "ONE_FULL_SUITE_FAILURE_HANDOFF_LENGTH; COMPRESSION_COMMITTED; EXACT_HEAD_RECHECK_PENDING"
+      "head_sha_status": "HANDOFF_REFRESH_COMMITTED; PUSH_CORE_TESTS_AND_PAGES_VALIDATION_PASS; FULL_SUITE_PR_EVENT_NOT_YET_VISIBLE"
     },
     {
       "number": 1730,
@@ -11208,7 +11208,7 @@
       "outbound": "paused"
     }
   },
-  "last_checked_at_utc": "2026-12-02T16:06:05Z",
+  "last_checked_at_utc": "2026-12-02T16:14:38Z",
   "current_handoff_pr_head_before_run71_update": "d3dbeb4b21b952cd2bd766970fbaf062781a7b2c",
   "current_handoff_pr_run71_update_status": "OPERATIONAL_MAP_SCHEMA_AND_CURRENT_EVIDENCE_REFRESHED; FULL_SUITE_RETEST_PENDING",
   "current_handoff_pr_review_findings_addressed_in_run71": [
@@ -14456,7 +14456,7 @@
       "For Sellbird, require PR #302's exact-head CI and fail-closed behavior, then finish security/compliance and mailbox readiness; keep all outbound paused."
     ]
   },
-  "last_reconciled_at_utc": "2026-12-02T16:06:05Z",
+  "last_reconciled_at_utc": "2026-12-02T16:14:38Z",
   "latest_daily_event_discovery_run": 46782021812,
   "latest_daily_event_discovery_status": "success_on_predecessor_main_sha",
   "latest_daily_event_discovery_candidate_count": 34,
@@ -14730,7 +14730,7 @@
       }
     }
   },
-  "current_handoff_pr_head_before_run11_final_update": "d0257fe4051d77ed3e4d8fc6521ba8c8d0f83938",
+  "current_handoff_pr_head_before_run11_final_update": "eb77482a0a780ed018e0c0b7f1837d38fbbe98ee",
   "current_audio_pr_render_status": "SKIPPED_NO_AUDIO_INPUTS_CHANGED",
   "previous_latest_research_update_20261201": {
     "captured_at_utc": "2026-12-01T22:46:33.305Z",
@@ -17536,7 +17536,7 @@
   "branch_inventory_last_verified_at_utc": "2026-12-02T13:54:31.396Z",
   "integration_branch_count": 41,
   "relevant_keyword_branch_count": 167,
-  "current_handoff_pr_full_suite_status": "ONE_FAILURE: root handoff exceeded 12,000 characters; compressed in this snapshot; exact-head rerun pending.",
+  "current_handoff_pr_full_suite_status": "Latest full suite is still the parent-head failure caused solely by the oversized handoff. New handoff is 11,695 characters and contains all required sections; exact-head full-suite PR event has not yet appeared. Push CI core tests and Pages validation passed; full suite skipped on integration push by workflow policy.",
   "current_handoff_pr_head_before_run11_update": "8b88473f677a99af3dc2648168179373ec7995cf",
   "current_handoff_pr_run11_update_status": "HANDOFF_COMPRESSED_AND_MAP_REFRESHED_ON_EXISTING_BRANCH; EXACT_HEAD_RECHECK_PENDING",
   "current_handoff_pr_run11_evidence": {
@@ -17739,7 +17739,7 @@
     "active_audio_pr_changed_files": 24
   },
   "current_handoff_branch": "integration/audio-brief-sample-playback-successor-20261201",
-  "current_handoff_pr_head_status": "PARENT_HEAD_65BB_FULL_SUITE_AND_SECURITY_PASS; AUDIO_RENDER_IN_PROGRESS; SNAPSHOT_COMMIT_CHECKS_PENDING",
+  "current_handoff_pr_head_status": "HANDOFF_REFRESH_COMMIT_EB77482; PR_EVENT_FULL_SUITE_PENDING",
   "current_audio_pr_changed_files": 24,
   "current_handoff_pr_head_before_run6_update": "9449522d1d5849f78b877c7c02b4f625bb8e1715",
   "current_handoff_pr_run6_update_status": "COMMITTED_DOCS_AND_MAP_ONLY; NEW_BRANCH_HEAD_CI_PENDING",
@@ -17891,7 +17891,7 @@
   "current_handoff_pr_head_before_snapshot_update": "65bb2b2bb165937b35bea3915625123c1b30ec27",
   "current_handoff_pr_run11_update_parent_sha": "8b88473f677a99af3dc2648168179373ec7995cf",
   "current_handoff_pr_run11_update_scope": "Concise current handoff; refresh six-PR inventory and latest main XRP ingestion; preserve full history archive.",
-  "current_handoff_pr_run11_post_commit_checks": "PENDING_EXACT_HEAD_CI",
+  "current_handoff_pr_run11_post_commit_checks": "PUSH_CI_CORE_TESTS_PASS; PAGES_VALIDATION_PASS; FULL_SUITE_SKIPPED_ON_INTEGRATION_PUSH; PR_EVENT_NOT_YET_VISIBLE",
   "current_audio_render_attempt": {
     "run_id": 46905841987,
     "head_sha": "65bb2b2bb165937b35bea3915625123c1b30ec27",
@@ -17980,7 +17980,7 @@
   "current_xrp_research_pr_full_suite_subtests": 21,
   "current_xrp_research_pr_coverage_percent": 74.77,
   "run_current_evidence": {
-    "captured_at_utc": "2026-12-02T16:06:05Z",
+    "captured_at_utc": "2026-12-02T16:14:38Z",
     "main_sha": "1c66549f1d60dd037c7a75b30897e6885520a18b",
     "main_tree_sha": "36095c9d4ac866a7fa4ad2796eba820a64e00e2a",
     "tree_entries": 3286,
@@ -18144,7 +18144,7 @@
       "status": "success",
       "head_sha": "1c66549f1d60dd037c7a75b30897e6885520a18b"
     },
-    "handoff_branch_parent_sha": "8b88473f677a99af3dc2648168179373ec7995cf",
+    "handoff_branch_parent_sha": "eb77482a0a780ed018e0c0b7f1837d38fbbe98ee",
     "exact_head_recheck": "PENDING",
     "external_actions": {
       "merge": false,
@@ -18154,6 +18154,12 @@
       "outbound_send": false,
       "paper_trade": false,
       "real_money": false
-    }
+    },
+    "branch_ahead_by": 84,
+    "push_ci_run": 46923708578,
+    "push_ci_core_tests": "PASS",
+    "push_pages_validation": "PASS",
+    "push_full_suite": "SKIPPED_BY_POLICY_ON_INTEGRATION_PUSH",
+    "pull_request_full_suite": "NOT_YET_VISIBLE"
   }
 }
