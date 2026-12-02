@@ -1,6 +1,6 @@
 # Barrot — Canonical Operational Handoff
 
-**As of:** 2026-12-02 05:29 UTC
+**As of:** 2026-12-02 05:45 UTC
 **Repository:** https://github.com/Barrot-Agent/B-Agent  
 **Canonical current state:** this file. The two root-level append-only handoff files are historical logs; their full content is preserved in Git history at [the pre-summary branch commit](https://github.com/Barrot-Agent/B-Agent/tree/edd46f73ef72197cef958277f55aa9b1317f80a6). Do not append to those near-1-MiB logs again.
 
@@ -1095,3 +1095,86 @@ A fresh secondary RLUSD dashboard snapshot reported about $2.820bn across only E
 7. For Sellbird, wait for #302 to merge and verify its exact-head full suite before installation or mailbox setup. Keep prospecting and all outbound sends paused until the Barrot-only audience, offer, copy and sending setup receive explicit approval.
 
 No code was changed in this checkpoint. No merge, deployment, Pages publication, secret operation, Space restart, Kaggle submission, paper trade, funds movement, paid lookup or outbound message was performed.
+
+## Run 12 addendum — 2026-12-02 05:45 UTC
+
+This addendum supersedes the 04:21 UTC XRP ingestion snapshot recorded earlier in Run 12. It also records and repairs a documentation-schema regression introduced by the preceding handoff/map commit. Earlier evidence is retained rather than silently overwritten.
+
+### Latest XRP ingestion — supersedes the 04:21 UTC snapshot
+
+**EXECUTED / VERIFIED**
+- Latest main scheduled ingestion is run 46816140871, captured at 2026-12-02T05:18:55.330130Z on main SHA 3ec8b4e774bc4e6541a849451e747a211a211943. Adapter v3.36, parser v3.32.
+- Receipt chain sequence 281; cross-run hash 25cc1fd302ed202aadacca0dccae828e81fa6b82c0b00515c01e85aeef2512b8. The per-run chain verifies: 34 receipts, 21 retained raw payloads, 21/21 raw hashes verified, 13 digest-only receipts. Chain head b09d9240dca48ec30109ee9dc5c1dd8b7bfb9a079cfa87feb77aadd0db285347; receipt-log hash d22ec97694782ce59acf237cc25f63890a3640433d70817fb485f6da4b128ddb. No external timestamp anchor or WORM storage exists.
+- Feature store advanced to 281 snapshots and 63,266 history records. Latest delta 490, input 2,230, eligible 123, excluded 367. Drift remains INSUFFICIENT_DATA (0/206 features evaluated). The store restores from the previous trusted workflow checkpoint; rebuilding the point-in-time store from retained raw artifacts is not implemented.
+- Event timeline remains 159 events. Seven have canonical digest-only receipt links; 152 are missing raw receipt hashes. The latest event-source capture requested 13 events but captured zero and was NOT_SCHEDULED. Event timeline remains model-ineligible.
+- Latest normalized OKX top-of-book USD basis: mid $0.947212273, spread 1.1545 bp, component age 10.27 seconds, zero timestamp skew. This is same-publisher OKX XRP-USDT × USDT-USD top-of-book only; depth is not normalized and the two legs are not independent sources.
+
+**EXECUTED — venue book calculations from the 05:18 UTC raw order-book receipts**
+
+All notionals are venue-local and remain in the quoted currency. These are single REST snapshots, not sequence-reconstructed continuous books.
+
+| Venue | Book mid / quote | 10 bp bid / ask | 10 bp imbalance | 50 bp bid / ask | 50 bp imbalance |
+|---|---:|---:|---:|---:|---:|
+| Coinbase | $0.94755 | $274.9k / $347.5k | -11.7% | $1.212m / $1.067m | +6.3% |
+| Bitstamp | $0.94754 | $295.9k / $233.5k | +11.8% | $1.132m / $930.1k | +9.8% |
+| Kraken | $0.947625 | $262.8k / $297.0k | -6.1% | $1.635m / $1.083m | +20.3% |
+| OKX | 0.94845 USDT | 191.6k / 155.4k USDT | +10.4% | 841.5k / 882.8k USDT | -2.4% |
+| Bitbank | 152.4155 JPY | 14.5m / 5.5m JPY | +44.9% | 40.1m / 18.2m JPY | +37.7% |
+
+At 100 bp, Coinbase is $3.12m/$1.44m (+36.9%), Bitstamp $1.18m/$0.96m (+10.2%), Kraken remains at its 50 bp coverage limit (+20.3%), OKX is 1.00m/0.98m USDT (+1.0%), and Bitbank is 57.8m/27.6m JPY (+35.6%). The mixed 10 bp signs and quote-currency differences do not support an aggregate imbalance or directional signal. Binance and Bybit remained unavailable in this run (HTTP 451 and HTTP 403 respectively).
+
+The previous 04:21 UTC snapshot is retained as an earlier observation; it is not the latest market state. The daily walk-forward and cross-analysis evidence have not advanced: 1h/4h results still do not beat baselines with statistical support; the 24h apparent gain still has effective n=10, one source cluster and poor calibration. Cross-analysis sentiment remains stale. No forecast or paper trade was issued.
+
+### Primary-source research correction — Evernorth, SBI Holdings, SBIC and capital
+
+**VERIFIED from the SEC 424B3 filed by Evernorth/Pubco**
+- The filing defines “SBI” as SBI Holdings, Inc. and “SBI Stockholders” as four controlled entities: SBI Venture Fund 2023A Investment LPS, SBI Venture Fund 2023B Investment LPS, SBI PE Holdings Co., Ltd. and SBI Holdings USA, Inc. The filing states each is a subsidiary of or partnership directly or indirectly managed by SBI Holdings.
+- The post-transaction capitalization table reports SBI with 9,431,914 Class A shares and 2,359,038 Class C shares: 21.4% of Pubco common stock and 39.9% of voting power. The 39.9% figure is a voting-power cap, not 39.9% of common-stock economic ownership.
+- The same table reports the Ripple Contributor with 1,678,382 Class A shares and 16,461,545 Company Units: 3.0% of Pubco common stock and 7.1% of voting power. The separate Contributor Related Party Entity has 1.2% of common stock and 2.8% of voting power. These are Evernorth/Pubco stakes, not SBI ownership in Ripple and not Ripple ownership in SBI.
+- The filing states Pubco and the operating Company were wholly owned subsidiaries of Ripple before the business combination; after closing they became related parties to Ripple and ceased to be wholly owned or controlled by Ripple. The post-close table therefore supersedes the earlier pre-close relationship description.
+- Capital must remain separated by instrument and contributor. The filing describes $214.05m cash and 600,000 XRP in the aggregate Advance Funding Subscription Agreements; the cash was used to purchase 84,365,876 XRP. It separately describes $10.5m cash and 200,000 XRP in delayed funding, 211,319,096 XRP subscribed by the Sponsor, 126,791,458 XRP contributed by Ripple, and a separate 50,000,000 XRP Ripple-party subscription. The $214.05m is the aggregate of all advance-funding subscribers, not a disclosed SBI-only cash figure.
+- The 2025 SBI Group $200m cash commitment should not be represented as a verified final SBI-only cash amount from this prospectus summary. The final SBI ownership is now established; the exact SBI-specific cash-versus-XRP contribution still requires subscriber-level agreement/signature reconciliation.
+- The prospectus's up-to-$132.2m public-warrant exercise proceeds are conditional on warrant holders exercising for cash. They are not cash already raised. The exact phrase “actual capital” is not a defined term in the SEC filing; the filing provides separate actual cash, XRP-in-kind, debt and contingent-warrant figures instead.
+
+**Other primary-source relationship findings**
+- SBIC East is Tokyo Small and Medium Business Investment & Consultation Co., Ltd.; SBIC Central is Nagoya Small and Medium Business Investment & Consultation Co., Ltd.; SBIC West is Osaka Small and Medium Business Investment & Consultation Co., Ltd. The three official company profiles cross-list one another as sister companies and identify their distinct legal names, service areas and founding dates. They are not SBI Holdings subsidiaries and must not be conflated with the SBI Stockholders in Evernorth.
+- SBIC East's June 12–13, 2025 training course included ChatGPT and Copilot use, but was restricted to SBIC investee companies. This is training, not evidence of an OpenAI/SBIC partnership. No exact indexed match for the phrase “SBIC, ChatGPT SBIC” was found.
+- SBI Holdings' official investor presentation states Circle SBI Japan K.K. was established through a 50/50 SBI Holdings–Circle joint venture; the basic agreement was announced in November 2023 and the JV agreement signed March 18, 2025.
+- Circle's Q3 2026 10-Q reports $331.3m of Q3 and $986.6m of nine-month distribution costs under its Coinbase collaboration. It explains Coinbase's allocation is tied to USDC held on Coinbase after issuer retention and a share of broader ecosystem-growth amounts. These are Circle expenses under the agreement, not Coinbase revenue from Ripple or XRP.
+- Circle's USDC has been natively available on XRPL since June 12, 2025. This establishes a stablecoin/payment-rail connection, not XRP purchase demand.
+- Ripple's October 28, 2026 announcement says RLUSD trading/management began across Coinbase Prime, Coinbase Exchange and retail, with XRPL, Base and Ethereum support. Coinbase Global Exchange availability and RLUSD collateral use were described as future phases, not live on the announcement date.
+- Permission.io's support article lists Coinbase as one of several external wallets for withdrawing pending ASK. That is wallet compatibility, not proof of a Coinbase partnership, Ripple relationship or XRP link.
+- Exact “actual capital” and “SBIC, ChatGPT SBIC” searches remain unresolved as phrases. Kamilah/Camilla Stevenson identity remains unverified; no attributed-video inventory was made.
+
+Primary source URLs:
+- SBIC East: https://www.sbic.co.jp/company/profile/
+- SBIC Central: https://www.sbic-cj.co.jp/company/about/
+- SBIC West: https://www.sbic-wj.co.jp/profiles/profile/
+- SBIC East ChatGPT training: https://www.sbic.co.jp/training/20250612co/
+- SBI Holdings Circle JV presentation: https://www.sbigroup.co.jp/english/investors/disclosure/presentation/pdf/250509presentations.pdf#page=163
+- Evernorth/Pubco SEC 424B3: https://www.sec.gov/Archives/edgar/data/2092592/000119312526425367/d184594d424b3.htm
+- Circle Q3 2026 10-Q: https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm
+- Coinbase Q3 2026 10-Q: https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm
+- Circle USDC on XRPL: https://www.circle.com/blog/now-available-usdc-on-the-xrpl
+- Ripple/Coinbase RLUSD: https://ripple.com/ripple-press/ripple-and-coinbase-partner-to-expand-access-to-rlusd/
+- Permission.io pending ASK wallet article: https://support.permission.io/kb/articles/pdf/to-which-wallet-can-i-withdraw-my-ask-currently-in-pending#page=1
+
+### Operational-map schema regression and repair
+
+**EXECUTED / VERIFIED**
+- The prior documentation commit c04aaaf6c2a6363a73c3534abf474107cfc8c6eb caused three full-suite failures in tests/test_nine_platform_operational_map_current.py. The cause was self-introduced schema drift: metadata keys were added inside the exact nine-platform object, and repository.current_open_prs was not synchronized with open_pr_inventory.
+- The failure was confined to the operational-map contract; audio render, dependency audit, money audit and conflict-integrity checks passed on that head. The full suite reported 4,879 passed, 3 failed, 4 skipped, 11 warnings and 21 subtests.
+- This repair restores the platforms object to exactly the nine named platform keys, keeps platform verification metadata inside the existing ChatGPT platform record, synchronizes repository.current_open_prs with open_pr_inventory, and updates repository.main_sha plus repository.current_main_evidence.main_sha to the current main SHA.
+- The current pre-fix branch head c04aaaf6c2a6363a73c3534abf474107cfc8c6eb is 50 ahead and 0 behind current main. The map records this pre-fix head; the repair commit will create a new head and requires a fresh exact-head full suite and all gates. No merge is permitted while the prior full-suite failure is unresolved.
+
+### Next bounded actions
+
+1. Verify the new repair commit's exact-head full suite, dependency/security checks, conflict-integrity and fail-closed merge gate. Do not carry forward the failed c04 checks.
+2. Keep #1728 blocked until its new exact-head checks pass, the missing pages-deploy-approved condition is resolved through explicit authorization, and an independent review is present.
+3. Keep #1730 blocked pending independent review and verified branch-protection/Pages authorization, even though its prior exact-head suite and gated readiness passed.
+4. Continue XRP work on event receipt completeness, event-discovery scheduling, SEC User-Agent configuration, Morpho indexer lag and derivative contract normalization. Do not issue forecasts until policy-v6 is satisfied.
+5. Continue audio work with a human level-matched listening review, mono/stereo translation, a native DAW project or a clearly bounded MIDI/stem interchange, and verified sample licensing.
+6. Continue continuity work with fresh-process recovery, stale/conflict detection, dependency-aware selection and separately authorized cross-host transport testing.
+7. Keep Sellbird restricted to Barrot technology; no installation, mailbox authentication, paid lookups or outbound sending until the upstream IMAP failure behavior and legal/safety gates are resolved.
+
+No product-code change, merge, deployment, Pages publication, secret operation, Space restart, Kaggle submission, paper trade, funds movement, paid lookup or outbound message was performed in this addendum.
