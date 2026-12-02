@@ -137,18 +137,77 @@ def _pan(kind: str, pitch: int, engine) -> float:
     return DEFAULT_PAN[kind]
 
 
+# GM percussion note -> kit.json role. Anything absent falls back to the synth,
+# so one missing sample degrades one hit instead of the whole drum stem.
+_GM_ROLE = {
+    35: "kick", 36: "kick", 37: "rim", 38: "snare", 40: "snare",
+    39: "clap", 42: "hat_closed", 44: "hat_closed", 46: "hat_open",
+    45: "tom", 47: "tom", 48: "tom", 50: "tom", 56: "cowbell",
+    54: "maraca", 70: "maraca", 62: "conga_low", 63: "conga_mid",
+    64: "conga_hi",
+}
+
+_KIT_CACHE: dict[str, np.ndarray] | None = None
+_KIT_LOADED = False
+
+
+def _load_drum_kit() -> dict[str, np.ndarray] | None:
+    """Load `tracks/kits/pd/kit.json` once; return None when unavailable."""
+    global _KIT_CACHE, _KIT_LOADED
+    if _KIT_LOADED:
+        return _KIT_CACHE
+    _KIT_LOADED = True
+    index_path = Path(__file__).resolve().parents[2] / "tracks" / "kits" / "pd" / "kit.json"
+    try:
+        import soundfile as sf
+
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        kit: dict[str, np.ndarray] = {}
+        for role, name in index.items():
+            data, rate = sf.read(str(index_path.parent / name), dtype="float32",
+                                 always_2d=True)
+            mono = data.mean(axis=1)
+            if rate != SR:
+                import librosa
+
+                mono = librosa.resample(mono, orig_sr=rate, target_sr=SR)
+            peak = float(np.max(np.abs(mono))) if mono.size else 0.0
+            if peak <= 0.0:
+                raise ValueError(f"silent sample: {name}")
+            kit[role] = (mono / peak * 0.9).astype(np.float64)
+    except Exception as exc:  # the kit is optional; synth remains the fallback
+        print(f"production_pipeline: drum kit unavailable ({exc}); using synth",
+              file=sys.stderr)
+        _KIT_CACHE = None
+        return None
+    _KIT_CACHE = kit
+    return kit
+
+
+def _gm_to_role(gm: int) -> str | None:
+    """Map a GM percussion note to a kit.json role, or None if unmapped."""
+    return _GM_ROLE.get(int(gm))
+
+
 def _render(kind: str, events: list[dict], frames: int, bpm: float, engine) -> np.ndarray:
     buffer = np.zeros((frames, 2), dtype=np.float64)
     seconds_per_beat = 60.0 / bpm
     rng = np.random.default_rng(0)
+    kit = _load_drum_kit() if kind == "drums" else None
     for event in events:
         seconds = event["duration"] * seconds_per_beat
         if kind == "drums":
-            signal = engine.synth_drum(event["pitch"], event["velocity"], seconds, rng=rng)
-            # The raw synth can peak above full scale; normalise each hit and
-            # re-apply velocity so the kit has consistent gain staging.
-            signal = signal / max(1e-9, float(np.max(np.abs(signal))))
-            signal = signal * (event["velocity"] / 127.0)
+            role = _gm_to_role(event["pitch"])
+            sample = kit.get(role) if kit else None
+            if sample is not None:
+                # Kit one-shots are already peak-normalised; full decay is kept.
+                signal = sample * (event["velocity"] / 127.0)
+            else:
+                signal = engine.synth_drum(event["pitch"], event["velocity"], seconds, rng=rng)
+                # The raw synth can peak above full scale; normalise each hit and
+                # re-apply velocity so the kit has consistent gain staging.
+                signal = signal / max(1e-9, float(np.max(np.abs(signal))))
+                signal = signal * (event["velocity"] / 127.0)
         else:
             signal = engine.synth_mel(event["pitch"], event["velocity"], seconds, SYNTH_KIND[kind])
         start = int(round(event["beat"] * seconds_per_beat * SR))
