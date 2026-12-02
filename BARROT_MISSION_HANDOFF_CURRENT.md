@@ -3,13 +3,13 @@
 Captured: 2026-12-02T21:04Z  
 Repository: https://github.com/Barrot-Agent/B-Agent  
 Current main: `1c66549f1d60dd037c7a75b30897e6885520a18b`  
-Recursive main tree: 3,286 entries; complete, not truncated. Historical evidence remains in `docs/handoffs/BARROT_MISSION_HANDOFF_CURRENT.md` and `research/operations/archive/`.
+Recursive main tree: 3,286 entries; complete, not truncated. History is retained in the handoff archive.
 
 ## Mission priorities
 
 Exactly three co-equal priority-1 missions: XRP intelligence/prediction mastery; professional audio production; long-horizon continuity/capability development. None may be deferred or starved. Barrot V3 remains the shared execution, orchestration, MMI, provenance, safety, authorization and verification foundation. Recursive self-improvement and transmutation are priority-2 supporting programs. Cross-platform orchestration is shared architecture; revenue is an immediate cross-mission objective. Sellbird is Barrot-technology-only.
 
-## Repository and integration
+## Repository and integration state
 
 - Main full suite [46876292758](https://github.com/Barrot-Agent/B-Agent/actions/runs/46876292758), audit [46876292733](https://github.com/Barrot-Agent/B-Agent/actions/runs/46876292733) and pip-audit [46876292533](https://github.com/Barrot-Agent/B-Agent/actions/runs/46876292533) passed on current main.
 - Existing main-push workflow [46876288680](https://github.com/Barrot-Agent/B-Agent/actions/runs/46876288680) completed a `deploy` job. This automatic side effect was not initiated in this run and remains an authorization risk.
@@ -41,9 +41,12 @@ Exactly three co-equal priority-1 missions: XRP intelligence/prediction mastery;
 - #1728 adds brief-driven arrangement, WAV rendering, aligned stems, MIDI, metadata, sample receipts and QC. Prior render [46902939392](https://github.com/Barrot-Agent/B-Agent/actions/runs/46902939392): 32 bars, 95 BPM, F minor, 4/4, 80.842 seconds, five aligned stems/five MIDI parts/seven sample receipts; zero clipping, about -8 dBFS mix peak and -6 dBFS premaster ceiling.
 - Technical QC is not artistic acceptance. Sample rights remain `UNVERIFIED_INTERNAL_EVALUATION_ONLY`; no blind/level-matched listening or user acceptance (prior baseline 3/10). MIDI + stems are an interchange bundle, not a native DAW project. Latest #1728 render job was skipped.
 
-## Long-horizon continuity and platforms
+## Long-horizon continuity
 
 - Main's manifest/registry define three co-equal missions. ProjectStateLedger/AutonomousTaskStore tests cover typed state, provenance, confidence, dependencies, stale/conflicting/superseded records and fresh-process mission rotation.
+
+## Nine-platform coordination
+
 - Independent-host encrypted recovery, network sync and cross-model recovery remain unverified. Only ChatGPT-session → GitHub connector auth/data flow was tested. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain untested for live authenticated data flow.
 
 ## Commercial priority — Barrot only
