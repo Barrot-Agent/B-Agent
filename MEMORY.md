@@ -780,3 +780,161 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   cannot choose the file, and it cannot prove Barrot got better overall.
 - Correct label today: assisted self-modification with human target selection.
   Not RSI. AGI is a model/training property and is not reachable by wiring MCPs.
+
+## TASK_002 (2026-11-27)
+- Repo for the dual-agent repair task: /root/barrot/B-Agent-repair-20261125-113820
+  (separate clone). Branch repair/dual-agent-state-invalidation, commit 9165476b5.
+- Sean's task packages can conflict with the live instruction (package §Scope said
+  3 files incl. production; live instruction said 2). Rule applied: live
+  instruction wins, and production was already correct at the base commit.
+- Acceptance matrix runs now go to <root>/<run_id>/ and never delete prior
+  evidence. Existing 30 cases and assertions were left unchanged.
+
+## Jev / TypeSafe System One (2026-11-27) - research pointer only
+- Verified real: typesafe.ai docs, launch blog 2026-09-15, arXiv 2609.37647
+  (2026-10-29), Wikipedia. Commercial; not open-weight. Architecture and RLCD
+  are unpublished.
+- Primitives: choice (<=255 options), score (2-10 rubric levels), noul (yes/no),
+  plus box (image bounding box) in current docs. Note said three; docs list four.
+- Calibration is per-primitive, not universal (independent arXiv eval):
+  Choice pooled ECE 0.028; single Noul 0.052 (slightly under-confident);
+  multi-label Noul 0.168 (over-predicts yes). "0.9 means 90%" holds for Choice,
+  approximately for single Noul, not for multi-label.
+- Vendor benchmark caveat: its labels are an average of GPT-6 Astra and Claude
+  Fable 5.1 outputs, so vendor accuracy = agreement with those models, not truth.
+- ~$0.042 per 1M input tokens, output free, 32k context. Reachable through
+  Databricks Model Serving (docs.databricks.com), not only the vendor API.
+- Barrot mapping, checked in code:
+  * forecast_ledger.py already computes 10-bin calibration bins and a weighted
+    calibration error plus Brier/log loss vs baseline. Real, but the contract
+    calls the bins coarse and class-wise calibration is NOT implemented.
+  * deliberation layer consumes prose AgentReport fields; there is no typed
+    probability-over-options type to feed it. That is a shape change, not a drop-in.
+  * no model/task router exists. drop_router.py routes files, not judgments.
+- Decision: research pointer only. No dependency, no API integration, no drawing
+  feature. Revisit only if the XRP ledger starts scoring resolved live forecasts
+  and a real router exists.
+
+## TASK_003 - forecast ledger connection research (2026-11-28)
+- Deliverable: docs/research/forecast_ledger_connection.md in
+  /root/barrot/B-Agent-repair-20261125-113820 (commit 9165476b5).
+- Finding: walk_forward.py is NOT a producer for ForecastLedger. It emits
+  forecast_type "historical_backtest_only" with outcomes attached and
+  live_forecast_issued False. The ledger records live/shadow issuance only and
+  rejects past targets.
+- 25 required ledger fields: 14 absent/different name, 5 partial, 1 type
+  mismatch (assumptions dict vs list[str]), 5 match by name (2 conditional).
+- Missing gate pieces: registered v6 readiness report, persisted feature
+  snapshots, live issue window, outcome resolver.
+- Surprise: evaluate_candidate_readiness_uncertainty already returns the exact
+  policy-v6 paired_uncertainty shape, but only tests call it; walk_forward uses
+  the older generic evaluate_paired_block_bootstrap.
+- Test count discrepancy: brief said 117, pytest collects 115 at this commit.
+
+## TASK_003 - readiness evaluator (code) (2026-11-28)
+- Added barrot_agent/evolution/readiness_evaluator.py and
+  tests/test_readiness_evaluator.py in the repair clone at commit 5e5be6989
+  (branch repair/dual-agent-state-invalidation).
+- Public function produce_signed_readiness_report(walk_forward_result, *,
+  signing_key, key_id, asset, horizon_seconds) -> (canonical_report_bytes,
+  receipt_id, raw_receipt_bytes).
+- Design: strict assembler. Maps walk_forward result + readiness_evidence
+  envelope into the v6 schema, validates with forecast_ledger's own
+  _validate_readiness_report, then signs with the exact protocol
+  (domain BARROT_XRP_MODEL_READINESS_V6\0, canonical JSON, sha256 hex,
+  Ed25519 over domain+digest, base64 signature).
+- Fails closed on: non-SCORED status, candidate equal to a baseline, generic
+  (non-v6) paired_uncertainty, missing/incorrect raw receipt bytes, model not
+  beating all four baselines, attestation before completion.
+- No private key generated or stored in production code; tests use an
+  in-process Ed25519PrivateKey only.
+- Proof: 13 new tests pass; existing tests/test_forecast_ledger.py 115 pass.
+
+## TASK_004 - AutonomousTaskStore fresh-process recovery proof (2026-11-28)
+- Added tests/test_autonomous_state.py in the repair clone, commit 1a9ba614e
+  (branch repair/dual-agent-state-invalidation). Production untouched.
+- Six tests: same-process reload, real subprocess recovery via sys.executable
+  with cwd=repo root, corrupt JSON -> ValueError, schema 999 -> ValueError,
+  missing checkpoint -> None, path escape rejected by save and path_for.
+- Proof: 6 new passed; tests/test_forecast_ledger.py + test_readiness_evaluator.py
+  = 128 passed (115 + 13) unchanged.
+- Store behavior confirmed: save mutates the input dict with schema_version,
+  task_id, updated_at; load validates schema/identity/history; path regex is
+  ^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$.
+
+## TASK_007 - Hospitality revenue acceptance plan (2026-11-28)
+- Added docs/planning/HOSPITALITY_REVENUE_ACCEPTANCE_PLAN.md in the repair clone,
+  commit 09802716c. 399 lines. Docs only, no code, no tests.
+- Preconditions were partly wrong and the doc says so: verified_learning_store.py
+  is in orchestration/ not evolution/; cross_mission_objectives lives in
+  data/missions/primary_mission.json under mission_portfolio, not in
+  barrot_agent/data/missions/; the hospitality proposal JSON does not exist
+  anywhere in the repo.
+- Key finding: barrot_agent/monetization/ (6 files, 1779 lines) processes zero
+  revenue. Money fields are strings (monetization_engine.py:57,74). No processor,
+  no invoice, no contract store, no charge ledger.
+- Both precondition greps hit only false positives (np.square, mean_squared_error,
+  a marketing "payouts" string; and the identifier `statement`).
+- Plan recommends P1 retainer + P3 setup fee first; excludes collecting owner rent
+  (money transmission). 12 UNKNOWN labels for legal/tax/processor eligibility.
+- Repo's real revenue-grade pattern is forecast_ledger.py immutability triggers
+  (771-802) + Ed25519 attestation (152-220), not the monetization package.
+
+## Telegram command bridge (2026-11-29)
+- Built barrot_agent/telegram/ (bot.py, __init__.py, __main__.py). Long polling
+  only: no inbound port, no webhook, no new dependency (httpx already declared).
+- Auth: TELEGRAM_AUTHORIZED_CHAT_ID is the only allowlist. Private chat only,
+  and message.from.id must also match, so adding the bot to a group cannot turn
+  the group id into an operator. No id configured = ValueError at construction,
+  exit 2 at startup.
+- /run is screened by the existing barrot_agent.inbound.gate (scan + worst).
+  DENY is final. APPROVE (delete, CI/permission change, install, outbound
+  network) returns a single-use token, TTL 120s, consumed before execution.
+  Commands: /status /help /run /confirm /cancel.
+- Local extra deny CREDENTIAL_PATH: .env (except .env.example/.sample/.template),
+  .ssh, id_rsa, id_ed25519, hosts.yml, credentials(.json), .aws, .gnupg.
+- Execution delegates to BarrotExecutor (barrot_agent.orchestration.executor).
+  Audit is data/telegram/command_log.jsonl: a "started" record before execution
+  and a "result" record after, both redacted and capped. If the started record
+  cannot be written, the command is refused (fail closed).
+- Proof: tests/test_telegram_bot.py 44 passed; with inbound gate + gpt inbound +
+  defensive runtime = 101 passed; flake8 clean on both files. Real-executor
+  smoke test: /run echo -> OK rc=0, /run cat .env -> DENIED CREDENTIAL_PATH,
+  delete -> CONFIRM token.
+- Variant measured: _chunks v0 line-concat 16.78ms -> v2 boundary slice 3.72ms
+  on a 2MB/20k-line input (4.5x, lossless, same chunk count).
+- Configured 2026-11-29: authorized chat is ***9291, stored in .env (gitignored,
+  not committed). The bot reads .env via config.read_env_file without mutating
+  os.environ. Neighbor id rejected in a live-config check; the authorized id ran
+  /run echo through the real allowlist path.
+- Not done: no live Telegram connection (bot token still missing); group support
+  intentionally absent; pending tokens are in-memory only, so a restart drops
+  them (fail closed).
+
+## 2026-12-01 — TASK_008 production pipeline
+- Location: repair clone `~/barrot/B-Agent-repair-20261125-113820`, commit `2dac54989`.
+- Modules: `barrot_agent/creative/production_brief.py` (164L, strict JSON schema, rejects unknown keys), `production_pipeline.py` (349L, orchestrator), `production_qc.py` (129L, stdlib wave + numpy, 16/24/32-bit, 4x linear true-peak estimate).
+- `soundfile` is not usable in Termux here (libsndfile missing), so WAV I/O is stdlib `wave`; `soundfile` is only declared in the `[project.optional-dependencies].music` extra.
+- Synthesis reuses `scripts/make_beats.py` via importlib. Two engine quirks: `synth_drum` can peak above full scale (normalise per hit), and `synth_mel("bass")` halves frequency (write the bass an octave up).
+- `export_midi` refuses existing paths and only recognises drum names kick/snare/hihat, so parts map to those instrument names.
+- Baseline for `tests/test_audio_production_quality_gates.py` + `tests/test_audio_render_integration.py` in that tree is 12 passed, 3 skipped; the files contain only 15 test functions, so any "43 passed" expectation is wrong.
+- Not done: listening QC blocked (no playback), LUFS not measured.
+
+## 2026-12-01 — CAC-001 (consciousness as computation) initial deliverable
+- Commit `2cf23a5422`. Deliverables: `docs/research/CAC-001-CAPABILITY-MAP.md`, `data/research/cac001_sources.json`, `scripts/cac001_sources.py`, `barrot_agent/evolution/calibration_audit.py` (E0), tests `tests/test_calibration_audit.py` + `tests/test_cac001_sources.py`.
+- Hard measured finding: `data/evolution/confidence_calibration.json` has 424 records and **0 resolved outcomes**, so calibration has never been measured. `ForecastLedger` has no database in this tree; its resolution path has never run here.
+- Term counts over `barrot_agent/`, `core/`, `utils/`: self_model/self-state = 0, metacogn = 0, prediction_error = 0, active inference = 0, world_model = 0. confidence = 208, calibrat = 64. Big recording surface, no uncertainty-driven control.
+- Verified reusable: `CognitiveEventBus` + `ReactiveCorroborationObserver` + `DualAgentDeliberation` (broadcast/workspace), `ForecastLedger`, `ConfidenceCalibrationEngine`, `CognitiveIntegrityLoop`, `RecursiveFeedbackLoop`.
+- Unverified (no tests): `flight_recorder.py`, `repo_state_corroborator.py`, `mem_palace.py` (no retrieval API), `gist_memory.py`.
+- Source inventory: 10 primary sources, 5 grade Q (literal quote verified), 5 grade E (paywalled, no abstract). GNW has **zero** verified quotes — both Dehaene/Mashour are Elsevier with no Crossref abstract.
+- MMI (`mmi_v1.py`, `mmi_adapter.py`) has no live acquisition component wired; only tests construct `MMIEngine`. Ingestion used the existing TRACE-5 path in `scripts/re_v2.py` instead, and that substitution is documented.
+- Not claimed: Barrot is conscious. Not claimed: any mechanism improves capability. E0 is a negative result: the current data contract cannot support calibration.
+- Next: fix the calibration record schema to carry resolvable claim text, then run E1 (uncertainty-gated verification) against an immutable baseline.
+
+## 2026-12-01 — CAC-001 phase 2: integrated cycle + E1 (measured)
+- Code: `barrot_agent/cognition/` — `state.py` (append-only claims, kinds observed/inferred/prediction/hypothesis/unknown, version per claim, digest-verified load), `metacognition.py` (UNSUPPORTED_CONCLUSION, CONTRADICTION, LOW_CONFIDENCE, HIGH_UNCERTAINTY, UNRESOLVED_PREDICTION), `relations.py` (guards: support, constant series, consistency, split-half, single-point dependence), `calibration.py` (Laplace-smoothed reliability map over `evolution/calibration_audit.audit`), `cycle.py` (8 stages, allowlist, gate on critical findings + calibrated < threshold + calibrated >= trust_ceiling).
+- E1 (`experiments/cac001/run_e1.py`, seed 7): predict artifact-vs-audit-fingerprint match. A no verify Brier 0.1359/ECE 0.1613/acc 0.8933/false-accept 0.107; B verify all acc 1.0 cost 1.0 (cost reference, not calibration); C before fit acc 1.0 cost 0.88; C after fit Brier 0.1293/ECE 0.1085/acc 1.0/cost 0.72. Learning is real but fixture-specific: fitted 0.40 bin -> 0.032 because that bin is always a byte flip.
+- Ground truth = `Fingerprint.create(name, size, text)`. Plain sha256 of bytes = 0/150; recomputed audit fingerprint = 150/150. Never label this task with a naive hash.
+- Negative results: 8 wrong verified predictions, 0 flagged by metacognition (no residual check exists yet). Cross-domain candidate rejected: r -0.3709, consistency 0.62.
+- Validation: 23 tests pass, flake8 clean, determinism check passes (everything stable except state.digest + timings). ~8 s, 0 tokens, ~36 MB RSS.
+- Docs: `docs/research/CAC-001-INTEGRATION.md`, `experiments/cac001/README.md`. Not merged to main.

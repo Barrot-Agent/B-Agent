@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import json
+import pytest
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.barrot_mcp_server import TOOLS, handle
+from scripts.barrot_mcp_server import TOOLS, ToolError, handle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -79,6 +80,61 @@ def test_flight_recorder_refuses_without_two_runs():
     result = call("flight_recorder_replay", {"mission_id": "no such mission", "skill_version": "1"})["result"]
     assert result["isError"] is True
     assert "INSUFFICIENT_DATA" in result["content"][0]["text"]
+
+
+def _record(task, round_number, **extra):
+    record = {
+        "task": task,
+        "round": round_number,
+        "role": "producer",
+        "asked": "do the thing",
+        "said": "did the thing",
+        "kept": ["a"],
+        "rejected": [],
+    }
+    record.update(extra)
+    return record
+
+
+def test_flight_recorder_replays_legacy_records_as_unstamped(tmp_path, monkeypatch):
+    import scripts.barrot_mcp_server as server
+
+    (tmp_path / "m.jsonl").write_text(
+        "\n".join(json.dumps(_record("legacy mission", n)) for n in (1, 2)) + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(server, "RECORDER", tmp_path)
+    result = server.flight_recorder_replay("legacy mission", "unstamped")
+    assert result["version_stamped"] is False
+    assert [run["round"] for run in result["runs"]] == [1, 2]
+    assert result["runs"][0]["kept"] == 1
+    assert "cost_usd" not in result["runs"][0]
+
+
+def test_flight_recorder_prefers_mission_id_and_stamps_version(tmp_path, monkeypatch):
+    import scripts.barrot_mcp_server as server
+
+    stamped = _record("some task", 1, mission_id="mission-x", skill_version="v2")
+    (tmp_path / "m.jsonl").write_text(
+        json.dumps(stamped) + "\n" + json.dumps(dict(stamped, round=2)) + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(server, "RECORDER", tmp_path)
+    result = server.flight_recorder_replay("mission-x", "v2")
+    assert result["version_stamped"] is True
+    assert len(result["runs"]) == 2
+
+
+def test_flight_recorder_does_not_match_a_different_version(tmp_path, monkeypatch):
+    import scripts.barrot_mcp_server as server
+
+    (tmp_path / "m.jsonl").write_text(
+        "\n".join(json.dumps(_record("m", n, skill_version="v2")) for n in (1, 2)) + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(server, "RECORDER", tmp_path)
+    with pytest.raises(ToolError):
+        server.flight_recorder_replay("m", "v1")
 
 
 def test_reverse_engineer_summarises_a_claims_file():

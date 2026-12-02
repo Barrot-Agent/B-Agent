@@ -1,0 +1,420 @@
+{
+  "gaps_from_capability_audit": [
+    {
+      "id": 1,
+      "name": "Market analysis + trading recommendations",
+      "priority": "medium"
+    },
+    {
+      "id": 2,
+      "name": "System degradation prediction",
+      "priority": "medium"
+    },
+    {
+      "id": 3,
+      "name": "Resource allocation ($5M engine)",
+      "priority": "medium"
+    },
+    {
+      "id": 4,
+      "name": "Multi-agent coordination",
+      "priority": "medium"
+    },
+    {
+      "id": 5,
+      "name": "Embodied learning (emulator)",
+      "priority": "medium"
+    },
+    {
+      "id": 6,
+      "name": "Creative content production (Stupid Sindy)",
+      "priority": "medium"
+    },
+    {
+      "id": 8,
+      "name": "Data contradiction resolution",
+      "priority": "medium"
+    },
+    {
+      "id": 9,
+      "name": "Video analysis + autofix",
+      "priority": "medium"
+    },
+    {
+      "id": 11,
+      "name": "Real-time security monitoring",
+      "priority": "high"
+    },
+    {
+      "id": 12,
+      "name": "Autonomous testing framework",
+      "priority": "high"
+    },
+    {
+      "id": 13,
+      "name": "Performance optimization pipeline",
+      "priority": "high"
+    },
+    {
+      "id": 14,
+      "name": "Knowledge graph construction",
+      "priority": "high"
+    },
+    {
+      "id": 15,
+      "name": "Cross-domain knowledge synthesis",
+      "priority": "high"
+    }
+  ],
+  "generated_at": "2026-11-20T20:13:47+00:00",
+  "git_written": false,
+  "inventory": {
+    "largest": [
+      {
+        "lines": 2379,
+        "path": "barrot_agent/orchestration/repository_repair.py"
+      },
+      {
+        "lines": 2190,
+        "path": "barrot_agent/research/scientific_discovery.py"
+      },
+      {
+        "lines": 1609,
+        "path": "scripts/barrot_agent.py"
+      },
+      {
+        "lines": 1250,
+        "path": "legacy/app_legacy.py"
+      },
+      {
+        "lines": 1223,
+        "path": "barrot_agent/smart_agent.py"
+      },
+      {
+        "lines": 1175,
+        "path": "barrot_agent/orchestration/shared_runtime.py"
+      },
+      {
+        "lines": 1133,
+        "path": "tests/test_repository_repair.py"
+      },
+      {
+        "lines": 1091,
+        "path": "barrot_agent/analysis/character_capability_analyzer.py"
+      },
+      {
+        "lines": 1037,
+        "path": "stupid_sindy/episodes.py"
+      },
+      {
+        "lines": 1005,
+        "path": "barrot_agent/ingestion/dependency_micro_ingestion.py"
+      }
+    ],
+    "modules": 239,
+    "python_files": 646,
+    "python_lines": 130901,
+    "test_files": 149,
+    "unguarded_egress": 16,
+    "untested": 76
+  },
+  "network_used": false,
+  "offline": true,
+  "plan": [
+    {
+      "action": "route unguarded network imports through network_guard",
+      "count": 16,
+      "order": 1,
+      "reversible": true,
+      "targets": [
+        "barrot_agent/ingestion/dependency_micro_ingestion.py",
+        "barrot_agent/research/formal_benchmarks.py",
+        "barrot_agent/orchestration/mcp_databricks.py",
+        "barrot_agent/ingestion/docs_ingestion.py",
+        "barrot_agent/barrot_brain.py",
+        "barrot_agent/analysis/vision_pipeline.py",
+        "barrot_agent/orchestration/shared_inference.py",
+        "barrot_agent/tools/free_image_gen.py",
+        "barrot_agent/mcp_sync.py",
+        "barrot_agent/infinite_ingest/sources.py"
+      ],
+      "why": "single-egress rule: a second egress path is unaudited egress"
+    },
+    {
+      "action": "write a characterisation test before touching the largest files",
+      "count": 32,
+      "order": 2,
+      "reversible": true,
+      "targets": [
+        "barrot_agent/ingestion/dependency_micro_ingestion.py",
+        "barrot_agent/research/formal_benchmarks.py",
+        "barrot_agent/mcp_sync.py",
+        "barrot_agent/analysis/character_capability_analyzer.py",
+        "barrot_agent/monetization/monetization_engine.py",
+        "barrot_agent/ingestion/merge_conflict_micro_ingestion.py",
+        "barrot_agent/agi/transformative_insights.py",
+        "barrot_agent/analysis/character_figure_search.py",
+        "barrot_agent/tools/stupid_sindy_series_generator.py",
+        "barrot_agent/monetization/mmi_data_analyzer.py"
+      ],
+      "why": "a 500+ line file with no test cannot be safely refactored"
+    },
+    {
+      "action": "add one test per untested module, highest score first",
+      "count": 76,
+      "order": 3,
+      "reversible": true,
+      "targets": [
+        "barrot_agent/ingestion/dependency_micro_ingestion.py",
+        "barrot_agent/research/formal_benchmarks.py",
+        "barrot_agent/orchestration/mcp_databricks.py",
+        "barrot_agent/ingestion/docs_ingestion.py",
+        "barrot_agent/barrot_brain.py",
+        "barrot_agent/analysis/vision_pipeline.py",
+        "barrot_agent/orchestration/shared_inference.py",
+        "barrot_agent/tools/free_image_gen.py",
+        "barrot_agent/analysis/character_capability_analyzer.py",
+        "barrot_agent/monetization/monetization_engine.py"
+      ],
+      "why": "coverage is the precondition for every later transmute"
+    },
+    {
+      "action": "close capability gaps that have no owning module",
+      "count": 13,
+      "order": 4,
+      "reversible": false,
+      "targets": [
+        "Market analysis + trading recommendations",
+        "System degradation prediction",
+        "Resource allocation ($5M engine)",
+        "Multi-agent coordination",
+        "Embodied learning (emulator)",
+        "Creative content production (Stupid Sindy)",
+        "Data contradiction resolution",
+        "Video analysis + autofix",
+        "Real-time security monitoring",
+        "Autonomous testing framework"
+      ],
+      "why": "a gap with no module cannot be fixed by refactoring"
+    }
+  ],
+  "root": "/root/barrot/Barrot-Agent",
+  "targets": [
+    {
+      "has_test": false,
+      "lines": 1005,
+      "path": "barrot_agent/ingestion/dependency_micro_ingestion.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "no test file names this module",
+        "1005 lines in one file"
+      ],
+      "score": 85,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 784,
+      "path": "barrot_agent/research/formal_benchmarks.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "no test file names this module",
+        "784 lines in one file"
+      ],
+      "score": 80,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 347,
+      "path": "barrot_agent/orchestration/mcp_databricks.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "no test file names this module"
+      ],
+      "score": 71,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 333,
+      "path": "barrot_agent/ingestion/docs_ingestion.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "no test file names this module"
+      ],
+      "score": 71,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 264,
+      "path": "barrot_agent/barrot_brain.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "no test file names this module"
+      ],
+      "score": 70,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 250,
+      "path": "barrot_agent/analysis/vision_pipeline.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "no test file names this module"
+      ],
+      "score": 70,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 133,
+      "path": "barrot_agent/orchestration/shared_inference.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "no test file names this module"
+      ],
+      "score": 67,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 129,
+      "path": "barrot_agent/tools/free_image_gen.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "no test file names this module"
+      ],
+      "score": 67,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": true,
+      "lines": 810,
+      "path": "barrot_agent/mcp_sync.py",
+      "reasons": [
+        "imports a network module without importing network_guard",
+        "810 lines in one file"
+      ],
+      "score": 56,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": true,
+      "lines": 396,
+      "path": "barrot_agent/infinite_ingest/sources.py",
+      "reasons": [
+        "imports a network module without importing network_guard"
+      ],
+      "score": 47,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": true,
+      "lines": 371,
+      "path": "barrot_agent/orchestration/mcp_github.py",
+      "reasons": [
+        "imports a network module without importing network_guard"
+      ],
+      "score": 47,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 1091,
+      "path": "barrot_agent/analysis/character_capability_analyzer.py",
+      "reasons": [
+        "no test file names this module",
+        "1091 lines in one file"
+      ],
+      "score": 46,
+      "unguarded_egress": false
+    },
+    {
+      "has_test": true,
+      "lines": 306,
+      "path": "barrot_agent/refinement/refiners.py",
+      "reasons": [
+        "imports a network module without importing network_guard"
+      ],
+      "score": 46,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": true,
+      "lines": 217,
+      "path": "barrot_agent/kimi_integration.py",
+      "reasons": [
+        "imports a network module without importing network_guard"
+      ],
+      "score": 44,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 947,
+      "path": "barrot_agent/monetization/monetization_engine.py",
+      "reasons": [
+        "no test file names this module",
+        "947 lines in one file"
+      ],
+      "score": 43,
+      "unguarded_egress": false
+    },
+    {
+      "has_test": false,
+      "lines": 901,
+      "path": "barrot_agent/ingestion/merge_conflict_micro_ingestion.py",
+      "reasons": [
+        "no test file names this module",
+        "901 lines in one file"
+      ],
+      "score": 43,
+      "unguarded_egress": false
+    },
+    {
+      "has_test": true,
+      "lines": 196,
+      "path": "barrot_agent/ingestion/riemann_harvest.py",
+      "reasons": [
+        "imports a network module without importing network_guard"
+      ],
+      "score": 43,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": true,
+      "lines": 175,
+      "path": "barrot_agent/evolution/intelligence_pipeline.py",
+      "reasons": [
+        "imports a network module without importing network_guard"
+      ],
+      "score": 43,
+      "unguarded_egress": true
+    },
+    {
+      "has_test": false,
+      "lines": 887,
+      "path": "barrot_agent/agi/transformative_insights.py",
+      "reasons": [
+        "no test file names this module",
+        "887 lines in one file"
+      ],
+      "score": 42,
+      "unguarded_egress": false
+    },
+    {
+      "has_test": false,
+      "lines": 842,
+      "path": "barrot_agent/analysis/character_figure_search.py",
+      "reasons": [
+        "no test file names this module",
+        "842 lines in one file"
+      ],
+      "score": 41,
+      "unguarded_egress": false
+    }
+  ]
+}

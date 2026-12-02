@@ -32,6 +32,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/EMAIL_QUICKSTART.md - Quick Start: Email Intelligence for Barrot
 - docs/GETTING_STARTED.md - Getting Started with B-Agent
 - docs/GLOBAL_STATE_MANIFEST.md - Barrot-\Omega State Manifest
+- docs/GPT_ACTIONS_SECURITY.md - GPT Actions connection contract
 - docs/GRANITE_INTEGRATION.md - IBM Granite 4.0-3b-vision Integration
 - docs/IMPLEMENTATION_SUMMARY.md - Character Capability Expansion - Implementation Summary
 - docs/INFINITE_INGESTION.md - Infinite Ingestion + Transmutation

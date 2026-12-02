@@ -195,3 +195,38 @@ def test_self_upgrade_proves_main_did_not_move():
     names = [s["name"] for s in _workflow()["jobs"]["audit_and_upgrade"]["steps"]]
     assert "Record origin/main before the run" in names
     assert "Verify the run did not write main" in names
+
+
+def test_plan_totals_do_not_depend_on_the_listing_limit(tmp_path):
+    root = make_tree(tmp_path)
+    narrow = audit(root, limit=1)
+    wide = audit(root, limit=50)
+    counts = lambda r: [s["count"] for s in r["plan"]]  # noqa: E731
+    assert counts(narrow) == counts(wide)
+    assert len(narrow["targets"]) == 1
+
+
+def test_urllib_parse_is_not_counted_as_egress(tmp_path):
+    root = make_tree(tmp_path)
+    (root / "barrot_agent" / "a" / "urls.py").write_text(
+        "from urllib.parse import urlparse\n" + "\n".join(f"z{i} = {i}" for i in range(120)),
+        encoding="utf-8",
+    )
+    report = audit(root, limit=50)
+    assert by_path(report)["barrot_agent/a/urls.py"]["unguarded_egress"] is False
+
+
+def test_urllib_request_is_counted_as_egress(tmp_path):
+    report = audit(make_tree(tmp_path), limit=50)
+    assert by_path(report)["barrot_agent/a/risky.py"]["unguarded_egress"] is True
+
+
+def test_ssl_alone_is_not_counted_as_egress(tmp_path):
+    """A server TLS wrapper imports ssl and makes no outbound request."""
+    root = make_tree(tmp_path)
+    (root / "barrot_agent" / "a" / "tls_server.py").write_text(
+        "import ssl\n" + "\n".join(f"w{i} = {i}" for i in range(120)),
+        encoding="utf-8",
+    )
+    report = audit(root, limit=50)
+    assert by_path(report)["barrot_agent/a/tls_server.py"]["unguarded_egress"] is False

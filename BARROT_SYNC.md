@@ -1441,3 +1441,111 @@
   what to improve, and it cannot tell whether Barrot got better overall
   (tests prove non-regression, not improvement). That is assisted
   self-modification, not RSI. Stated plainly so no later session inflates it.
+
+## Session 2026-11-27 - TASK_002 dual-agent tests + acceptance dir (done)
+- Worked in the separate clone /root/barrot/B-Agent-repair-20261125-113820,
+  branch repair/dual-agent-state-invalidation. The main checkout has no such
+  branch and no 4353e9b object - do not look for it here.
+- Verified at 4353e9b that add_report() lines 181-189 already reset every
+  derived field before _evaluate(). No production change was needed or made.
+- tests/test_v3_acceptance_matrix.py: call-time _resolve_artifact_dir /
+  _should_raise_on_collision / _prepare_artifact_dir; per-run subdir;
+  mkdir(parents=True, exist_ok=True); no unlink/rmtree. +80/-22.
+- tests/test_dual_agent_deliberation_repair.py: 10 tests, 0 skipped.
+- Verify: import exit 0; 10 passed; 6 passed (5 deliberation + 1 matrix);
+  pre-commit status had exactly the 3 expected entries.
+- Commit 9165476b5, one commit, exact message, not pushed.
+- First-run evidence 20261125T164512223011Z kept intact (31 files, 30 cases);
+  new run 20261127T223748Z alongside it.
+- Next: human decides whether to push; branch is 14 commits ahead of origin/main.
+
+## Session 2026-11-28 - TASK_003 forecast ledger research (done)
+- Wrote docs/research/forecast_ledger_connection.md (287 lines) in the repair
+  clone. No production or test file changed; no market data run.
+- Answer: no matching producer. walk_forward is a backtest evaluator; the
+  ledger is live/shadow issuance. Categorical mismatch, not a field rename.
+- Reusable piece: evaluate_candidate_readiness_uncertainty (exact v6 shape,
+  currently test-only). walk_forward calls the older generic bootstrap.
+- Still open: live producer, v6 readiness assembler, outcome resolver.
+
+## Session 2026-11-28 - TASK_003 readiness evaluator (done)
+- Added readiness_evaluator.py + test_readiness_evaluator.py, committed
+  5e5be6989 on repair/dual-agent-state-invalidation. No existing file modified.
+- Evaluator is an assembler/signer, not a bootstrap runner: requires a
+  readiness_evidence envelope (dataset manifest, raw receipt bytes, v6 paired
+  uncertainty, spans, statuses, metrics). Rejects the generic walk_forward
+  paired_uncertainty shape.
+- Tests: 13 new pass; existing forecast ledger suite 115 pass.
+- Still open: nothing wired to a live producer; no production key material.
+
+## Session 2026-11-28 - TASK_004 fresh-process recovery proof (done)
+- Added tests/test_autonomous_state.py, committed 1a9ba614e. No existing file
+  modified.
+- The load-bearing test runs a separate Python process with cwd=repo root,
+  loads the checkpoint, prints JSON, and asserts equality with the saved state.
+- Proof: 6 new pass; forecast ledger + readiness evaluator 128 pass unchanged.
+- Still open: no production wiring change; this task is proof only.
+
+## Session 2026-11-28 - TASK_007 hospitality revenue acceptance plan (done)
+- Wrote docs/planning/HOSPITALITY_REVENUE_ACCEPTANCE_PLAN.md, 399 lines,
+  committed 09802716c in the repair clone. No other file touched.
+- Verified: wc -l = 399 (cap 400); UNKNOWN count = 12 (min 3); six sections in
+  order; no Liquid-hostile markdown; git status shows only pre-existing untracked.
+- Finding: monetization package is prose, not billing. No payment processor, no
+  invoice path, no contract store, no charge ledger anywhere in barrot_agent/.
+- Next step: operator must decide whether to pursue P1+P3 (retainer + setup) and
+  obtain a legal opinion on entity/licensing before any revenue work.
+
+## Session 2026-11-29 - Telegram command bridge (implemented, tested)
+- What I did: built barrot_agent/telegram/ and tests/test_telegram_bot.py.
+  Reused inbound.gate for policy and BarrotExecutor for execution; no duplicate
+  command system, no new dependency.
+- What works now: /status, /help, /run, /confirm, /cancel. One authorized chat
+  id (private chat + sender must match). DENY is final; APPROVE needs a
+  single-use token with a 120s TTL. Commands and results are appended to
+  data/telegram/command_log.jsonl, redacted; audit write failure refuses
+  execution. Proof: 48 bridge tests; 75 with config tests; flake8 clean.
+- What is broken: nothing in the bridge. It is NOT running live - the bot token
+  is still missing, so startup exits 2 and names only the missing variable. The
+  authorized chat id is configured in .env (gitignored). No group support.
+  Pending tokens are in-memory (restart drops them).
+- Next step: Sean adds TELEGRAM_BOT_TOKEN to .env and runs
+  `python -m barrot_agent.telegram`; send /status from the authorized chat.
+- Commit scope: only code + tests + README/.env.example/.gitignore. .env is
+  gitignored. The 47 pre-existing dirty paths (collaboration record deletions,
+  test churn) were left untouched and were not committed.
+
+## 2026-12-01 — CAC-001 initial deliverable
+- Produced capability map + theory mapping + gap matrix in `docs/research/CAC-001-CAPABILITY-MAP.md`.
+- Built graded source inventory (10 records, 5 Q / 5 E) via the existing TRACE-5 path; MMI has no live acquisition wiring, recorded as a gap.
+- Implemented E0 calibration instrument: 424 records, 0 resolvable, no score. Negative result recorded, not hidden.
+- Tests: 66 passed across the new modules plus the eight adjacent evolution/collaboration suites; flake8 clean on all new files.
+- Broken/blocked: E1 cannot be scored until confidence records carry resolvable claim text.
+- Next: schema fix, then E1 controlled run.
+
+## 2026-12-01 — CAC-001 phase 2: integrated cycle + E1 measured
+- Built `barrot_agent/cognition/`: `state.py` (append-only claim store, five
+  epistemic kinds, digest-verified round trip), `metacognition.py` (five finding
+  codes), `relations.py` (four superficial-correlation guards), `calibration.py`
+  (reliability map reusing `evolution/calibration_audit.audit`), `cycle.py`
+  (eight-stage pass, allowlisted actions, act/abstain gate).
+- E1 on 150 real audit artifacts, seed 7, 75 fit / 75 holdout:
+  A heuristic no verify = Brier 0.1359, ECE 0.1613, acc 0.8933, false accept
+  10.7%, cost 0.0; B verify all = Brier 0, acc 1.0, cost 1.0 (cost reference
+  only); C before fit = acc 1.0, cost 0.88; C after fit = Brier 0.1293,
+  ECE 0.1085, acc 1.0, cost 0.72. Learning moved cost 0.88 -> 0.72 and ECE
+  0.161 -> 0.108 on the holdout.
+- Ground truth had to be `Fingerprint.create(name, size, text)`; plain byte
+  SHA-256 matches 0/150 audit fingerprints. Do not label this task with a naive
+  hash.
+- Tests: 23 passed (`test_cognition_core.py` 16, `test_cognition_cycle.py` 7),
+  flake8 clean. `check_determinism.py`: two runs agree except state.digest and
+  timings. Cost: ~8 s, 150 files, 0 tokens, ~36 MB RSS.
+- Broken/negative: 8 wrong verified predictions, 0 flagged by metacognition
+  (checks are structural, no residual check). Only cross-domain candidate
+  rejected: r -0.3709, consistency 0.62, "weak coefficient".
+- Commit scope: only `barrot_agent/cognition/`, `tests/test_cognition_*.py`,
+  `experiments/cac001/`, `docs/research/CAC-001-INTEGRATION.md`. Pre-existing
+  dirty paths left untouched. Branch not merged to main.
+- Next: add a residual finding code (prediction vs outcome) and re-run E1 to see
+  whether error detection becomes non-zero.

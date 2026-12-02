@@ -42,9 +42,14 @@ SKIP_DIRS = {
     ".tox", ".nox", "site-packages", ".idea", ".vscode", "worktrees",
 }
 
+# Outbound network surfaces only. Importing a module here starts a request or
+# opens a raw connection. Deliberately excluded, each after a false positive:
+#   urllib.parse, http.server  - build URLs, serve HTTP, make no request
+#   ssl                       - a TLS wrapper; direction-neutral, and every
+#                               real client also imports socket/urllib
 EGRESS_MODULES = {
-    "urllib", "requests", "socket", "ssl", "httpx", "aiohttp",
-    "urllib3", "http", "ftplib", "telnetlib", "smtplib",
+    "urllib.request", "urllib.error", "urllib3", "requests", "httpx", "aiohttp",
+    "socket", "http.client", "ftplib", "telnetlib", "smtplib",
 }
 
 GUARD_MARKER = "network_guard"
@@ -119,6 +124,7 @@ def _line_count(path: Path) -> int:
 
 
 def _imports(path: Path) -> set[str]:
+    """Dotted module names imported anywhere in the file."""
     try:
         tree = ast.parse(path.read_text(encoding="utf-8", errors="ignore"))
     except (OSError, SyntaxError):
@@ -126,10 +132,19 @@ def _imports(path: Path) -> set[str]:
     found: set[str] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            found.update(alias.name.split(".")[0] for alias in node.names)
+            found.update(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
-            found.add(node.module.split(".")[0])
+            found.add(node.module)
     return found
+
+
+def _is_egress(imports: set[str]) -> bool:
+    for name in imports:
+        if name in EGRESS_MODULES or name.split(".")[0] in EGRESS_MODULES:
+            return True
+        if any(name.startswith(module + ".") for module in EGRESS_MODULES):
+            return True
+    return False
 
 
 def _mentions(path: Path, needle: str) -> bool:
@@ -181,7 +196,7 @@ def audit(root: Path = Path("."), limit: int = CHURN_LIMIT) -> dict:
                 path=rel,
                 lines=lines,
                 has_test=_has_test(root, path),
-                imports_egress=bool(imports & EGRESS_MODULES),
+                imports_egress=_is_egress(imports),
                 guarded=_mentions(path, GUARD_MARKER),
             )
         )
@@ -199,7 +214,7 @@ def audit(root: Path = Path("."), limit: int = CHURN_LIMIT) -> dict:
         )
 
     ranked = sorted(modules, key=lambda m: (-m.score, -m.lines, m.path))
-    targets = [
+    scored = [
         {
             "path": m.path,
             "score": m.score,
@@ -210,7 +225,11 @@ def audit(root: Path = Path("."), limit: int = CHURN_LIMIT) -> dict:
         }
         for m in ranked
         if m.score > 0
-    ][:limit]
+    ]
+    # The plan counts the whole tree. `limit` trims the per-file listing only;
+    # letting it shrink the plan totals would make the summary depend on how
+    # many rows the caller asked to see.
+    targets = scored[:limit]
 
     gaps: list[dict] = []
     audit_path = root / "barrot_capability_audit.json"
@@ -221,7 +240,7 @@ def audit(root: Path = Path("."), limit: int = CHURN_LIMIT) -> dict:
         except (OSError, ValueError):
             gaps = []
 
-    plan = _plan(inv, targets, gaps)
+    plan = _plan(inv, scored, gaps)
 
     return {
         "offline": True,

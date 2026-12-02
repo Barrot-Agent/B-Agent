@@ -187,3 +187,8 @@
 {"actor": "heuristic", "delta": 0.0, "notes": "no mechanical improvement left", "role": "refine", "round": 1, "score_after": 1.0, "score_before": 1.0, "ts": "2026-11-17T08:49:41.780473+00:00", "verdict": "CONVERGED"}
 {"actor": "heuristic", "delta": 0.0, "notes": "no mechanical defects detected", "role": "critique", "round": 1, "score_after": 1.0, "score_before": 1.0, "ts": "2026-11-17T08:49:41.792869+00:00", "verdict": "CONVERGED"}
 {"actor": "heuristic", "delta": 0.0, "notes": "no mechanical improvement left", "role": "refine", "round": 2, "score_after": 1.0, "score_before": 1.0, "ts": "2026-11-17T08:49:41.802487+00:00", "verdict": "CONVERGED"}
+{"actor": "heuristic", "delta": 0.05, "notes": "dedupe/normalize pass", "role": "refine", "round": 0, "score_after": 1.0, "score_before": 0.95, "ts": "2026-11-22T03:46:42.785174+00:00", "verdict": "REFINED"}
+{"actor": "heuristic", "delta": 0.0, "notes": "no mechanical defects detected", "role": "critique", "round": 0, "score_after": 1.0, "score_before": 1.0, "ts": "2026-11-22T03:46:42.789813+00:00", "verdict": "CONVERGED"}
+{"actor": "heuristic", "delta": 0.0, "notes": "no mechanical improvement left", "role": "refine", "round": 1, "score_after": 1.0, "score_before": 1.0, "ts": "2026-11-22T03:46:42.791091+00:00", "verdict": "CONVERGED"}
+{"actor": "heuristic", "delta": 0.0, "notes": "no mechanical defects detected", "role": "critique", "round": 1, "score_after": 1.0, "score_before": 1.0, "ts": "2026-11-22T03:46:42.792279+00:00", "verdict": "CONVERGED"}
+{"actor": "heuristic", "delta": 0.0, "notes": "no mechanical improvement left", "role": "refine", "round": 2, "score_after": 1.0, "score_before": 1.0, "ts": "2026-11-22T03:46:42.793527+00:00", "verdict": "CONVERGED"}
