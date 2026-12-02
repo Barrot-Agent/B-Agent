@@ -426,7 +426,7 @@ def test_candidate_history_manifest_detects_truncation(tmp_path):
     )
     original_lines = history_path.read_text(encoding="utf-8").splitlines()
     assert len(original_lines) == 2
-    history_path.write_text(original_lines[0] + "\\n", encoding="utf-8")
+    history_path.write_text(original_lines[0] + "\n", encoding="utf-8")
     truncated_bytes = history_path.read_bytes()
 
     result = capture_event_discovery(

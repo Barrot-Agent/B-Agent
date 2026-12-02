@@ -162,6 +162,10 @@ jobs:
                   echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
                   echo "::notice::Predecessor predates candidate-history persistence; the new ledger will record an explicit legacy gap."
                 fi
+              else
+                echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
+                echo "::warning::Predecessor raw artifact could not be downloaded; candidate-history continuity will be marked as a gap."
+              fi
             else
               echo "BARROT_RECEIPT_CHAIN_CONTINUITY_STATUS=MISSING_PREDECESSOR_ARTIFACT" >> "$GITHUB_ENV"
               echo "BARROT_PREVIOUS_EVENT_DISCOVERY_HISTORY_RUN_ID=$previous_run_id" >> "$GITHUB_ENV"
