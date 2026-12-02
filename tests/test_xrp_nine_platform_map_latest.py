@@ -1056,7 +1056,9 @@ def test_full_repository_suite_is_not_duplicated_on_integration_push():
         if line.startswith("  ") and not line.startswith("    "):
             break
         full_suite_block.append(line)
-    assert "    if: github.event_name != 'push' || github.ref == 'refs/heads/main'" in full_suite_block
+    assert "    if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'integration/')" in full_suite_block
+    assert "integration push is authoritative" in full_suite_block
+    assert "github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/')" in full_suite_block
     assert "  pull_request:" in lines
     assert "  workflow_dispatch:" in lines
 
