@@ -6,7 +6,7 @@ name: Money audit
 
 on:
   push:
-    branches: [main]
+    branches: [main, "integration/**"]
     paths:
       - "data/**"
       - "docs/**"
@@ -26,6 +26,8 @@ concurrency:
 
 jobs:
   audit:
+    name: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/') && 'audit (integration push is authoritative)' || 'audit' }}
+    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'integration/') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
