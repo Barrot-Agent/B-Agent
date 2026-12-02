@@ -1,15 +1,44 @@
-# BARROT-A2A-WORKER - GPT <-> Barrot-Agent bridge
-# V3-OK | main: b251f30d
-# Rule: M1 cannot trigger M5. Worker only routes, never executes M5 alone.
-import json, os, time
-QUEUE = "docs/a2a-queue.json"
-def load():
-    return json.load(open(QUEUE)) if os.path.exists(QUEUE) else []
-def save(q): json.dump(q, open(QUEUE,"w"), indent=2)
-def send(frm, to, mission, msg):
-    q = load()
-    q.append({"from":frm,"to":to,"mission":mission,"msg":msg,"ts":time.time(),"status":"queued"})
-    save(q)
-    return f"A2A-OK: {frm} -> {to} [{mission}] queued"
-print(send("GPT","Barrot-Agent","M1","A2A handshake - V3 live"))
-print(f"QUEUE: {len(load())} message(s)")
+"""Reference-only local envelope helper; not an authenticated A2A worker.
+
+The live A2A runtime is implemented elsewhere. This example constructs an
+envelope for inspection only; it never writes, sends, or dispatches it.
+"""
+from pathlib import Path
+import json
+import time
+
+QUEUE = Path(__file__).with_name("a2a-queue.json")
+
+
+def load(path=None):
+    queue_path = Path(path) if path else QUEUE
+    if not queue_path.exists():
+        return []
+    data = json.loads(queue_path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError("The reference queue must be a JSON list.")
+    return data
+
+
+def send(frm, to, mission, message, timestamp=None):
+    """Build an example envelope without transmitting or persisting it."""
+    return {
+        "from": frm,
+        "to": to,
+        "mission": mission,
+        "msg": message,
+        "ts": time.time() if timestamp is None else timestamp,
+        "status": "example_only",
+        "transport_status": "NOT_CONFIGURED",
+    }
+
+
+def main():
+    envelope = send("GPT", "Barrot-Agent", "M1", "Reference envelope only.")
+    print("REFERENCE ONLY: envelope constructed, not sent or persisted.")
+    print(envelope)
+    print("Existing sample queue entries:", len(load()))
+
+
+if __name__ == "__main__":
+    main()

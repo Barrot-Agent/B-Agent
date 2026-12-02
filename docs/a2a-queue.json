@@ -3,8 +3,9 @@
     "from": "GPT",
     "to": "Barrot-Agent",
     "mission": "M1",
-    "msg": "A2A handshake - V3 live",
+    "msg": "Static documentation fixture; no live A2A transport.",
     "ts": 1796211962.3003404,
-    "status": "queued"
+    "status": "example_only",
+    "note": "Not a live queue. The reference worker does not send, persist, or dispatch messages."
   }
 ]

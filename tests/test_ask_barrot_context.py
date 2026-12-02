@@ -58,3 +58,14 @@ def test_answer_artifact_writer_never_overwrites_existing_user_files(tmp_path):
     assert first.read_text(encoding="utf-8") == "new answer one"
     assert second.read_text(encoding="utf-8") == "new answer two"
     assert existing.read_text(encoding="utf-8") == "user-owned answer"
+
+
+def test_current_mission_handoff_loader_injects_canonical_state(tmp_path):
+    (tmp_path / "BARROT_MISSION_HANDOFF_CURRENT.md").write_text(
+        "# Current state\nthree co-equal missions\n", encoding="utf-8"
+    )
+    loaded = ask_barrot.load_current_mission_handoff(tmp_path)
+    assert "three co-equal missions" in loaded
+    assert "Canonical current Barrot mission handoff" in loaded
+
+
