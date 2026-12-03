@@ -8,7 +8,7 @@ Exactly three co-equal highest-priority missions:
 3. Long-horizon continuity and capability development.
 None may be deferred behind another. Barrot V3 remains the shared execution, orchestration, safety, provenance, authorization and verification foundation. Recursive self-improvement and transmutation are supporting programs. Revenue/customer acquisition is cross-mission. Sellbird is Barrot-technology-only; outbound remains paused.
 
-## Repository and integration
+## Repository and integration state
 - Repository: `Barrot-Agent/B-Agent`; main SHA: `1c66549f1d60dd037c7a75b30897e6885520a18b`. Main remains protected; detailed branch-protection policy is unreadable through the connector (403).
 - Primary integration: [PR #1728](https://github.com/Barrot-Agent/B-Agent/pull/1728), branch `integration/audio-brief-sample-playback-successor-20261201`. Exact tested commit: `1ba861433414d991b92ac740e170d2ed9bf776d4`; 128 ahead / 0 behind main, merge base current main, 32 changed paths. Existing branch/history preserved; no new PR.
 - Exact-head CI [47134338366](https://github.com/Barrot-Agent/B-Agent/actions/runs/47134338366): Tests passed and **Full repository test suite passed**; the full-suite job ran every tracked active repository test and enforced core plus mission-critical package coverage floors. This supersedes the earlier handoff-contract failure. Dependency audit [47134338478](https://github.com/Barrot-Agent/B-Agent/actions/runs/47134338478), money audit [47134338329](https://github.com/Barrot-Agent/B-Agent/actions/runs/47134338329), conflict integrity [47134338369](https://github.com/Barrot-Agent/B-Agent/actions/runs/47134338369), and Pages validation in CI passed on the same commit.
