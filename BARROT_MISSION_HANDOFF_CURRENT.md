@@ -48,3 +48,33 @@ Sellbird is the prospecting/outreach product `ethanplusai/sellbird`, not an appr
 3. Re-check exact-head dependency/security audit, conflict-integrity, Pages validation and fail-closed merge gate. Keep merge blocked until independent review and explicit Pages-publication authorization are satisfied; do not add authorization labels or bypass protections.
 4. Continue XRP receipt completeness/drift/walk-forward validation, audio comparative listening/sample-rights/DAW deliverables, and independent-host continuity testing as parallel co-equal workstreams. Withhold directional forecasts until admission criteria pass.
 5. Keep Sellbird Barrot-only; prospecting, paid lookups, outbound and revenue claims remain disabled until separately approved and evidenced.
+
+## December 3 reconciliation — 2026-12-03T13:12Z
+
+### Repository snapshot — EXECUTED / VERIFIED
+- Current main: `1c66549f1d60dd037c7a75b30897e6885520a18b`; protected branch. Recursive main tree: **3,286 entries**, not truncated; tree SHA `36095c9d4ac866a7fa4ad2796eba820a64e00e2a`.
+- Open PR inventory reconciled: #1728 audio/continuity integration; #1735 conflicting five-mission draft; #1730 unique XRP receipt research; #1736 partial B-ACES candidate factory; #1737 ProviderClient/DeepSeek adapter (no live provider request); #1733 Databricks CLI dependency update; #1734 Hugging Face Hub dependency compatibility blocked; #1727 and #1732 preserved superseded source records.
+- Exactly three co-equal priority-1 missions remain the current owner direction: XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development. Barrot V3 is the shared execution/orchestration/safety/verification foundation. RSI and transmutation are not separate co-equal primary missions under the latest instruction.
+- PR #1735 proposes five priority-1 missions and directly conflicts with the latest December 3 direction. A correction comment was posted on #1735 (comment 7379441797); keep its draft blocked and do not merge or synchronize it.
+
+### PR #1728 exact-head checks — EXECUTED / PARTIALLY VERIFIED
+- Current head: `dbb09659b6a8b17e569b4b9dd21548b35ca299d2`, 125 commits, 32 changed paths, 123 ahead / 0 behind main at last PR metadata read; mergeable, non-draft.
+- Authoritative integration-branch push CI [47112350288](https://github.com/Barrot-Agent/B-Agent/actions/runs/47112350288): core tests passed; Pages validation passed; **Full repository test suite was still running at checkpoint**. The PR-event full-suite job was skipped because integration push CI is authoritative. Do not reuse a parent-head test result.
+- Dependency audit [47112350357](https://github.com/Barrot-Agent/B-Agent/actions/runs/47112350357) passed; money audit [47112350512](https://github.com/Barrot-Agent/B-Agent/actions/runs/47112350512) passed; conflict integrity [47112350287](https://github.com/Barrot-Agent/B-Agent/actions/runs/47112350287) passed.
+- Audio Render Integration [47112358882](https://github.com/Barrot-Agent/B-Agent/actions/runs/47112358882) succeeded as a workflow but correctly skipped the render job because the latest commit changed no audio inputs. This is not a fresh render. Historical full-song render evidence remains as stated above.
+- Gated merge [47112350497](https://github.com/Barrot-Agent/B-Agent/actions/runs/47112350497) was still in progress at checkpoint. No independent reviews are submitted. Main requires Full repository test suite, audit, pip-audit and merge-tree verification. Do not merge; do not add `pages-deploy-approved`. Main pushes automatically publish GitHub Pages and explicit publication authorization is not present.
+
+### Main mission manifest discrepancy — VERIFIED
+- Both main copies, `data/missions/primary_mission.json` and `barrot_agent/data/missions/primary_mission.json`, still state exactly three priority-1 missions and supporting priority-2 programs. Their blob content was fetched directly from main.
+- The open draft #1735 changes runtime contracts/manifests to five missions and conflicts with the current owner instruction. Do not allow that draft to supersede the three-mission requirement.
+- Note: main tree contains a test named `tests/test_five_mission_portfolio.py`; its assertions currently check the three-mission manifest. Treat the filename as stale/misleading, not evidence of five active missions.
+
+### Next bounded actions
+1. Recheck authoritative push full-suite run 47112350288 and gated merge 47112350497 on the exact current head; if the full suite fails, fix only on #1728 and rerun the full suite.
+2. Keep #1735 blocked; do not merge or sync its five-mission changes.
+3. After #1728 reaches legitimate merge readiness, still require independent review and explicit authorization for automatic Pages publication; never bypass branch protection.
+4. Inspect the next XRP primary-event capture and verify event-to-receipt linkage before changing ingestion code.
+5. Obtain human listening acceptance and a reproducible editable DAW project; technical QC alone is not acceptance.
+6. Continue independent-host continuity verification; keep Sellbird outbound paused.
+
+No merge, deployment-label change, Space restart, secret rotation, external model dispatch, paid prospect lookup, outbound email, Kaggle submission, paper trade, funds transfer, or real-money action occurred in this checkpoint.
