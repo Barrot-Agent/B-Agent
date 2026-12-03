@@ -39,15 +39,6 @@ Sellbird is the open-source prospecting/outreach product `ethanplusai/sellbird`,
 - **VERIFIED:** main SHA/tree; #1728 latest branch tip and ancestry; recursive tree fetched on main and branch (3,286 entries on main; branch tree fetched); handoff length 7,802 and required section labels; exact-head full repository suite and coverage gates passed; exact-head dependency audit and conflict-integrity passed; Pages validation passed; gated readiness failed closed for missing Pages authorization; no independent #1728 reviews.
 - **NOT VERIFIED:** independent approval and Pages-publication authorization; merge approval/Pages authorization; XRP event-receipt completeness/predictive edge/calibration; audio artistic acceptance/rights/DAW project; independent-host continuity; eight external platform connections; Sellbird readiness/revenue.
 
-## Next bounded actions
-1. Run the full repository suite on latest #1728 tip; fix any failures without narrowing coverage, then verify exact-head security, merge-tree and fail-closed gates.
-2. Keep #1728 unmerged until exact-head checks, independent approval, branch protection and explicit Pages-publication authorization pass.
-3. Quantify XRP event/raw-receipt linkage, immutable retention, feature completeness, drift and chronological walk-forward results; withhold forecasts.
-4. Obtain level-matched audio listening, clear sample rights and verify editable DAW interchange.
-5. Demonstrate independent-host encrypted continuity/replay protection; test external platform authentication/data flow individually.
-6. Keep Sellbird Barrot-only/outbound paused until IMAP fail-closed behavior, mailbox/compliance/suppression controls, qualified audience, offer, message and explicit sending approval are verified.
-
-
 ## Run 11 — 2026-12-03T11:04Z
 - Main remains `1c66549f1d60dd037c7a75b30897e6885520a18b`; complete recursive tree SHA `36095c9d4ac866a7fa4ad2796eba820a64e00e2a`, 3,286 entries. No main mutation.
 - #1728 remains the sole audio/continuity integration branch, head `ece6b95a8b1b5932b64e268151c531aa6b90a1bb`, open/non-draft/mergeable. #1735 remains draft/blocked because its five-primary scope conflicts with the owner's exactly-three-mission instruction. Corrections already recorded on both PR discussions.
