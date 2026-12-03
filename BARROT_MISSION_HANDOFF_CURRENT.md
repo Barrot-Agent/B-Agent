@@ -55,3 +55,31 @@ The role/evidence/least-privilege map is designed. Only ChatGPT-session → GitH
 3. Conduct level-matched human audio listening; clear rights and verify an editable DAW/interchange project.
 4. Demonstrate independent-host encrypted continuity and authenticated cross-model recovery.
 5. Keep Sellbird paused until #302 merges and passes full exact-head tests; then verify mailbox, suppression, compliance and explicit campaign approvals.
+
+
+## Scheduled continuation checkpoint — 2026-12-02T23:17Z
+
+### Repository / integration — EXECUTED / VERIFIED
+- Current main remains `1c66549f1d60dd037c7a75b30897e6885520a18b`; recursive tree verified at 3,286 entries.
+- Existing integration PR #1728 remains the single audio/continuity integration branch. Current head at inspection: `e9dfa4877326a20bbd969545099e6df0151403f0`; compare against current main: 109 ahead / 0 behind, merge base equals main; 32 changed paths. No branch rewrite, force-push or new PR.
+- Exact-head CI run [46976305766](https://github.com/Barrot-Agent/B-Agent/actions/runs/46976305766), dependency audit [46976305829](https://github.com/Barrot-Agent/B-Agent/actions/runs/46976305829), conflict-integrity [46976305886](https://github.com/Barrot-Agent/B-Agent/actions/runs/46976305886), and audio integration [46976305832](https://github.com/Barrot-Agent/B-Agent/actions/runs/46976305832) succeeded. Money audit was skipped. Gated merge [46976305680](https://github.com/Barrot-Agent/B-Agent/actions/runs/46976305680) failed closed for one explicit reason: missing `pages-deploy-approved`. GitHub Pages publishes automatically on main pushes. No independent PR reviews exist. Do not add the label or merge without explicit publication authorization and required independent approval/checks.
+- PR #1735 is still draft and conflicts with the current three-primary mission direction by declaring five co-equal missions. It has no reviews; do not promote it. Keep recursive self-improvement and transmutation as priority-2 supporting programs.
+
+### XRP scheduled ingestion — EXECUTED / VERIFIED; forecast withheld
+- Latest scheduled run inspected: [XRP Public Market Ingestion #46993079197](https://github.com/Barrot-Agent/B-Agent/actions/runs/46993079197), on current main SHA. Data cutoff **2026-12-02T23:17:07.513450Z**; evaluation **23:17:19.440764Z**.
+- Receipt chain continued and verified from predecessor run 46983261781: sequence **299**, chain SHA-256 `bb590af0459f0db209ce132da6a4e9fd01358a8193d5c121d4a91c3b0d4494aa`. SQLite integrity `ok`; feature-store checkpoint valid. The feature-store cumulative history contains 65,401 records; the run delta contains 490 feature records, 123 eligible and 367 excluded. GitHub Actions cache remains read-only after configured budget exhaustion; per-run checkpoint restore continues to work.
+- Event registry: 159 events; 48 receipt records; 7 verified digest-only canonical links and 152 missing raw receipt hashes. Current scheduled event capture is `NOT_SCHEDULED` (13 requested curated sources, zero new captures). Event receipts are digest-only, stored in same-branch GitHub Actions artifacts with 90-day retention; not WORM and no external timestamp anchor.
+- Drift: **0/206 evaluated**, `INSUFFICIENT_DATA`. Three licensed XRP Insights sources remain disabled pending written permission. SEC capture remains unconfigured (no monitored User-Agent). Model eligibility false; forecast `NOT_ISSUED`. No directional forecast, paper trade or real-money action.
+- The scheduled run completed successfully; that establishes ingestion execution, not market consensus or prediction validity.
+
+### Portfolio and authorization — VERIFIED
+- Exactly three co-equal priority-1 missions: XRP intelligence/prediction, professional audio, and long-horizon continuity/capability development. Barrot V3 remains the shared execution/orchestration/safety/verification foundation. Revenue is a cross-mission objective; Sellbird remains Barrot-only and outbound remains paused.
+- Audio pipeline evidence and limitations remain unchanged: technical render/QC exists; human comparative listening, cleared samples, and native DAW project are not verified. Prior user quality baseline remains 3/10.
+- Continuity: local durable state and fresh-process tests exist; independent-host encrypted recovery and authenticated cross-provider synchronization remain unverified. Only ChatGPT-session to GitHub connector data flow is tested.
+- No merge, deployment, publication, secret rotation, Space restart, external model transfer, outbound message, paid lookup, Kaggle submission, paper trade or funds transfer occurred.
+
+### Next concrete actions
+1. Keep #1728 as the sole audio/continuity integration branch; resolve the Pages publication authorization and independent-review gates before merge.
+2. Continue event raw-source capture and receipt linkage without relaxing lawful-source permissions; add drift-eligible observations and complete chronological walk-forward evaluation before any forecast admission.
+3. Complete level-matched human audio evaluation and rights-cleared sample/native DAW interchange validation.
+4. Demonstrate independent-host continuity and test platform authentication/data flows individually before claiming nine-platform coordination.
