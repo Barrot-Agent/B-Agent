@@ -21,6 +21,7 @@ from .midi_export import export_midi
 from .musical_dna import MusicalEvent, MusicalManifest, MusicalSection
 from .production_brief import BriefError, load_brief
 from .production_qc import analyze_wav
+from .mix_master import mix_and_master
 
 SR = 44100
 BEATS_PER_BAR = 4
