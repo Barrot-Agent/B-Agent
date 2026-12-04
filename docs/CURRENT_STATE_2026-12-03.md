@@ -1,0 +1,106 @@
+# BARROT — CURRENT STATE OF TRUTH
+**As of:** 2026-12-03
+**Authority:** Supersedes all prior mission-count claims. Reflects user directive of 2026-12-02.
+
+## 1. THE FIVE MISSIONS (LOCKED)
+
+Five co-equal top-level missions. None subordinate. Shared infrastructure supports all five.
+
+**M1 — XRP Intelligence and Prediction-Engine Mastery.** Source-grounded XRPL/market intelligence, walk-forward vs baselines, immutable pre-outcome forecasts, no auto-trading without separate authorization.
+
+**M2 — Professional Audio Production and Audio-Technology Engineering.** Arrangement, MIDI, stems, mix/master prep. User creative direction required. Distinguish previews from verified deliverables. No unverified voice likeness or commercial use without rights.
+
+**M3 — Long-Horizon Continuity, Memory and Capability Development.** Durable state, B-ACES skill lifecycle, MMI canonical ingestion. Commercialization is a workstream under this mission.
+
+**M4 — Recursive Self-Improvement (RSI) and AGI-Directed Capability Development.** Bounded, auditable. No self-approval loops. Baseline + bounded change + reproducible test + human approval + rollback. No AGI claim without operational definition and evidence.
+
+**M5 — Transmutation: Skill Synthesis and Domain/Specialist Shifting.** (a) Skill synthesis in B-ACES format, tested before promotion. (b) Domain shifting across named roles with role-specific vocabulary, tools, validation, recorded transitions. Extends `barrot_agent/inbound/transmutation.py`. No parallel registry.
+
+**Not missions:** Cross-platform orchestration = Shared Architecture Layer 2. Commercialization = workstream under M3. CAC-001 = foundational research (no consciousness claim).
+
+## 2. VERIFIED WORKING (315+ tests passing)
+
+- dual_agent_deliberation.py (115 tests)
+- forecast_ledger.py (115 tests)
+- readiness_evaluator.py (13 tests)
+- autonomous_state.py (6 tests)
+- Mission fairness (2 files, 23 tests)
+- Audio modules (43 tests, 1 skip)
+
+Do NOT rebuild. If believed broken, run tests first.
+
+## 3. ALREADY EXISTS (do not rebuild)
+
+- AutonomousTaskStore (atomic writes, fcntl locks, wired into autonomous_loop + learning_curriculum)
+- MissionRegistry + LearningCurriculum (durable round-robin scheduler)
+- MMILedger + BarrotPolymathIngestion
+- VerifiedLearningStore
+- claim_integrity / claim_lifecycle / cognitive_integrity / corroboration
+- xrp_public_ingestion.py (339KB; --coinbase-backfill-days 365 works, ~3min)
+- production_pipeline.py (end-to-end audio: brief → final.wav + 5 stems + 5 MIDI + QC)
+- 24 WAVs in tracks/kits/pd/ + kit.json (12-role mapping)
+
+## 4. CONFIRMED GAPS
+
+- XRP candidate model (walk_forward evaluates baselines only)
+- XRP continuous hourly capture (single backfill gives insufficient_out_of_sample_origins: 0<100)
+- No model/task router (only drop_router.py = file router)
+- Audio quality 3/10 (pipeline uses np.sin synthesis at production_pipeline.py:147, ignores real samples)
+
+## 5. KEY DECISIONS (settled)
+
+| Decision | Resolution |
+|---|---|
+| Mission count | Five co-equal (locked 2026-12-02) |
+| OpenCode | User channel; not repo runtime dependency |
+| Transmutation | Mission 5: skill synthesis + domain shifting |
+| Ed25519 keypair | One key, ~/.barrot-secrets/evaluator_ed25519.key, deferred |
+| Belize property | Free help for mother; not revenue |
+| US co-hosting | Revenue lane; LLC + agreement + state check |
+| Audio goal | Vocalist-ready (not radio-ready; unreachable at $0) |
+
+## 6. CURRENT WORK IN PROGRESS
+
+**TASK_009 — Load real drum samples.** Modify `production_pipeline.py` line 147: check kit.json first, fall back to synth. ~100 lines. Baseline before: peak=-1.0 dBFS, rms=-21.08, phase=0.9844, 80.84s, 0 clipping, rating 3/10. After: copy $HOME/prod_test2/final.wav to phone, listen, rate.
+
+## 7. NEXT TASKS (audio quality path)
+
+1. TASK_009 — real drum samples (in progress)
+2. TASK_010 — QC gate: vocalist_ready_check refuses to claim ready unless peak≤-1.0, rms≥-18, phase 0.30-0.95, 0 clipping, all stems audible
+3. TASK_011 — Gain staging (fix rms=-21 → -14 to -16)
+4. TASK_012 — EQ + frequency carving
+5. TASK_013 — Compression + glue
+6. TASK_014 — Stereo width (fix phase=0.98 → 0.5-0.8)
+7. TASK_015 — Reverb + delay
+8. TASK_016 — Loudness + limiter (-14 LUFS, -1.0 dBTP)
+9. TASK_017 — Arrangement dynamics
+
+Honest ceiling after all nine: 5-6/10. Not radio-ready. Vocalist-ready = you sing over it without fighting.
+
+## 8. DISCIPLINE (proven this project)
+
+**PROBE BEFORE BUILD.** 21+ times "we need to build X" was wrong — grep proved X existed. Every probe-first task clean. Every build-without-probe wrong.
+
+1. grep -rn "X" barrot_agent/ | grep -v test before any spec
+2. Cite line numbers in every claim
+3. No fabrication; no "done" without test output
+4. /tmp not writable on Termux — use $HOME
+5. Paste buffer truncates >1.5KB — split into chunks
+6. User is not a developer — plain language
+7. User is broke — free/local/phone-only by default
+
+## 9. REPOSITORY STATE
+
+**Local:** ~/barrot/B-Agent-repair-20261125-113820
+**Local branch:** repair/cursor-store-restoration
+**Remote branch:** origin/repair/dual-agent-state-invalidation-session-1130
+**Latest commit:** ee4a4133a
+**Remote:** https://github.com/Barrot-Agent/B-Agent.git
+
+**Second clone exists:** ~/barrot/Barrot-Agent (branch phase1/digital-downloads-paid-issue-pr). Separate working tree. Work written there does NOT appear in repair checkout.
+
+## 10. WHAT THE USER WANTS
+
+Five missions operational first. Then Barrot self-implements future missions via transmutation + RSI. The five are the training ground; the pattern (probe → build → test → measure → decide) is the RSI loop.
+
+**Do not fabricate. Do not overclaim. Probe before build.**
