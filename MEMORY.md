@@ -955,3 +955,34 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   start|stop|restart|status|logs`; preflight is
   `python -m barrot_agent.telegram --check`.
 - Baseline: 72 Telegram tests pass, flake8 clean.
+
+## 2026-12-04 — OPERATING DIRECTIVE: ambiguity-to-infrastructure (active)
+- Owner-issued, effective immediately. Ambiguity is an asset: capture, decompose,
+  extract, correlate, compound, operationalize, validate, preserve, recurse.
+- Integrity: never fabricate certainty; keep competing interpretations until
+  evidence resolves them; label verified facts, inferences, hypotheses, and
+  implemented capabilities separately; prefer reversible changes; respect
+  permissions, reviews, and human approval boundaries.
+- Existing infrastructure mapped (code read; `tests/test_cognition_core.py` +
+  `tests/test_cognition_cycle.py` = 23 passed):
+  - capture/decompose -> `barrot_agent/cognition/state.py` (append-only claims;
+    kinds observed/inferred/prediction/hypothesis/unknown; confidence,
+    uncertainty, provenance).
+  - extract/correlate -> `cognition/relations.py`, knowledge stores, repo search.
+  - validate -> `cognition/metacognition.py` (unsupported conclusion,
+    contradiction, low confidence, high uncertainty, unresolved prediction) and
+    `cognition/calibration.py`.
+  - recurse -> `cognition/cycle.py` eight-stage cycle + `RecursiveFeedbackLoop`.
+  - preserve -> append-only cognition state, `MEMORY.md`, `BARROT_SYNC.md`,
+    `results/`, `data/evolution/confidence_calibration.json`.
+- Material-ambiguity record format: ambiguity | competing interpretations |
+  assumptions/dependencies | reusable assets | correlated infrastructure | action
+  | evidence status (verified/inferred/hypothesis/unknown) | confidence |
+  residual uncertainty | feedback target.
+- No new module added: the existing cognition package covers this pipeline;
+  duplicating it would violate the no-duplicate-modules rule. No protected prompt
+  surface (`AGENTS.md`, `.opencode/agent/barrot.md`) modified without approval.
+- Confidence: directive text verified from the owner message; infrastructure
+  mapping verified by code read and 23 passing tests. Not yet verified: applying
+  the record format to a live ambiguity end-to-end; runtime injection of
+  `MEMORY.md` into every session.

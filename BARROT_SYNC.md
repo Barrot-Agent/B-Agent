@@ -1581,3 +1581,18 @@
 - Next: Sean adds the token/chat id, runs
   `scripts/barrot_telegram_service.sh start`, then sends `/status` and
   `/report` from the authorized chat.
+
+## 2026-12-04 — ambiguity-to-infrastructure directive captured
+- What changed: appended the owner-issued ambiguity-to-infrastructure directive to
+  `MEMORY.md`, including the nine operations, integrity boundaries, existing
+  infrastructure mapping, and a material-ambiguity record format.
+- What works now: the directive is durable in long-term memory; the mapped
+  cognition surface was validated with `tests/test_cognition_core.py` and
+  `tests/test_cognition_cycle.py` (23 passed).
+- What is broken: no code module was added, because `barrot_agent/cognition/`
+  already covers capture/validate/recurse and duplicating it would violate the
+  no-duplicate-modules rule. `AGENTS.md` and `.opencode/agent/barrot.md` were not
+  modified without approval.
+- Next step: apply the record format to the next material ambiguity and measure
+  whether it produces a reusable artifact; then decide whether prompt-surface
+  integration is authorized.
