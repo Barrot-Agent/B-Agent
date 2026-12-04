@@ -28,7 +28,7 @@ Local durable state, provenance, stale/conflict handling and fresh-process recov
 ## Nine-platform coordination
 The capability/authentication/permission/data-flow map covers ChatGPT, Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks. Only ChatGPT-session to GitHub connector authentication and data flow are tested. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks are not verified connected. Do not infer connectivity from account creation, provider configuration, documentation or mocked tests.
 
-## Commercial
+## Commercial priority
 Sellbird is the prospecting/outreach product `ethanplusai/sellbird`, not an approval framework. Prior inspection recorded v0.5.0, AGPL-3.0-only, Python 3.11+; upstream IMAP unread-reply safety issue #302 remains open/unverified. Sellbird is not installed, authenticated or prospecting-tested. Verified pipeline remains zero qualified prospects, buyer contacts, approved campaigns, messages, replies, meetings, proposals or revenue. Paid lookups and outbound remain paused. Exclude music, songwriting, TrekFlex and unrelated ventures.
 
 ## DESIGNED / EXECUTED / VERIFIED
