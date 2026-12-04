@@ -127,3 +127,35 @@ def analyze_wav(path: str | Path) -> dict:
     report["bit_depth"] = depth
     report["channels"] = int(audio.shape[1])
     return report
+
+
+def vocalist_ready_check(qc: dict) -> tuple[bool, list[str]]:
+    """Return (ready, blockers). Ready only if ALL pass."""
+    blockers = []
+    peak = qc.get("peak_dbfs", 0.0)
+    tp = qc.get("true_peak_dbtp", 0.0)
+    clip = qc.get("clipping_count", 0)
+    phase = qc.get("phase_correlation", 1.0)
+    rms = qc.get("rms_dbfs", -99.0)
+    dc = qc.get("dc_offset", 0.0)
+    dur = qc.get("duration_seconds", 0.0)
+    stems = qc.get("stem_peak_dbfs", {}) or {}
+
+    if peak > -1.0:
+        blockers.append(f"peak {peak:.2f} dBFS above -1.0 target")
+    if tp > -1.0:
+        blockers.append(f"true peak {tp:.2f} dBTP above -1.0 target")
+    if clip > 0:
+        blockers.append(f"{clip} clipping samples detected")
+    if not (0.30 <= phase <= 0.95):
+        blockers.append(f"phase correlation {phase:.3f} outside 0.30-0.95 (mono or out-of-phase)")
+    if rms < -18.0:
+        blockers.append(f"RMS {rms:.2f} dBFS below -18.0 (mix too quiet)")
+    if abs(dc) > 0.01:
+        blockers.append(f"DC offset {dc:.4f} above 0.01")
+    if dur <= 30.0:
+        blockers.append(f"duration {dur:.1f}s not above 30s (likely a loop)")
+    for name, sp in stems.items():
+        if sp <= -60.0:
+            blockers.append(f"stem '{name}' peak {sp:.1f} dBFS (inaudible)")
+    return (len(blockers) == 0, blockers)
