@@ -66,12 +66,12 @@ TITLE = os.environ.get("TASK_TITLE", "Barrot task")
 TASK_MODE = os.environ.get("TASK_MODE", "engineering").strip().lower()
 ISSUE = os.environ.get("ISSUE_NUMBER", "")
 BRANCH = os.environ.get("BRANCH", "barrot/task")
-LLM_PROVIDER = os.environ.get("BARROT_LLM_PROVIDER", "groq").strip().lower()
-if LLM_PROVIDER not in {"groq", "local"}:
-    raise ValueError("BARROT_LLM_PROVIDER must be 'groq' or 'local'.")
+LLM_PROVIDER = os.environ.get("BARROT_LLM_PROVIDER", "deepseek").strip().lower()
+if LLM_PROVIDER not in {"deepseek", "groq", "local"}:
+    raise ValueError("BARROT_LLM_PROVIDER must be 'deepseek', 'groq', or 'local'.")
 
 if LLM_PROVIDER == "local":
-    GROQ_ENDPOINT = os.environ.get(
+    LLM_ENDPOINT = os.environ.get(
         "BARROT_LLM_BASE_URL",
         "http://127.0.0.1:8080/v1/chat/completions",
     ).strip()
@@ -80,7 +80,7 @@ if LLM_PROVIDER == "local":
         raise ValueError(
             "BARROT_LLM_MODEL is required for the local provider; model selection is not guessed."
         )
-    local_endpoint = urlsplit(GROQ_ENDPOINT)
+    local_endpoint = urlsplit(LLM_ENDPOINT)
     if local_endpoint.scheme != "http" or local_endpoint.hostname not in {
         "127.0.0.1",
         "localhost",
@@ -89,24 +89,44 @@ if LLM_PROVIDER == "local":
         raise ValueError(
             "Local inference must use an HTTP loopback endpoint; do not expose llama.cpp publicly."
         )
-    GROQ_KEY = os.environ.get("BARROT_LLM_API_KEY", "")
+    LLM_KEY = os.environ.get("BARROT_LLM_API_KEY", "")
 else:
-    GROQ_ENDPOINT = os.environ.get(
-        "BARROT_LLM_BASE_URL",
-        "https://api.groq.com/openai/v1/chat/completions",
-    ).strip()
-    MODEL = (
-        os.environ.get("BARROT_LLM_MODEL", "").strip()
-        or os.environ.get("BRAIN_MODEL", "").strip()
-        or "openai/gpt-oss-120b"
-    )
-    GROQ_KEY = os.environ.get("BARROT_LLM_API_KEY", os.environ.get("GROQ_API_KEY", ""))
-    remote_endpoint = urlsplit(GROQ_ENDPOINT)
-    if remote_endpoint.scheme != "https" or remote_endpoint.hostname != "api.groq.com":
-        raise ValueError(
-            "Groq credentials may only be sent to https://api.groq.com; "
-            "use BARROT_LLM_PROVIDER=local for loopback inference."
+    provider_defaults = {
+        "deepseek": ("https://api.deepseek.com/chat/completions", "api.deepseek.com", "deepseek-chat"),
+        "groq": ("https://api.groq.com/openai/v1/chat/completions", "api.groq.com", "openai/gpt-oss-120b"),
+    }
+    default_endpoint, allowed_host, default_model = provider_defaults[LLM_PROVIDER]
+    LLM_ENDPOINT = os.environ.get("BARROT_LLM_BASE_URL", default_endpoint).strip()
+    if LLM_PROVIDER == "groq":
+        MODEL = (
+            os.environ.get("BARROT_LLM_MODEL", "").strip()
+            or os.environ.get("BRAIN_MODEL", "").strip()
+            or default_model
         )
+        provider_key = os.environ.get("GROQ_API_KEY", "")
+    else:
+        MODEL = os.environ.get("BARROT_LLM_MODEL", "").strip() or default_model
+        provider_key = os.environ.get("DEEPSEEK_API_KEY", "")
+    LLM_KEY = os.environ.get("BARROT_LLM_API_KEY", provider_key)
+    remote_endpoint = urlsplit(LLM_ENDPOINT)
+    if remote_endpoint.scheme != "https" or remote_endpoint.hostname != allowed_host:
+        raise ValueError(
+            f"{LLM_PROVIDER} credentials may only be sent to https://{allowed_host}; "
+            "local inference must use BARROT_LLM_PROVIDER=local."
+        )
+
+# Compatibility aliases for older callers; the runtime is provider-neutral.
+GROQ_ENDPOINT = LLM_ENDPOINT
+GROQ_KEY = LLM_KEY
+
+
+def _active_provider_key() -> str:
+    """Resolve only the credential for the explicitly selected provider."""
+    if LLM_PROVIDER == "deepseek":
+        return os.environ.get("BARROT_LLM_API_KEY") or os.environ.get("DEEPSEEK_API_KEY") or LLM_KEY
+    if LLM_PROVIDER == "groq":
+        return os.environ.get("BARROT_LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or GROQ_KEY or LLM_KEY
+    return os.environ.get("BARROT_LLM_API_KEY") or LLM_KEY
 
 MAX_REQUEST_TOKENS = int(os.environ.get("BARROT_MAX_REQUEST_TOKENS", "6500"))
 MAX_TPM_TOKENS = int(os.environ.get("BARROT_TPM_TOKEN_BUDGET", "7000"))
@@ -394,7 +414,12 @@ def _free_provider_specs() -> list[dict[str, str]]:
     return specs
 
 
-def _send_zero_cost_fallback(payload: dict[str, Any]) -> dict[str, Any]:
+def _send_zero_cost_fallback(
+    payload: dict[str, Any],
+    *,
+    watchdog: DefensiveWatchdog | None = None,
+    record_sink: Callable[[dict[str, Any]], None] | None = None,
+) -> dict[str, Any]:
     """Use only explicitly authorized zero-price routes; never infer provider consent."""
     failures: list[str] = []
     specs = _free_provider_specs()
@@ -434,13 +459,19 @@ def _send_zero_cost_fallback(payload: dict[str, Any]) -> dict[str, Any]:
                 raise RuntimeError("provider returned an incompatible chat-completions response")
             return result
 
-        client = ProviderClient(
-            name=spec["name"],
-            send=send,
-            retry_policy=RetryPolicy(max_attempts=1),
-            sleep_fn=lambda _delay: None,
-        )
-        response, _records, failure = client.request(candidate)
+        client_kwargs = {
+            "name": spec["name"],
+            "send": send,
+            "retry_policy": RetryPolicy(max_attempts=1),
+            "sleep_fn": lambda _delay: None,
+        }
+        if watchdog is not None:
+            client_kwargs["watchdog"] = watchdog
+        client = ProviderClient(**client_kwargs)
+        response, records, failure = client.request(candidate)
+        if record_sink is not None:
+            for record in records:
+                record_sink(_safe_provider_record(record))
         if response is not None and failure is None:
             print(f"Barrot inference provider selected: {spec['name']}", file=sys.stderr)
             return response
@@ -573,12 +604,39 @@ class SlidingWindowTokenBudget:
             return {"used_tokens": used + amount, "remaining_tokens": self.max_tokens - used - amount}
 
 
+def _safe_provider_record(record: Any) -> dict[str, Any]:
+    """Keep execution fingerprints and outcomes; omit prompts, responses, and raw errors."""
+    data = record.to_dict() if callable(getattr(record, "to_dict", None)) else {}
+    failure = data.get("failure") or {}
+    if not isinstance(failure, dict):
+        failure = {}
+    return {
+        "provider": data.get("provider", LLM_PROVIDER),
+        "record_id": data.get("record_id"),
+        "operation": data.get("operation", "provider_request"),
+        "state": data.get("state", "UNKNOWN"),
+        "input_fingerprint": data.get("input_fingerprint"),
+        "output_fingerprint": data.get("output_fingerprint"),
+        "retry_attempt": data.get("retry_attempt"),
+        "duration_ms": data.get("duration_ms"),
+        "failure": {
+            "code": failure.get("code"),
+            "recovery_decision": failure.get("recovery_decision"),
+            "retry_outcome": failure.get("retry_outcome"),
+        } if failure else None,
+    }
+
+
 def _send_groq_request(
     payload: dict[str, Any],
     *,
     request_sender: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     _json_mode_retry: bool = False,
+    watchdog: DefensiveWatchdog | None = None,
+    record_sink: Callable[[dict[str, Any]], None] | None = None,
+    sleep_fn: Callable[[float], None] | None = None,
 ) -> dict[str, Any]:
+    """Compatibility-named wrapper; all real provider requests use ProviderClient."""
     estimated_tokens = _estimate_groq_request_tokens(payload)
     if estimated_tokens > MAX_REQUEST_TOKENS:
         raise RuntimeError(
@@ -587,71 +645,107 @@ def _send_groq_request(
         )
     if request_sender is not None:
         return request_sender(payload)
-    body = json.dumps(payload).encode()
-    headers = {
-        "Content-Type": "application/json",
-        "User-Agent": "Barrot-Agent/1.0",
+    api_key = _active_provider_key()
+    if LLM_PROVIDER != "local" and not api_key:
+        raise RuntimeError(f"LLM_AUTHENTICATION_FAILED: {LLM_PROVIDER.upper()} API key not set")
+
+    request_payload = dict(payload)
+    if LLM_PROVIDER == "deepseek":
+        request_payload.pop("reasoning_effort", None)
+
+    def send(candidate: dict[str, Any]) -> dict[str, Any]:
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "Barrot-Agent/1.0",
+        }
+        if api_key:
+            headers["Authorization"] = "Bearer " + api_key
+        request = urllib.request.Request(
+            LLM_ENDPOINT,
+            data=json.dumps(candidate).encode("utf-8"),
+            headers=headers,
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=90) as response:
+                result = json.load(response)
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:1200]
+            lowered = detail.lower()
+            if exc.code == 400 and "json_validate_failed" in lowered:
+                raise RuntimeError(f"LLM_JSON_MODE_UNSUPPORTED: json_validate_failed: {detail}") from exc
+            if "tokens per day" in lowered or "daily quota" in lowered or "tpd" in lowered:
+                raise RuntimeError(f"LLM_DAILY_QUOTA_EXHAUSTED: {detail}") from exc
+            if exc.code in {413, 429} and ("tokens per minute" in lowered or "tpm" in lowered):
+                raise RuntimeError(f"LLM_RATE_LIMITED_TPM: HTTP {exc.code}: {detail}") from exc
+            if exc.code in {401, 403}:
+                raise RuntimeError(f"LLM_AUTHENTICATION_FAILED: HTTP {exc.code}: {detail}") from exc
+            if exc.code == 413:
+                raise RuntimeError(f"LLM_CONTEXT_BUDGET_EXCEEDED: HTTP 413: {detail}") from exc
+            if exc.code == 429:
+                raise RuntimeError(f"LLM_RATE_LIMITED: HTTP 429: {detail}") from exc
+            raise RuntimeError(f"LLM_PROVIDER_HTTP_{exc.code}: {detail}") from exc
+        except urllib.error.URLError as exc:
+            raise RuntimeError(f"LLM network error: {exc}") from exc
+        except TimeoutError as exc:
+            raise TimeoutError(f"{LLM_PROVIDER} request timed out") from exc
+        if not isinstance(result, dict) or not isinstance(result.get("choices"), list):
+            raise RuntimeError(f"{LLM_PROVIDER} returned an incompatible chat-completions response")
+        return result
+
+    client_kwargs = {
+        "name": LLM_PROVIDER,
+        "send": send,
+        # Groq's known TPM/TPD limits should fail once; DeepSeek transient
+        # per-minute limits use the shared bounded exponential retry policy.
+        "retry_policy": RetryPolicy(max_attempts=1 if LLM_PROVIDER == "groq" else 3),
+        "sleep_fn": sleep_fn,
     }
-    if GROQ_KEY:
-        headers["Authorization"] = "Bearer " + GROQ_KEY
-    request = urllib.request.Request(GROQ_ENDPOINT, data=body, headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            return json.load(response)
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:600]
-        lowered = detail.lower()
+    if watchdog is not None:
+        client_kwargs["watchdog"] = watchdog
+    client = ProviderClient(**client_kwargs)
+    response, records, failure = client.request(request_payload)
+    if record_sink is not None:
+        for record in records:
+            record_sink(_safe_provider_record(record))
+
+    if failure is not None:
         if (
-            exc.code == 400
-            and "tool choice is none" in lowered
-            and "model called a tool" in lowered
-        ):
-            raise RuntimeError(f"LLM tool conflict: {detail}") from exc
-        if (
-            exc.code == 400
-            and "json_validate_failed" in lowered
-            and payload.get("response_format")
+            failure.code == "LLM_JSON_MODE_UNSUPPORTED"
+            and request_payload.get("response_format")
             and not _json_mode_retry
         ):
             print(
-                "Groq rejected strict JSON mode; retrying once without response_format.",
+                f"{LLM_PROVIDER} rejected strict JSON mode; retrying once without response_format.",
                 file=sys.stderr,
             )
-            fallback_payload = dict(payload)
+            fallback_payload = dict(request_payload)
             fallback_payload.pop("response_format", None)
             return _send_groq_request(
                 fallback_payload,
                 request_sender=request_sender,
                 _json_mode_retry=True,
+                watchdog=watchdog,
+                record_sink=record_sink,
+                sleep_fn=sleep_fn,
             )
-        if exc.code in {401, 403}:
-            raise RuntimeError(f"LLM authentication failed: {detail}") from exc
-        if exc.code in {413, 429} and ("tokens per minute" in lowered or "tpm" in lowered):
-            raise RuntimeError(f"LLM_RATE_LIMITED_TPM: Groq HTTP {exc.code}: {detail}") from exc
-        if exc.code == 413:
-            raise RuntimeError(f"LLM_CONTEXT_BUDGET_EXCEEDED: Groq HTTP 413: {detail}") from exc
-        if exc.code == 429 and "tokens per day" in lowered:
-            if (
-                LLM_PROVIDER == "groq"
-                and request_sender is None
-                and _explicit_yes("BARROT_ENABLE_FREE_FALLBACKS")
-            ):
-                try:
-                    return _send_zero_cost_fallback(payload)
-                except Exception as fallback_exc:
-                    raise RuntimeError(
-                        "LLM_RATE_LIMITED_DAILY: Groq daily quota exhausted; "
-                        "explicitly enabled provider fallback failed: "
-                        f"{str(fallback_exc)[:1200]}"
-                    ) from exc
-            raise RuntimeError(f"LLM_RATE_LIMITED_DAILY: Groq HTTP 429: {detail}") from exc
-        if exc.code == 429:
-            raise RuntimeError(f"LLM_RATE_LIMITED: Groq HTTP 429: {detail}") from exc
-        raise RuntimeError(f"Groq HTTP {exc.code}: {detail}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"LLM network error: {exc}") from exc
-    except TimeoutError as exc:
-        raise TimeoutError("Groq request timed out") from exc
+        if (
+            failure.code == "LLM_RATE_LIMITED_DAILY"
+            and LLM_PROVIDER == "groq"
+            and _explicit_yes("BARROT_ENABLE_FREE_FALLBACKS")
+        ):
+            return _send_zero_cost_fallback(
+                request_payload,
+                watchdog=watchdog,
+                record_sink=record_sink,
+            )
+        raise RuntimeError(f"{failure.code}: {failure.message}")
+    if response is None:
+        raise RuntimeError(f"{LLM_PROVIDER} returned no response and no explicit failure record.")
+    return response
+
+
+_DEFAULT_SEND_GROQ_REQUEST = _send_groq_request
 
 
 class ScriptBrain:
@@ -665,8 +759,13 @@ class ScriptBrain:
         max_request_tokens: int = MAX_REQUEST_TOKENS,
         max_tool_result_chars: int = MAX_TOOL_RESULT_CHARS,
         token_budget: SlidingWindowTokenBudget | None = None,
+        watchdog: DefensiveWatchdog | None = None,
+        provider_record_sink: Callable[[dict[str, Any]], None] | None = None,
     ):
         self.request_sender = request_sender
+        self.watchdog = watchdog
+        self.provider_record_sink = provider_record_sink
+        self.provider_execution_records: list[dict[str, Any]] = []
         self.repo_browser = RepoBrowser(repo_root)
         self.max_tool_rounds = max_tool_rounds
         self.enable_tools = enable_tools
@@ -738,6 +837,16 @@ class ScriptBrain:
         if not self.enable_tools:
             self.tools = []
 
+    def _record_provider_execution(self, record: dict[str, Any]) -> None:
+        self.provider_execution_records.append(record)
+        if self.provider_record_sink is not None:
+            self.provider_record_sink(record)
+
+    def drain_provider_execution_records(self) -> list[dict[str, Any]]:
+        records = list(self.provider_execution_records)
+        self.provider_execution_records.clear()
+        return records
+
     def _tool_result(self, tool_call: dict[str, Any]) -> str:
         function = tool_call.get("function") or {}
         name = str(function.get("name", "")).strip()
@@ -791,11 +900,22 @@ class ScriptBrain:
             self.last_budget_stats["retained_messages"] = budget_stats["retained_messages"]
             self.last_budget_stats["total_dropped_messages"] += budget_stats["dropped_messages"]
             messages = bounded_messages
-            data = _send_groq_request(payload, request_sender=self.request_sender)
+            if _send_groq_request is _DEFAULT_SEND_GROQ_REQUEST:
+                data = _send_groq_request(
+                    payload,
+                    request_sender=self.request_sender,
+                    watchdog=self.watchdog,
+                    record_sink=self._record_provider_execution,
+                )
+            elif self.request_sender is not None:
+                data = _send_groq_request(payload, request_sender=self.request_sender)
+            else:
+                # Keep compatibility with test doubles and older injected senders.
+                data = _send_groq_request(payload)
             try:
                 reply = data["choices"][0]["message"]
             except (KeyError, IndexError, TypeError) as exc:
-                raise RuntimeError(f"Unexpected Groq response: {str(data)[:600]}") from exc
+                raise RuntimeError(f"Unexpected {LLM_PROVIDER} response: {str(data)[:600]}") from exc
             tool_calls = reply.get("tool_calls") or []
             if tool_calls:
                 messages.append(
@@ -816,7 +936,7 @@ class ScriptBrain:
                 continue
             content = reply.get("content")
             if not isinstance(content, str) or not content.strip():
-                raise RuntimeError("Groq returned an empty completion.")
+                raise RuntimeError(f"{LLM_PROVIDER} returned an empty completion.")
             return content
         raise RuntimeError("LLM retry exhaustion: tool-calling rounds exceeded without a final answer.")
 
@@ -1727,22 +1847,29 @@ def build_primary_mission_dispatch() -> dict[str, Any]:
     }
 
 
-def _is_groq_rate_limit_error(error: BaseException) -> bool:
+def _is_provider_rate_limit_error(error: BaseException) -> bool:
     rendered = f"{type(error).__name__}: {error}".lower()
     return any(
         marker in rendered
         for marker in (
-            "groq http 413",
-            "groq http 429",
+            "llm_rate_limited",
+            "llm_rate_limited_daily",
+            "llm_rate_limited_tpm",
+            "http 413",
+            "http 429",
             "rate_limit_exceeded",
             "tokens per minute",
             "tpm",
             "tokens per day",
-            "per-minute token limit",
             "daily token limit",
+            "per-minute token limit",
             "rate limit exhausted",
         )
     )
+
+
+# Backward-compatible name for older callers.
+_is_groq_rate_limit_error = _is_provider_rate_limit_error
 
 
 def _build_deterministic_rate_limit_report(
@@ -1814,11 +1941,19 @@ def main() -> None:
 
     configure_git()
     checkout_branch(BRANCH)
+    work_id = f"{ISSUE or 'manual'}:{BRANCH}"
+    lifecycle_store = BundleLifecycleStore(ROOT)
+    watchdog = build_repository_watchdog()
+    provider_record_sink = lambda record: lifecycle_store.record_provider_events(work_id, [record])
 
     if should_route_scientific_discovery(TASK_MODE, TITLE, TASK):
-        if not GROQ_KEY:
-            raise SystemExit("GROQ_API_KEY not set; refusing to label metadata-only research as live scientific discovery.")
-        brain = ScriptBrain(enable_tools=False)
+        if LLM_PROVIDER != "local" and not LLM_KEY:
+            raise SystemExit(f"{LLM_PROVIDER.upper()}_API_KEY not set; refusing to label metadata-only research as live scientific discovery.")
+        brain = ScriptBrain(
+            enable_tools=False,
+            watchdog=watchdog,
+            provider_record_sink=provider_record_sink,
+        )
 
         def execute_scientific_track(track):
             request = {
@@ -1850,7 +1985,7 @@ def main() -> None:
                 ),
             )
             parsed = _parse_scientific_track_output(raw, brain, request)
-            return {"provider": f"groq:{MODEL}", "result": parsed}
+            return {"provider": f"{LLM_PROVIDER}:{MODEL}", "result": parsed}
 
         cycle = ScientificDiscoveryController(workspace=ROOT).run(
             select_scientific_problem_adapter(TITLE, TASK),
@@ -1890,12 +2025,15 @@ def main() -> None:
         )
         return
 
-    if not GROQ_KEY:
-        raise SystemExit("GROQ_API_KEY not set")
+    if LLM_PROVIDER != "local" and not _active_provider_key():
+        raise SystemExit(f"{LLM_PROVIDER.upper()}_API_KEY not set")
 
-    work_id = f"{ISSUE or 'manual'}:{BRANCH}"
-    brain = ScriptBrain()
-    bundle_brain = ScriptBrain(enable_tools=False)
+    brain = ScriptBrain(watchdog=watchdog, provider_record_sink=provider_record_sink)
+    bundle_brain = ScriptBrain(
+        enable_tools=False,
+        watchdog=watchdog,
+        provider_record_sink=provider_record_sink,
+    )
     audit_context = build_audit_context(TITLE, TASK)
     if is_explicit_read_only_audit_task(TITLE, TASK):
         audit_request = {
@@ -1935,7 +2073,11 @@ def main() -> None:
             "Separate CONFIRMED, LIKELY, UNVERIFIED, and BLOCKED findings. If evidence is absent, say so."
         )
         try:
-            audit_brain = ScriptBrain(enable_tools=False, max_tool_rounds=1)
+            audit_brain = ScriptBrain(
+                enable_tools=False,
+                max_tool_rounds=1,
+                watchdog=watchdog,
+            )
             raw_report = audit_brain.think(
                 json.dumps(audit_request, ensure_ascii=False, sort_keys=True),
                 system=audit_system,
@@ -1981,7 +2123,6 @@ def main() -> None:
         print("READ_ONLY_AUDIT=COMPLETE")
         return
 
-    lifecycle_store = BundleLifecycleStore(ROOT)
     bundle_constraints = [
         "Preserve the exact user objective and constraints across revisions.",
         "Do not perform consequential external actions without required authorization.",
@@ -2080,7 +2221,7 @@ def main() -> None:
         brain=brain,
         workspace=ROOT,
         workspace_verifier=verify_result,
-        watchdog=build_repository_watchdog(),
+        watchdog=watchdog,
     )
     queue = WorkQueueController(repair_controller=controller)
     def execute_bundle_task(task: dict[str, Any]) -> Any:
