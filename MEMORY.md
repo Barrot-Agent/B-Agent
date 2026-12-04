@@ -986,3 +986,23 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   mapping verified by code read and 23 passing tests. Not yet verified: applying
   the record format to a live ambiguity end-to-end; runtime injection of
   `MEMORY.md` into every session.
+
+## 2026-12-04 — AMB-001 ambiguity handling implemented
+- New `barrot_agent/cognition/ambiguity.py`: `AmbiguitySignal`, `Disposition`,
+  `Interpretation`, `MissingInformation`, `Conflict`, `AmbiguityAssessment`,
+  `assess_ambiguity`, `record_ambiguity`.
+- Reuses `CognitiveState`/`ClaimKind` only. No new memory engine, orchestration
+  engine, or capability registry. `CognitiveCycle.consider_ambiguity` records
+  into the existing state and feeds `GistMemory`.
+- Dispositions: `reuse_existing`, `preserve_and_compare`, `needs_clarification`,
+  `safe_to_proceed`. Only `needs_clarification` blocks action; recording never
+  fails because of ambiguity.
+- Competing interpretations use distinct claim subjects so `check_state` does
+  not emit a false critical `CONTRADICTION`. Missing facts are `UNKNOWN`;
+  assumptions and interpretations are `HYPOTHESIS`; source disagreement and the
+  instruction are `OBSERVED`; disposition is `INFERRED`.
+- Tests: `tests/test_cognition_ambiguity.py` 8 passed; cognition regression 31
+  passed; gist/calibration related 27 passed; flake8 clean; repo_guard clean.
+- Limits: caller supplies the decomposition; no NLP gap discovery; disposition
+  confidence is heuristic; no live five-mission run; calibration not fed
+  because there is no numeric prediction/outcome pair.

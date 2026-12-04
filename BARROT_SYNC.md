@@ -1596,3 +1596,17 @@
 - Next step: apply the record format to the next material ambiguity and measure
   whether it produces a reusable artifact; then decide whether prompt-surface
   integration is authorized.
+
+## 2026-12-04 — AMB-001 ambiguity handling
+- What changed: added `barrot_agent/cognition/ambiguity.py` and
+  `CognitiveCycle.consider_ambiguity`; exported the new symbols; added
+  `tests/test_cognition_ambiguity.py` and `docs/cognition/AMB-001.md`.
+- What works now: five behavioural cases (two interpretations, missing
+  information, conflicting sources, vague-but-reversible, capability overlap)
+  pass. Ambiguity is recorded as existing claims and retrieved through
+  `GistMemory`; `check_state` produces no critical contradiction.
+- What is broken: none known in the focused scope. The module does not parse
+  instructions or discover gaps by itself; the caller supplies interpretations,
+  missing items, and conflicts.
+- Next step: run it on the next real ambiguous mission instruction and compare
+  the recorded disposition with the action actually taken.

@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from ..gist_memory import GistMemory
+from .ambiguity import AmbiguityAssessment, assess_ambiguity, record_ambiguity
 from .calibration import CalibrationModel
 from .metacognition import Finding, blocking, check_state
 from .state import Claim, ClaimKind, CognitiveState, new_state
@@ -60,6 +61,7 @@ class CognitiveCycle:
         self.model = model or CalibrationModel()
         self.memory = GistMemory()
         self.history: list[tuple[float, float]] = []
+        self.ambiguities: list[AmbiguityAssessment] = []
 
     # ------------------------------------------------------------- stages
     def observe(self, **claim) -> Claim:
@@ -78,6 +80,25 @@ class CognitiveCycle:
         if not source.strip() or not text.strip():
             raise ValueError("memory entries need a source and text")
         self.documents.append((source, text))
+
+    def consider_ambiguity(self, instruction: str, **kwargs) -> AmbiguityAssessment:
+        """Assess an unclear instruction, record it, and feed it to memory.
+
+        The ambiguity is preserved as claims; it is never silently resolved.
+        """
+        assessment = assess_ambiguity(instruction, **kwargs)
+        self.state, assessment = record_ambiguity(self.state, assessment)
+        self.ambiguities.append(assessment)
+        signals = ", ".join(signal.value for signal in assessment.signals) or "none"
+        self.remember(
+            f"ambiguity {assessment.ambiguity_id} disposition "
+            f"{assessment.disposition.value} signals {signals} "
+            f"interpretations {len(assessment.interpretations)} "
+            f"missing {len(assessment.missing)} conflicts "
+            f"{len(assessment.conflicts)}",
+            source=f"ambiguity:{assessment.ambiguity_id}",
+        )
+        return assessment
 
     def retrieve(self, query: str) -> dict:
         if not self.documents:
