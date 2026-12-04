@@ -1626,3 +1626,5 @@
   is supplied by the caller; the layer classifies and records it.
 - Next step: connect one mission's real read-only data source to the same
   assessment path and compare the recorded gaps with the operator's list.
+- Commit: `1bc73294d` on `phase1/digital-downloads-paid-issue-pr` (local only;
+  not pushed, not merged, no new branch).
