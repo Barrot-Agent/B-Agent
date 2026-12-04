@@ -1198,3 +1198,19 @@ Governance remains blocked: PR #1663 draft, zero formal reviews, zero review thr
 - What is broken: nothing known in the changed surface. Full suite not run.
 - Next step: run the full suite on the exact commit before any merge; do not
   merge or push without owner authorization.
+
+## 2026-12-04 — audio mix/master repair (stereo width, LUFS, limiter)
+- What changed: `mix_master.py` now widens narrow material with a mono-sum-preserving
+  quadrature side signal (target correlation 0.80, floor 0.35), keeps the low band
+  mono, normalizes LUFS in both directions through pyloudnorm, and uses a symmetric
+  look-ahead peak limiter instead of `tanh` saturation. Focused tests cover real side
+  energy, mono-sum preservation, quiet/loud LUFS, low-band mono, and limiter body.
+- What works now: `tests/test_mix_master.py` 11 passed; audio regression 56 passed,
+  4 skipped. Fresh 32-bar render: peak -1.5 dBFS, true peak -1.5 dBTP, RMS -16.443
+  dBFS, integrated -14.25 LUFS, phase correlation 0.8335, clipping 0,
+  `vocalist_ready=true`, blockers `[]`; mono fold-down loss -0.39 dB, low-band side
+  -70.54 dB.
+- What is broken: no listening test was possible; the drum kit falls back to synth
+  because `libsndfile` is unavailable in this environment. Technical QC only.
+- Next step: listening QC on the rendered WAV; run the full suite on the exact commit
+  before any merge. No push or merge performed.
