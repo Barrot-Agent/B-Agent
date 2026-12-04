@@ -46,14 +46,14 @@ def _ms_widen(x, sr, width=1.3, mono_below_hz=200.0):
 
 
 def _measure_lufs(x, sr):
-    """Approximate LUFS via K-weighted RMS."""
-    if x.ndim == 2:
-        x = x.mean(axis=1)
-    b1, a1 = butter(2, 1500 / (sr / 2), btype="high")
-    x = filtfilt(b1, a1, x, axis=0)
-    rms = np.sqrt(np.mean(x**2) + 1e-12)
-    return 20 * np.log10(rms) - 0.691 if rms > 0 else -70.0
-
+    try:
+        import pyloudnorm as pyln
+        if x.ndim == 1:
+            x = np.stack([x, x], axis=1)
+        meter = pyln.Meter(sr)
+        return float(meter.integrated_loudness(x.astype(np.float64)))
+    except Exception:
+        return -70.0
 
 def _limiter(x, ceiling_dbtp=-1.0, sr=SR_DEFAULT):
     """Simple soft-clip limiter: 4x oversample, peak-limit, downsample."""
@@ -123,13 +123,10 @@ def mix_and_master(stems: dict[str, np.ndarray], *, sr: int = SR_DEFAULT,
     mix = _compress(mix, sr, thresh_db=-16.0, ratio=2.0, attack_ms=30.0, release_ms=200.0)
     mix = _ms_widen(mix, sr, width=1.3, mono_below_hz=200.0)
 
-    peak = np.abs(mix).max()
-    if peak > 0:
-        mix = mix * (10 ** (target_true_peak_dbtp / 20.0) / peak)
     lufs = _measure_lufs(mix, sr)
-    if lufs < target_lufs:
+    if lufs > -70.0 and lufs < target_lufs:
         gain = 10 ** ((target_lufs - lufs) / 20.0)
-        mix = mix * gain
+        mix = (mix * gain).astype(np.float32)
     mix = _limiter(mix, ceiling_dbtp=target_true_peak_dbtp, sr=sr)
 
     report["output_rms"] = float(20 * np.log10(np.sqrt(np.mean(mix**2) + 1e-12)))
