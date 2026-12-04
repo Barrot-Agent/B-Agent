@@ -1610,3 +1610,5 @@
   missing items, and conflicts.
 - Next step: run it on the next real ambiguous mission instruction and compare
   the recorded disposition with the action actually taken.
+- Commit: `ccad6379f` on `phase1/digital-downloads-paid-issue-pr` (local only;
+  not pushed, not merged, no new branch).
