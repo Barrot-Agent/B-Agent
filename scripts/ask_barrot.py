@@ -374,6 +374,22 @@ def load_platform_capability_map(repository_root: str | Path = ".") -> str:
     return "\n".join(lines)
 
 
+
+def load_current_mission_handoff(repository_root: str | Path = ".") -> str:
+    """Load the concise, canonical mission state for cross-run recovery."""
+    path = Path(repository_root) / "BARROT_MISSION_HANDOFF_CURRENT.md"
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return "\n\nCanonical Barrot mission handoff unavailable; do not infer missing state."
+    if not content.strip():
+        return ""
+    limit = 12000
+    if len(content) > limit:
+        content = content[:limit] + "\n[handoff truncated at the configured context limit]"
+    return "\n\nCanonical current Barrot mission handoff (repository source):\n" + content
+
+
 def load_xrp_intelligence_status():
     """Load repository-authored mission and forecast readiness boundaries."""
     sections = []
@@ -634,6 +650,7 @@ def main():
         + ANTI_FABRICATION
         + INFRASTRUCTURE_CONSTRAINTS
         + load_mission_portfolio_status()
+        + load_current_mission_handoff()
         + load_platform_capability_map()
         + format_memory_block(memory_entries)
         + load_signal_snapshot()
