@@ -20,6 +20,7 @@ an unresolved question into a fact.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from dataclasses import dataclass, replace
 from enum import Enum
@@ -156,6 +157,7 @@ class AmbiguityAssessment:
     assumptions: tuple[str, ...]
     disposition: Disposition
     confidence: float
+    assets: tuple[str, ...] = ()
     reversible_step: str | None = None
     capability_overlap: str | None = None
     claim_ids: tuple[str, ...] = ()
@@ -177,6 +179,7 @@ class AmbiguityAssessment:
             "assumptions": list(self.assumptions),
             "disposition": self.disposition.value,
             "confidence": self.confidence,
+            "assets": list(self.assets),
             "reversible_step": self.reversible_step,
             "capability_overlap": self.capability_overlap,
             "claim_ids": list(self.claim_ids),
@@ -245,6 +248,7 @@ def assess_ambiguity(
     missing: tuple[MissingInformation, ...] | list[MissingInformation] = (),
     conflicts: tuple[Conflict, ...] | list[Conflict] = (),
     assumptions: tuple[str, ...] | list[str] = (),
+    assets: tuple[str, ...] | list[str] = (),
     reversible_step: str | None = None,
     known_capabilities: tuple[str, ...] | list[str] = (),
     proposed_capability: str | None = None,
@@ -257,6 +261,7 @@ def assess_ambiguity(
     missing = tuple(missing)
     conflicts = tuple(conflicts)
     assumptions = tuple(_text(item, "assumption") for item in assumptions)
+    assets = tuple(_text(item, "asset") for item in assets)
     if reversible_step is not None:
         reversible_step = _text(reversible_step, "reversible_step")
     overlap = _match_capability(proposed_capability, tuple(known_capabilities))
@@ -298,6 +303,7 @@ def assess_ambiguity(
             missing=missing,
             conflicts=conflicts,
         ),
+        assets=assets,
         reversible_step=reversible_step,
         capability_overlap=overlap,
         unresolved=bool(
@@ -384,6 +390,15 @@ def record_ambiguity(
             confidence=1.0,
             provenance=f"{provenance}:capability-match",
         )
+    if assessment.assets:
+        add(
+            kind=ClaimKind.OBSERVED,
+            subject=base,
+            predicate="assets",
+            value=list(assessment.assets),
+            confidence=1.0,
+            provenance=f"{provenance}:assets",
+        )
     add(
         kind=ClaimKind.INFERRED,
         subject=base,
@@ -394,3 +409,125 @@ def record_ambiguity(
         provenance=f"{provenance}:disposition",
     )
     return state, replace(assessment, claim_ids=tuple(claim_ids))
+
+
+@dataclass(frozen=True)
+class CompoundRecord:
+    """A cross-mission summary of compatible ambiguity assets."""
+
+    missions: tuple[str, ...]
+    ambiguity_ids: tuple[str, ...]
+    shared_signals: tuple[AmbiguitySignal, ...]
+    assets: tuple[tuple[str, str], ...]
+    capability_overlaps: tuple[tuple[str, str], ...]
+    dispositions: tuple[tuple[str, Disposition], ...]
+    unresolved: tuple[str, ...]
+    confidence: float
+    claim_ids: tuple[str, ...] = ()
+
+    @property
+    def blocking_missions(self) -> tuple[str, ...]:
+        return tuple(
+            mission
+            for mission, disposition in self.dispositions
+            if disposition is Disposition.NEEDS_CLARIFICATION
+        )
+
+    def to_dict(self) -> dict:
+        return {
+            "missions": list(self.missions),
+            "ambiguity_ids": list(self.ambiguity_ids),
+            "shared_signals": [signal.value for signal in self.shared_signals],
+            "assets": [list(item) for item in self.assets],
+            "capability_overlaps": [list(item) for item in self.capability_overlaps],
+            "dispositions": [
+                [mission, disposition.value]
+                for mission, disposition in self.dispositions
+            ],
+            "unresolved": list(self.unresolved),
+            "confidence": self.confidence,
+            "blocking_missions": list(self.blocking_missions),
+            "claim_ids": list(self.claim_ids),
+        }
+
+
+def compound_assessments(
+    pairs: tuple[tuple[str, AmbiguityAssessment], ...]
+    | list[tuple[str, AmbiguityAssessment]],
+) -> CompoundRecord:
+    """Combine compatible assets from several missions without merging them.
+
+    Each mission keeps its own ambiguity id and disposition. The compound record
+    only reports what is shared: signals seen in more than one mission, every
+    extracted asset with its mission, capability overlaps, and unresolved ids.
+    """
+    pairs = tuple(pairs)
+    if not pairs:
+        raise ValueError("at least one mission assessment is required")
+    missions: list[str] = []
+    for mission, assessment in pairs:
+        missions.append(_text(mission, "mission"))
+        if not isinstance(assessment, AmbiguityAssessment):
+            raise TypeError("assessment must be an AmbiguityAssessment")
+    if len(set(missions)) != len(missions):
+        raise ValueError("mission names must be unique")
+
+    counts: dict[AmbiguitySignal, int] = {}
+    assets: list[tuple[str, str]] = []
+    overlaps: list[tuple[str, str]] = []
+    dispositions: list[tuple[str, Disposition]] = []
+    unresolved: list[str] = []
+    seen_assets: set[tuple[str, str]] = set()
+    for mission, assessment in pairs:
+        for signal in assessment.signals:
+            counts[signal] = counts.get(signal, 0) + 1
+        for asset in assessment.assets:
+            key = (mission, asset)
+            if key not in seen_assets:
+                seen_assets.add(key)
+                assets.append(key)
+        if assessment.capability_overlap is not None:
+            overlaps.append((mission, assessment.capability_overlap))
+        dispositions.append((mission, assessment.disposition))
+        if assessment.unresolved:
+            unresolved.append(assessment.ambiguity_id)
+
+    shared = tuple(
+        signal for signal in AmbiguitySignal if counts.get(signal, 0) > 1
+    )
+    confidence = round(
+        sum(item.confidence for _, item in pairs) / len(pairs), 4
+    )
+    return CompoundRecord(
+        missions=tuple(missions),
+        ambiguity_ids=tuple(item.ambiguity_id for _, item in pairs),
+        shared_signals=shared,
+        assets=tuple(assets),
+        capability_overlaps=tuple(overlaps),
+        dispositions=tuple(dispositions),
+        unresolved=tuple(unresolved),
+        confidence=confidence,
+    )
+
+
+def record_compound(
+    state: CognitiveState,
+    record: CompoundRecord,
+    *,
+    provenance: str = "ambiguity:compound",
+) -> tuple[CognitiveState, CompoundRecord]:
+    """Write one computed compound record into the existing state."""
+    payload = record.to_dict()
+    payload.pop("claim_ids", None)
+    digest = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:12]
+    state, claim = state.add(
+        kind=ClaimKind.OBSERVED,
+        subject=f"ambiguity:compound:{digest}",
+        predicate="compounds",
+        value=payload,
+        confidence=1.0,
+        provenance=provenance,
+    )
+    return state, replace(record, claim_ids=(claim.claim_id,))

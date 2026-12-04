@@ -2,12 +2,15 @@
 from .ambiguity import (
     AmbiguityAssessment,
     AmbiguitySignal,
+    CompoundRecord,
     Conflict,
     Disposition,
     Interpretation,
     MissingInformation,
     assess_ambiguity,
+    compound_assessments,
     record_ambiguity,
+    record_compound,
 )
 from .calibration import CalibrationModel
 from .cycle import ActionDenied, CognitiveCycle, StepResult
@@ -24,6 +27,7 @@ __all__ = [
     "ClaimKind",
     "CognitiveCycle",
     "CognitiveState",
+    "CompoundRecord",
     "Conflict",
     "Disposition",
     "Finding",
@@ -36,9 +40,11 @@ __all__ = [
     "assess_ambiguity",
     "blocking",
     "check_state",
+    "compound_assessments",
     "discover",
     "holding",
     "new_state",
     "record_ambiguity",
+    "record_compound",
     "summary",
 ]

@@ -1006,3 +1006,22 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 - Limits: caller supplies the decomposition; no NLP gap discovery; disposition
   confidence is heuristic; no live five-mission run; calibration not fed
   because there is no numeric prediction/outcome pair.
+
+## 2026-12-04 — AMB-002 five-mission ambiguity integration
+- Extended the existing ambiguity layer, no duplicate system:
+  `AmbiguityAssessment.assets`, `CompoundRecord`, `compound_assessments`,
+  `record_compound`, and `CognitiveCycle.compound_ambiguities`.
+- All five mission fixtures use the same path and schema:
+  M1 XRP preserve_and_compare; M2 audio preserve_and_compare;
+  M3 continuity safe_to_proceed; M4 self-improvement safe_to_proceed;
+  M5 transmutation safe_to_proceed. No mission was blocking.
+- Per-mission gaps are recorded as `UNKNOWN`; interpretations and assumptions as
+  `HYPOTHESIS`; instruction, source disagreement, assets, and capability overlap
+  as `OBSERVED`; disposition as `INFERRED`.
+- Compound result: 5 missions, 5 unique ambiguity ids, 10 unique assets, 5
+  capability overlaps, 5 unresolved ids, 0 blocking, mean confidence 0.28.
+  Compound claim written to `CognitiveState` and recalled via `GistMemory`.
+- Tests: AMB-002 7 passed; focused regression 65 passed; flake8 clean.
+  Audio worktree clean at `c1eee13cf`.
+- Limits: proves shared-layer carriage and compounding, not production-system
+  integration. Missing-information discovery is caller-supplied, not NLP.

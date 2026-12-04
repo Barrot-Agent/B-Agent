@@ -19,7 +19,14 @@ from dataclasses import dataclass
 from typing import Callable
 
 from ..gist_memory import GistMemory
-from .ambiguity import AmbiguityAssessment, assess_ambiguity, record_ambiguity
+from .ambiguity import (
+    AmbiguityAssessment,
+    CompoundRecord,
+    assess_ambiguity,
+    compound_assessments,
+    record_ambiguity,
+    record_compound,
+)
 from .calibration import CalibrationModel
 from .metacognition import Finding, blocking, check_state
 from .state import Claim, ClaimKind, CognitiveState, new_state
@@ -62,6 +69,7 @@ class CognitiveCycle:
         self.memory = GistMemory()
         self.history: list[tuple[float, float]] = []
         self.ambiguities: list[AmbiguityAssessment] = []
+        self.compounds: list[CompoundRecord] = []
 
     # ------------------------------------------------------------- stages
     def observe(self, **claim) -> Claim:
@@ -81,13 +89,23 @@ class CognitiveCycle:
             raise ValueError("memory entries need a source and text")
         self.documents.append((source, text))
 
-    def consider_ambiguity(self, instruction: str, **kwargs) -> AmbiguityAssessment:
+    def consider_ambiguity(
+        self,
+        instruction: str,
+        *,
+        provenance: str = "ambiguity:assessment",
+        **kwargs,
+    ) -> AmbiguityAssessment:
         """Assess an unclear instruction, record it, and feed it to memory.
 
         The ambiguity is preserved as claims; it is never silently resolved.
         """
-        assessment = assess_ambiguity(instruction, **kwargs)
-        self.state, assessment = record_ambiguity(self.state, assessment)
+        assessment = assess_ambiguity(
+            instruction, provenance=provenance, **kwargs
+        )
+        self.state, assessment = record_ambiguity(
+            self.state, assessment, provenance=provenance
+        )
         self.ambiguities.append(assessment)
         signals = ", ".join(signal.value for signal in assessment.signals) or "none"
         self.remember(
@@ -99,6 +117,28 @@ class CognitiveCycle:
             source=f"ambiguity:{assessment.ambiguity_id}",
         )
         return assessment
+
+    def compound_ambiguities(
+        self,
+        pairs: list[tuple[str, AmbiguityAssessment]],
+        *,
+        provenance: str = "ambiguity:compound",
+    ) -> CompoundRecord:
+        """Compound several mission assessments through the shared state."""
+        record = compound_assessments(pairs)
+        self.state, record = record_compound(
+            self.state, record, provenance=provenance
+        )
+        self.compounds.append(record)
+        signals = ", ".join(
+            signal.value for signal in record.shared_signals
+        ) or "none"
+        self.remember(
+            f"compound {len(record.missions)} missions assets "
+            f"{len(record.assets)} shared signals {signals}",
+            source=f"compound:{record.claim_ids[0]}",
+        )
+        return record
 
     def retrieve(self, query: str) -> dict:
         if not self.documents:

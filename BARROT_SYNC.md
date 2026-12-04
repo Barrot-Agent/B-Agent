@@ -1612,3 +1612,17 @@
   the recorded disposition with the action actually taken.
 - Commit: `ccad6379f` on `phase1/digital-downloads-paid-issue-pr` (local only;
   not pushed, not merged, no new branch).
+
+## 2026-12-04 — AMB-002 five-mission ambiguity integration
+- What changed: added `assets` to the existing assessment, plus
+  `CompoundRecord`, `compound_assessments`, `record_compound`, and
+  `CognitiveCycle.compound_ambiguities`. Added
+  `tests/test_ambiguity_five_missions.py` and `docs/cognition/AMB-002.md`.
+- What works now: all five mission fixtures are independently traceable through
+  provenance and claim ids; the compound record carries 10 assets and all five
+  shared ambiguity signals; `check_state` reports 0 critical findings; the
+  compound record is retrievable through `GistMemory`.
+- What is broken: none known in the focused scope. Missing-information discovery
+  is supplied by the caller; the layer classifies and records it.
+- Next step: connect one mission's real read-only data source to the same
+  assessment path and compare the recorded gaps with the operator's list.
