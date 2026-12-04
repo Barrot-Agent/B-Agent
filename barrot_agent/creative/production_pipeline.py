@@ -21,6 +21,7 @@ from .midi_export import export_midi
 from .musical_dna import MusicalEvent, MusicalManifest, MusicalSection
 from .production_brief import BriefError, load_brief
 from .production_qc import analyze_wav
+from .production_qc import vocalist_ready_check
 from .mix_master import mix_and_master
 
 SR = 44100
@@ -301,12 +302,22 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
         _write_wav(out / "stems" / f"{part['name']}.wav", stem)
         export_midi(_manifest(brief, part, events, sections), out / "midi" / f"{part['name']}.mid")
 
+    _stem_capture = []
+
     mix = np.zeros((frames, 2), dtype=np.float64)
     for stem in stems.values():
         mix += stem
+        _stem_capture.append(stem)
     peak = float(np.max(np.abs(mix))) if mix.size else 0.0
     if peak > 0.98:
         mix *= 0.98 / peak
+    try:
+        _mixed, _mix_rep = mix_and_master({f"s{i}": s for i, s in enumerate(_stem_capture)}, sr=44100)
+        (out / "mix_report.json").write_text(__import__("json").dumps(_mix_rep, indent=2), encoding="utf-8")
+        mix = _mixed
+        print(f"production_pipeline: mix chain applied")
+    except Exception as _e:
+        print(f"production_pipeline: mix chain skipped ({_e})")
     _write_wav(out / "instrumental.wav", mix)
 
     ceiling = 10.0 ** (brief["targets"]["peak_dbfs_max"] / 20.0)
