@@ -48,7 +48,9 @@ The map covers ChatGPT, Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kagg
 - Last recorded funnel: four discovery candidates, zero qualified prospects, zero verified buyer contacts, zero approved/sent messages, zero replies, zero meetings, zero proposals, $0 revenue. No paid lookup. Outbound remains paused.
 - Fastest plausible offer is a bounded, human-supervised public-source provenance/evidence-quality pilot hypothesis only; capability proof, price and customer demand are not yet validated. Exclude music, vocals/songwriting, TrekFlex and all non-Barrot ventures from Sellbird.
 
-## DESIGNED / EXECUTED / VERIFIED and next bounded actions
+## DESIGNED / EXECUTED / VERIFIED
+
+## Next bounded actions
 - **DESIGNED:** exactly three co-equal priority-1 missions on shared V3; separate domain acceptance standards; no XRP forecast before validation; governed audio QC/listening; durable continuity; Barrot-only commercial safeguards.
 - **EXECUTED:** fetched current main metadata/tree, protected status contexts, open PR inventory, relevant PR metadata/diffs/ancestry/reviews, exact-head workflow runs and failing test log; corrected the verified handoff-length defect on the existing #1728 branch only.
 - **VERIFIED:** current main SHA/tree; three-mission manifests; #1737 merge and post-merge main CI; #1728 latest full-suite failure was isolated to the 12,000-character handoff contract; dependency, money and conflict-integrity checks passed on that push.
