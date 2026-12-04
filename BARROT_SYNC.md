@@ -1214,3 +1214,23 @@ Governance remains blocked: PR #1663 draft, zero formal reviews, zero review thr
   because `libsndfile` is unavailable in this environment. Technical QC only.
 - Next step: listening QC on the rendered WAV; run the full suite on the exact commit
   before any merge. No push or merge performed.
+
+## 2026-12-04 — real drum-kit restore (libsndfile loader path)
+- Diagnosis: libsndfile 1.2.2 was already installed at
+  `/data/data/com.termux/files/usr/lib/libsndfile.so`. The render ran from a root
+  shell with no `PREFIX`/`LD_LIBRARY_PATH`, so `ctypes.util.find_library("sndfile")`
+  returned `None` and `soundfile` fell back to synth. No package install was needed.
+- What changed: `production_pipeline._import_soundfile()` retries with
+  `sys.prefix/lib` on `LD_LIBRARY_PATH`; `_load_drum_kit` records source, per-role
+  paths/rates, and libsndfile version; `produce` writes `drum_kit` into
+  `qc_report.json` and `arrangement.json`; added a focused kit-load test.
+- Verified: all 12 `kit.json` WAVs load at 44100 Hz, peak 0.89. Real-kit render
+  `/tmp/opencode/prod_v8_real_kit`: peak -1.5 dBFS, true peak -1.5 dBTP, RMS
+  -16.497 dBFS, -14.19 LUFS, phase 0.833, clipping 0, `vocalist_ready=true`.
+- A/B proof: real vs forced-synth drum stem sha256
+  `10761571636c9d604b1f0aaa800e55f9abfa665a38f704f07df9aebeb93d591c` vs
+  `275e09fa226835dd3fc31c78f3b04a3c92c8781981f51b61b281dc4d9b9627d7`;
+  max abs diff 0.840, waveform corr 0.102, RMS -28.32 vs -31.00 dB.
+- Tests: focused audio suite 57 passed. `production_qc.py` unchanged; thresholds
+  preserved.
+- Not done: no listening test; full repository suite not run.

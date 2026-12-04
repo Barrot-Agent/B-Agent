@@ -11,6 +11,7 @@ import argparse
 import importlib.util
 import json
 import math
+import os
 import sys
 import wave
 from pathlib import Path
@@ -46,6 +47,29 @@ def _engine():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def _import_soundfile():
+    """Import soundfile, adding the interpreter's lib dir on Termux if needed.
+
+    Termux ships libsndfile in ``$PREFIX/lib`` but a non-Termux login shell does
+    not put that directory on the loader path, so ``ctypes.util.find_library``
+    returns None even though the library is installed.
+    """
+    try:
+        import soundfile as sf
+        return sf
+    except OSError:
+        libdir = Path(sys.prefix) / "lib"
+        if not libdir.is_dir():
+            raise
+        current = os.environ.get("LD_LIBRARY_PATH", "")
+        entries = [entry for entry in current.split(os.pathsep) if entry]
+        if str(libdir) not in entries:
+            os.environ["LD_LIBRARY_PATH"] = os.pathsep.join(
+                [str(libdir), *entries])
+        import soundfile as sf
+        return sf
 
 
 def _energy(name: str) -> float:
@@ -151,22 +175,25 @@ _GM_ROLE = {
 
 _KIT_CACHE: dict[str, np.ndarray] | None = None
 _KIT_LOADED = False
+_KIT_SOURCE: dict[str, object] = {"status": "not_loaded"}
 
 
 def _load_drum_kit() -> dict[str, np.ndarray] | None:
     """Load `tracks/kits/pd/kit.json` once; return None when unavailable."""
-    global _KIT_CACHE, _KIT_LOADED
+    global _KIT_CACHE, _KIT_LOADED, _KIT_SOURCE
     if _KIT_LOADED:
         return _KIT_CACHE
     _KIT_LOADED = True
     index_path = Path(__file__).resolve().parents[2] / "tracks" / "kits" / "pd" / "kit.json"
     try:
-        import soundfile as sf
-
+        sf = _import_soundfile()
         index = json.loads(index_path.read_text(encoding="utf-8"))
         kit: dict[str, np.ndarray] = {}
+        sources: dict[str, str] = {}
+        rates: dict[str, int] = {}
         for role, name in index.items():
-            data, rate = sf.read(str(index_path.parent / name), dtype="float32",
+            sample_path = (index_path.parent / name).resolve()
+            data, rate = sf.read(str(sample_path), dtype="float32",
                                  always_2d=True)
             mono = data.mean(axis=1)
             if rate != SR:
@@ -177,13 +204,34 @@ def _load_drum_kit() -> dict[str, np.ndarray] | None:
             if peak <= 0.0:
                 raise ValueError(f"silent sample: {name}")
             kit[role] = (mono / peak * 0.9).astype(np.float64)
+            sources[role] = str(sample_path)
+            rates[role] = int(rate)
     except Exception as exc:  # the kit is optional; synth remains the fallback
         print(f"production_pipeline: drum kit unavailable ({exc}); using synth",
               file=sys.stderr)
         _KIT_CACHE = None
+        _KIT_SOURCE = {
+            "status": "synth_fallback",
+            "index": str(index_path),
+            "reason": str(exc),
+        }
         return None
     _KIT_CACHE = kit
+    _KIT_SOURCE = {
+        "status": "loaded",
+        "index": str(index_path),
+        "roles": sorted(kit),
+        "sample_count": len(kit),
+        "sample_rates": rates,
+        "sources": sources,
+        "libsndfile_version": getattr(sf, "__libsndfile_version__", "unknown"),
+    }
     return kit
+
+
+def _drum_kit_source() -> dict:
+    """Return a copy of the last drum-kit load report."""
+    return dict(_KIT_SOURCE)
 
 
 def _gm_to_role(gm: int) -> str | None:
@@ -329,6 +377,7 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
     _ready, _blockers = vocalist_ready_check(qc)
     qc["vocalist_ready"] = _ready
     qc["blockers"] = _blockers
+    qc["drum_kit"] = _drum_kit_source()
     expected = round(brief["duration_bars"] * BEATS_PER_BAR * 60.0 / bpm, 6)
     qc.update(
         expected_duration_seconds=expected,
@@ -349,6 +398,7 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
         "seed": brief["seed"],
         "sections": sections,
         "parts": brief["parts"],
+        "drum_kit": _drum_kit_source(),
         "master_gain": round(gain, 6),
     }
     (out / "arrangement.json").write_text(
