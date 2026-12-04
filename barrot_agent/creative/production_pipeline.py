@@ -326,6 +326,9 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
     _write_wav(out / "final.wav", mix * gain)
 
     qc = analyze_wav(out / "final.wav")
+    _ready, _blockers = vocalist_ready_check(qc)
+    qc["vocalist_ready"] = _ready
+    qc["blockers"] = _blockers
     expected = round(brief["duration_bars"] * BEATS_PER_BAR * 60.0 / bpm, 6)
     qc.update(
         expected_duration_seconds=expected,

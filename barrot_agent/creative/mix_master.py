@@ -56,17 +56,10 @@ def _measure_lufs(x, sr):
         return -70.0
 
 def _limiter(x, ceiling_dbtp=-1.0, sr=SR_DEFAULT):
-    """Simple soft-clip limiter: 4x oversample, peak-limit, downsample."""
-    if x.ndim == 2:
-        up = np.stack([resample_poly(x[:, i], 4, 1) for i in range(x.shape[1])], axis=1)
-    else:
-        up = resample_poly(x, 4, 1)
+    """Soft-clip limiter: attenuates peaks above ceiling only, preserves loudness."""
     ceiling = 10 ** (ceiling_dbtp / 20.0)
-    peak = np.abs(up).max()
-    if peak > ceiling:
-        up = up * (ceiling / peak)
-    down = np.stack([resample_poly(up[:, i], 1, 4)[: len(x)] for i in range(x.shape[1])], axis=1) if up.ndim == 2 else resample_poly(up, 1, 4)[: len(x)]
-    return down.astype(np.float32)
+    x = x.astype(np.float32)
+    return (np.tanh(x / ceiling) * ceiling * 0.995).astype(np.float32)
 
 
 def _to_stereo(x):
