@@ -13,6 +13,14 @@ class TermuxDropResult:
     reason: str
 
 
+@dataclass
+class TermuxReadResult:
+    success: bool
+    path: str
+    content: str
+    reason: str
+
+
 class TermuxBridge:
     """Write files into explicitly allowed Termux workspace roots."""
 
@@ -91,6 +99,53 @@ class TermuxBridge:
             return TermuxDropResult(
                 success=False,
                 path=str(target),
+                reason=str(exc),
+            )
+
+    def read_text(
+        self,
+        *,
+        path: str,
+    ) -> TermuxReadResult:
+        """Read UTF-8 text from an approved Termux filesystem path."""
+
+        target = (
+            Path(path)
+            .expanduser()
+            .resolve()
+        )
+
+        if not self._allowed(target):
+            return TermuxReadResult(
+                success=False,
+                path=str(target),
+                content="",
+                reason=(
+                    "Target is outside approved "
+                    "Termux workspace roots."
+                ),
+            )
+
+        try:
+            if not target.is_file():
+                return TermuxReadResult(
+                    success=False,
+                    path=str(target),
+                    content="",
+                    reason="Target is not a file.",
+                )
+
+            return TermuxReadResult(
+                success=True,
+                path=str(target),
+                content=target.read_text(encoding="utf-8"),
+                reason="File read from Termux.",
+            )
+        except Exception as exc:
+            return TermuxReadResult(
+                success=False,
+                path=str(target),
+                content="",
                 reason=str(exc),
             )
 

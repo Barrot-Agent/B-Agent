@@ -1628,3 +1628,28 @@
   assessment path and compare the recorded gaps with the operator's list.
 - Commit: `1bc73294d` on `phase1/digital-downloads-paid-issue-pr` (local only;
   not pushed, not merged, no new branch).
+
+## 2026-12-05 — CCS + self-bundling integrated
+- What changed: added `barrot_agent/capability_synthesis/` (`models`, `catalog`,
+  `skills`, `learning`, `engine`, exports); added
+  `barrot_agent/orchestration/self_bundle.py`; extended `TermuxBridge` with
+  bounded `read_text`; exported self-bundle symbols from
+  `barrot_agent/orchestration/__init__.py`; added
+  `tests/test_capability_synthesis.py` and `tests/test_self_bundle.py`.
+- What works now: CCS resolves REUSE/ADAPT/CONSTRUCT/ACQUIRE with recursive
+  dependency handling; verified B-ACES skills are installed with tests and
+  EVIDENCE; self-bundling creates, delivers, reads back, verifies, and restores
+  JSON/Python bundles with checkpoint recovery and secret redaction.
+  Validation: 21 focused tests passed; `compileall` clean; flake8 clean on
+  changed files; full suite `1803 passed, 5 failed, 1 skipped`.
+- What is broken: the same 5 full-suite failures reproduce on clean HEAD
+  `fc60adcf6` and are unrelated to this change: four
+  `tests/test_mcp_server.py` flight-recorder tests fail because
+  `barrot_agent.flight_recorder` has no `mission_of`/`version_of`; one
+  `tests/test_cross_domain_audit.py` link test reports extra
+  `config_mirror` items. The full suite also mutates tracked generated data
+  (acceptance matrix, audit, provenance, calibration); those changes were
+  reverted and are not part of this commit.
+- Next step: commit this change, then decide whether to repair the
+  flight-recorder/MCP replay and cross-domain audit failures in a separate
+  change.

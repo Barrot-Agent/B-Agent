@@ -1025,3 +1025,26 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   Audio worktree clean at `c1eee13cf`.
 - Limits: proves shared-layer carriage and compounding, not production-system
   integration. Missing-information discovery is caller-supplied, not NLP.
+
+## 2026-12-05 — Barrot V3 CCS + self-bundling
+- `barrot_agent/capability_synthesis/` implements capability resolution with
+  four strategies: REUSE, ADAPT, CONSTRUCT, ACQUIRE. ADAPT requires
+  `metadata.adapt_from` and resolves the base capability first; blocked
+  resolutions now retain the attempted strategy for traceability.
+- Construction reuses the existing B-ACES skill path: writes `SKILL.md`,
+  `metadata.json`, `EVIDENCE.json`, tests, and updates `SKILL-INDEX.md`.
+  Only constructed/adapted verified skills are auto-installed; reuse never
+  promotes drafts; acquisition requires an explicit provider and
+  `allow_acquisition=True`.
+- Learning uses the existing `SynthesisLearningLedger` and
+  `VerifiedLearningStore`; MMI evidence uses the existing `MMILedger`.
+  Self-generated evidence cannot corroborate itself.
+- `barrot_agent/orchestration/self_bundle.py` reuses `BundleDelivery`,
+  `TERMUX_DROP`/`DELIVER_BUNDLE`, `Checkpoint`, and `DurableStateStore`.
+  It redacts credential-shaped JSON/text values, refuses sensitive paths,
+  verifies read-back integrity, and writes a resume checkpoint.
+- `TermuxBridge.read_text` is bounded and returns `TermuxReadResult`.
+- Validation: 21 focused tests passed; compileall clean; flake8 clean on
+  changed files; full suite 1803 passed, 5 failed, 1 skipped. The 5 failures
+  reproduce on clean HEAD `fc60adcf6` (flight-recorder helpers missing,
+  cross-domain audit `config_mirror`), so they are pre-existing.
