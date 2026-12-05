@@ -1062,3 +1062,15 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   self-bundle lesson land in the same verified learning store.
 - Validation: 22 focused tests, 148 targeted regressions, compileall clean,
   flake8 clean, full suite 1805 passed / 5 pre-existing failures / 1 skipped.
+
+## 2026-12-05 — five full-suite failures resolved
+- Root causes: `scripts/barrot_mcp_server.py` imported `mission_of` and
+  `version_of` helpers that did not exist in `barrot_agent/flight_recorder.py`;
+  `data/mcp_config.json` had drifted from the canonical absolute docling path;
+  `docs/INDEX.md` was stale for five docs.
+- Fixes: added both helpers with legacy fallbacks (`task`, `unstamped`);
+  copied the canonical `mcp_config.json` to the data mirror; regenerated
+  `docs/INDEX.md`; added helper and mirror/index regression tests.
+- The five failures were pre-existing, not regressions from the V3 commits.
+- Validation: full suite 1815 passed, 1 skipped, 0 failed; compileall clean;
+  flake8 clean on changed files.

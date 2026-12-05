@@ -18,6 +18,24 @@ RECORDER_DIR = Path("results") / "flight_recorder"
 
 REQUIRED_FIELDS = ("task", "round", "role", "asked", "said", "kept", "rejected")
 
+UNSTAMPED_VERSION = "unstamped"
+
+
+def mission_of(record: dict[str, Any]) -> str:
+    """Return the mission id when stamped, otherwise the legacy task name."""
+    mission_id = record.get("mission_id")
+    if isinstance(mission_id, str) and mission_id:
+        return mission_id
+    return str(record.get("task", ""))
+
+
+def version_of(record: dict[str, Any]) -> str:
+    """Return the skill version, or the legacy sentinel when unstamped."""
+    version = record.get("skill_version")
+    if isinstance(version, str) and version:
+        return version
+    return UNSTAMPED_VERSION
+
 
 @dataclass
 class RecorderBreak:

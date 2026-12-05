@@ -40,7 +40,7 @@
       "_note": "Official GitHub remote MCP. Token comes from the OpenCode service env (opencode service set env GITHUB_MCP_TOKEN)."
     },
     "docling": {
-      "command": "docling-mcp-server",
+      "command": "/root/.local/bin/docling-mcp-server",
       "args": [
         "--transport",
         "stdio"

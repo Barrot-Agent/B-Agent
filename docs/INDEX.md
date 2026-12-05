@@ -13,6 +13,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/API.md - API Reference
 - docs/ARCHITECTURE.md - Architecture
 - docs/AUTONOMOUS_DEPLOYMENT_REPORT.md - BARROT AUTONOMOUS DEPLOYMENT
+- docs/BARROT-V3-5M-INIT-001_v0.5_CORRECTED.md - BARROT V3 — FIVE-MISSION CO-EQUAL INITIATIVE (CORRECTED v0.5)
 - docs/BARROT_BUILD_REPORT.md - Barrot Build Report
 - docs/CHAMELEON_README.md - Chameleon Chain - Presale & Blockchain Infrastructure
 - docs/CHARACTER_CAPABILITIES_GUIDE.md - Character Capability Explorer - Quick Start Guide
@@ -74,6 +75,11 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/research.md - Research & Science Domains
 - docs/system.md - System Architecture & Operations
 
+## docs/cognition
+
+- docs/cognition/AMB-001.md - AMB-001 — ambiguity-to-infrastructure acceptance test
+- docs/cognition/AMB-002.md - AMB-002 — five-mission ambiguity integration test
+
 ## docs/domains
 
 - docs/domains/EIGHT-DOMAINS.md - Eight domains under TRACE-5
@@ -112,6 +118,8 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 
 ## docs/research
 
+- docs/research/CAC-001-CAPABILITY-MAP.md - CAC-001 — Consciousness as computation: capability map, source inventory, gap matrix
+- docs/research/CAC-001-INTEGRATION.md - CAC-001 — Integrated cognitive architecture: implementation and measurement
 - docs/research/CONSCIOUSNESS-BRIDGE.md - Consciousness as a bridge between GR and QM: TRACE-5 verdict
 
 ## docs/synthesis

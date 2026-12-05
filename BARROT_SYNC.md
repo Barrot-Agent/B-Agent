@@ -1670,3 +1670,17 @@
   `config_mirror`). Full suite still mutates tracked generated data; reverted.
 - Next step: commit this learning-loop closure, then decide whether to repair
   the flight-recorder and cross-domain audit failures separately.
+
+## 2026-12-05 — five full-suite failures fixed
+- What changed: added `mission_of`/`version_of` to
+  `barrot_agent/flight_recorder.py` (mission_id preferred, legacy task fallback,
+  `unstamped` sentinel); updated `data/mcp_config.json` to the canonical
+  absolute docling path; regenerated `docs/INDEX.md`; added
+  `tests/test_flight_recorder.py` and focused mirror/docs-index regressions.
+- What works now: all 27 MCP/cross-domain/flight-recorder tests pass; full suite
+  `1815 passed, 1 skipped, 0 failed`; compileall clean; flake8 clean on changed
+  files (E402 ignored for the pre-existing test import pattern).
+- What is broken: none known in this scope. The five failures were pre-existing,
+  not regressions from `513d06ca0` or `09785a885`.
+- Next step: reconcile the local branch with its 29-commit-ahead remote history
+  by merge (never rebase), then push and follow the existing PR protections.
