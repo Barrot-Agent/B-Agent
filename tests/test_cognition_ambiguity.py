@@ -48,6 +48,21 @@ def _claims(state, kind: ClaimKind):
     return state.by_kind(kind)
 
 
+# --------------------------------------------------------------- provenance
+def test_assessment_keeps_provenance_in_the_public_record():
+    assessment = assess_ambiguity(
+        "Review the setup", provenance="mission:test:provenance"
+    )
+    assert assessment.provenance == "mission:test:provenance"
+    assert assessment.to_dict()["provenance"] == "mission:test:provenance"
+
+
+def test_assessment_has_a_default_provenance():
+    assessment = assess_ambiguity("Review the setup")
+    assert assessment.provenance == "ambiguity:assessment"
+    assert assessment.to_dict()["provenance"] == "ambiguity:assessment"
+
+
 # ------------------------------------------------------------------ case A
 def test_amb_001_a_two_interpretations_stay_distinguishable_and_non_fatal():
     cycle = _cycle()

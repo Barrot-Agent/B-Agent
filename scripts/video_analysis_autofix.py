@@ -9,7 +9,8 @@ def analyze_video_log(log_path):
     try:
         with open(log_path) as f:
             return f.read()[:2000]
-    except:
+    except OSError:
+        # A missing or unreadable log is a bounded, named failure.
         return "No log available"
 
 def generate_fix(error_context):

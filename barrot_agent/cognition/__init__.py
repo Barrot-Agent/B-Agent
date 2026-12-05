@@ -15,7 +15,29 @@ from .ambiguity import (
 from .calibration import CalibrationModel
 from .cycle import ActionDenied, CognitiveCycle, StepResult
 from .metacognition import Finding, blocking, check_state, summary
+from .mission_bridge import (
+    ADAPTERS,
+    MISSIONS,
+    MissionInputError,
+    MissionOutcome,
+    MissionProfile,
+    MissionRun,
+    assess_mission,
+    compound_runs,
+    get_mission,
+    guarded_run,
+    resolve_execution,
+    run_mission,
+)
 from .relations import Observation, Relation, discover, holding
+from .repo_scan import (
+    ScanFinding,
+    ScanReport,
+    check_agent_instructions,
+    scan_repository,
+    scan_text,
+    scan_to_assessment,
+)
 from .state import Claim, ClaimKind, CognitiveState, StateError, new_state
 
 __all__ = [
@@ -32,19 +54,37 @@ __all__ = [
     "Disposition",
     "Finding",
     "Interpretation",
+    "ADAPTERS",
+    "MISSIONS",
     "MissingInformation",
+    "MissionInputError",
+    "MissionOutcome",
+    "MissionProfile",
+    "MissionRun",
     "Observation",
     "Relation",
+    "ScanFinding",
+    "ScanReport",
     "StateError",
     "StepResult",
     "assess_ambiguity",
+    "assess_mission",
     "blocking",
+    "check_agent_instructions",
     "check_state",
     "compound_assessments",
+    "compound_runs",
     "discover",
+    "get_mission",
+    "guarded_run",
     "holding",
     "new_state",
     "record_ambiguity",
     "record_compound",
+    "resolve_execution",
+    "run_mission",
+    "scan_repository",
+    "scan_text",
+    "scan_to_assessment",
     "summary",
 ]

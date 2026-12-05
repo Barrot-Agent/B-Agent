@@ -52,8 +52,10 @@ Infer which is correct based on data quality, timestamps, or context. Return JSO
         try:
             result = json.loads(resolution)
             print(f"Resolved contradiction: {result['reasoning']}")
-        except:
-            print(f"Could not resolve: {resolution[:100]}")
+        except (KeyError, TypeError, ValueError):
+            # Keep the raw response in the failure message; a parse failure is
+            # evidence, not a reason to hide what the model returned.
+            print(f"Could not resolve: {str(resolution)[:100]}")
     
     out_file = f"resolved_dataset_{len(dataset)}_records.json"
     with open(out_file, "w") as f:

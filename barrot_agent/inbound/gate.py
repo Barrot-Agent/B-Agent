@@ -185,6 +185,22 @@ class Transmutation:
     ambiguous: tuple[str, ...] = ()
 
 
+@dataclass(frozen=True)
+class GapFinding:
+    """One unanswered contract category for an instruction."""
+
+    category: str
+    question: str
+    bound_clause: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "category": self.category,
+            "question": self.question,
+            "bound_clause": self.bound_clause,
+        }
+
+
 @dataclass
 class Refinement:
     """The result of a bounded refinement run.
@@ -288,6 +304,18 @@ GAP_QUESTIONS = {
     "verification": "which command or assertion verifies success, and what does it print?",
 }
 
+# A clause that names a category without answering it is still evidence: it
+# shows what the instruction said and why the extractor did not accept it. This
+# is deliberately a mention check, not a second semantic parser.
+GAP_MENTIONS = {
+    "input_data": re.compile(r"\b(input|data|file|snapshot|url|source)\b", re.I),
+    "proof_or_test": re.compile(r"\b(test|pytest|prove|proof)\b", re.I),
+    "failure_path": re.compile(r"\b(fail\w*|error\w*|abort|retry)\b", re.I),
+    "cost_or_risk": re.compile(r"\b(cost|risk|budget|limit|price)\b", re.I),
+    "rollback": re.compile(r"\b(rollback|roll back|revert|restore|undo)\b", re.I),
+    "verification": re.compile(r"\b(verify|confirm|check|assert|validate)\b", re.I),
+}
+
 
 def _clauses(text: str) -> list[str]:
     """Split a command into clauses without dropping the words around them."""
@@ -360,6 +388,39 @@ def _gaps(text: str, tokens: list[str]) -> tuple[str, ...]:
         return GAP_CATEGORIES
     answered = {category for category, _ in _bindings(text)}
     return tuple(category for category in GAP_CATEGORIES if category not in answered)
+
+
+def _mentioned_clause(category: str, text: str) -> str:
+    """The first clause that names a category, or empty when none does."""
+    pattern = GAP_MENTIONS[category]
+    for clause in _clauses(text):
+        if pattern.search(clause):
+            return clause[:160]
+    return ""
+
+
+def discover_gaps(text: str) -> tuple[GapFinding, ...]:
+    """Return the unanswered contract categories for an instruction.
+
+    Deterministic extraction over the same bindings `transmute` uses. Naming a
+    category does not answer it; a negated clause never answers it. The
+    `bound_clause` field carries the answering clause when one exists, or the
+    clause that only mentions the category, so the record shows what was
+    considered.
+    """
+    tokens = _tokens(text)
+    bindings = dict(_bindings(text))
+    findings = []
+    for category in _gaps(text, tokens):
+        bound = bindings.get(category, "") or _mentioned_clause(category, text)
+        findings.append(
+            GapFinding(
+                category=category,
+                question=GAP_QUESTIONS[category],
+                bound_clause=bound,
+            )
+        )
+    return tuple(findings)
 
 
 def _constraints(text: str) -> tuple[str, ...]:

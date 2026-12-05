@@ -100,17 +100,20 @@ class MissingInformation:
     item: str
     why: str
     required_for: str = "safe_execution"
+    source: str = "caller"
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "item", _text(self.item, "item"))
         object.__setattr__(self, "why", _text(self.why, "why"))
         object.__setattr__(self, "required_for", _text(self.required_for, "required_for"))
+        object.__setattr__(self, "source", _text(self.source, "source"))
 
     def to_dict(self) -> dict:
         return {
             "item": self.item,
             "why": self.why,
             "required_for": self.required_for,
+            "source": self.source,
         }
 
 
@@ -158,6 +161,7 @@ class AmbiguityAssessment:
     disposition: Disposition
     confidence: float
     assets: tuple[str, ...] = ()
+    provenance: str = "ambiguity:assessment"
     reversible_step: str | None = None
     capability_overlap: str | None = None
     claim_ids: tuple[str, ...] = ()
@@ -172,6 +176,7 @@ class AmbiguityAssessment:
         return {
             "ambiguity_id": self.ambiguity_id,
             "instruction": self.instruction,
+            "provenance": self.provenance,
             "signals": [signal.value for signal in self.signals],
             "interpretations": [item.to_dict() for item in self.interpretations],
             "missing": [item.to_dict() for item in self.missing],
@@ -196,6 +201,32 @@ def _match_capability(proposed: str | None, known: tuple[str, ...]) -> str | Non
         if _slug(name).replace("-", "_") == wanted:
             return name
     return None
+
+
+def _discovered_missing(instruction: str) -> tuple[MissingInformation, ...]:
+    """Autonomous gap discovery using the existing inbound gate.
+
+    The gate is the only component in the repository that already extracts
+    contract gaps from free text. Importing it lazily keeps cognition usable
+    when the inbound package is absent.
+    """
+    try:
+        from ..inbound.gate import discover_gaps
+    except ImportError:
+        return ()
+    discovered = []
+    for finding in discover_gaps(instruction):
+        why = finding.question
+        if finding.bound_clause:
+            why = f"{why} observed clause: {finding.bound_clause}"
+        discovered.append(
+            MissingInformation(
+                item=finding.category,
+                why=why,
+                source="inbound_gate",
+            )
+        )
+    return tuple(discovered)
 
 
 def _disposition(
@@ -252,16 +283,25 @@ def assess_ambiguity(
     reversible_step: str | None = None,
     known_capabilities: tuple[str, ...] | list[str] = (),
     proposed_capability: str | None = None,
+    discover: bool = False,
     provenance: str = "ambiguity:assessment",
     ambiguity_id: str | None = None,
 ) -> AmbiguityAssessment:
-    """Decompose an instruction without deciding which reading is true."""
+    """Decompose an instruction without deciding which reading is true.
+
+    When `discover` is true and the caller supplied no gaps, the existing
+    inbound gate extracts the unanswered contract categories. Explicit gaps win
+    over discovery: the caller's evidence is never overwritten.
+    """
     instruction = _text(instruction, "instruction")
+    provenance = _text(provenance, "provenance")
     interpretations = tuple(interpretations)
     missing = tuple(missing)
     conflicts = tuple(conflicts)
     assumptions = tuple(_text(item, "assumption") for item in assumptions)
     assets = tuple(_text(item, "asset") for item in assets)
+    if discover and not missing:
+        missing = _discovered_missing(instruction)
     if reversible_step is not None:
         reversible_step = _text(reversible_step, "reversible_step")
     overlap = _match_capability(proposed_capability, tuple(known_capabilities))
@@ -292,6 +332,7 @@ def assess_ambiguity(
     return AmbiguityAssessment(
         ambiguity_id=_slug(resolved_id),
         instruction=instruction,
+        provenance=provenance,
         signals=tuple(signals),
         interpretations=interpretations,
         missing=missing,
