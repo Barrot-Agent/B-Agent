@@ -4,15 +4,12 @@ name: Money audit
 # carry a falsifier and an upgrade condition, and the repository must be free of
 # the two failure classes we actually hit.
 
+# The merge gate requires an exact-head audit check on every integration
+# commit. Path filters can silently omit that required check for code-only or
+# root-level handoff changes, so every main/integration push runs this audit.
 on:
   push:
-    branches: [main]
-    paths:
-      - "data/**"
-      - "docs/**"
-      - "scripts/**"
-      - "tests/**"
-      - ".github/workflows/money-audit.yml"
+    branches: [main, "integration/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -26,6 +23,8 @@ concurrency:
 
 jobs:
   audit:
+    name: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/') && 'audit (integration push is authoritative)' || 'audit' }}
+    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'integration/') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

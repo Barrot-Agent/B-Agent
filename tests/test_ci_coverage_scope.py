@@ -75,11 +75,11 @@ def test_integration_full_suite_runs_on_exact_pull_request_heads_without_duplica
     assert "branches: [main]" in pull_request
     full_suite = content.split("  full-suite:", 1)[1]
     job_header = full_suite.split("    steps:", 1)[0]
-    assert "Full repository test suite (PR event only)" in job_header
-    assert "if: github.event_name != 'push' || github.ref == 'refs/heads/main'" in job_header
-    # The pull_request event is authoritative for internal PR heads.
-    # Integration pushes skip the duplicate; main pushes and workflow_dispatch still run it.
-    assert "github.event_name != 'push'" in job_header
+    assert "integration push is authoritative" in job_header
+    assert "if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'integration/')" in job_header
+    assert "github.event_name == 'pull_request' && startsWith(github.head_ref, 'integration/')" in job_header
+    # Integration branch writes may emit push without pull_request synchronize.
+    # Run the full suite on that push; keep the PR event from duplicating it.
 
 
 def test_dependency_audit_runs_for_safety_and_ci_changes():

@@ -21,6 +21,8 @@ TOP_KEYS = {
 }
 SECTION_KEYS = {"name", "bars"}
 PART_KEYS = {"name", "kind", "sample"}
+PART_OPTIONAL_KEYS = {"sample_root_note"}
+DRUM_SAMPLE_KEYS = {"kick", "snare", "hihat"}
 TARGET_KEYS = {"peak_dbfs_max", "lufs_integrated_range"}
 KEY_RE = re.compile(r"^([A-G](?:#|b)?) (major|minor)$")
 
@@ -29,11 +31,17 @@ class BriefError(ValueError):
     """A brief is missing, malformed, or internally inconsistent."""
 
 
-def _exact(obj: dict, allowed: set[str], where: str) -> None:
+def _exact(
+    obj: dict,
+    allowed: set[str],
+    where: str,
+    *,
+    optional: set[str] | None = None,
+) -> None:
     extra = sorted(set(obj) - allowed)
     if extra:
         raise BriefError(f"{where}: unknown key(s): {', '.join(extra)}")
-    missing = sorted(allowed - set(obj))
+    missing = sorted((allowed - set(obj)) - (optional or set()))
     if missing:
         raise BriefError(f"{where}: missing key(s): {', '.join(missing)}")
 
@@ -65,6 +73,24 @@ def _resolve_sample(value, root: Path, where: str) -> str | None:
     if not path.is_file():
         raise BriefError(f"{where}: sample does not exist: {path}")
     return str(path.resolve())
+
+
+def _resolve_part_sample(value, root: Path, where: str, kind: str):
+    if value is None:
+        return None
+    if isinstance(value, dict):
+        if kind != "drums":
+            raise BriefError(f"{where}: sample maps are only supported for drums")
+        if not value:
+            raise BriefError(f"{where}: sample map must not be empty")
+        extra = sorted(set(value) - DRUM_SAMPLE_KEYS)
+        if extra:
+            raise BriefError(f"{where}: unknown drum sample role(s): {', '.join(extra)}")
+        return {
+            role: _resolve_sample(sample_path, root, f"{where}.{role}")
+            for role, sample_path in value.items()
+        }
+    return _resolve_sample(value, root, where)
 
 
 def load_brief(path: str | Path, *, root: str | Path | None = None) -> dict:
@@ -123,12 +149,12 @@ def load_brief(path: str | Path, *, root: str | Path | None = None) -> dict:
         raise BriefError("parts: expected a list of 1..16 parts")
     part_names: set[str] = set()
     kinds: set[str] = set()
-    samples: dict[str, str | None] = {}
+    samples: dict[str, str | dict[str, str] | None] = {}
     for index, part in enumerate(parts):
         where = f"parts[{index}]"
         if not isinstance(part, dict):
             raise BriefError(f"{where}: expected an object")
-        _exact(part, PART_KEYS, where)
+        _exact(part, PART_KEYS | PART_OPTIONAL_KEYS, where, optional=PART_OPTIONAL_KEYS)
         name = _text(part["name"], f"{where}.name")
         if name in {".", ".."} or not PART_NAME_RE.fullmatch(name):
             raise BriefError(
@@ -144,7 +170,16 @@ def load_brief(path: str | Path, *, root: str | Path | None = None) -> dict:
         if kind in kinds:
             raise BriefError(f"{where}.kind: duplicate kind: {kind}")
         kinds.add(kind)
-        samples[name] = _resolve_sample(part["sample"], repo, f"{where}.sample")
+        sample_root_note = part.get("sample_root_note")
+        if sample_root_note is not None:
+            sample_root_note = _int(sample_root_note, f"{where}.sample_root_note", 0, 127)
+            if kind == "drums":
+                raise BriefError(f"{where}.sample_root_note: drum samples are one-shots and cannot be transposed")
+            if part["sample"] is None:
+                raise BriefError(f"{where}.sample_root_note: requires a sample path")
+        samples[name] = _resolve_part_sample(
+            part["sample"], repo, f"{where}.sample", kind
+        )
 
     targets = data["targets"]
     if not isinstance(targets, dict):
@@ -169,8 +204,15 @@ def load_brief(path: str | Path, *, root: str | Path | None = None) -> dict:
         reference_family=family,
         targets={"peak_dbfs_max": peak, "lufs_integrated_range": [low, high]},
         sections=[{"name": s["name"], "bars": s["bars"]} for s in sections],
-        parts=[{"name": p["name"], "kind": p["kind"], "sample": samples[p["name"]]}
-               for p in parts],
+        parts=[
+            {
+                "name": p["name"],
+                "kind": p["kind"],
+                "sample": samples[p["name"]],
+                **({"sample_root_note": p["sample_root_note"]} if "sample_root_note" in p else {}),
+            }
+            for p in parts
+        ],
         resolved_samples=samples,
         brief_path=str(source.resolve()),
     )

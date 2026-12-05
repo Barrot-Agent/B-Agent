@@ -1,6 +1,8 @@
 name: Barrot Conflict Integrity (read-only)
 
 on:
+  push:
+    branches: ["integration/**"]
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review, edited]
@@ -16,27 +18,31 @@ jobs:
       - name: Checkout exact PR head
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Run a real, read-only three-way merge check
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --no-tags origin "$BASE_SHA"
-          merge_base="$(git merge-base "$BASE_SHA" "$HEAD_SHA")"
+          # Fetch the current main tip for both pull_request and integration-push events.
+          git fetch --no-tags origin main
+          base_sha="$(git rev-parse FETCH_HEAD)"
+          head_sha="$HEAD_SHA"
+          test -n "$base_sha"
+          test -n "$head_sha"
+          merge_base="$(git merge-base "$base_sha" "$head_sha")"
           test -n "$merge_base"
           set +e
-          git merge-tree --write-tree "$BASE_SHA" "$HEAD_SHA" > merge-tree-result.txt 2>&1
+          git merge-tree --write-tree "$base_sha" "$head_sha" > merge-tree-result.txt 2>&1
           result=$?
           set -e
           if [ "$result" -ne 0 ]; then
             cat merge-tree-result.txt
-            echo "::error::PR has unresolved merge conflicts against its current base. No automatic resolution is permitted."
+            echo "::error::Integration head has unresolved merge conflicts against current main. No automatic resolution is permitted."
             exit 1
           fi
-          echo "Clean three-way merge verified against base $BASE_SHA and head $HEAD_SHA."
+          echo "Clean three-way merge verified against current main $base_sha and exact head $head_sha."
           cat merge-tree-result.txt

@@ -60,6 +60,14 @@ jobs:
             [[ "$base_ref" == "main" ]] || add_blocker "PR must target main"
             [[ "$mergeable" == "true" ]] || add_blocker "PR is not confirmed mergeable"
 
+            # GitHub Pages is configured to publish on main pushes. Require a
+            # human-applied label as explicit authorization for that side effect.
+            # This workflow never adds the label; absent label means fail closed.
+            labels_json="$(jq -c '[.labels[]?.name]' <<< "$pr_json")"
+            if ! jq -e 'index("pages-deploy-approved") != null' <<< "$labels_json" >/dev/null; then
+              add_blocker "GitHub Pages publishes automatically on main pushes; explicit 'pages-deploy-approved' label is required"
+            fi
+
             if current_main="$(gh api "repos/${REPOSITORY}/git/ref/heads/main" --jq '.object.sha' 2>/dev/null)"; then
               # Pull-request base.sha can remain at the PR's original base commit.
               # Verify actual ancestry instead: current main must be the merge base
@@ -125,5 +133,5 @@ jobs:
           fi
 
           echo "READINESS=READY_FOR_EXPLICIT_MERGE"
-          echo "Exact-head tests and repository checks passed. No approval, force-push, or branch-protection setting is imposed by this workflow."
+          echo "Exact-head tests and repository checks passed. The explicit Pages deployment-approval label is present. This workflow does not alter branch-protection settings."
           echo "This workflow is read-only; GitHub itself enforces any active repository merge rules when a merge is requested."

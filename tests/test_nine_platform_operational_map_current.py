@@ -51,6 +51,7 @@ def test_chatgpt_connector_scope_is_verified_without_inflating_admin_access() ->
     assert protection["branch_protected"] is True
     assert protection["protection_enabled"] is True
     assert protection["required_status_checks_enforcement_level"] == "non_admins"
+    assert "HTTP_403" in protection["required_status_checks_enforcement_level_note"]
     assert protection["detailed_endpoint_status"].startswith("HTTP_403")
     assert "required approving review count" in protection["not_verified"]
     assert set(data["repository"]["required_status_checks"]) == {
@@ -72,7 +73,7 @@ def test_unverified_platforms_remain_unknown_and_no_cross_platform_transfer_is_c
         assert platform["data_flow"]["external_transfer_occurred"] is False
         assert platform["task_assignment_status"] == "DESIGNED_NOT_EXECUTED"
     coordination = data["coordination"]
-    assert coordination["status"] == "DESIGNED_NOT_EXECUTED"
+    assert coordination["status"] == "PARTIAL; CHATGPT_GITHUB_CONNECTOR_VERIFIED; EIGHT_OTHER_PLATFORMS_UNVERIFIED"
     assert coordination["structured_evidence_exchange_across_nine_platforms"] is False
     assert coordination["external_model_data_transfer_occurred"] is False
 
@@ -86,3 +87,17 @@ def test_three_missions_remain_coequal_active_and_round_robin() -> None:
         "long_horizon_continuity_capability_development",
     }
     assert all(item["priority"] == 1 and item["status"] == "active" for item in portfolio["missions"])
+
+
+def test_current_snapshot_inventory_and_priority_contract_are_self_consistent() -> None:
+    data = load_map()
+
+    assert data["repository"]["main_sha"] == data["current_main_sha"]
+    assert data["repository"]["current_main_evidence"]["main_sha"] == data["current_main_sha"]
+    assert data["open_pr_count"] == len(data["open_pr_inventory"])
+    assert data["current_open_pr_count"] == len(data["open_pr_inventory"])
+    assert data["repository"]["current_open_prs"] == data["open_pr_inventory"]
+    assert data["current_priority_contract"]["main_status"] == "THREE_PRIORITY_1_MISSIONS_VERIFIED_ON_MAIN"
+    assert data["current_priority_contract"]["merged_to_main"] is True
+    assert data["commercial"]["scope"] == "BARROT_TECHNOLOGY_ONLY"
+    assert data["commercial"]["outbound_sending"] == "PAUSED"

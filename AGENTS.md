@@ -67,3 +67,11 @@ Revenue and customer acquisition are immediate operational objectives that suppo
 - Preserve dirty worktrees and user data. Never reset, clean, stash, restore over, overwrite, move, or delete user work. Never force-push or rewrite branch history.
 - Merge only when branch protection, independent approvals, exact-head checks, and authorization requirements are satisfied.
 - Keep the nine-platform capability/authentication/permission/data-flow map accurate. Never claim a live connection without tested authentication and data-flow evidence. Groq and Grok are different providers.
+
+
+## Canonical durable mission handoff
+
+- `BARROT_MISSION_HANDOFF_CURRENT.md` is the single concise operational handoff. Keep it under 12,000 characters and load it into the Barrot runtime through `scripts/ask_barrot.py`.
+- Detailed historical run notes are preserved at `research/operations/archive/BARROT_MISSION_HANDOFF_HISTORY_20261202.md`. The former `BARROT_MISSION_HANDOFF_LATEST.md` remains a legacy historical log, not the current state.
+- Do not append repetitive run snapshots to historical logs. Update the concise current handoff, link immutable research/workflow evidence, and label claims DESIGNED, EXECUTED, VERIFIED, or NOT VERIFIED.
+- Preserve conflicts, stale observations, minority objections, and rejected approaches as linked evidence. Do not silently promote hypotheses into facts.

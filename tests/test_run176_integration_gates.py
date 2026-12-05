@@ -58,3 +58,11 @@ def test_docs_do_not_claim_github_mcp_is_already_authenticated() -> None:
     assert "already stored in the OpenCode service environment" not in readme
     assert "authentication is not yet verified" in readme
     assert "not yet verified" in memory
+
+
+def test_merge_readiness_requires_explicit_pages_deployment_approval() -> None:
+    workflow = (ROOT / ".github/workflows/barrot-gated-merge.yml").read_text(encoding="utf-8")
+    assert "pages-deploy-approved" in workflow
+    assert "GitHub Pages publishes automatically on main pushes" in workflow
+    assert "labels_json" in workflow
+    assert "pull-requests: read" in workflow
