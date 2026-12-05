@@ -1,0 +1,240 @@
+{
+  "schema_version": "barrot.xrp_primary_source_identity_research.v1",
+  "artifact_id": "primary_source_ask_sbic_kamilah_identity_update_20261202",
+  "research_cutoff_utc": "2026-12-02T02:07:31.699Z",
+  "objective": "Append-only primary-source identity and relationship update. Supplement the 2026-12-02 capital/relationship correction without modifying or replacing prior evidence.",
+  "admission": {
+    "status": "RESEARCH_ONLY",
+    "raw_http_bytes_preserved": false,
+    "immutable_raw_sha256": null,
+    "feature_store_admission": "NOT_ADMITTED",
+    "model_eligible": false,
+    "directional_features_created": false,
+    "forecast_issued": false,
+    "reason": "Rendered public pages and public channel/podcast metadata were inspected; byte-complete source bodies and immutable retrieval receipts were not captured."
+  },
+  "findings": [
+    {
+      "id": "permission_ask_coin_candidate",
+      "status": "CANDIDATE_IDENTIFIED_XRP_LINK_UNRESOLVED",
+      "conclusion": "Permission.io's ASK Coin / Permission Coin is a strong primary-source candidate for the phrase 'ASK Coin'. Permission's own 2022 announcement calls it '$ASK Coin'; its 2025 announcement documents ASK on Base and publishes the Base contract. Permission's 2026 wallet update announces Coinbase embedded-wallet infrastructure. These sources do not establish any Ripple or XRP Ledger connection.",
+      "facts": [
+        "Permission describes ASK as a reward token for opt-in data sharing, advertising engagement and the Permission ecosystem.",
+        "Permission's 2025 Base launch names contract 0xBB146326778227A8498b105a18f84E0987A684b4.",
+        "Permission's September 22, 2026 wallet update says its ASK wallet moved to Coinbase embedded-wallet infrastructure; Coinbase secures the key on the user's behalf and the Permission login authorizes actions.",
+        "No primary evidence found in this capture links Permission ASK to Ripple, XRP, XRPL, SBI or SBIC."
+      ],
+      "source_ids": [
+        "permission_ask_coin_listing",
+        "permission_ask_base_launch",
+        "permission_ask_wallet_coinbase"
+      ],
+      "counter_hypotheses": [
+        "The user may mean another token or entity using the ticker/name ASK.",
+        "The existence of a Coinbase wallet integration is not evidence of Coinbase ownership of Permission.io or a Ripple/XRP relationship."
+      ]
+    },
+    {
+      "id": "sbic_entity_resolution",
+      "status": "RESOLVED_REGIONAL_ENTITIES_DISTINCT_FROM_SBI_HOLDINGS",
+      "conclusion": "SBIC East, SBIC Central and SBIC West are three separate Japanese Small and Medium Business Investment & Consultation companies, each with its own legal name, corporate profile, address and operating region. Their official profiles identify one another as sister companies. They are not SBI Holdings and are not shown as SBI Holdings subsidiaries.",
+      "entities": [
+        {
+          "label": "SBIC East Japan",
+          "legal_name": "Tokyo Small and Medium Business Investment & Consultation Co., Ltd.",
+          "established": "1963-11-15",
+          "source_id": "sbic_east_profile"
+        },
+        {
+          "label": "SBIC Central Japan",
+          "legal_name": "Nagoya Small and Medium Business Investment & Consultation Co., Ltd.",
+          "established": "1963-11-18",
+          "source_id": "sbic_central_profile"
+        },
+        {
+          "label": "SBIC West Japan",
+          "legal_name": "Osaka Small and Medium Business Investment & Consultation Co., Ltd.",
+          "established": "1963-11-20",
+          "source_id": "sbic_west_profile"
+        }
+      ],
+      "separate_entity": "SBI Holdings, Inc. is a separate corporate group established in 1999. The regional SBIC companies are not SBI Holdings.",
+      "chatgpt_phrase": "SBIC East's official June 12, 2025 training listing is for investee companies and includes ChatGPT and Copilot in a manufacturing-focused generative-AI/ML course. It does not evidence an OpenAI partnership, procurement relationship or special ChatGPT deployment.",
+      "source_ids": [
+        "sbic_east_profile",
+        "sbic_central_profile",
+        "sbic_west_profile",
+        "sbic_east_chatgpt_training",
+        "sbi_holdings_profile"
+      ]
+    },
+    {
+      "id": "circle_sbi_japan_not_sbic",
+      "status": "SEC_CONFIRMED_JOINT_VENTURE",
+      "conclusion": "Circle SBI Japan K.K. is a separate USDC-distribution joint venture between Circle and SBI Holdings, not one of the three regional SBIC companies.",
+      "facts": [
+        "Circle's Q3 2026 Form 10-Q says Circle and SBI Holdings each contributed yen worth approximately USD 1.5 million in November 2025.",
+        "Circle owns 50% and consolidates the entity as a variable-interest entity; SBI's interest is reported as noncontrolling interest.",
+        "Circle reported no significant operating results to date as of September 30, 2026."
+      ],
+      "source_ids": [
+        "circle_q3_2026_10q"
+      ]
+    },
+    {
+      "id": "sbi_ripple_and_xrp_capital",
+      "status": "PRIMARY_CORPORATE_DISCLOSURE_WITH_SCOPE_LIMITS",
+      "conclusion": "SBI Holdings' November 2, 2026 investor presentation calls Ripple an SBI Holdings investee company but does not repeat a current ownership percentage. Its October 28 XRP figures are corporate presentation figures, not an independent on-chain reconciliation.",
+      "facts": [
+        "SBI's presentation reports approximately 63.35 billion XRP in circulation, 5.23 billion actual XRP held by Ripple and 31.4 billion under escrow, with figures dated October 28, 2026.",
+        "The same presentation reports Evernorth at approximately 473 million XRP and SBI Group voting rights of 36.1% with 20.5% economic interest. These are Evernorth figures and must not be attributed to Ripple.",
+        "SBI's 2016 announcement described the planned SBI Ripple Asia joint venture capital ratio as 60% SBI Holdings and 40% Ripple.",
+        "SBI Ripple Asia's February 26, 2026 tokenized-deposit/deposit-based-digital-money PoC describes using Money Tap and a token-issuance platform, with XRPL contemplated. It is a concept proof, not proof of production volume or XRP bridge-asset usage.",
+        "SBI Remit's 2021 ODL launch and 2023 expansion releases explicitly describe XRP as the bridge asset in remittances. Those announcements do not disclose current transaction volumes."
+      ],
+      "source_ids": [
+        "sbi_2026_h1_presentation",
+        "sbi_2016_sbi_ripple_asia_jv",
+        "sbi_ripple_asia_tokenized_deposit_poc",
+        "sbi_remit_2021_odl",
+        "sbi_remit_2023_xrp_expansion",
+        "ripple_sbi_ripple_asia_profile"
+      ],
+      "unresolved": [
+        "Current Ripple equity percentage held by SBI is not established by the November 2, 2026 presentation.",
+        "The historical approximately 9% figure in SBI's May 2025 presentation must not be carried forward as a current stake without a newer ownership disclosure.",
+        "SBI's XRP supply slide is not a substitute for on-chain wallet, escrow and custody reconciliation."
+      ]
+    },
+    {
+      "id": "coinbase_circle_ripple_relationship_boundaries",
+      "status": "PRIMARY_RELATIONSHIPS_CONFIRMED_DISTINCT_FROM_XRP_DEMAND",
+      "conclusions": [
+        "Circle's Q3 2026 Form 10-Q describes Coinbase distribution allocations under their Collaboration Agreement and reports USD 331.3 million of Coinbase-related distribution costs in Q3 2026 and USD 986.6 million for the first nine months of 2026. These are Circle-reported costs, not Coinbase revenue.",
+        "Ripple and Coinbase announced a direct RLUSD partnership on October 28, 2026. RLUSD support spans XRPL, Base and Ethereum; Coinbase Global Exchange collateral use was described as a future phase, and Ripple's announced liquidity support was specific to Base.",
+        "Circle announced native USDC on XRPL on June 12, 2025, with Circle Mint and Circle APIs supporting it."
+      ],
+      "interpretation": "RLUSD and USDC are stablecoins distinct from XRP. Their presence on XRPL or distribution through Coinbase is not, by itself, evidence of native XRP spot demand, collateral demand or net capital inflow.",
+      "source_ids": [
+        "circle_q3_2026_10q",
+        "ripple_coinbase_rlusd_partnership",
+        "coinbase_rlusd_listing",
+        "circle_usdc_xrpl_launch"
+      ]
+    },
+    {
+      "id": "kamilah_camilla_stevenson_identity_gate",
+      "status": "PARTIAL_SUPPORT_STRICT_IDENTITY_GATE_NOT_MET",
+      "conclusion": "A June 11, 2026 iHeart episode is titled 'Crypto Panics! with Dr. Kamilah Stevenson'. Its auto-generated transcript has the guest refer to herself as 'doctor Camilla Stevenson' on YouTube and 'Kamilla Stevenson' on Instagram, and explicitly warns that fake pages exist. A YouTube channel search result for @drkamilahstevenson is titled 'Kamilah Stevenson' and reports approximately 142K subscribers and 1.2K videos. The podcast guest and this channel are a strong candidate match, but no direct first-party cross-link between the guest and that exact channel was verified in this capture.",
+      "handling": "no video inventory is authorized until a first-party link or other unambiguous evidence verifies that the candidate channel belongs to the podcast guest. Do not attribute videos to the guest before that identity check; exclude similarly named low-subscriber channels and namesake profiles.",
+      "source_ids": [
+        "iheart_kamilah_episode",
+        "youtube_dr_kamilah_channel"
+      ]
+    },
+    {
+      "id": "actual_capital_phrase",
+      "status": "UNRESOLVED_CONTEXT_REQUIRED",
+      "conclusion": "No XRP-specific primary source was identified that uses 'actual capital' as a named entity, program or defined XRP market metric. Treat it as a generic phrase until tied to a dated source. Capital analysis must keep cash, in-kind XRP, debt, notes, warrants, ELOC capacity, trust-account releases, fees and post-close balances separate."
+    },
+    {
+      "id": "sbic_chatgpt_phrase",
+      "status": "NO_PARTNERSHIP_EVIDENCE",
+      "conclusion": "The official SBIC East ChatGPT course is a plausible source of the SBIC/ChatGPT phrase, but it is an investee-company training listing. No OpenAI partnership, procurement, data-sharing or special integration is established."
+    }
+  ],
+  "source_registry": [
+    {
+      "source_id": "permission_ask_coin_listing",
+      "publisher": "Permission",
+      "date": "2022-02-17",
+      "url": "https://www.permission.ai/blog/permissions-ask-coin-listed-on-gate-io-exchange",
+      "source_type": "Official token listing announcement",
+      "independence_group": "PERMISSION_CORPORATE_RELEASE"
+    },
+    {
+      "source_id": "permission_ask_base_launch",
+      "publisher": "Permission",
+      "date": "2025-01-10",
+      "url": "https://www.permission.ai/blog/ask-is-now-live-on-base-eeaba",
+      "source_type": "Official Base token launch announcement with contract address",
+      "independence_group": "PERMISSION_CORPORATE_RELEASE"
+    },
+    {
+      "source_id": "permission_ask_wallet_coinbase",
+      "publisher": "Permission",
+      "date": "2026-09-22",
+      "url": "https://www.permission.ai/blog/ask-wallet-update",
+      "source_type": "Official wallet infrastructure announcement",
+      "independence_group": "PERMISSION_CORPORATE_RELEASE"
+    },
+    {
+      "source_id": "iheart_kamilah_episode",
+      "publisher": "iHeart / XRPTracer Podcast",
+      "date": "2026-06-11",
+      "url": "https://www.iheart.com/podcast/1333-the-xrptracer-podcast-284128923/episode/crypto-panics-with-dr-kamilah-stevenson-336576069/",
+      "source_type": "Third-party podcast episode and auto-generated transcript; not a primary identity source",
+      "independence_group": "IHEART_PODCAST"
+    },
+    {
+      "source_id": "youtube_dr_kamilah_channel",
+      "publisher": "YouTube channel metadata",
+      "url": "https://www.youtube.com/channel/UCqUPJMQdkCN6lsLVDnichPA",
+      "source_type": "Public channel metadata and channel search result; direct cross-link to podcast guest not verified",
+      "independence_group": "YOUTUBE_CHANNEL_METADATA"
+    },
+    {
+      "source_id": "sbi_2026_h1_presentation",
+      "publisher": "SBI Holdings",
+      "date": "2026-11-02",
+      "url": "https://www.sbigroup.co.jp/english/investors/disclosure/presentation/pdf/261102presentations.pdf",
+      "source_type": "Official six-month financial-results and strategy presentation",
+      "independence_group": "SBI_HOLDINGS_CORPORATE_REPORTING"
+    },
+    {
+      "source_id": "sbi_2016_sbi_ripple_asia_jv",
+      "publisher": "SBI Holdings",
+      "date": "2016-05-19",
+      "url": "https://www.sbigroup.co.jp/news/2016/0519_10302.html",
+      "source_type": "Official SBI Ripple Asia joint-venture announcement",
+      "independence_group": "SBI_HOLDINGS_CORPORATE_REPORTING"
+    },
+    {
+      "source_id": "sbi_remit_2021_odl",
+      "publisher": "Ripple",
+      "date": "2021-07-28",
+      "url": "https://ripple.com/ripple-press/ripple-launches-on-demand-liquidity-with-sbi-remit-to-accelerate-and-grow-cross-border-payments-from-japan/",
+      "source_type": "Official ODL launch announcement",
+      "independence_group": "RIPPLE_CORPORATE_RELEASE"
+    },
+    {
+      "source_id": "sbi_remit_2023_xrp_expansion",
+      "publisher": "SBI Holdings / SBI Remit / SBI VC Trade / SBI Ripple Asia",
+      "date": "2023-09-06",
+      "url": "https://www.sbigroup.co.jp/news/2023/0906_14052.html",
+      "source_type": "Official XRP remittance expansion announcement",
+      "independence_group": "SBI_GROUP_CORPORATE_RELEASE"
+    },
+    {
+      "source_id": "ripple_sbi_ripple_asia_profile",
+      "publisher": "Ripple",
+      "url": "https://ripple.com/company/sbi-ripple-asia/",
+      "source_type": "Official joint-venture profile and product-scope disclaimer",
+      "independence_group": "RIPPLE_CORPORATE_PROFILE"
+    }
+  ],
+  "provenance_limits": [
+    "Source pages were inspected as rendered text; raw HTTP response bodies were not retained.",
+    "No SHA-256 raw-source receipts are claimed for this artifact.",
+    "Corporate presentations and issuer filings are treated as attributed statements, not independent on-chain proof.",
+    "Public creator/channel metadata is not treated as verified identity without a first-party cross-link.",
+    "No market features or directional forecasts were generated."
+  ],
+  "next_actions": [
+    "Re-capture primary source bodies through the byte-complete authorized collector and attach immutable receipts.",
+    "Retrieve and reconcile the current SBI/Ripple ownership percentage from a current primary ownership disclosure rather than reusing the 2025 approximate figure.",
+    "Find a first-party social/website link from Dr. Kamilah/Camilla/Kamilla Stevenson to the exact YouTube channel before listing videos.",
+    "Continue exact-phrase searches for 'actual capital' and 'SBIC, ChatGPT SBIC' without treating search silence as proof of absence.",
+    "Keep Permission ASK separate from XRP unless a primary source establishes a direct connection."
+  ]
+}

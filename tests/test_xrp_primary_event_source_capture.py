@@ -15,6 +15,7 @@ from barrot_agent.evolution.xrp_public_ingestion import (
     _capture_public_event_sources,
     _build_event_source_receipt_archive,
     _load_previous_event_source_receipt_archive,
+    _load_legacy_event_source_receipt_seed,
     _event_source_capture_due,
     _normalized_event_source_html_text,
 )
@@ -653,3 +654,66 @@ def test_event_source_receipt_archive_excludes_marker_failed_publisher_pages(tmp
         entry["receipt"]["source_id"] != failed_spec["source_id"]
         for entry in archive["entries"]
     )
+
+
+def test_legacy_event_source_receipt_seed_restores_seven_verified_digest_only_events():
+    seed_path = (
+        Path(__file__).resolve().parents[1]
+        / "research"
+        / "operations"
+        / "xrp_legacy_event_source_receipt_seed_20261201.json"
+    )
+    entries, status = _load_legacy_event_source_receipt_seed(seed_path)
+    assert status["status"] == "VERIFIED"
+    assert status["source_run_id"] == "46548912497"
+    assert status["entry_count"] == 7
+    assert len({entry["receipt"]["receipt_id"] for entry in entries}) == 7
+    assert all(entry["source_run_id"] == "46548912497" for entry in entries)
+    assert all(entry["receipt"]["raw_bytes_retained"] is False for entry in entries)
+
+    timeline = _capture_event_timeline_registry(
+        None,
+        "2026-12-01T21:17:07.512670Z",
+        raw_receipts=[entry["receipt"] for entry in entries],
+    )
+    assert timeline["receipt_linkage"]["verified_receipt_count"] == 7
+    assert timeline["receipt_linkage"]["digest_only_verified_count"] == 7
+    assert timeline["receipt_linkage"]["raw_bytes_retained_verified_count"] == 0
+    assert timeline["public_receipt_relinkage"]["linked_event_count"] == 7
+    assert timeline["receipt_complete"] is False
+    assert timeline["model_eligible"] is False
+
+    current_chain = {
+        "current_run": {
+            "run_id": "90001",
+            "repository": "Barrot-Agent/B-Agent",
+            "sha": "a" * 40,
+        },
+        "cross_run_chain_sha256": "b" * 64,
+    }
+    archive, current_count = _build_event_source_receipt_archive(
+        entries,
+        [],
+        current_chain,
+        branch="main",
+        repository="Barrot-Agent/B-Agent",
+    )
+    assert current_count == 0
+    assert archive["source_run_id"] == "90001"
+    assert archive["entry_count"] == 7
+    assert {entry["source_run_id"] for entry in archive["entries"]} == {"46548912497"}
+
+
+def test_legacy_event_source_receipt_seed_rejects_modified_contents(tmp_path):
+    seed_path = (
+        Path(__file__).resolve().parents[1]
+        / "research"
+        / "operations"
+        / "xrp_legacy_event_source_receipt_seed_20261201.json"
+    )
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    seed["source_run_id"] = "99999"
+    tampered_path = tmp_path / "tampered_seed.json"
+    tampered_path.write_text(json.dumps(seed), encoding="utf-8")
+    with pytest.raises(XRPIngestionError, match="unexpected source_run_id|artifact SHA-256"):
+        _load_legacy_event_source_receipt_seed(tampered_path)
