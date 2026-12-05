@@ -1048,3 +1048,17 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   changed files; full suite 1803 passed, 5 failed, 1 skipped. The 5 failures
   reproduce on clean HEAD `fc60adcf6` (flight-recorder helpers missing,
   cross-domain audit `config_mirror`), so they are pre-existing.
+
+## 2026-12-05 — V3 learning loop closure
+- `SelfBundler` feeds only fully verified self-drops into the existing
+  `VerifiedLearningStore`: delivery integrity, read-back, checkpoint restore,
+  and continuation confirmation must all pass. `SelfDropResult.learning_recorded`
+  reports whether a novel lesson was persisted.
+- The lesson names the bundle, mission, bundle hash, passed-test count, and
+  resume checkpoint. Unverified recovery records nothing.
+- `tests/test_v3_capabilities_integration.py` proves the full V3 chain:
+  CCS constructs and verifies a capability, the report is bundled, delivered
+  through TERMUX_DROP, read back, restored, and both the CCS lesson and the
+  self-bundle lesson land in the same verified learning store.
+- Validation: 22 focused tests, 148 targeted regressions, compileall clean,
+  flake8 clean, full suite 1805 passed / 5 pre-existing failures / 1 skipped.

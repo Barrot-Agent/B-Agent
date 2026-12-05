@@ -10,12 +10,14 @@ import pytest
 from barrot_agent.orchestration.bundle_evidence import content_sha256
 from barrot_agent.orchestration.bundle_lifecycle import BundleLifecycleStore
 from barrot_agent.orchestration.self_bundle import (
+    RecoveryResult,
     SelfBundleError,
     SelfBundler,
     checkpoint_fingerprint,
     redact_secrets,
 )
 from barrot_agent.orchestration.shared_runtime import DurableStateStore
+from barrot_agent.orchestration.verified_learning_store import VerifiedLearningStore
 from barrot_agent.termux import TermuxBridge
 
 
@@ -121,6 +123,47 @@ def test_self_drop_convenience_combines_package_delivery_and_recovery(tmp_path):
     assert result.recovery is not None
     assert result.recovery.restored is True
     assert result.recovery.continuation_confirmed is True
+    assert result.learning_recorded is True
+
+    lessons = VerifiedLearningStore(
+        workspace / "data" / "evolution" / "verified_lessons.jsonl"
+    ).read_all()
+    assert len(lessons) == 1
+    assert "M-CONVENIENCE" in lessons[0]["lesson"]
+    assert "delivered, read back, and restored" in lessons[0]["lesson"]
+
+
+def test_self_drop_does_not_record_unverified_recovery(tmp_path, monkeypatch):
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    bundler = SelfBundler(workspace=workspace)
+    monkeypatch.setattr(
+        bundler,
+        "restore",
+        lambda *args, **kwargs: RecoveryResult(
+            bundle_id="M-UNVERIFIED",
+            restored=False,
+            continuation_confirmed=False,
+            checkpoint_path="",
+            resume_checkpoint_path="",
+            checkpoint_fingerprint="",
+            next_actions=(),
+            reason="forced failure",
+        ),
+    )
+    result = bundler.self_drop(
+        target=workspace / "unverified.json",
+        mission_id="M-UNVERIFIED",
+        state={"phase": "verify"},
+    )
+
+    assert result.drop.integrity_verified is True
+    assert result.recovery is not None
+    assert result.recovery.continuation_confirmed is False
+    assert result.learning_recorded is False
+    assert not (
+        workspace / "data" / "evolution" / "verified_lessons.jsonl"
+    ).exists()
 
 
 def test_tampering_is_detected_by_hash_chain(tmp_path):

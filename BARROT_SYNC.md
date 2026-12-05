@@ -1653,3 +1653,20 @@
 - Next step: commit this change, then decide whether to repair the
   flight-recorder/MCP replay and cross-domain audit failures in a separate
   change.
+
+## 2026-12-05 — V3 recursive-learning loop closed
+- What changed: `SelfBundler` now accepts an optional `VerifiedLearningStore`
+  (default under the workspace) and records a lesson only when bundle delivery,
+  read-back integrity, checkpoint restore, and continuation confirmation all
+  pass. `SelfDropResult.learning_recorded` exposes the outcome. Added
+  `test_self_drop_does_not_record_unverified_recovery` and
+  `tests/test_v3_capabilities_integration.py`, which proves CCS -> bundle ->
+  self-drop -> checkpoint restore -> verified learning in one path.
+- What works now: 22 focused CCS/self-bundle tests pass; 148 targeted
+  bundle/MMI/Termux regression tests pass; `compileall` and flake8 clean;
+  full suite `1805 passed, 5 failed, 1 skipped`.
+- What is broken: the same 5 failures remain pre-existing and unrelated
+  (flight-recorder `mission_of`/`version_of` missing; cross-domain audit
+  `config_mirror`). Full suite still mutates tracked generated data; reverted.
+- Next step: commit this learning-loop closure, then decide whether to repair
+  the flight-recorder and cross-domain audit failures separately.

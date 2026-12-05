@@ -30,12 +30,14 @@ from barrot_agent.orchestration.bundle_evidence import (
     file_sha256,
     verify_bundle_delivery,
 )
+from barrot_agent.orchestration.learning_filter import LearningRecord
 from barrot_agent.orchestration.shared_runtime import (
     Checkpoint,
     DurableStateStore,
     Fingerprint,
     TaskState,
 )
+from barrot_agent.orchestration.verified_learning_store import VerifiedLearningStore
 from barrot_agent.termux import TermuxBridge
 
 
@@ -342,6 +344,7 @@ class SelfDropResult:
     bundle: MissionBundle
     drop: DropReceipt
     recovery: RecoveryResult | None
+    learning_recorded: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -349,6 +352,7 @@ class SelfDropResult:
             "bundle_hash": self.bundle.bundle_hash,
             "drop": self.drop.to_dict(),
             "recovery": self.recovery.to_dict() if self.recovery else None,
+            "learning_recorded": self.learning_recorded,
         }
 
 
@@ -361,6 +365,7 @@ class SelfBundler:
         workspace: str | Path = ".",
         executor: BarrotActionExecutor | None = None,
         bridge: TermuxBridge | None = None,
+        learning_store: VerifiedLearningStore | None = None,
         max_embed_bytes: int = DEFAULT_MAX_EMBED_BYTES,
         max_total_embed_bytes: int = DEFAULT_MAX_TOTAL_EMBED_BYTES,
         max_bundle_bytes: int = DEFAULT_MAX_BUNDLE_BYTES,
@@ -368,6 +373,9 @@ class SelfBundler:
         self.workspace = Path(workspace).resolve()
         self.executor = executor or BarrotActionExecutor(workspace=self.workspace)
         self.bridge = bridge or self.executor.termux
+        self.learning_store = learning_store or VerifiedLearningStore(
+            self.workspace / "data" / "evolution" / "verified_lessons.jsonl"
+        )
         self.max_embed_bytes = int(max_embed_bytes)
         self.max_total_embed_bytes = int(max_total_embed_bytes)
         self.max_bundle_bytes = int(max_bundle_bytes)
@@ -946,6 +954,35 @@ class SelfBundler:
             ),
         )
 
+    def _record_learning(
+        self,
+        bundle: MissionBundle,
+        drop: DropReceipt,
+        recovery: RecoveryResult | None,
+    ) -> bool:
+        """Feed only a fully verified self-drop into the verified learning store."""
+        if (
+            not drop.integrity_verified
+            or recovery is None
+            or not recovery.restored
+            or not recovery.continuation_confirmed
+        ):
+            return False
+        passed = sum(1 for item in bundle.tests if item.passed)
+        lesson = (
+            f"Self-bundle {bundle.bundle_id} for mission {bundle.mission_id} was "
+            f"delivered, read back, and restored. Bundle hash: {bundle.bundle_hash}. "
+            f"Tests passed: {passed}/{len(bundle.tests)}. "
+            f"Continuation checkpoint: {recovery.resume_checkpoint_path}."
+        )
+        return self.learning_store.append(
+            LearningRecord(
+                accepted=True,
+                lesson=lesson,
+                reason="Self-drop integrity and continuation checkpoint were verified.",
+            )
+        )
+
     def self_drop(
         self,
         *,
@@ -953,10 +990,16 @@ class SelfBundler:
         state_store: DurableStateStore | None = None,
         **bundle_kwargs: Any,
     ) -> SelfDropResult:
-        """Create, deliver, read back, verify, and restore one bundle."""
+        """Create, deliver, read back, verify, restore, and record one bundle."""
         bundle = self.create_bundle(**bundle_kwargs)
         receipt = self.write_bundle(bundle, target)
         recovery = None
         if receipt.integrity_verified:
             recovery = self.restore(bundle, state_store=state_store)
-        return SelfDropResult(bundle=bundle, drop=receipt, recovery=recovery)
+        learning_recorded = self._record_learning(bundle, receipt, recovery)
+        return SelfDropResult(
+            bundle=bundle,
+            drop=receipt,
+            recovery=recovery,
+            learning_recorded=learning_recorded,
+        )
