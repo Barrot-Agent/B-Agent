@@ -124,3 +124,23 @@ TASK_009, TASK_010, TASK_011 all landed and verified.
 **User rating after mix chain:** "genuinely happy with the flow" — improved from 3/10. Remaining weakness: "plinky, generic instruments" (sound design, deferred).
 
 **Next mission focus:** Transmutation (M5). Specialist role registry in barrot_agent/inbound/transmutation.py. Goal: Barrot can shift into named roles (audio_producer, xrp_analyst, etc.) with domain-specific vocabulary, tools, validation criteria. That's the mechanism by which Barrot self-improves future mission work — including fixing the plinky instruments without hand-patching.
+
+## 12. Update 2026-12-06 — Mission 5 transmutation registry live
+
+**TASK_012 complete.** `SPECIALIST_ROLES` in `barrot_agent/inbound/transmutation.py`:
+- 4 roles: audio_producer, xrp_analyst, hospitality_operator, security_auditor
+- `get_specialist(key)` — lookup with TransmutationError on unknown
+- `shift_specialist(from, to, evidence, reason)` — explicit, evidence-required, returns record
+- 7 tests passing (`tests/test_specialist_roles.py`)
+
+**Not yet done (TASK_013+):**
+- Wire shift_specialist into autonomous_loop.py (scheduler doesn't invoke role shifts yet)
+- Persist shift records to a ledger (right now returned but not stored)
+- Domain.score integration (specialists reference Domain but don't auto-activate on text)
+
+**Mission status:**
+- M1 XRP: pipeline works, needs cron capture (deployment, not code)
+- M2 Audio: end-to-end works, all gates pass, remaining issue = sound design (deferred)
+- M3 Continuity: 6/7 priorities done
+- M4 RSI/AGI: not started (needs spec before build)
+- M5 Transmutation: registry live (7 tests), next is wiring to scheduler
