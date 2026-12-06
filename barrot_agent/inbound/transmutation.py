@@ -1447,3 +1447,207 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":  # pragma: no cover - exercised through subprocess tests
     raise SystemExit(main())
+
+
+from dataclasses import dataclass as _dt_dc, field as _dt_field
+
+
+@_dt_dc(frozen=True)
+class SpecialistRole:
+    key: str
+    domain_key: str
+    vocabulary: tuple[str, ...]
+    tools: tuple[str, ...]
+    validation_criteria: tuple[str, ...]
+    activation_conditions: tuple[str, ...]
+    exclusion_conditions: tuple[str, ...]
+    evidence_requirements: tuple[str, ...]
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "key": self.key,
+            "domain_key": self.domain_key,
+            "vocabulary": list(self.vocabulary),
+            "tools": list(self.tools),
+            "validation_criteria": list(self.validation_criteria),
+            "activation_conditions": list(self.activation_conditions),
+            "exclusion_conditions": list(self.exclusion_conditions),
+            "evidence_requirements": list(self.evidence_requirements),
+        }
+
+
+SPECIALIST_ROLES: dict[str, SpecialistRole] = {}
+
+
+SPECIALIST_ROLES["audio_producer"] = SpecialistRole(
+    key="audio_producer",
+    domain_key="audio",
+    vocabulary=("bpm", "key", "arrangement", "stem", "mix", "master",
+                "LUFS", "peak", "phase", "groove", "hook", "verse", "chorus"),
+    tools=("production_pipeline", "mix_master", "production_qc",
+           "librosa", "soundfile", "mido"),
+    validation_criteria=(
+        "peak_dbfs <= -1.0",
+        "rms_dbfs >= -18.0",
+        "phase_correlation in [0.30, 0.95]",
+        "clipping_count == 0",
+        "all stems audible",
+        "vocalist_ready == True",
+    ),
+    activation_conditions=(
+        "task mentions music, audio, track, song, mix, master, stem, or vocal",
+        "output is a WAV, MIDI, or audio project file",
+    ),
+    exclusion_conditions=(
+        "task is about voice cloning without explicit authorization",
+        "task requires unlicensed copyrighted samples",
+    ),
+    evidence_requirements=(
+        "QC report with all metrics",
+        "final WAV plus all stems",
+        "human listening evaluation recorded",
+    ),
+)
+
+SPECIALIST_ROLES["xrp_analyst"] = SpecialistRole(
+    key="xrp_analyst",
+    domain_key="financial",
+    vocabulary=("XRP", "XRPL", "forecast", "ledger", "walk-forward",
+                "order book", "liquidity", "regime", "calibration", "baseline"),
+    tools=("forecast_ledger", "readiness_evaluator", "xrp_public_ingestion",
+           "walk_forward", "point_in_time_features"),
+    validation_criteria=(
+        "forecast issued before outcome known",
+        "baseline comparison present",
+        "no look-ahead leakage",
+        "calibration metrics reported",
+        "source provenance preserved",
+    ),
+    activation_conditions=(
+        "task involves XRP or XRP-adjacent market analysis",
+        "task produces a forecast or market interpretation",
+    ),
+    exclusion_conditions=(
+        "task requests live trading without separate authorization",
+        "task requests guaranteed returns",
+    ),
+    evidence_requirements=(
+        "immutable forecast record",
+        "walk-forward results against named baselines",
+        "data source provenance and timestamps",
+    ),
+)
+
+SPECIALIST_ROLES["hospitality_operator"] = SpecialistRole(
+    key="hospitality_operator",
+    domain_key="operations",
+    vocabulary=("co-host", "listing", "booking", "calendar", "turnover",
+                "guest", "owner", "compliance", "jurisdiction", "occupancy"),
+    tools=("autonomous_state", "mmi_ledger"),
+    validation_criteria=(
+        "owner authorization verified",
+        "jurisdiction compliance gate passed",
+        "no direct platform automation",
+        "draft-only unless explicitly authorized to send",
+        "financial records reconciled",
+    ),
+    activation_conditions=(
+        "task involves short-term rental co-hosting or property operations",
+        "task involves guest communication, listing quality, or turnover",
+    ),
+    exclusion_conditions=(
+        "task requires scraping Airbnb or bypassing platform controls",
+        "task requests guest funds custody",
+    ),
+    evidence_requirements=(
+        "owner agreement reference",
+        "jurisdiction rule source and effective date",
+        "ops ledger entry for every action",
+    ),
+)
+
+SPECIALIST_ROLES["security_auditor"] = SpecialistRole(
+    key="security_auditor",
+    domain_key="security",
+    vocabulary=("vulnerability", "secret", "token", "authentication",
+                "permission", "prompt injection", "supply chain", "CVE"),
+    tools=("git", "grep", "pytest", "bandit", "trufflehog"),
+    validation_criteria=(
+        "no hardcoded secrets",
+        "no prompt injection surface in tool inputs",
+        "least-privilege access verified",
+        "audit trail complete",
+    ),
+    activation_conditions=(
+        "task involves credential handling, access control, or secret storage",
+        "task involves integrating an external tool or provider",
+    ),
+    exclusion_conditions=(
+        "task involves production deployment without change-control approval",
+    ),
+    evidence_requirements=(
+        "scan output with no critical findings",
+        "list of surfaces reviewed",
+        "explicit statement of what was NOT audited",
+    ),
+)
+
+
+def get_specialist(role_key: str) -> SpecialistRole:
+    """Return the SpecialistRole for role_key. Raise if unknown."""
+    if role_key not in SPECIALIST_ROLES:
+        raise TransmutationError(
+            f"unknown specialist role: {role_key!r}. "
+            f"available: {sorted(SPECIALIST_ROLES)}"
+        )
+    return SPECIALIST_ROLES[role_key]
+
+
+def shift_specialist(from_role, to_role, *, evidence, reason):
+    """Record an explicit specialist role shift. Never silent."""
+    if not evidence or not str(evidence).strip():
+        raise TransmutationError("role shift requires non-empty evidence")
+    if not reason or not str(reason).strip():
+        raise TransmutationError("role shift requires non-empty reason")
+    to = get_specialist(to_role)
+    from_d = get_specialist(from_role).as_dict() if from_role else None
+    return {
+        "shift_id": _sha256_text(f"{from_role}|{to_role}|{evidence}|{_now()}")[:16],
+        "from": from_d,
+        "to": to.as_dict(),
+        "reason": str(reason).strip(),
+        "evidence": str(evidence).strip(),
+        "timestamp": _now(),
+    }
+
+
+def _persist_shift(record: dict[str, Any]) -> None:
+    """Append shift record to the MMI ledger. Best-effort; never breaks a shift."""
+    try:
+        from barrot_agent.ingestion.mmi_ledger import MMILedger
+        ledger = MMILedger()
+        ledger.append(
+            "SPECIALIST_SHIFT",
+            {
+                "shift_id": record.get("shift_id"),
+                "from": (record.get("from") or {}).get("key") if record.get("from") else None,
+                "to": (record.get("to") or {}).get("key"),
+                "reason": record.get("reason"),
+                "evidence": record.get("evidence"),
+                "recorded_at": record.get("timestamp"),
+            },
+            source_id="transmutation",
+        )
+    except Exception as exc:
+        import sys as _sys
+        print(f"transmutation: shift persistence skipped ({exc})", file=_sys.stderr)
+
+
+_original_shift = shift_specialist
+
+
+def shift_specialist(from_role, to_role, *, evidence, reason):
+    """Record an explicit specialist role shift and persist to MMI ledger."""
+    record = _original_shift(from_role, to_role, evidence=evidence, reason=reason)
+    _persist_shift(record)
+    return record
