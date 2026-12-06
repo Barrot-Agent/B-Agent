@@ -44,6 +44,9 @@ class FailureCode(str, Enum):
     PROVIDER_AUTH = "LLM_AUTHENTICATION_FAILED"
     PROVIDER_NETWORK = "LLM_NETWORK_ERROR"
     PROVIDER_API = "LLM_API_ERROR"
+    PROVIDER_DAILY_QUOTA = "LLM_RATE_LIMITED_DAILY"
+    PROVIDER_RATE_LIMITED_TPM = "LLM_RATE_LIMITED_TPM"
+    PROVIDER_JSON_MODE_UNSUPPORTED = "LLM_JSON_MODE_UNSUPPORTED"
     RETRY_EXHAUSTED = "RETRY_EXHAUSTED"
     UNCHANGED_INPUT = "UNCHANGED_INPUT"
     UNCHANGED_OUTPUT = "UNCHANGED_OUTPUT"
@@ -378,7 +381,7 @@ class DefensiveWatchdog:
                     Capability.WRITE,
                     Capability.EXECUTE,
                     Capability.NETWORK,
-                    Capability.EXTERNAL_ACTION,
+                    # Consequential external actions require an explicit trusted capability grant.
                 }
             )
         }
@@ -984,6 +987,15 @@ def normalize_provider_failure(error: Exception | str, *, request_payload: dict[
     if "tool choice is none" in lowered and "model called a tool" in lowered:
         code = FailureCode.PROVIDER_TOOL_CONFLICT.value
         decision = "retry_without_unsupported_tool_execution"
+    elif "json_validate_failed" in lowered or "json mode unsupported" in lowered:
+        code = FailureCode.PROVIDER_JSON_MODE_UNSUPPORTED.value
+        decision = "retry_without_json_mode"
+    elif "tokens per day" in lowered or "daily quota" in lowered or "tpd" in lowered:
+        code = FailureCode.PROVIDER_DAILY_QUOTA.value
+        decision = "abort"
+    elif "tokens per minute" in lowered or "per-minute token limit" in lowered or "tpm" in lowered:
+        code = FailureCode.PROVIDER_RATE_LIMITED_TPM.value
+        decision = "retry"
     elif "429" in lowered or "rate limit" in lowered:
         code = FailureCode.PROVIDER_RATE_LIMITED.value
         decision = "retry"

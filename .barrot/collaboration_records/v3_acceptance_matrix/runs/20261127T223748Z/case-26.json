@@ -1,0 +1,61 @@
+{
+  "COMMAND": "ConvergenceScenarioEngine.analyze_observations(shared ancestry)",
+  "COMPONENTS_TESTED": [
+    "ConvergenceScenarioEngine"
+  ],
+  "DESCRIPTION": "provenance collision does not create false independence",
+  "DESIGN_STATUS": "DESIGNED",
+  "EVIDENCE_PATH": "/root/barrot/B-Agent-repair-20261125-113820/.barrot/collaboration_records/v3_acceptance_matrix/runs/20261127T223748Z/case-26.json",
+  "EVIDENCE_SCOPE": "LOCAL_LIVE",
+  "EXECUTION_STATUS": "EXECUTED",
+  "EXECUTION_TIMESTAMP": "2026-11-27T22:47:33Z",
+  "LIMITATIONS": [],
+  "NEW_STATUS": "VERIFIED",
+  "PREVIOUS_STATUS": "VERIFIED",
+  "RESULT": {
+    "pattern": {
+      "ancestry_graph": {
+        "a": {
+          "parents": [],
+          "provenance": [
+            "s1",
+            "p1"
+          ]
+        },
+        "b": {
+          "parents": [],
+          "provenance": [
+            "s2",
+            "p2"
+          ]
+        }
+      },
+      "common_features": [
+        "ancestry:x",
+        "claim:c1"
+      ],
+      "confidence": 0.5,
+      "contradicting_evidence": [],
+      "independence_analysis": {
+        "shared_evidence": [],
+        "shared_provenance": [],
+        "shared_sources": [],
+        "status": "DEPENDENT"
+      },
+      "observations": [
+        "a",
+        "b"
+      ],
+      "pattern_id": "803832cda0e0032a8f59bd1439826f1f8d73ea5adf84be2c49e4f761df43b448",
+      "status": "DUPLICATION",
+      "supporting_evidence": [
+        "e1",
+        "e2"
+      ],
+      "timestamp": 1795819653.4369645
+    }
+  },
+  "STATUS": "VERIFIED",
+  "TEST_ID": "case-26",
+  "VERIFICATION_LEVEL": "VERIFIED"
+}

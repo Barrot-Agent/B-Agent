@@ -7,7 +7,6 @@ of the bridge itself.
 """
 from __future__ import annotations
 
-import importlib.util
 from pathlib import Path
 
 import barrot_agent.mem_palace as mem_palace
@@ -19,6 +18,7 @@ from barrot_agent.cognition import (
     assess_mission,
     get_mission,
     guarded_run,
+    run_mission,
 )
 from barrot_agent.cognition.ambiguity import Disposition
 from barrot_agent.creative.production import ProductionDirector
@@ -44,15 +44,6 @@ def _plan() -> RotationPlan:
         bars_held=0,
         provenance="SIMULATED_SCENARIO",
     )
-
-
-def _transmute_score():
-    path = REPO_ROOT / "scripts" / "transmute.py"
-    spec = importlib.util.spec_from_file_location("amb003_transmute", path)
-    module = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(module)
-    return module.score
 
 
 # --------------------------------------------------------------- profiles
@@ -190,17 +181,21 @@ def test_m3_real_memory_path_runs_under_the_bridge(tmp_path, monkeypatch):
     assert (tmp_path / "hall_facts" / "AMB003_bridge.md").is_file()
 
 
-def test_m4_real_scoring_path_runs_under_the_bridge():
-    score = _transmute_score()
-    run = guarded_run(
+def test_m4_quarantined_scoring_path_is_blocked_under_the_bridge(tmp_path):
+    run = run_mission(
         "M4",
         "Score the bounded baseline and variant metrics",
-        lambda: score(1.0, 100, 10),
+        inputs={
+            "target": tmp_path / "target.py",
+            "tests": [tmp_path / "test_target.py"],
+            "cwd": tmp_path,
+        },
         discover=False,
         reversible_step="delete the temporary variants",
     )
-    assert run.executed is True
-    assert isinstance(run.result, float)
+    assert run.executed is False
+    assert "QUARANTINED" in run.reason
+    assert run.execution_path.endswith("transmute.py:transmute")
 
 
 def test_m5_real_transmutation_path_runs_under_the_bridge():

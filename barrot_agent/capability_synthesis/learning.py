@@ -15,7 +15,10 @@ from typing import Any, Iterable
 
 from barrot_agent.orchestration.learning_filter import LearningRecord
 from barrot_agent.orchestration.self_bundle import redact_secrets
-from barrot_agent.orchestration.verified_learning_store import VerifiedLearningStore
+from barrot_agent.orchestration.verified_learning_store import (
+    VERIFIED_LEARNING_REASON,
+    VerifiedLearningStore,
+)
 
 from .models import ResolutionStrategy, SynthesisReport
 
@@ -175,13 +178,15 @@ class SynthesisLearningLedger:
         lesson = (
             f"Capability {report.root_capability} resolved by "
             f"{root.strategy.value if root.strategy else 'unknown'} with verified evidence. "
-            f"Tests: {tests or 'none'}. Evidence: {report.content_hash()}."
+            f"Evidence: {report.content_hash()}.\n"
+            f"Verified findings:\n"
+            f"- RUN_TESTS: {tests or 'none'}; every declared test exited 0."
         )
         target = store or VerifiedLearningStore()
         return target.append(
             LearningRecord(
                 accepted=True,
                 lesson=lesson,
-                reason="CCS resolution passed its declared deterministic test.",
+                reason=VERIFIED_LEARNING_REASON,
             )
         )

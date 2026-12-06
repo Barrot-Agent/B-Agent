@@ -1,0 +1,22 @@
+{
+  "COMMAND": "RepositoryRepairController.run(invalid JSON)",
+  "COMPONENTS_TESTED": [
+    "RepairPlanner"
+  ],
+  "DESCRIPTION": "invalid JSON fails safely",
+  "DESIGN_STATUS": "DESIGNED",
+  "EVIDENCE_PATH": "/root/barrot/B-Agent-repair-20261125-113820/.barrot/collaboration_records/v3_acceptance_matrix/runs/20261127T223748Z/case-04.json",
+  "EVIDENCE_SCOPE": "LOCAL_LIVE",
+  "EXECUTION_STATUS": "EXECUTED",
+  "EXECUTION_TIMESTAMP": "2026-11-27T22:38:18Z",
+  "LIMITATIONS": [],
+  "NEW_STATUS": "VERIFIED",
+  "PREVIOUS_STATUS": "VERIFIED",
+  "RESULT": {
+    "failure": "LLM_INVALID_JSON",
+    "status": "failed"
+  },
+  "STATUS": "VERIFIED",
+  "TEST_ID": "case-04",
+  "VERIFICATION_LEVEL": "VERIFIED"
+}

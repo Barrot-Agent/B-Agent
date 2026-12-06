@@ -133,7 +133,7 @@ def test_m3_real_memory_path_runs_end_to_end(tmp_path):
     assert (tmp_path / "hall_facts" / "AMB003_runtime.md").is_file()
 
 
-def test_m4_real_transmute_evaluate_path_runs_end_to_end(tmp_path):
+def test_m4_quarantined_path_is_reported_not_executed(tmp_path):
     target, tests = _m4_fixture(tmp_path)
     run = run_mission(
         "M4",
@@ -141,11 +141,11 @@ def test_m4_real_transmute_evaluate_path_runs_end_to_end(tmp_path):
         inputs={"target": target, "tests": tests, "cwd": tmp_path},
         reversible_step="delete the temporary fixture",
     )
-    assert run.executed is True
-    assert run.result["compile_ok"] is True
-    assert run.result["tests"]["rate"] == 1.0
-    assert run.assets == ("transmute_metrics", "test_rate")
-    assert run.execution_path.endswith("transmute.py:evaluate")
+    assert run.executed is False
+    assert "QUARANTINED" in run.reason
+    assert run.result is None
+    assert run.assets == ()
+    assert run.execution_path.endswith("transmute.py:transmute")
 
 
 def test_m5_real_transmutation_path_runs_end_to_end():
@@ -214,12 +214,13 @@ def test_all_five_missions_run_and_compound_real_assets(tmp_path):
         ),
     ]
     assert [run.mission_id for run in runs] == ["M1", "M2", "M3", "M4", "M5"]
-    assert all(run.executed for run in runs)
-    assert all(run.outcome_claim_id for run in runs)
+    assert [run.executed for run in runs] == [True, True, True, False, True]
+    assert "QUARANTINED" in runs[3].reason
+    assert all(run.outcome_claim_id for run in runs if run.executed)
 
     record = compound_runs(CognitiveCycle(), runs)
     assert record.missions == ("M1", "M2", "M3", "M4", "M5")
-    assert len(record.assets) == 10
+    assert len(record.assets) == 8
     assert {asset for _, asset in record.assets} == {
         "rotation_verdict",
         "risk_breakdown",
@@ -227,8 +228,6 @@ def test_all_five_missions_run_and_compound_real_assets(tmp_path):
         "completion_gate",
         "memory_anchor",
         "provenance_path",
-        "transmute_metrics",
-        "test_rate",
         "contract_gaps",
         "acceptance_evidence",
     }

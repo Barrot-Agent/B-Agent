@@ -42,6 +42,7 @@ class MissionProfile:
     execution_path: str
     required_inputs: tuple[str, ...]
     known_capabilities: tuple[str, ...]
+    unavailable_reason: str = ""
 
 
 MISSIONS: dict[str, MissionProfile] = {
@@ -73,9 +74,15 @@ MISSIONS: dict[str, MissionProfile] = {
         mission_id="M4",
         slug="self_improvement",
         name="Recursive Self-Improvement (RSI) and AGI-Directed Capability Development",
-        execution_path="scripts/transmute.py:evaluate",
+        execution_path="scripts/transmute.py:transmute",
         required_inputs=("baseline metric", "target threshold", "rollback plan"),
         known_capabilities=("ambiguity_assessment", "calibration"),
+        unavailable_reason=(
+            "QUARANTINED: scripts/transmute.py is the retired code-variant "
+            "replacement utility. M4 cannot execute until a non-destructive "
+            "isolated-copy evaluator preserves every original, is independently "
+            "tested, and receives explicit approval."
+        ),
     ),
     "M5": MissionProfile(
         mission_id="M5",
@@ -394,6 +401,14 @@ def run_mission(
             assessment=assessment,
             executed=False,
             reason=f"execution path unresolved: {exc}",
+            execution_path=profile.execution_path,
+        )
+    if profile.unavailable_reason:
+        return MissionRun(
+            mission_id=mission_id,
+            assessment=assessment,
+            executed=False,
+            reason=profile.unavailable_reason,
             execution_path=profile.execution_path,
         )
     try:

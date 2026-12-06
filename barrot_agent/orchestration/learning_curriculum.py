@@ -1,39 +1,163 @@
-"""Select progressively deeper repository learning goals for Barrot."""
+"""Select verified learning goals across Barrot's co-equal mission portfolio."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
+from .autonomous_state import AutonomousTaskStore
 from .verified_learning_store import VerifiedLearningStore
+from .mission_registry import MissionRegistry
+from .project_state import ProjectStateLedger
 
 
 class LearningCurriculum:
-    """Choose repository learning goals that require deeper inspection."""
+    """Choose validated goals without allowing supporting work to displace a primary mission."""
+
+    CURSOR_TASK_ID = "mission_portfolio"
+    CURSOR_SAVE_RETRIES = 3
 
     def __init__(
         self,
-        workspace: str = ".",
+        workspace: str | Path | None = None,
         learning_store: VerifiedLearningStore | None = None,
+        mission_registry: MissionRegistry | None = None,
     ):
-        self.workspace = Path(workspace)
-        self.learning_store = (
-            learning_store
-            or VerifiedLearningStore()
-        )
+        supplied_store = learning_store
+        self.learning_store = learning_store or VerifiedLearningStore()
+        if workspace is not None:
+            self.workspace = Path(workspace).resolve()
+        elif supplied_store is not None and getattr(supplied_store, "path", None) is not None:
+            self.workspace = Path(supplied_store.path).resolve().parent
+        else:
+            self.workspace = Path(".").resolve()
+        self.mission_registry = mission_registry or MissionRegistry()
+        self.project_state_ledger = ProjectStateLedger(self.workspace)
 
     def _known_text(self) -> str:
+        """Use only records that pass the store's current verification contract."""
         try:
-            records = self.learning_store.read_all()
+            read_verified = getattr(self.learning_store, "read_verified", None)
+            if not callable(read_verified):
+                return ""
+            records = read_verified()
         except Exception:
             return ""
 
         return "\n".join(
-            str(record.get("lesson", ""))
+            record["lesson"]
             for record in records
+            if isinstance(record, dict)
+            and isinstance(record.get("lesson"), str)
+        )
+
+    def _next_portfolio_goal(self, known: str) -> str | None:
+        """Advance a persistent round-robin cursor; corrupt state fails closed."""
+        all_missions = self.mission_registry.portfolio_missions
+        known_mission_ids = {mission["mission_id"] for mission in all_missions}
+        missions = (
+            self.mission_registry.primary_missions
+            or self.mission_registry.supporting_missions
+        )
+        mission_ids = [mission["mission_id"] for mission in missions]
+        if not mission_ids:
+            return None
+
+        cursor = AutonomousTaskStore(self.workspace)
+        for _ in range(self.CURSOR_SAVE_RETRIES):
+            state = cursor.load(self.CURSOR_TASK_ID) or {"history": []}
+            history = state.get("history")
+            if not isinstance(history, list):
+                raise ValueError("mission portfolio cursor history must be a list")
+            if len(history) > AutonomousTaskStore.MAX_HISTORY_ITEMS:
+                raise ValueError("mission portfolio cursor history exceeds its retained limit")
+
+            archived_count = state.get("history_archived_count", 0)
+            if type(archived_count) is not int or archived_count < 0:
+                raise ValueError("mission portfolio cursor archived history count is invalid")
+            archive_digest = state.get("history_archive_digest")
+            if archived_count:
+                if (
+                    not isinstance(archive_digest, str)
+                    or len(archive_digest) != 64
+                    or any(character not in "0123456789abcdef" for character in archive_digest)
+                ):
+                    raise ValueError("mission portfolio cursor archive digest is invalid")
+                if not history:
+                    raise ValueError("mission portfolio cursor retained history is missing")
+            elif archive_digest not in (None, ""):
+                raise ValueError("mission portfolio cursor has an archive digest without archived history")
+
+            selection_count = state.get("selection_count", 0)
+            if type(selection_count) is not int or selection_count < 0:
+                raise ValueError("mission portfolio cursor selection count is invalid")
+            if selection_count != archived_count + len(history):
+                raise ValueError("mission portfolio cursor selection count does not match retained history")
+
+            for offset, item in enumerate(history):
+                if not isinstance(item, dict):
+                    raise ValueError("mission portfolio cursor history entry is malformed")
+                history_mission_id = item.get("mission_id")
+                if history_mission_id not in known_mission_ids:
+                    raise ValueError("mission portfolio cursor history references an unknown mission")
+                expected_selection = archived_count + offset + 1
+                if type(item.get("selection")) is not int or item["selection"] != expected_selection:
+                    raise ValueError("mission portfolio cursor history selection sequence is invalid")
+
+            last_selected = state.get("last_selected_mission_id")
+            if history:
+                if last_selected != history[-1]["mission_id"]:
+                    raise ValueError("mission portfolio cursor last selected mission does not match history")
+            elif last_selected is not None or selection_count != 0:
+                raise ValueError("mission portfolio cursor has selections without retained history")
+
+            start = (
+                (mission_ids.index(last_selected) + 1) % len(mission_ids)
+                if last_selected in mission_ids
+                else 0
+            )
+            selected_goal = None
+            selected_mission_id = None
+            for offset in range(len(missions)):
+                mission = missions[(start + offset) % len(missions)]
+                goal = self.mission_registry.goal_for_mission(mission["mission_id"], known)
+                if goal:
+                    selected_goal = goal
+                    selected_mission_id = mission["mission_id"]
+                    break
+
+            if selected_goal is None or selected_mission_id is None:
+                return None
+
+            next_state = dict(state)
+            next_state["history"] = list(history) + [{
+                "mission_id": selected_mission_id,
+                "selection": selection_count + 1,
+            }]
+            next_state["last_selected_mission_id"] = selected_mission_id
+            next_state["selection_count"] = selection_count + 1
+            try:
+                cursor.save(self.CURSOR_TASK_ID, next_state)
+            except RuntimeError:
+                # Another worker advanced the cursor after our read. Reload
+                # and select the next mission; never overwrite its progress.
+                continue
+            return selected_goal
+
+        raise RuntimeError(
+            "mission portfolio cursor changed concurrently; retry the next run"
         )
 
     def next_goal(self) -> str:
+        manifest = self.mission_registry.manifest
+        if manifest.get("status") == "active" and manifest.get("mission_portfolio"):
+            self.mission_registry.sync_project_state(self.project_state_ledger)
         known = self._known_text().lower()
+        if manifest.get("status") == "active" and manifest.get("mission_portfolio"):
+            mission_goal = self._next_portfolio_goal(known)
+        else:
+            mission_goal = self.mission_registry.next_goal(known)
+        if mission_goal:
+            return mission_goal
 
         candidates = [
             (

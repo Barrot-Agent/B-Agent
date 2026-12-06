@@ -13,7 +13,8 @@
         },
         "timeout": {
           "startup": 60000
-        }
+        },
+        "disabled": true
       },
       "docling": {
         "type": "local",
@@ -60,5 +61,25 @@
     "edit": "ask",
     "bash": "ask",
     "webfetch": "ask"
+  },
+  "agent": {
+    "barrot": {
+      "description": "Barrot - main agent",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "prompt": "Use only the configured OpenCode model. Provider authentication and data-flow for alternative providers have not been verified; do not use an alternate provider, endpoint, credential, or fallback. Preserve Barrot V3 and follow the XRP mission readiness gates.",
+      "permission": {
+        "*": "ask",
+        "edit": "ask",
+        "bash": "ask",
+        "webfetch": "ask",
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "lsp": "allow",
+        "skill": "allow",
+        "question": "allow"
+      }
+    }
   }
 }

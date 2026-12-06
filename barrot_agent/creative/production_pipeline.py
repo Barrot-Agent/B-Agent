@@ -1,0 +1,349 @@
+"""Brief-driven production pipeline: brief -> track, stems, MIDI, QC.
+
+Deterministic and offline. Synthesis reuses `scripts/make_beats.py`; the
+arrangement is generated from the brief, not from a model. WAV output is
+24-bit stereo PCM written with the standard library `wave` module, so
+`soundfile` is not required. No audio leaves this machine.
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import math
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+from .midi_export import export_midi
+from .musical_dna import MusicalEvent, MusicalManifest, MusicalSection
+from .production_brief import BriefError, load_brief
+from .production_qc import analyze_wav
+
+SR = 44100
+BEATS_PER_BAR = 4
+BIT_DEPTH = 24
+STEM_GAIN = {"drums": 1.00, "bass": 0.90, "keys": 0.60, "lead": 0.60, "fx": 0.40}
+STEM_PEAK = 0.5  # each stem is peak-normalised to -6 dBFS before its static gain
+SYNTH_KIND = {"bass": "bass", "keys": "pad", "lead": "pluck", "fx": "log"}
+DEFAULT_PAN = {"drums": 0.0, "bass": 0.0, "keys": -0.2, "lead": 0.2, "fx": 0.3}
+# `synth_mel("bass")` halves the frequency, so the bass root is written an
+# octave above the pad root and rendered back down into the F1-F3 region.
+OCTAVE = {"bass": 3, "keys": 3, "lead": 4, "fx": 4}
+CHORDS = {"minor": (0, 5, 2, 6), "major": (0, 4, 5, 3)}
+
+
+def _engine():
+    """Load the shared synth engine without importing `scripts` as a package."""
+    path = Path(__file__).resolve().parents[2] / "scripts" / "make_beats.py"
+    spec = importlib.util.spec_from_file_location("barrot_make_beats", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load synth engine: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _energy(name: str) -> float:
+    key = name.strip().lower()
+    if key.startswith(("intro", "outro")):
+        return 0.30
+    if key.startswith(("hook", "chorus")):
+        return 0.85
+    if key.startswith(("bridge", "break", "drop")):
+        return 0.60
+    if key.startswith("verse"):
+        return 0.55
+    return 0.50
+
+
+def _sections(brief: dict) -> list[dict]:
+    out, start = [], 1
+    for section in brief["sections"]:
+        out.append({
+            "name": section["name"],
+            "start_bar": start,
+            "bars": section["bars"],
+            "energy": _energy(section["name"]),
+        })
+        start += section["bars"]
+    return out
+
+
+def _ev(instrument: str, role: str, beat: float, duration: float,
+        velocity: int, pitch: int) -> dict:
+    return {"instrument": instrument, "role": role, "beat": beat,
+            "duration": duration, "velocity": velocity, "pitch": pitch}
+
+
+def _drum_events(sections: list[dict]) -> list[dict]:
+    events = []
+    for section in sections:
+        first = section["start_bar"] - 1
+        for bar in range(first, first + section["bars"]):
+            base, energy = bar * BEATS_PER_BAR, section["energy"]
+            events.append(_ev("kick", "kick", base, 0.5, 112, 36))
+            events.append(_ev("snare", "snare", base + 1, 0.5, 104, 38))
+            events.append(_ev("snare", "snare", base + 3, 0.5, 104, 38))
+            if energy >= 0.5:
+                events.append(_ev("kick", "kick", base + 2.5, 0.4, 96, 36))
+            if energy >= 0.8 and bar % 2 == 1:
+                events.append(_ev("kick", "kick", base + 3.75, 0.25, 86, 36))
+            step = 1 if energy >= 0.75 else 2
+            for index in range(0, 16, step):
+                events.append(_ev("hihat", "hihat", base + index / 4.0, 0.2,
+                                  66 if index % 4 else 88, 42))
+    return events
+
+
+def _pitched_events(brief: dict, engine, sections: list[dict], kind: str,
+                    rng) -> list[dict]:
+    root_name, mode = brief["key"].split()
+    scale = engine.MAJOR if mode == "major" else engine.MINOR
+    root = engine.midi_of(root_name, OCTAVE[kind])
+    progression = CHORDS[mode]
+    events = []
+    for section in sections:
+        first = section["start_bar"] - 1
+        for bar in range(first, first + section["bars"]):
+            base, energy = bar * BEATS_PER_BAR, section["energy"]
+            degree = progression[bar % len(progression)]
+            chord = [engine.deg(root, scale, degree + step) for step in (0, 2, 4)]
+            if kind == "keys":
+                for index, pitch in enumerate(chord):
+                    events.append(_ev("keys", "pad", base, 3.9, 66 + index * 3, pitch))
+            elif kind == "bass":
+                events.append(_ev("bass", "bass", base, 1.6, 104, chord[0]))
+                events.append(_ev("bass", "bass", base + 2, 0.9, 96, chord[0]))
+                if energy >= 0.8:
+                    events.append(_ev("bass", "bass", base + 3.5, 0.4, 88, chord[2]))
+            elif kind == "lead" and energy >= 0.5:
+                steps = 4 if energy >= 0.8 else 2
+                for index in range(steps):
+                    pitch = int(rng.choice(chord + [engine.deg(root, scale, degree + 7)]))
+                    events.append(_ev("lead", "melody", base + index * (4.0 / steps),
+                                      0.45, int(rng.integers(78, 104)), pitch))
+            elif kind == "fx" and bar == first:
+                events.append(_ev("fx", "texture", base, 1.5, 70,
+                                  engine.deg(root, scale, degree + 9)))
+    return events
+
+
+def _pan(kind: str, pitch: int, engine) -> float:
+    if kind == "drums":
+        return float(engine.PAN.get(pitch, 0.0))
+    return DEFAULT_PAN[kind]
+
+
+def _render(kind: str, events: list[dict], frames: int, bpm: float, engine) -> np.ndarray:
+    buffer = np.zeros((frames, 2), dtype=np.float64)
+    seconds_per_beat = 60.0 / bpm
+    rng = np.random.default_rng(0)
+    for event in events:
+        seconds = event["duration"] * seconds_per_beat
+        if kind == "drums":
+            signal = engine.synth_drum(event["pitch"], event["velocity"], seconds, rng=rng)
+            # The raw synth can peak above full scale; normalise each hit and
+            # re-apply velocity so the kit has consistent gain staging.
+            signal = signal / max(1e-9, float(np.max(np.abs(signal))))
+            signal = signal * (event["velocity"] / 127.0)
+        else:
+            signal = engine.synth_mel(event["pitch"], event["velocity"], seconds, SYNTH_KIND[kind])
+        start = int(round(event["beat"] * seconds_per_beat * SR))
+        if start >= frames or start < 0:
+            continue
+        end = min(frames, start + len(signal))
+        if end <= start:
+            continue
+        angle = (_pan(kind, event["pitch"], engine) + 1.0) * math.pi / 4.0
+        buffer[start:end, 0] += signal[: end - start] * math.cos(angle)
+        buffer[start:end, 1] += signal[: end - start] * math.sin(angle)
+    return buffer
+
+
+def _compress(audio: np.ndarray, threshold: float = 0.08, ratio: float = 3.0,
+              release_blocks: int = 8) -> np.ndarray:
+    """Block-based bus compressor; keeps transient stems from sitting far below the pads."""
+    block = 512
+    frames = audio.shape[0]
+    padded = np.pad(np.max(np.abs(audio), axis=1), (0, (-frames) % block))
+    peaks = padded.reshape(-1, block).max(axis=1)
+    decay = math.exp(-1.0 / release_blocks)
+    gains = np.ones(peaks.size, dtype=np.float64)
+    envelope = 0.0
+    for index, peak in enumerate(peaks):
+        envelope = max(float(peak), envelope * decay)
+        if envelope > threshold:
+            gains[index] = (threshold / envelope) ** (1.0 - 1.0 / ratio)
+    return audio * np.repeat(gains, block)[:frames, None]
+
+
+def _write_wav(path: Path, audio: np.ndarray) -> None:
+    ints = np.round(np.clip(audio, -1.0, 1.0) * 8388607.0).astype("<i4")
+    packed = np.frombuffer(ints.tobytes(), dtype=np.uint8).reshape(-1, 4)[:, :3]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as handle:
+        handle.setnchannels(2)
+        handle.setsampwidth(BIT_DEPTH // 8)
+        handle.setframerate(SR)
+        handle.writeframes(packed.tobytes())
+
+
+def _manifest(brief: dict, part: dict, events: list[dict], sections: list[dict]) -> MusicalManifest:
+    ordered = sorted(events, key=lambda item: (item["beat"], item["instrument"]))
+    return MusicalManifest(
+        bpm=brief["bpm"],
+        beats_per_bar=BEATS_PER_BAR,
+        scale=brief["key"],
+        instruments=tuple(sorted({item["instrument"] for item in ordered})),
+        events=tuple(MusicalEvent(**item) for item in ordered),
+        sections=tuple(
+            MusicalSection(name=s["name"], start_bar=s["start_bar"],
+                           bars=s["bars"], energy=s["energy"])
+            for s in sections
+        ),
+        provenance="brief_driven_production_pipeline",
+    )
+
+
+def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
+    """Render one brief into a new output directory; refuse a non-empty target."""
+    brief = load_brief(brief_path)
+    out = Path(output_dir)
+    if out.exists() and any(out.iterdir()):
+        raise FileExistsError(f"output directory is not empty: {out}")
+    out.mkdir(parents=True, exist_ok=True)
+    engine = _engine()
+    sections = _sections(brief)
+    bpm = brief["bpm"]
+    frames = int(round(brief["duration_bars"] * BEATS_PER_BAR * 60.0 / bpm * SR))
+    rng = np.random.default_rng(brief["seed"])
+
+    stems: dict[str, np.ndarray] = {}
+    for part in brief["parts"]:
+        kind = part["kind"]
+        if kind == "drums":
+            events = _drum_events(sections)
+        else:
+            events = _pitched_events(brief, engine, sections, kind, rng)
+        if not events:
+            events = [_ev(part["name"], kind, 0.0, 1.0, 64, 60)]
+        stem = _render(kind, events, frames, bpm, engine)
+        if kind == "drums":
+            stem = _compress(stem)
+        level = float(np.max(np.abs(stem))) if stem.size else 0.0
+        if level > 0.0:
+            stem *= STEM_PEAK / level
+        stem *= STEM_GAIN[kind]
+        stems[part["name"]] = stem
+        _write_wav(out / "stems" / f"{part['name']}.wav", stem)
+        export_midi(_manifest(brief, part, events, sections), out / "midi" / f"{part['name']}.mid")
+
+    mix = np.zeros((frames, 2), dtype=np.float64)
+    for stem in stems.values():
+        mix += stem
+    peak = float(np.max(np.abs(mix))) if mix.size else 0.0
+    if peak > 0.98:
+        mix *= 0.98 / peak
+    _write_wav(out / "instrumental.wav", mix)
+
+    ceiling = 10.0 ** (brief["targets"]["peak_dbfs_max"] / 20.0)
+    peak = float(np.max(np.abs(mix))) if mix.size else 0.0
+    gain = min(1.0, ceiling / peak) if peak > 0.0 else 1.0
+    _write_wav(out / "final.wav", mix * gain)
+
+    qc = analyze_wav(out / "final.wav")
+    expected = round(brief["duration_bars"] * BEATS_PER_BAR * 60.0 / bpm, 6)
+    qc.update(
+        expected_duration_seconds=expected,
+        duration_error_seconds=round(abs(qc["duration_seconds"] - expected), 6),
+        peak_target_dbfs_max=brief["targets"]["peak_dbfs_max"],
+        within_peak_target=qc["peak_dbfs"] <= brief["targets"]["peak_dbfs_max"],
+    )
+    (out / "qc_report.json").write_text(json.dumps(qc, indent=2) + "\n", encoding="utf-8")
+
+    arrangement = {
+        "title": brief["title"],
+        "bpm": bpm,
+        "key": brief["key"],
+        "time_signature": brief["time_signature"],
+        "duration_bars": brief["duration_bars"],
+        "duration_seconds": expected,
+        "reference_family": brief["reference_family"],
+        "seed": brief["seed"],
+        "sections": sections,
+        "parts": brief["parts"],
+        "master_gain": round(gain, 6),
+    }
+    (out / "arrangement.json").write_text(
+        json.dumps(arrangement, indent=2) + "\n", encoding="utf-8")
+    (out / "brief_resolved.json").write_text(json.dumps(brief, indent=2) + "\n", encoding="utf-8")
+    (out / "README.md").write_text(_readme(brief, arrangement, qc), encoding="utf-8")
+    return {"output": str(out), "qc": qc, "arrangement": arrangement}
+
+
+def _readme(brief: dict, arrangement: dict, qc: dict) -> str:
+    lines = [
+        f"# {brief['title']}",
+        "",
+        f"Generated from a brief. {brief['bpm']} BPM, {brief['key']}, {brief['time_signature']}, "
+        f"{brief['duration_bars']} bars ({arrangement['duration_seconds']} s).",
+        f"Reference family: {brief['reference_family']}. Seed: {brief['seed']}.",
+        "",
+        "## Files",
+        "",
+        "- `final.wav` - stereo 24-bit master, peak-limited to the brief target",
+        "- `instrumental.wav` - pre-master mix of all stems",
+        "- `stems/*.wav` - one stereo 24-bit stem per brief part",
+        "- `midi/*.mid` - one Standard MIDI File per brief part",
+        "- `arrangement.json` - resolved sections, parts, and master gain",
+        "- `qc_report.json` - technical measurements of `final.wav`",
+        "- `brief_resolved.json` - the validated brief, with sample paths resolved",
+        "",
+        "## QC",
+        "",
+        f"- peak: {qc['peak_dbfs']} dBFS (target max {qc['peak_target_dbfs_max']})",
+        f"- true peak (4x estimate): {qc['true_peak_dbtp']} dBTP",
+        f"- RMS: {qc['rms_dbfs']} dBFS",
+        f"- DC offset: {qc['dc_offset']}",
+        f"- phase correlation: {qc['phase_correlation']}",
+        f"- clipping samples: {qc['clipping_count']}",
+        f"- duration: {qc['duration_seconds']} s at {qc['sr']} Hz, {qc['bit_depth']}-bit",
+        "",
+        "Technical QC only. It is not an artistic-quality score.",
+        "",
+        "## Reproduce",
+        "",
+        "```bash",
+        "python3 -m barrot_agent.creative.production_pipeline \\",
+        f"  --brief {brief['brief_path']} \\",
+        "  --output <new-directory>",
+        "```",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Render a brief to a track, stems, MIDI, and QC.")
+    parser.add_argument("--brief", required=True, help="path to a brief JSON file")
+    parser.add_argument("--output", required=True, help="new output directory")
+    args = parser.parse_args(argv)
+    try:
+        result = produce(args.brief, args.output)
+    except (BriefError, FileExistsError, ValueError, OSError) as exc:
+        print(f"production_pipeline: {exc}", file=sys.stderr)
+        return 2
+    qc = result["qc"]
+    print(f"production_pipeline: {result['output']}")
+    print(f"  peak={qc['peak_dbfs']} dBFS true_peak={qc['true_peak_dbtp']} dBTP "
+          f"rms={qc['rms_dbfs']} dBFS")
+    print(f"  duration={qc['duration_seconds']} s sr={qc['sr']} "
+          f"bit_depth={qc['bit_depth']} clipping={qc['clipping_count']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

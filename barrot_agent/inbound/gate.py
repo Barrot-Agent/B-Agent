@@ -383,7 +383,7 @@ def _requirement(text: str) -> str:
 
 
 def _gaps(text: str, tokens: list[str]) -> tuple[str, ...]:
-    """Which of the six categories the command leaves unanswered."""
+    """Which of the six gap categories the command leaves unanswered."""
     if not tokens:
         return GAP_CATEGORIES
     answered = {category for category, _ in _bindings(text)}

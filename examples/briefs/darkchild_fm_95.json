@@ -1,0 +1,27 @@
+{
+  "title": "Darkchild FM 95",
+  "bpm": 95,
+  "key": "F minor",
+  "time_signature": "4/4",
+  "duration_bars": 32,
+  "sections": [
+    {"name": "intro", "bars": 4},
+    {"name": "verse-1", "bars": 8},
+    {"name": "hook", "bars": 8},
+    {"name": "verse-2", "bars": 8},
+    {"name": "outro", "bars": 4}
+  ],
+  "parts": [
+    {"name": "drums", "kind": "drums", "sample": "tracks/kits/pd/kick_808.wav"},
+    {"name": "bass", "kind": "bass", "sample": "tracks/kits/pd/squelch_F1.wav"},
+    {"name": "keys", "kind": "keys", "sample": "tracks/kits/pd/harp_F4.wav"},
+    {"name": "lead", "kind": "lead", "sample": "tracks/kits/pd/steelpan_C5.wav"},
+    {"name": "fx", "kind": "fx", "sample": "tracks/kits/pd/logdrum_C.wav"}
+  ],
+  "reference_family": "darkchild-90s-rnb",
+  "seed": 9501,
+  "targets": {
+    "peak_dbfs_max": -1.0,
+    "lufs_integrated_range": [-14.0, -9.0]
+  }
+}

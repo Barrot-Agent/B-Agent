@@ -178,23 +178,14 @@ def _workflow() -> dict:
     return yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
 
 
-def test_self_upgrade_is_dispatchable_from_a_branch():
-    job = _workflow()["jobs"]["audit_and_upgrade"]
-    assert "refs/heads/main" not in job["if"]
-    assert "confirm_external_change" in job["if"]
-
-
-def test_self_upgrade_never_calls_the_main_write_path():
-    """Comments may name the flag; a `run:` step may not."""
-    steps = _workflow()["jobs"]["audit_and_upgrade"]["steps"]
-    commands = " ".join(str(s.get("run", "")) for s in steps)
-    assert "--persist-audit-report" not in commands
-
-
-def test_self_upgrade_proves_main_did_not_move():
-    names = [s["name"] for s in _workflow()["jobs"]["audit_and_upgrade"]["steps"]]
-    assert "Record origin/main before the run" in names
-    assert "Verify the run did not write main" in names
+def test_self_upgrade_workflow_stays_quarantined():
+    """The workflow was retired on main; no dispatch path may reappear silently."""
+    workflow = _workflow()
+    trigger = workflow.get("on", workflow.get(True))
+    assert trigger == {"workflow_dispatch": {}}
+    assert workflow["permissions"] == {}
+    assert workflow["jobs"]["disabled"]["if"] == "${{ false }}"
+    assert "secrets." not in WORKFLOW.read_text(encoding="utf-8")
 
 
 def test_plan_totals_do_not_depend_on_the_listing_limit(tmp_path):

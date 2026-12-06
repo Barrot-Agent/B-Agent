@@ -12,6 +12,7 @@ from scripts.barrot_a2a_runner import (
     fit_result_payload,
     redact,
     run_once,
+    transmutation_receipt,
 )
 
 
@@ -34,16 +35,38 @@ class RunnerRedactionTests(unittest.TestCase):
         self.assertIn("Do not commit, push, merge, deploy", prompt)
 
 
+    def test_transmutation_packet_is_preserved_as_a_receipt(self) -> None:
+        packet = {
+            "protocol_version": "barrot.chatgpt.transmutation.v1",
+            "packet_id": "packet-0000001",
+            "parent_packet_id": None,
+            "round": 2,
+            "phase": "challenge",
+            "original_request_sha256": "a" * 64,
+        }
+        receipt = transmutation_receipt({"context": {"transmutation": packet}})
+        self.assertEqual(receipt["packet_id"], "packet-0000001")
+        self.assertEqual(receipt["round"], 2)
+        self.assertEqual(receipt["sender"], "barrot")
+        self.assertEqual(receipt["recipient"], "chatgpt")
+
+
 class RunnerExecutionTests(unittest.TestCase):
     @patch("scripts.barrot_a2a_runner.subprocess.run")
     def test_uses_existing_opencode_shared_runtime(self, run_mock: Mock) -> None:
         run_mock.return_value = subprocess.CompletedProcess(
             args=["opencode"], returncode=0, stdout='{"type":"text"}', stderr=""
         )
-        result, success, error = execute_task(
-            {"task_id": "task-12345678", "title": "Test", "instructions": "Do work."},
-            Path("/tmp"),
-        )
+        with patch.dict("os.environ", {
+            "BARROT_AGENT_SECRET": "agent-secret-test",
+            "BRAIN_SHARED_SECRET": "gateway-secret-test",
+            "CLOUDFLARE_API_TOKEN": "cloudflare-token-test",
+            "CLOUDFLARE_ACCOUNT_ID": "cloudflare-account-test",
+        }, clear=False):
+            result, success, error = execute_task(
+                {"task_id": "task-12345678", "title": "Test", "instructions": "Do work."},
+                Path("/tmp"),
+            )
         self.assertTrue(success)
         self.assertIsNone(error)
         self.assertEqual(result["runtime"], "existing-opencode-shared-service")
@@ -52,6 +75,10 @@ class RunnerExecutionTests(unittest.TestCase):
         self.assertEqual(args[0][5], "json")
         self.assertEqual(kwargs["cwd"], "/tmp")
         self.assertEqual(kwargs["timeout"], 1800)
+        self.assertNotIn("BARROT_AGENT_SECRET", kwargs["env"])
+        self.assertNotIn("BRAIN_SHARED_SECRET", kwargs["env"])
+        self.assertNotIn("CLOUDFLARE_API_TOKEN", kwargs["env"])
+        self.assertNotIn("CLOUDFLARE_ACCOUNT_ID", kwargs["env"])
 
     @patch("scripts.barrot_a2a_runner.subprocess.run")
     def test_nonzero_exit_is_failed(self, run_mock: Mock) -> None:
@@ -85,6 +112,54 @@ class RunnerExecutionTests(unittest.TestCase):
         self.assertFalse(success)
         self.assertEqual(error, "opencode_cli_not_found")
         self.assertEqual(result["error"], "opencode_cli_not_found")
+
+
+    @patch("scripts.barrot_a2a_runner.subprocess.run")
+    def test_transmutation_budget_caps_execution_timeout(self, run_mock: Mock) -> None:
+        run_mock.return_value = subprocess.CompletedProcess(
+            args=["opencode"], returncode=0, stdout="ok", stderr=""
+        )
+        packet = {
+            "budget": {"max_execution_seconds": 90},
+            "packet_id": "packet-0000001",
+            "round": 0,
+        }
+        result, success, error = execute_task(
+            {
+                "task_id": "task-12345678",
+                "instructions": "Inspect.",
+                "context": {"transmutation": packet},
+            },
+            Path("/tmp"),
+            timeout_seconds=600,
+        )
+        self.assertTrue(success)
+        self.assertIsNone(error)
+        self.assertEqual(run_mock.call_args.kwargs["timeout"], 90)
+        self.assertEqual(result["transmutation_receipt"]["packet_id"], "packet-0000001")
+
+
+    @patch("scripts.barrot_a2a_runner.subprocess.run", side_effect=FileNotFoundError)
+    def test_missing_opencode_preserves_transmutation_packet_receipt(self, _run_mock: Mock) -> None:
+        packet = {
+            "protocol_version": "barrot.chatgpt.transmutation.v1",
+            "packet_id": "packet-0000001",
+            "parent_packet_id": None,
+            "round": 0,
+            "phase": "execute",
+            "original_request_sha256": "b" * 64,
+        }
+        result, success, error = execute_task(
+            {
+                "task_id": "packet-0000001",
+                "instructions": "Inspect.",
+                "context": {"transmutation": packet},
+            },
+            Path("/tmp"),
+        )
+        self.assertFalse(success)
+        self.assertEqual(error, "opencode_cli_not_found")
+        self.assertEqual(result["transmutation_receipt"]["packet_id"], "packet-0000001")
 
 
 class RunnerQueueTests(unittest.TestCase):

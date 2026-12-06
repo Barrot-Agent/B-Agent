@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,7 +15,7 @@ from barrot_agent.orchestration.repository_repair import (
     SyncController,
     WorkQueueController,
 )
-from barrot_agent.orchestration.shared_runtime import ControlledToolExecutor, ToolRequest
+from barrot_agent.orchestration.shared_runtime import Capability, ControlledToolExecutor, DefensiveWatchdog, ToolRequest
 from barrot_agent.research import (
     ClaimStatus,
     ConvergenceScenarioEngine,
@@ -26,6 +27,7 @@ from barrot_agent.research import (
 )
 from tests.v3_test_harness import (
     FakeBrain,
+    make_controller,
     defect_command,
     failure_command,
     git,
@@ -38,8 +40,17 @@ from tests.v3_test_harness import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT_DIR = REPO_ROOT / ".barrot" / "collaboration_records" / "v3_acceptance_matrix"
-SUMMARY_PATH = REPO_ROOT / ".barrot" / "collaboration_records" / "barrot_v3_acceptance_matrix.json"
+# Backward-compatible name. This is the default runs root only; the
+# per-run directory is resolved at call time by _resolve_artifact_dir()
+# so BARROT_ACCEPTANCE_ROOT and BARROT_ACCEPTANCE_RUN_ID can be set by
+# tests (monkeypatch) after this module has been imported.
+ARTIFACT_DIR = (
+    REPO_ROOT
+    / ".barrot"
+    / "collaboration_records"
+    / "v3_acceptance_matrix"
+    / "runs"
+)
 STATUS_LEVELS = {
     "NOT_VERIFIED": 0,
     "DESIGNED — NOT EXECUTED": 1,
@@ -54,6 +65,66 @@ STATUS_LEVELS = {
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def _resolve_artifact_dir() -> Path:
+    """Resolve the acceptance run directory at call time, not at import."""
+    override = os.environ.get("BARROT_ACCEPTANCE_ROOT")
+    root = Path(override).expanduser() if override else ARTIFACT_DIR
+    run_id = os.environ.get("BARROT_ACCEPTANCE_RUN_ID")
+    if not run_id:
+        run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    safe = "".join(
+        char if char.isalnum() or char in "._-" else "_"
+        for char in run_id
+    ).strip("._-")
+    if not safe:
+        raise RuntimeError(
+            "BARROT_ACCEPTANCE_RUN_ID produced an empty directory name"
+        )
+    return root / safe
+
+
+def _should_raise_on_collision(artifact_dir: Path) -> bool:
+    """Only an explicit run ID may refuse to reuse existing case evidence."""
+    if not os.environ.get("BARROT_ACCEPTANCE_RUN_ID"):
+        return False
+    if os.environ.get("BARROT_ACCEPTANCE_RUN_ID_ALLOW_OVERWRITE") == "1":
+        return False
+    if not artifact_dir.is_dir():
+        return False
+    return any(artifact_dir.glob("case-*.json"))
+
+
+def _prepare_artifact_dir() -> Path:
+    """Create the run directory without deleting or overwriting prior evidence."""
+    artifact_dir = _resolve_artifact_dir()
+    if _should_raise_on_collision(artifact_dir):
+        raise RuntimeError(
+            "Acceptance run directory already contains case-*.json: "
+            f"{artifact_dir}. Set "
+            "BARROT_ACCEPTANCE_RUN_ID_ALLOW_OVERWRITE=1 to reuse it."
+        )
+    if not os.environ.get("BARROT_ACCEPTANCE_RUN_ID"):
+        # Auto-generated IDs have one-second resolution. Never reuse a
+        # directory that already holds case evidence.
+        base = artifact_dir
+        suffix = 1
+        while artifact_dir.is_dir() and any(artifact_dir.glob("case-*.json")):
+            artifact_dir = base.with_name(f"{base.name}-{suffix}")
+            suffix += 1
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    return artifact_dir
+
+
+_ACTIVE_ARTIFACT_DIR: Path | None = None
+
+
+def _active_artifact_dir() -> Path:
+    global _ACTIVE_ARTIFACT_DIR
+    if _ACTIVE_ARTIFACT_DIR is None:
+        _ACTIVE_ARTIFACT_DIR = _prepare_artifact_dir()
+    return _ACTIVE_ARTIFACT_DIR
 
 
 def record_case(
@@ -72,7 +143,7 @@ def record_case(
     limitations: list[str] | None = None,
 ) -> dict[str, object]:
     timestamp = now_iso()
-    evidence_path = ARTIFACT_DIR / f"{case_id}.json"
+    evidence_path = _active_artifact_dir() / f"{case_id}.json"
     limitations = limitations or []
     if not execute:
         record = {
@@ -121,9 +192,10 @@ def record_case(
 
 
 def test_v3_acceptance_matrix(tmp_path: Path) -> None:
-    ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
-    for path in ARTIFACT_DIR.glob("case-*.json"):
-        path.unlink()
+    global _ACTIVE_ARTIFACT_DIR
+    # Resolve once per test run so every case lands in the same run
+    # directory. Earlier run directories are never removed or overwritten.
+    _ACTIVE_ARTIFACT_DIR = _prepare_artifact_dir()
     records: list[dict[str, object]] = []
 
     records.append(
@@ -252,7 +324,10 @@ def test_v3_acceptance_matrix(tmp_path: Path) -> None:
         "partially_verified_count": sum(1 for item in records if item["STATUS"] == "PARTIALLY_VERIFIED"),
         "designed_not_executed_count": sum(1 for item in records if item["STATUS"] == "DESIGNED — NOT EXECUTED"),
     }
-    SUMMARY_PATH.write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
+    (_ACTIVE_ARTIFACT_DIR / "barrot_v3_acceptance_matrix.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True),
+        encoding="utf-8",
+    )
 
     assert len(records) == 30
     assert summary["verified_count"] == 26
@@ -274,18 +349,76 @@ def _case_healthy_repository(tmp_path: Path) -> dict[str, object]:
 
 def _case_real_defect(tmp_path: Path) -> dict[str, object]:
     workspace, path = init_repo(tmp_path, origin=True)
-    cycle = run_cycle(workspace, FakeBrain(repair_payload(path)))
+    # This fixture owns a temporary local bare origin. Explicitly grant
+    # EXTERNAL_ACTION only to this isolated test so the lifecycle can exercise
+    # push and independent remote-head verification without a real repository.
+    watchdog = DefensiveWatchdog(
+        workspace,
+        repository="Barrot-Agent/B-Agent",
+        task="repair/test",
+        allowed_capabilities={
+            Capability.READ,
+            Capability.WRITE,
+            Capability.EXECUTE,
+            Capability.NETWORK,
+            Capability.EXTERNAL_ACTION,
+        },
+    )
+    controller = RepositoryRepairController(
+        brain=FakeBrain(repair_payload(path)),
+        workspace=workspace,
+        planner_attempts=3,
+        watchdog=watchdog,
+    )
+    cycle = controller.run(
+        task_title="Repair target",
+        task_body="Fix the reproduced defect in barrot_agent/target.py",
+        issue_number="123",
+        repo="Barrot-Agent/B-Agent",
+        branch="repair/test",
+        audit_context={"inventory": path},
+    )
     assert cycle.issue_identified is True
     assert cycle.issue_reproduced is True
     assert RepairState.PATCHING.value in cycle.state_history
-    return {"status": cycle.status, "states": cycle.state_history}
+    assert cycle.commit.remote_verified is True
+    return {"status": cycle.status, "states": cycle.state_history, "remote_verified": cycle.commit.remote_verified}
 
 
 def _case_model_claims_success_without_change(tmp_path: Path) -> dict[str, object]:
     workspace, path = init_repo(tmp_path)
-    cycle = run_cycle(workspace, FakeBrain(repair_payload(path, old='FLAG = "UNCHANGED"')))
+    # Explicitly authorize only this isolated test fixture to reach the
+    # no-op changeset check; no remote is configured and no push can occur.
+    watchdog = DefensiveWatchdog(
+        workspace,
+        repository="Barrot-Agent/B-Agent",
+        task="repair/test",
+        allowed_capabilities={
+            Capability.READ,
+            Capability.WRITE,
+            Capability.EXECUTE,
+            Capability.NETWORK,
+            Capability.EXTERNAL_ACTION,
+        },
+    )
+    controller = RepositoryRepairController(
+        brain=FakeBrain(repair_payload(path, old='FLAG = "UNCHANGED"')),
+        workspace=workspace,
+        planner_attempts=3,
+        watchdog=watchdog,
+    )
+    cycle = controller.run(
+        task_title="Repair target",
+        task_body="Fix the reproduced defect in barrot_agent/target.py",
+        issue_number="123",
+        repo="Barrot-Agent/B-Agent",
+        branch="repair/test",
+        audit_context={"inventory": path},
+    )
     assert cycle.status in {"failed", "rolled_back"}
     assert cycle.current_state != RepairState.COMPLETE.value
+    assert cycle.changes_applied is False
+    assert cycle.commit.created is False
     return {"status": cycle.status, "failure": cycle.failure.code if cycle.failure else ""}
 
 
@@ -344,7 +477,7 @@ def _case_resolution_failure(tmp_path: Path) -> dict[str, object]:
 
 def _case_commit_failure(tmp_path: Path) -> dict[str, object]:
     workspace, path = init_repo(tmp_path)
-    controller = RepositoryRepairController(brain=FakeBrain(repair_payload(path, validation_commands=[success_command()], resolution_commands=[success_command()])), workspace=workspace, planner_attempts=3)
+    controller = make_controller(workspace, FakeBrain(repair_payload(path, validation_commands=[success_command()], resolution_commands=[success_command()])))
     controller.git_gateway.commit = lambda message, expected_paths: (_ for _ in ()).throw(RepairError("git commit failed"))
     cycle = controller.run(task_title="Repair target", task_body="Fix target", issue_number="123", repo="Barrot-Agent/B-Agent", branch="repair/test", audit_context={"inventory": path})
     assert cycle.status == "failed"
@@ -354,7 +487,7 @@ def _case_commit_failure(tmp_path: Path) -> dict[str, object]:
 
 def _case_remote_verification_failure(tmp_path: Path) -> dict[str, object]:
     workspace, path = init_repo(tmp_path, origin=True)
-    controller = RepositoryRepairController(brain=FakeBrain(repair_payload(path, validation_commands=[success_command()], resolution_commands=[success_command()])), workspace=workspace, planner_attempts=3)
+    controller = make_controller(workspace, FakeBrain(repair_payload(path, validation_commands=[success_command()], resolution_commands=[success_command()])))
     controller.git_gateway.remote_head = lambda remote, branch: CommandEvidence(command={}, success=True, returncode=0, stdout="deadbeef", stderr="")
     cycle = controller.run(task_title="Repair target", task_body="Fix target", issue_number="123", repo="Barrot-Agent/B-Agent", branch="repair/test", audit_context={"inventory": path})
     assert cycle.status == "failed"
@@ -446,8 +579,8 @@ def _case_interruption_resume(tmp_path: Path) -> dict[str, object]:
 def _case_retry_exhaustion(tmp_path: Path) -> dict[str, object]:
     workspace, path = init_repo(tmp_path)
     payload = repair_payload(path, validation_commands=[failure_command()], resolution_commands=[success_command()])
-    first = RepositoryRepairController(brain=FakeBrain(payload), workspace=workspace, planner_attempts=3, max_unchanged_attempts=1).run(task_title="Repair target", task_body="Fix target", issue_number="123", repo="Barrot-Agent/B-Agent", branch="repair/test", audit_context={"inventory": path})
-    second = RepositoryRepairController(brain=FakeBrain(payload), workspace=workspace, planner_attempts=3, max_unchanged_attempts=1).run(task_title="Repair target", task_body="Fix target", issue_number="123", repo="Barrot-Agent/B-Agent", branch="repair/test", audit_context={"inventory": path})
+    first = make_controller(workspace, FakeBrain(payload), max_unchanged_attempts=1).run(task_title="Repair target", task_body="Fix target", issue_number="123", repo="Barrot-Agent/B-Agent", branch="repair/test", audit_context={"inventory": path})
+    second = make_controller(workspace, FakeBrain(payload), max_unchanged_attempts=1).run(task_title="Repair target", task_body="Fix target", issue_number="123", repo="Barrot-Agent/B-Agent", branch="repair/test", audit_context={"inventory": path})
     assert first.status == "rolled_back"
     assert second.status == "blocked"
     return {"first": first.status, "second": second.status, "failure": second.failure.code if second.failure else ""}

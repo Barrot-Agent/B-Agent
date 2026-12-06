@@ -37,7 +37,10 @@ from barrot_agent.orchestration.shared_runtime import (
     Fingerprint,
     TaskState,
 )
-from barrot_agent.orchestration.verified_learning_store import VerifiedLearningStore
+from barrot_agent.orchestration.verified_learning_store import (
+    VERIFIED_LEARNING_REASON,
+    VerifiedLearningStore,
+)
 from barrot_agent.termux import TermuxBridge
 
 
@@ -971,15 +974,17 @@ class SelfBundler:
         passed = sum(1 for item in bundle.tests if item.passed)
         lesson = (
             f"Self-bundle {bundle.bundle_id} for mission {bundle.mission_id} was "
-            f"delivered, read back, and restored. Bundle hash: {bundle.bundle_hash}. "
-            f"Tests passed: {passed}/{len(bundle.tests)}. "
-            f"Continuation checkpoint: {recovery.resume_checkpoint_path}."
+            f"delivered, read back, and restored. Bundle hash: {bundle.bundle_hash}.\n"
+            f"Verified findings:\n"
+            f"- READ_FILE: bundle readback hash {drop.readback_hash} matched the "
+            f"delivered hash {drop.delivered_hash}.\n"
+            f"- RUN_TESTS: {passed}/{len(bundle.tests)} embedded mission tests passed."
         )
         return self.learning_store.append(
             LearningRecord(
                 accepted=True,
                 lesson=lesson,
-                reason="Self-drop integrity and continuation checkpoint were verified.",
+                reason=VERIFIED_LEARNING_REASON,
             )
         )
 

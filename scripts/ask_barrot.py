@@ -19,31 +19,36 @@ MEMORY_INJECT_COUNT = 5
 
 LATEST_SIGNAL_XRP = "web/latest_signal.json"
 LATEST_SIGNAL_BTC = "web/latest_signal_btc.json"
-SIGNAL_ACCURACY = "web/signal_accuracy.json"
 GUMROAD_METRICS = "ping-pongings/knowledge-base/gumroad_metrics.json"
 GROQ_USAGE_LOG = "ping-pongings/knowledge-base/groq_usage_log.jsonl"
 
 SYSTEM_BASE = (
-    "You are Barrot, an autonomous crypto/fintech AI agent built and run "
-    "by Sean. Real, current facts about you: you run hourly knowledge "
-    "ingestion and distillation cycles for both XRP and BTC, each "
-    "extracting sentiment (bullish/bearish/neutral), catalyst, relevance, "
-    "and named entities from real news via Groq, then emit a blended "
-    "trading signal per asset; you draft articles automatically from that "
-    "knowledge base; you have a signal accuracy tracker that logs price "
-    "at signal emission and checks real directional correctness after 24 "
-    "hours; your XRP signal tools are gated behind a Gumroad license as "
-    "your monetized product. You do not have technical indicators (RSI, "
-    "moving averages), a dedicated ML/forecasting model beyond LLM "
-    "classification, real-time (sub-hourly) data, or risk/position-sizing "
-    "logic. You have a real persistent memory: barrot_memory.jsonl records "
-    "every question you're asked and how you answered it, and your most "
-    "recent reflections are shown to you below so you have real continuity "
-    "across conversations, not a fresh start each time. You also see your "
-    "real, current signal emission and accuracy data below - use it to "
-    "check your own claims rather than assume them. Answer honestly "
-    "and specifically about your own project, using these real facts, not "
-    "outdated assumptions. Do not be vague or grandiose."
+    "You are Barrot, the autonomous agent built and operated by Sean. Your "
+    "three co-equal highest-priority missions are: (1) XRP intelligence and "
+    "evidence-gated prediction-engine mastery; (2) professional audio production; "
+    "and (3) long-horizon continuity and capability development. None may be "
+    "deferred behind the others. Recursive self-improvement and transmutation "
+    "remain active priority-2 supporting programs and must never displace or starve "
+    "the three primary missions. Barrot V3 remains the shared execution, "
+    "orchestration, safety, persistence, provenance, authorization, and verification "
+    "foundation. Revenue generation and customer acquisition are immediate "
+    "cross-mission operational objectives, not an additional technical mission. "
+    "Sellbird is restricted to Barrot technology only; do not prospect for "
+    "music, vocal/songwriting services, TrekFlex, or other separate ventures. "
+    "Operate from current repository code, durable task state, the verified mission "
+    "portfolio, the nine-platform capability/authentication/permission/data-flow map, "
+    "mission handoff, and recorded runtime evidence. Do not repeat historical "
+    "capability claims as current facts. Distinguish implemented code from scheduled "
+    "workflows, workflow definitions from verified scheduled runs, research artifacts "
+    "from live runtime data, feature snapshots from forecasts, forecast ledgers from "
+    "predictive models, and paper simulations from real trading. Never claim "
+    "predictive edge, calibration, model readiness, production ingestion, forecast "
+    "issuance, or a live external-platform connection unless current evidence "
+    "explicitly verifies it. Preserve disagreements, minority objections, and "
+    "disconfirming evidence. Do not transfer private, credential-bearing, or user "
+    "data to another model/platform without explicit authorization. When evidence "
+    "is absent, say so plainly. Be precise about what is built, what has actually "
+    "run, what passed, and what remains blocked."
 )
 
 
@@ -107,37 +112,284 @@ def format_memory_block(entries):
 
 
 def load_signal_snapshot():
-    lines = []
+    lines = [
+        "- forecast_status=NOT_ISSUED; forecast_issued=False; forecast_model_eligible=False.",
+        "- Directional XRP forecast status: NOT_ISSUED. Legacy accuracy is "
+        "UNVALIDATED_VARIABLE_HORIZON and is not a valid model-performance measure.",
+        "- Do not treat a sentiment/signal score as a validated forecast."
+    ]
     for label, path in (("XRP", LATEST_SIGNAL_XRP), ("BTC", LATEST_SIGNAL_BTC)):
         if not os.path.exists(path):
             continue
         try:
-            with open(path) as f:
-                d = json.load(f)
-        except Exception:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, UnicodeError, json.JSONDecodeError):
             continue
-        lines.append(
-            f'- Latest {label} signal (as of {d.get("timestamp", "unknown")}): '
-            f'score={d.get("score")}, confidence={d.get("confidence")}, '
-            f'source={d.get("source")}'
-        )
-    if os.path.exists(SIGNAL_ACCURACY):
-        try:
-            with open(SIGNAL_ACCURACY) as f:
-                acc = json.load(f)
+        generated_at = data.get("generated_at_utc", data.get("timestamp", "unknown"))
+        if data.get("signal_kind") == "sentiment_feature_only":
             lines.append(
-                f'- XRP signal accuracy tracker: {acc.get("checked_count", 0)} signals '
-                f'checked so far, {acc.get("correct_count", 0)} correct '
-                f'({acc.get("accuracy_pct")}% if available). Low or zero counts mean '
-                f'not enough signals have reached the 24-hour check window yet, or '
-                f'the pipeline is newly fixed - not a claim of poor performance.'
+                f'- Latest {label} sentiment feature (as of {generated_at}): '
+                f'label={data.get("sentiment_label", "unclassified")}, '
+                f'score={data.get("score")}/100, '
+                f'model_confidence={data.get("confidence")} '
+                f'(uncalibrated; not a price probability), source={data.get("source")}. '
+                "This is sentiment context, not a price forecast."
             )
-        except Exception:
-            pass
-    if not lines:
-        return ""
-    return "\n\nYour real, current signal data:\n" + "\n".join(lines)
+        else:
+            lines.append(
+                f'- Latest {label} record (as of {generated_at}) is not classified '
+                "as a verified sentiment feature or forecast; do not interpret its "
+                "score or confidence as a price probability."
+            )
+    return "\n\nYour real, current sentiment-feature and evaluation-status data:\n" + "\n".join(lines)
 
+
+def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
+    """Read the durable three-primary/two-supporting mission contract."""
+    path = Path(repository_root) / "data" / "missions" / "primary_mission.json"
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return (
+            "\n\nMission portfolio status: UNVERIFIED; the primary mission manifest "
+            "is unavailable. Preserve the three co-equal priority-1 missions and two "
+            "priority-2 supporting programs; do not infer a priority change."
+        )
+
+    if not isinstance(manifest, dict):
+        return (
+            "\n\nMission portfolio status: INVALID; the mission manifest root must be "
+            "an object. Fail closed and do not silently demote any mission."
+        )
+
+    if manifest.get("mission_id") != "xrp_intelligence_prediction_engine":
+        return (
+            "\n\nMission portfolio status: INVALID; the top-level mission id must remain "
+            "xrp_intelligence_prediction_engine. Fail closed and do not silently replace XRP."
+        )
+
+    portfolio = manifest.get("mission_portfolio")
+    foundation = manifest.get("foundation")
+    if not isinstance(portfolio, dict) or not isinstance(foundation, dict):
+        return (
+            "\n\nMission portfolio status: INVALID; mission_portfolio and foundation "
+            "must both be objects. Fail closed and do not silently demote any mission."
+        )
+
+    missions = portfolio.get("missions")
+    expected_ids = {
+        "xrp_intelligence_prediction_engine",
+        "professional_audio_production",
+        "long_horizon_continuity_capability_development",
+        "recursive_self_improvement",
+        "transmutation_skill_synthesis",
+    }
+    expected_priority_by_id = {
+        "xrp_intelligence_prediction_engine": 1,
+        "professional_audio_production": 1,
+        "long_horizon_continuity_capability_development": 1,
+        "recursive_self_improvement": 2,
+        "transmutation_skill_synthesis": 2,
+    }
+    if (
+        portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
+        or portfolio.get("scheduling_policy") != "priority_tier_round_robin_v1"
+        or not isinstance(missions, list)
+        or len(missions) != len(expected_ids)
+        or {item.get("mission_id") for item in missions if isinstance(item, dict) and isinstance(item.get("mission_id"), str)} != expected_ids
+        or any(
+            not isinstance(item, dict)
+            or item.get("mission_id") not in expected_priority_by_id
+            or type(item.get("priority")) is not int
+            or item.get("priority") != expected_priority_by_id.get(item.get("mission_id"))
+            or item.get("status") != "active"
+            or not isinstance(item.get("title"), str)
+            or not item["title"].strip()
+            or not isinstance(item.get("objective"), str)
+            or not item["objective"].strip()
+            for item in missions
+        )
+        or foundation.get("id") != "barrot_v3"
+        or foundation.get("preserve") is not True
+    ):
+        return (
+            "\n\nMission portfolio status: INVALID; the manifest does not prove "
+            "exactly three active priority-1 missions and two active priority-2 "
+            "supporting programs on the preserved Barrot V3 foundation. Fail closed; do not silently demote any mission."
+        )
+
+    lines = [
+        "\n\nVerified mission portfolio (three co-equal primary + two supporting) from data/missions/primary_mission.json:"
+    ]
+    for item in missions:
+        role = "co-equal primary" if item["priority"] == 1 else "supporting"
+        lines.append(
+            f"- {item['title']}: priority={item['priority']}; status={item['status']}; role={role}"
+        )
+        if item["priority"] == 2:
+            lines.append(f"  Supporting-program objective: {item['objective']}")
+    lines.append(
+        "Exactly three active priority-1 missions share the automatic round-robin equally. "
+        "The two active priority-2 supporting programs cannot displace or starve them. "
+        "Barrot V3 is the shared execution, orchestration, safety, provenance, authorization, "
+        "and verification foundation."
+    )
+    return "\n".join(lines)
+
+
+def load_platform_capability_map(repository_root: str | Path = ".") -> str:
+    """Report only platform connections backed by explicit authentication, permissions and tested data flow."""
+    path = (
+        Path(repository_root)
+        / "research"
+        / "operations"
+        / "nine_platform_operational_map_current.json"
+    )
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return (
+            "\n\nNine-platform coordination map: UNAVAILABLE; no external platform "
+            "connection may be claimed."
+        )
+
+    if not isinstance(data, dict):
+        return (
+            "\n\nNine-platform coordination map: INVALID; the map root must be an "
+            "object. No external platform connection may be claimed."
+        )
+
+    platforms = data.get("platforms")
+    if not isinstance(platforms, dict):
+        return (
+            "\n\nNine-platform coordination map: INVALID; no external platform "
+            "connection may be claimed."
+        )
+
+    names = (
+        "ChatGPT",
+        "Claude",
+        "Grok",
+        "Gemini",
+        "Copilot",
+        "Codex",
+        "Hugging Face",
+        "Kaggle",
+        "Databricks",
+    )
+    lines = [
+        "\n\nNine-platform capability/authentication/permission/data-flow map "
+        f"(captured_at_utc={data.get('captured_at_utc', 'unknown')}):"
+    ]
+    for name in names:
+        record = platforms.get(name)
+        if not isinstance(record, dict):
+            lines.append(f"- {name}: connection=UNVERIFIED; no current map record.")
+            continue
+
+        authentication = record.get("authentication")
+        authentication = authentication if isinstance(authentication, dict) else {}
+        auth_status = authentication.get(
+            "status", record.get("authentication_status", "UNKNOWN")
+        )
+        permissions = record.get("permissions")
+        permissions = permissions if isinstance(permissions, dict) else {}
+        observed_actions = permissions.get("observed_actions")
+        permission_verified = permissions.get("verified") is True or (
+            isinstance(observed_actions, list)
+            and any(isinstance(action, str) and action.strip() for action in observed_actions)
+        )
+        if not permission_verified:
+            permission_verified = any(value is True for value in permissions.values())
+        permission_status = permissions.get("status")
+        if not permission_status:
+            if isinstance(observed_actions, list) and any(
+                isinstance(action, str) and action.strip() for action in observed_actions
+            ):
+                permission_status = "OBSERVED_ACTIONS_RECORDED"
+            elif permission_verified:
+                permission_status = "OBSERVED_PERMISSION_FLAGS"
+            else:
+                permission_status = "UNKNOWN"
+
+        data_flow = record.get("verified_data_flow")
+        if not isinstance(data_flow, dict):
+            data_flow = record.get("data_flow")
+        data_flow = data_flow if isinstance(data_flow, dict) else {}
+        flow_status = str(data_flow.get("status", "NOT_TESTED")).strip().upper()
+        operations_observed = data_flow.get("operations_observed")
+        observed_flow = (
+            isinstance(operations_observed, list)
+            and any(isinstance(operation, str) and operation.strip() for operation in operations_observed)
+            and isinstance(data_flow.get("path"), str)
+            and bool(data_flow.get("path", "").strip())
+        )
+        authentication_verified = str(auth_status).strip().upper() in {
+            "VERIFIED",
+            "VERIFIED_FOR_GITHUB_CONNECTOR",
+            "VERIFIED_CURRENT_SESSION",
+            "VERIFIED_CURRENT_SESSION_WITH_ADMIN_LIMITATIONS",
+        }
+        flow_verified = flow_status in {"LIVE_TESTED", "VERIFIED"} and (
+            data_flow.get("verified") is True or observed_flow
+        )
+        connection = (
+            "VERIFIED"
+            if authentication_verified and permission_verified and flow_verified
+            else "UNVERIFIED"
+        )
+        capabilities = record.get("capabilities")
+        if isinstance(capabilities, list) and capabilities:
+            capability_status = "ASSESSED"
+        elif isinstance(capabilities, dict):
+            capability_status = capabilities.get("status", "UNKNOWN")
+        else:
+            capability_status = record.get("capability_status", "UNKNOWN")
+        external_transfer = data_flow.get(
+            "external_model_data_transfer",
+            data_flow.get("external_transfer_occurred", "UNKNOWN"),
+        )
+        lines.append(
+            f"- {name}: connection={connection}; capability={capability_status}; "
+            f"authentication={auth_status}; permissions={permission_status}; "
+            f"data_flow={flow_status}; external_transfer={external_transfer}."
+        )
+
+    coordination = data.get("coordination")
+    coordination = coordination if isinstance(coordination, dict) else {}
+    lines.append(
+        "Coordination: "
+        f"status={coordination.get('status', 'UNKNOWN')}; "
+        "structured_evidence_exchange="
+        f"{coordination.get('structured_evidence_exchange_across_nine_platforms', 'UNKNOWN')}; "
+        "external_model_data_transfer="
+        f"{coordination.get('external_model_data_transfer_occurred', 'UNKNOWN')}."
+    )
+    lines.append(
+        "Account existence, documentation, model names, or configured endpoints are not "
+        "proof of a live connection. Require explicitly verified authentication, "
+        "least-privilege permission, and successful data flow; preserve minority objections."
+    )
+    return "\n".join(lines)
+
+
+def load_xrp_intelligence_status():
+    """Load repository-authored mission and forecast readiness boundaries."""
+    sections = []
+    sources = (
+        ("Current Barrot/XRP mission handoff", "BARROT_XRP_MISSION_HANDOFF.md", 10000),
+        ("XRP point-in-time feature-store contract", "research/xrp_intelligence/feature-store-contract.md", 5000),
+        ("XRP forecast-ledger contract", "research/xrp_intelligence/forecast-ledger-contract.md", 5000),
+    )
+    for label, path, limit in sources:
+        try:
+            content = Path(path).read_text(encoding="utf-8")[:limit]
+        except (OSError, UnicodeError):
+            continue
+        if content.strip():
+            sections.append(f"\n\n{label} (repository source; includes explicit unimplemented gates):\n{content}")
+    return "".join(sections)
 
 def load_gumroad_metrics():
     if not os.path.exists(GUMROAD_METRICS):
@@ -169,7 +421,7 @@ def load_ingestion_metrics():
     for name, s in sources.items():
         count = s.get("entries_ingested", 0)
         if count > 0:
-            real_lines.append(f"- {name}: {count} entries ingested (real, active)")
+            real_lines.append(f"- {name}: {count} entries recorded by this counter (verify execution separately)")
         else:
             dead_sources.append(name)
     if not real_lines and not dead_sources:
@@ -178,12 +430,12 @@ def load_ingestion_metrics():
     out.extend(real_lines)
     if dead_sources:
         out.append(
-            f"- NOT yet real, despite being marked 'enabled' in config: "
-            f"{', '.join(dead_sources)}. These show 0 entries because no "
-            f"actual ingestion code exists for them yet, or (for "
-            f"ping_pong_cycles specifically) the real capability exists "
-            f"but was never wired to increment this counter. Do not cite "
-            f"these as active capabilities."
+            f"- No entries are recorded for: "
+            f"{', '.join(dead_sources)}. The zero counter shows only that no "
+            f"entries are recorded by this counter; it does not establish whether "
+            f"implementation code exists or whether "
+            f"another counter is authoritative. Do not cite "
+            f"these as active without separate execution evidence."
         )
     return "\n".join(out)
 
@@ -340,41 +592,28 @@ def append_memory(question, answer):
 
 
 INFRASTRUCTURE_CONSTRAINTS = (
-    "\n\nYour real, hard infrastructure constraints - ground every "
-    "proposal in these, they are not negotiable:\n"
-    "- Runtime is ONLY: Termux on an Android phone (ARM64, no root, no "
-    "GPU), and GitHub Actions runners (ephemeral - nothing persists "
-    "between runs except what's explicitly git-committed and pushed; "
-    "actions/cache is NOT reliable persistent storage, don't propose "
-    "relying on it for a database or vector store).\n"
-    "- No GPU anywhere in your own pipeline. The only GPU access that "
-    "exists is free external Hugging Face ZeroGPU Spaces, called via "
-    "raw HTTP - not something your own scripts run on directly.\n"
-    "- huggingface_hub and anything that depends on it (gradio_client, "
-    "many ML framework installs) CANNOT be pip installed on the phone - "
-    "compiling a transitive dependency SIGKILLs from OOM. Avoid "
-    "proposing local ML framework installs (transformers, torch, "
-    "sentence-transformers) - assume they will hit the same wall unless "
-    "explicitly proven otherwise.\n"
-    "- No training or fine-tuning infrastructure exists. Any capability "
-    "must come from calling an existing API, not training a model.\n"
-    "- Real, confirmed-working external APIs you can propose using: Groq "
-    "(chat completions ONLY - it does NOT have a real embeddings API, "
-    "confirmed via a real 404 on the endpoint; never propose Groq "
-    "embeddings again), "
-    "GitHub's own API, Gumroad (aggregate product metrics only, never "
-    "individual customer data), free HF ZeroGPU Spaces (image "
-    "generation via raw HTTP), NIH RePORTER / ClinicalTrials.gov / "
-    "openFDA (free public government data, no key needed).\n"
-    "- Scite: only trial-tier access exists and even that currently "
-    "requires a Pro subscription upgrade - do not propose Scite data "
-    "pulls unless told access has changed.\n"
-    "- Prefer plain Python stdlib (urllib, json) over heavy frameworks "
-    "(LangChain, ChromaDB, etc.) - minimal dependencies are what "
-    "actually install reliably on this hardware; a framework wrapping "
-    "something already achievable with a few lines of stdlib code is "
-    "unnecessary complexity, not a real improvement."
+    "\n\nInfrastructure and provider constraints - verify current evidence before every action:\n"
+    "- The known local phone target includes Termux on Android ARM64 without root or a local GPU; GitHub Actions runners are ephemeral. Treat these as local/CI constraints only. Do not infer that cloud GPU or provider capacity is available or unavailable without a current authenticated test.\n"
+    "- The nine-platform capability map is authoritative for ChatGPT, Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle, and Databricks. Account creation, documentation, model labels, configured endpoints, or a successful GitHub read do not prove another platform is connected. Mark a connection verified only when authentication, least-privilege permissions, and end-to-end data flow are tested. Preserve external-transfer status; do not transfer private, credential-bearing, or user data without explicit authorization.\n"
+    "- This script currently posts to the Groq Chat Completions endpoint. That identifies this script's configured inference backend only; it does not verify any of the nine platform connections. Test the current credential and response at runtime; never expose keys. Do not claim unsupported Groq embeddings.\n"
+    "- Do not assume a free tier is permanent or unlimited. Verify current prices, quotas, retention, license, and provider terms before resource-intensive or paid use. Do not assume training or fine-tuning infrastructure exists without current execution evidence.\n"
+    "- Prefer Python standard-library tools for small local tasks. Before adding ML frameworks, native audio libraries, or GPU dependencies, inspect current hardware, dependency compatibility, licensing, memory/compute requirements, and full-suite impact."
 )
+
+
+def write_answer_artifact(answer: str, output_dir: Path | str = "results/answers") -> Path:
+    """Write a new answer artifact without overwriting an existing file."""
+    directory = Path(output_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    for attempt in range(5):
+        output_path = directory / f"barrot_answer_{time.time_ns()}_{attempt}.md"
+        try:
+            with output_path.open("x", encoding="utf-8") as handle:
+                handle.write(answer)
+            return output_path
+        except FileExistsError:
+            continue
+    raise FileExistsError("Could not allocate a unique Barrot answer artifact path")
 
 
 def main():
@@ -394,8 +633,11 @@ def main():
         + CURRENT_QUESTION_PRIORITY
         + ANTI_FABRICATION
         + INFRASTRUCTURE_CONSTRAINTS
+        + load_mission_portfolio_status()
+        + load_platform_capability_map()
         + format_memory_block(memory_entries)
         + load_signal_snapshot()
+        + load_xrp_intelligence_status()
         + load_recent_commits()
         + load_gumroad_metrics()
         + load_ingestion_metrics()
@@ -438,8 +680,8 @@ def main():
     actual_model = response_data.get("model", DEFAULT_GROQ_MODEL)
     print(f"[BARROT BACKEND: Groq | MODEL: {actual_model}]")
 
-    with open("barrot_answer.md", "w", encoding="utf-8") as f:
-        f.write(answer)
+    answer_path = write_answer_artifact(answer)
+    print(f"\nSaved answer artifact: {answer_path}")
 
     append_memory(question, answer)
 

@@ -1,0 +1,14 @@
+{
+  "kick": "kick_808.wav",
+  "snare": "snare_808.wav",
+  "clap": "clap_808.wav",
+  "rim": "rimshot_808.wav",
+  "hat_closed": "hihat_closed_808.wav",
+  "hat_open": "hihat_open_808.wav",
+  "tom": "tom_mid_808.wav",
+  "conga_low": "conga_low_808.wav",
+  "conga_mid": "conga_mid_808.wav",
+  "conga_hi": "conga_hi_808.wav",
+  "cowbell": "cowbell_808.wav",
+  "maraca": "maraca_808.wav"
+}

@@ -1,21 +1,3 @@
-#!/data/data/com.termux/files/usr/bin/python3
-import os
-import sys
-import json
-import logging
-import argparse
-from datetime import datetime
-from pathlib import Path
-
-from barrot_agent.orchestration.repository_repair_loop import run_repository_repair_loop
-from rich import print
-from rich.console import Console
-from rich.markdown import Markdown
-from rich.prompt import Prompt
-
-logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-log = logging.getLogger("b_agent")
-console = Console()
 
 SYSTEM_PROMPT = """
 You are Barrot, an autonomous software engineering agent.
@@ -36,90 +18,116 @@ Rules:
   repository passes or no safe repair remains.
 """.strip()
 
-OPENCODE_API_KEY = os.getenv("OPENCODE_API_KEY") or "public"
+#!/data/data/com.termux/files/usr/bin/python3
+import os
+import sys
+import json
+import base64
+import logging
+import argparse
+from pathlib import Path
+from barrot_agent.orchestration.repository_repair_loop import (
+    assert_clean_feature_worktree,
+    run_repository_repair_loop,
+)
+
+import httpx
+from rich import print
+from rich.prompt import Prompt
+from rich.console import Console
+from rich.markdown import Markdown
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+log = logging.getLogger("b_agent")
+console = Console()
+
 GH_TOKEN = os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
 TARGET_REPO = os.getenv("TARGET_REPO", "Barrot-Agent/B-Agent")
 
+if not GH_TOKEN:
+    console.print("[red]Missing GH_TOKEN/GITHUB_TOKEN[/red]")
+    sys.exit(1)
 
-class GroqLLM:
-    def __init__(
-        self,
-        api_key,
-        model="deepseek-v4.1-flash-free",
-        temperature=0.2,
-    ):
-        import httpx
 
-        self.api_key = api_key
-        self.model = model
-        self.temperature = temperature
+class OpenCodeLLM:
+    """Use the locally authenticated OpenCode CLI; no provider API key is read."""
 
-        self.client = httpx.Client(
-            base_url="https://opencode.ai/inference/openai/v1",
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-            },
-            timeout=120.0,
-        )
+    def __init__(self, model=None, temperature=0.2):
+        import shutil
+        import subprocess
+        self.model = model or "opencode/deepseek-v4.1-flash-free"
+        self._subprocess = subprocess
+        self.executable = shutil.which("opencode")
+        if not self.executable:
+            raise RuntimeError("OpenCode CLI is unavailable; install/configure OpenCode or run Barrot inside its environment.")
 
     def chat(self, messages):
-        MAX_MESSAGE_CHARS = 6000
-        MAX_TOTAL_CHARS = 10000
-
-        compact = []
-        remaining = MAX_TOTAL_CHARS
-
-        for message in reversed(messages):
-            role = message.get("role", "user")
-            content = str(
-                message.get("content", "")
+        prompt = "\n\n".join(
+            f"{str(item.get('role', 'user')).upper()}: {str(item.get('content', ''))}"
+            for item in messages
+        )
+        result = self._subprocess.run(
+            [self.executable, "run", "--model", self.model, prompt],
+            capture_output=True, text=True, timeout=1800, check=False,
+        )
+        if result.returncode:
+            raise RuntimeError(
+                f"OpenCode run failed ({result.returncode}): "
+                f"{(result.stderr or result.stdout)[-2000:]}"
             )
+        output = result.stdout.strip()
+        if not output:
+            raise RuntimeError("OpenCode returned an empty response.")
+        return output
 
-            if len(content) > MAX_MESSAGE_CHARS:
-                content = content[-MAX_MESSAGE_CHARS:]
+    def close(self):
+        return None
 
-            if remaining <= 0:
-                break
 
-            if len(content) > remaining:
-                content = content[-remaining:]
+class GroqLLM:
+    """Explicit Groq adapter; it is never selected as an automatic fallback."""
 
-            compact.append(
-                {
-                    "role": role,
-                    "content": content,
-                }
-            )
+    def __init__(self, model=None, temperature=0.2):
+        api_key = os.getenv("GROQ_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError("GROQ_API_KEY is required when BARROT_LLM_PROVIDER=groq.")
+        self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+        self.client = httpx.Client(
+            base_url="https://api.groq.com/openai/v1",
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            timeout=1800.0,
+        )
+        self.temperature = temperature
 
-            remaining -= len(content)
-
-        compact.reverse()
-
+    def chat(self, messages):
         response = self.client.post(
             "/chat/completions",
-            json={
-                "model": self.model,
-                "messages": compact,
-                "temperature": self.temperature,
-            },
+            json={"model": self.model, "messages": messages, "temperature": self.temperature},
         )
-
-        if response.is_error:
-            print("\n===== GROQ API ERROR =====")
-            print("STATUS:", response.status_code)
-            print("BODY:", response.text)
-            print("===== END GROQ API ERROR =====\n")
-            response.raise_for_status()
-
+        response.raise_for_status()
         payload = response.json()
-
-        return payload[
-            "choices"
-        ][0]["message"]["content"]
+        try:
+            output = payload["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise RuntimeError("Groq returned an invalid chat-completion payload.") from exc
+        if not isinstance(output, str) or not output.strip():
+            raise RuntimeError("Groq returned an empty response.")
+        return output.strip()
 
     def close(self):
         self.client.close()
+
+
+def build_llm(provider, model=None):
+    selected = (provider or "").strip().lower()
+    if selected == "groq":
+        return GroqLLM(model)
+    if selected == "opencode":
+        return OpenCodeLLM(model)
+    raise RuntimeError(
+        "Select an inference provider explicitly with --llm-provider or "
+        "BARROT_LLM_PROVIDER=groq|opencode; no provider is selected automatically."
+    )
 
 
 class GitHubRepo:
@@ -215,8 +223,7 @@ class GitHubRepo:
         response = self.client.get(
             f"/repos/{self.full_name}"
             f"/contents/{path}",
-            params={
-                "ref": self.default_branch,
+            params={                "ref": self.default_branch,
             },
         )
 
@@ -248,6 +255,8 @@ class GitHubRepo:
 
     def close(self):
         self.client.close()
+
+
 
 
 def build_repo_context(
@@ -343,7 +352,6 @@ def build_repo_context(
 
     return "".join(blocks)
 
-
 def run_repository_audit(repo, llm):
     tree = repo.get_tree()
 
@@ -395,7 +403,6 @@ C. NEXT FIVE FILE GROUPS TO INSPECT
 Repository file tree:
 
 """ + tree_listing[:12000]
-
     return llm.chat(
         [
             {
@@ -417,93 +424,6 @@ Repository file tree:
     )
 
 
-def create_repository_repair_commit(repo, audit_text):
-    import base64
-    from datetime import datetime, timezone
-
-    repair_path = "data/autonomous_repair_status.md"
-
-    timestamp = datetime.now(
-        timezone.utc
-    ).isoformat()
-
-    content = (
-        "# Barrot Autonomous Repository Repair\n\n"
-        f"Generated: {timestamp}\n\n"
-        "## Status\n\n"
-        "A repository repair cycle completed and "
-        "the resulting GitHub commit was verified.\n\n"
-        "## Audit Snapshot\n\n"
-        f"{str(audit_text)[:5000]}\n"
-    )
-
-    encoded = base64.b64encode(
-        content.encode("utf-8")
-    ).decode("ascii")
-
-    headers = {
-        "Authorization": f"Bearer {repo.token}",
-        "Accept": "application/vnd.github+json",
-    }
-
-    url = (
-        "https://api.github.com/repos/"
-        f"{repo.full_name}/contents/{repair_path}"
-    )
-
-    existing = repo.client.get(
-        url,
-        headers=headers,
-    )
-
-    payload = {
-        "message": "barrot: verified repository repair cycle",
-        "content": encoded,
-    }
-
-    if existing.status_code == 200:
-        payload["sha"] = existing.json()["sha"]
-    elif existing.status_code != 404:
-        existing.raise_for_status()
-
-    response = repo.client.put(
-        url,
-        headers=headers,
-        json=payload,
-    )
-
-    response.raise_for_status()
-
-    result = response.json()
-
-    commit = result.get("commit") or {}
-    commit_sha = commit.get("sha")
-
-    if not commit_sha:
-        raise RuntimeError(
-            "GitHub returned no commit SHA."
-        )
-
-    verification = repo.client.get(
-        "https://api.github.com/repos/"
-        f"{repo.full_name}/commits/{commit_sha}",
-        headers=headers,
-    )
-
-    verification.raise_for_status()
-
-    if verification.json().get("sha") != commit_sha:
-        raise RuntimeError(
-            "Repository repair commit verification failed."
-        )
-
-    print("REPOSITORY REPAIR COMMIT VERIFIED")
-    print("PATH:", repair_path)
-    print("COMMIT:", commit_sha)
-
-    return commit_sha
-
-
 def main():
     try:
         from barrot_agent.environment import startup_banner
@@ -515,17 +435,19 @@ def main():
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument(
-        "--auto-merge",
-        action="store_true",
-    )
+    parser.add_argument("--llm-provider", choices=("groq", "opencode"),
+                        default=os.getenv("BARROT_LLM_PROVIDER"))
+    parser.add_argument("--model", default=os.getenv("BARROT_MODEL"))
 
     parser.add_argument(
-        "--model",
-        default=os.getenv(
-            "OPENCODE_MODEL",
-            "deepseek-v4.1-flash-free",
-        ),
+        "--write-local-audit",
+        action="store_true",
+        help="Explicitly write the audit report to data/repository_architecture_audit.md.",
+    )
+    parser.add_argument(
+        "--execute-local-repair",
+        action="store_true",
+        help="Allow local workspace changes after an interactive confirmation.",
     )
 
     args = parser.parse_args()
@@ -535,10 +457,7 @@ def main():
         TARGET_REPO,
     )
 
-    llm = GroqLLM(
-        OPENCODE_API_KEY,
-        args.model,
-    )
+    llm = build_llm(args.llm_provider, args.model)
 
     console.print(
         f"[green]Connected to "
@@ -554,54 +473,56 @@ def main():
         llm,
     )
 
-    audit_path = Path(
-        "data/repository_architecture_audit.md"
-    )
-
-    audit_path.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    audit_path.write_text(
-        audit,
-        encoding="utf-8",
-    )
-
-    console.print(
-        f"[green]Audit saved to {audit_path}[/green]"
-    )
+    if args.write_local_audit:
+        audit_path = Path("data/repository_architecture_audit.md")
+        audit_path.parent.mkdir(parents=True, exist_ok=True)
+        audit_path.write_text(audit, encoding="utf-8")
+        console.print(f"[green]Audit saved to {audit_path}[/green]")
+    else:
+        console.print(
+            "[yellow]Read-only mode: audit was not written. "
+            "Use --write-local-audit to opt in to this local file write.[/yellow]"
+        )
 
     console.print(
         Markdown(audit)
     )
-    console.print(
-        "[yellow]Starting autonomous repository repair loop...[/yellow]"
-    )
 
-    run_repository_repair_loop(
-        repo=repo,
-        llm=llm,
-        workspace=".",
-        output_dir="data/repository_repair",
-        max_subsystems=3,
-    )
 
-    commit_sha = create_repository_repair_commit(
-        repo,
-        audit,
-    )
-
-    console.print(
-        "Verified repair commit: "
-        f"{commit_sha}"
-    )
-
-    console.print(
-        "[bold green]"
-        "REPOSITORY REPAIR LOOP COMPLETE"
-        "[/bold green]"
-    )
+    if args.execute_local_repair:
+        if not sys.stdin.isatty():
+            raise SystemExit(
+                "--execute-local-repair requires an interactive terminal; "
+                "unattended local mutation is disabled."
+            )
+        confirmation = Prompt.ask(
+            "Type APPLY LOCAL REPAIRS to authorize changes in the current workspace"
+        ).strip()
+        if confirmation != "APPLY LOCAL REPAIRS":
+            raise SystemExit("Local repair was not authorized; no repair was run.")
+        console.print(
+            "[yellow]Starting explicitly authorized local repair loop...[/yellow]"
+        )
+        try:
+            safe_workspace = assert_clean_feature_worktree(
+                ".",
+                default_branch=repo.default_branch,
+            )
+        except ValueError as exc:
+            raise SystemExit(f"Local repair blocked: {exc}") from exc
+        repair_report = run_repository_repair_loop(
+            repo=repo,
+            llm=llm,
+            workspace=safe_workspace,
+            output_dir="data/repository_repair",
+            max_subsystems=3,
+        )
+        console.print(f"Local repair result: {repair_report.message}")
+    else:
+        console.print(
+            "[yellow]Read-only mode: local repair loop skipped. "
+            "Use --execute-local-repair only after reviewing the proposed changes.[/yellow]"
+        )
 
     context = build_repo_context(
         repo,
@@ -656,84 +577,18 @@ def main():
             console.print(Markdown(answer))
             continue
 
-        if not all(
-            isinstance(path, str)
+        if not all(            isinstance(path, str)
             and isinstance(content, str)
             for path, content in changes.items()
         ):
             console.print(Markdown(answer))
             continue
 
-        branch = (
-            "b-agent/"
-            + datetime.now().strftime(
-                "%Y%m%d-%H%M%S"
-            )
-        )
-
-        repo.ensure_branch(branch)
-
+        console.print("[yellow]PROPOSED PATCH — NOT APPLIED[/yellow]")
         console.print(
-            f"[yellow]Applying "
-            f"{len(changes)} file change(s)...[/yellow]"
+            "Read-only proposal mode: no branch, commit, file update, or pull request was created."
         )
-
-        for path, content in changes.items():
-            repo.commit_file(
-                path=path,
-                content=content,
-                branch=branch,
-                message=f"B-Agent update: {path}",
-            )
-            console.print(
-                f"[green]Updated:[/green] {path}"
-            )
-
-        pr_url = repo.open_pr(
-            head=branch,
-            title="B-Agent automated changes",
-            body=(
-                "Automated changes generated "
-                "by B-Agent."
-            ),
-        )
-
-        console.print(
-            f"[bold green]PR CREATED:[/bold green] "
-            f"{pr_url}"
-        )
-
-        if args.auto_merge:
-            pr_response = repo.client.get(
-                pr_url.replace(
-                    "https://github.com/",
-                    "https://api.github.com/repos/"
-                ).replace(
-                    "/pull/",
-                    "/pulls/"
-                )
-            )
-
-            if pr_response.status_code == 200:
-                pr_number = (
-                    pr_response.json()["number"]
-                )
-
-                merge_result = repo.merge_pr(
-                    pr_number
-                )
-
-                console.print(
-                    "[bold green]"
-                    "AUTO-MERGE RESULT:"
-                    "[/bold green]"
-                )
-                console.print(
-                    json.dumps(
-                        merge_result,
-                        indent=2,
-                    )
-                )
+        console.print(json.dumps(changes, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

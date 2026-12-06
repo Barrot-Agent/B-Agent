@@ -17,6 +17,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/AUTONOMOUS_DEPLOYMENT_REPORT.md - BARROT AUTONOMOUS DEPLOYMENT
 - docs/BARROT-V3-5M-INIT-001_v0.5_CORRECTED.md - BARROT V3 — FIVE-MISSION CO-EQUAL INITIATIVE (CORRECTED v0.5)
 - docs/BARROT_BUILD_REPORT.md - Barrot Build Report
+- docs/BARROT_V3_STRUCTURAL_CORE_AND_FOUNDATION_SOURCES.md - Barrot V3 Structural Analysis Core v1.1
 - docs/CHAMELEON_README.md - Chameleon Chain - Presale & Blockchain Infrastructure
 - docs/CHARACTER_CAPABILITIES_GUIDE.md - Character Capability Explorer - Quick Start Guide
 - docs/CHARACTER_CAPABILITY_SYSTEM.md - Character Capability Dynamic Search & Analysis System
@@ -49,14 +50,17 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/MILLENNIUM_PROBLEMS_STATUS.md - 🧮 Barrot's Millennium Problems Progress Report
 - docs/MMI_ANALYSIS_REPORT.md - 🧠 Barrot MMI (Massive Micro Ingestion) Analysis Report
 - docs/MMI_IMPLEMENTATION.md - 🚀 Barrot MMI (Massive Micro Ingestion) Implementation Guide
+- docs/MODEL_INTEGRITY_AND_WEIGHT_DIAGNOSTICS.md - Model Integrity and Weight Diagnostics — Stage 1
 - docs/MONETIZATION_FRAMEWORK.md - Barrot-Agent Monetization Framework
+- docs/MUSICAL_DNA_ENGINE.md - Barrot Musical DNA Transmutation Engine
 - docs/PINGPONG_USAGE.md - Ping-Pong Request System
-- docs/PR_113_RESOLUTION_COMPLETE.md - PR #113 Merge Conflict Resolution - COMPLETE
 - docs/PRODUCT_FOUNDRY_STATUS.md - Barrot Foundry
+- docs/PR_113_RESOLUTION_COMPLETE.md - PR #113 Merge Conflict Resolution - COMPLETE
 - docs/PR_DEEP_READ.md - (no heading)
 - docs/PR_TRIAGE_REPORT.md - PR Triage Report
 - docs/QUANTUM_AGI_INTEGRATION.md - Quantum Entanglement, AGI, and Advanced Algorithmic Logic Integration
 - docs/QUICKSTART_MMI_MONETIZATION.md - 🚀 Quick Start: MMI & Monetization Implementation
+- docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md - RSI, Harness Engineering, and Weight-Space Foundation
 - docs/STEP5_BARROT_INITIATIVE.md - STEP 5 — Barrot Initiative: Data Layer Health-Check & Topology Introspection
 - docs/SYSTEM_SEPARATION.md - 🔄 System Separation Architecture
 - docs/TASK_COMPLETION_SUMMARY.md - Task Completion Summary: PR #113 Resolution & Default Branch Transition
@@ -71,12 +75,17 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/bundle_engineering_loop.md - Barrot Bundle Engineering Loop
 - docs/character_capabilities.md - Character Capabilities System
 - docs/email.md - Email Processing & Analysis
+- docs/handoff_patch_20261129.md - Handoff Patch — 2026-11-29
 - docs/ingestion.md - Ingestion & Pipeline Documentation
 - docs/merge-queue.md - Merge Queue Workflow
 - docs/millennium_problems.md - Millennium Problems Research & Status
 - docs/monetization.md - MMI, Monetization & Web3
 - docs/research.md - Research & Science Domains
 - docs/system.md - System Architecture & Operations
+
+## docs/architecture
+
+- docs/architecture/PROJECT_STATE_LEDGER.md - Long-horizon project state ledger
 
 ## docs/cognition
 
@@ -90,6 +99,18 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 ## docs/fields
 
 - docs/fields/track-01-cymatics.md - Track 1 - Cymatics
+
+## docs/governance
+
+- docs/governance/SELLBIRD_BARROT_ONLY_SCOPE.md - Sellbird operating scope: Barrot technology only
+
+## docs/handoffs
+
+- docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - BARROT DIRECTIVE v3 — corrected 2026-11-30
+
+## docs/handoffs/archive
+
+- docs/handoffs/archive/BARROT_MISSION_HANDOFF_2026-11-27_RUN13.md - Supplemental evidence — 2026-11-27 14:04 UTC
 
 ## docs/mcp
 
@@ -119,11 +140,17 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/phoenix/PROGRAM.md - Phoenix program: fiction mapped to utility
 - docs/phoenix/cycle-02.md - Phoenix cycle 02: KPI proof, gap, upgrade
 
+## docs/planning
+
+- docs/planning/HOSPITALITY_REVENUE_ACCEPTANCE_PLAN.md - Hospitality Revenue Acceptance Plan
+
 ## docs/research
 
 - docs/research/CAC-001-CAPABILITY-MAP.md - CAC-001 — Consciousness as computation: capability map, source inventory, gap matrix
 - docs/research/CAC-001-INTEGRATION.md - CAC-001 — Integrated cognitive architecture: implementation and measurement
 - docs/research/CONSCIOUSNESS-BRIDGE.md - Consciousness as a bridge between GR and QM: TRACE-5 verdict
+- docs/research/forecast_ledger_connection.md - Forecast Ledger Connection — Research
+- docs/research/jev-system-one.md - Jev / System One — research note
 
 ## docs/synthesis
 
