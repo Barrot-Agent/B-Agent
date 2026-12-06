@@ -56,3 +56,42 @@ The map covers ChatGPT, Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kagg
 - **VERIFIED:** current main SHA/tree; three-mission manifests; #1737 merge and post-merge main CI; #1728 latest full-suite failure was isolated to the 12,000-character handoff contract; dependency, money and conflict-integrity checks passed on that push.
 - **NOT VERIFIED:** this new handoff commit's exact-head suite/security gates; reconciliation of six main commits; complete resolution of #1732 overlap; independent review; Pages publication authorization; current XRP event raw-byte completeness/predictive eligibility; fresh audio render/listening/native DAW project; independent-host continuity; eight other platform connections; Sellbird readiness or revenue.
 - **Next actions:** (1) rerun exact-head full suite and all required checks after this handoff fix; (2) reconcile six main commits into #1728 without rewriting history; (3) reconcile unique #1732 safety changes into the single integration and retain source PR until verified; (4) keep merge blocked pending independent review, required checks and explicit Pages authorization; (5) advance XRP event receipt linkage and leakage-safe model eligibility; (6) obtain level-matched listening and DAW project verification; (7) prove independent-host continuity; (8) keep Sellbird discovery Barrot-only and sending paused.
+
+
+## Automation checkpoint — 2026-12-06 21:01 UTC
+
+### Repository and governance — EXECUTED / VERIFIED
+- Current main base observed through live PR metadata: `1c66549f1d60dd037c7a75b30897e6885520a18b`. Repository default branch is `main`; linked GitHub access has read/write repository permissions. Branch-protection detail remains inaccessible (403).
+- Current #1728 head: `be154df0977a91131c0e8f7ce05c22c07db75ff0`, 136 commits ahead, 0 behind according to PR description's ancestry claim; GitHub currently reports `mergeable=false`. Its latest exact-head checks: CI `47476898827` success; audio integration `47476898877` success; conflict integrity `47476898897` success; dependency audit `47476898876` success; money audit `47476898846` skipped; gated merge `47476898835` failure. No review submissions or review threads. Do not merge.
+- #1730 head `4e4ecf8cb87e6dc39cf362bb9ec54a09650073fa`; GitHub reports mergeable, non-draft, 19 commits, 12 paths. Exact-head CI `46895056888`, dependency audit `46895056816`, money audit `46895056786`, conflict integrity `46900065325`, and gated readiness `46900065085` succeeded. No review submissions or threads. Do not merge without required independent approval and verified branch-protection requirements.
+- #1738 head `fb7680398001bcbf4b83f4ec3b1aed07efee30bb`, based on stale main SHA `0d13215f20f97ee338895dae9ab7754a14fa5ea0`; current main is `1c66549f1d60dd037c7a75b30897e6885520a18b`. GitHub reports `mergeable=false`; no review submissions. Its reported 1,857-test result is not exact-head CI proof.
+- Main push CI run `46876292758` succeeded; dependency audit `46876292533` succeeded. Latest observed main gated-merge run `46954462688` failed closed. Its precise failing condition was not retrieved in this checkpoint; do not infer it.
+- Open PR inventory includes #1728, #1730, #1738, #1736, #1734 and #1733. #1736 is unique/partial B-ACES; #1734 has an unresolved Hugging Face compatibility concern; #1733 is unique/unreviewed. Preserve unique work; no PRs closed or merged.
+
+### Security red-team — EXECUTED / VERIFIED finding; fix NOT EXECUTED
+- Inspected #1738 `barrot_agent/capability_synthesis/skills.py` at blob `a621359252e674f67db8243319c55e5c5a581110`.
+- `SkillInstaller.install()` executes recipe-controlled `recipe.test_command` with `subprocess.run(..., shell=True, cwd=root, ...)`. The skill directory is not an OS sandbox; shell commands can potentially access inherited secrets, absolute paths and network resources. A zero exit code then promotes the skill's status to `verified`, which is not sufficient evidence of safe isolation.
+- Posted security blocker comment #7464882171 on PR #1738. Required remediation: typed executable/argv with `shell=False`, explicit executable/argument policy, OS-enforced filesystem/environment/network isolation, bounded resources/output, recorded sandbox policy, and adversarial tests for shell metacharacters, traversal, absolute-path writes, secret reads and network access. No code was changed in this run.
+
+### Mission status — three co-equal priority-1 missions
+- **XRP — EXECUTED:** #1730 contains event-discovery/receipt recovery and primary-source corrections. Its checks passed on the exact recorded head, but no independent review. Existing ingestion still has provider access restrictions and event/receipt completeness, independent timestamp anchoring, calibrated walk-forward, drift adequacy and shadow evaluation gaps. Forecast status remains `NOT_ISSUED`; no directional forecast or trade.
+- **Audio — EXECUTED / PARTIALLY VERIFIED:** #1728 adds full-song production workflow and V3 continuity/safety integration. Its latest CI, audio detector, conflict and dependency checks passed on head be154; money audit was skipped and gated merge failed. Prior render metrics in this handoff are historical, not a new render. No blind listening acceptance, commercial sample-rights clearance or native DAW project verification.
+- **Continuity — EXECUTED / PARTIALLY VERIFIED:** local durable-state/fresh-process recovery is represented in tests; independent-host encrypted recovery and signed replay-protected transfer remain unverified. #1728 is the active shared integration branch; no parallel successor was created.
+- Nine-platform map: only ChatGPT-to-GitHub authentication/data flow is verified. The other platform connections remain unverified.
+- Sellbird: not verified installed/authenticated/prospecting-tested. Outbound remains paused and Barrot-technology-only. No verified prospects, meetings, proposals or revenue.
+
+### DESIGNED / EXECUTED / VERIFIED
+- **DESIGNED:** retain exactly three co-equal priority-1 missions; keep V3 as shared foundation; separate domain acceptance gates; never issue XRP forecasts before model admission; do not promote recipe execution without sandbox verification; Sellbird remains Barrot-only with sending paused.
+- **EXECUTED:** refreshed live repository metadata, open PR inventory, PR heads, changed-path lists, review submissions/threads, current-head workflow runs, main rules and durable handoff; inspected the model-controlled skill test execution; posted security blocker #7464882171; updated this canonical handoff on the existing #1728 branch only.
+- **VERIFIED:** current main base SHA from PR metadata; current #1728/#1730/#1738 heads and mergeability; exact workflow conclusions listed above; no independent PR reviews; confirmed shell-enabled execution in #1738 skills.py.
+- **NOT VERIFIED:** full recursive tree for this run; exact reason for main gated-merge failure; branch-protection approval count; exact-head full-suite CI for a post-handoff #1728 commit; independent review; Pages publication authorization; #1738 remediation; XRP forecast eligibility; fresh audio render/listening acceptance; independent-host continuity; other eight platform connections; Sellbird readiness/revenue.
+
+### Next concrete actions
+1. Keep #1728 as the single audio/V3 continuity integration. Reconcile current main and overlapping #1732 source work without rewriting history; rerun full suite, money/dependency/security and gated checks on the final exact head.
+2. Keep #1730 as the single XRP event-receipt integration; obtain independent review and verify branch-protection requirements before any merge.
+3. Replace #1738's unsafe recipe-command execution through a governed current-main-based implementation; do not promote or merge the stale 242-file branch as-is.
+4. Restore missing macro/regulatory capture and walk-forward reporting only where source access and testable acceptance criteria exist.
+5. Continue independent audio listening, rights and native DAW validation; continue independent-host continuity tests.
+6. Keep all external publication/deployment, secret operations, financial actions and outbound sending gated.
+
+No merge, deployment, Pages authorization, secret operation, paper trade, financial transaction, Kaggle submission, Databricks write or outbound communication occurred in this checkpoint.
