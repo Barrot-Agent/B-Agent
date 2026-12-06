@@ -1,3 +1,43 @@
+# RUN 18 — CURRENT OPERATIONAL HANDOFF — 2026-12-06T17:05Z
+
+## Repository and integration — EXECUTED / VERIFIED
+
+- Live main SHA: `6a2f703314eabd3a4dab4302e55f67cc3cc7733d`; recursive tree: 3,287 entries, not truncated. Repository metadata confirms authenticated admin/maintain/push/pull access.
+- Exact-main push workflows: CI [47659017705](https://github.com/Barrot-Agent/B-Agent/actions/runs/47659017705), Dependency Audit [47659017694](https://github.com/Barrot-Agent/B-Agent/actions/runs/47659017694), Barrot Auto PR [47659017742](https://github.com/Barrot-Agent/B-Agent/actions/runs/47659017742): all completed successfully. Scheduled XRP ingestion [47665344780](https://github.com/Barrot-Agent/B-Agent/actions/runs/47665344780) and Cross Analysis [47669449411](https://github.com/Barrot-Agent/B-Agent/actions/runs/47669449411) also completed successfully; inspect individual steps/artifacts before interpreting workflow success as complete coverage.
+- Main CI workflow currently runs a core subset and a separate full-repository suite over tracked active test modules, including required legacy test paths. The full-suite job is not merely the core subset.
+- Effective branch protection remains unverified: GET branch-protection endpoint returned HTTP 403. The only visible repository ruleset, “Fall Back,” is disabled. Do not infer that required approvals/checks are absent or satisfied. Main commit is unsigned; this alone is not a merge blocker, but provenance must not be overstated.
+
+## Open integration backlog — current live inventory
+
+- **#1728 audio + shared V3/continuity — BLOCKED:** head `be154df0977a91131c0e8f7ce05c22c07db75ff0`, 136 ahead / 11 behind, 32 paths, GitHub mergeable=false. It touches the full-song pipeline, CI/workflows, shared handoff, V3 scripts, safety tests and audio tests. Its diff includes a strong runner-only full-song sample pipeline (5 aligned stems, 5 MIDI files, 24-bit/44.1 kHz WAV QC, premaster headroom); sample rights remain UNVERIFIED and commercial use NOT_CLEARED. It is not merge-ready while behind main and mergeability is false.
+- **#1730 XRP event-receipt continuity — BLOCKED:** head `4e4ecf8cb87e6dc39cf362bb9ec54a09650073fa`, 19 ahead / 11 behind, 12 paths, mergeable=true in PR metadata but not current-main ancestry. It restores legacy candidate-history artifacts/manifests, marks missing predecessor history explicitly, and seeds legacy event receipts. Requires non-destructive current-main reconciliation, exact-head tests, and independent approval/branch-protection verification.
+- **#1732 continuity source — BLOCKED / preserved:** head `c5a116300169829aeb4945cf1a707f1323dc337f`, 1 ahead / 11 behind, 13 paths. Its shared files overlap #1728 (mission handoff, V3 scripts, A2A queue, platform map and tests). Keep it open until successor integration is verified; do not discard its unique history.
+- **#1738 V3 capability synthesis — BLOCKED / QUARANTINED:** head `fb7680398001bcbf4b83f4ec3b1aed07efee30bb`, 42 ahead / 1,447 behind, 242 paths. Do not merge or incorporate wholesale. Audit its individual safe, in-scope contributions against current main and preserve user work.
+- **#1736 B-ACES capability candidate — UNIQUE/UNREVIEWED:** preserve; exact-head full-suite/security evidence still required.
+- **#1734 Hugging Face dependency update — UNIQUE/UNREVIEWED:** validate compatibility and dependency/security gates before promotion.
+- **#1733 Databricks CLI update — UNIQUE/UNREVIEWED:** validate compatibility and dependency/security gates before promotion.
+- **#1727 sample playback — PRESERVED SOURCE / potential duplicate:** compare its unique changes with #1728; close only after a verified successor merge.
+- No PR was merged, closed, force-pushed, rewritten or rebased in this run. No deployment or external action was authorized.
+
+## Mission portfolio — three equal Priority-1 missions
+
+Barrot V3 remains the shared execution, orchestration, provenance, safety, authorization and verification foundation.
+
+- **XRP intelligence/prediction:** Main has public ingestion and research artifacts. Latest scheduled ingestion and Cross Analysis completed successfully. A successful workflow is not proof that event-to-raw-receipt linkage, point-in-time feature eligibility, synchronized market coverage, chronological out-of-sample superiority, calibration, drift and independent shadow outcomes are complete. Forecast admission remains **NOT_ISSUED** until every gate passes. Preserve counter-hypotheses and source-use restrictions.
+- **Professional audio:** Main has audio composition/render/evaluation modules and reference WAV material. #1728 adds the full-song brief/sample-backed path and technical artifact checks, but it is 11 commits behind main and not mergeable. Sample rights are explicitly UNVERIFIED; no commercial reuse. Technical render checks do not establish artistic quality or user acceptance. Native DAW project and blind/level-matched listening acceptance remain unverified.
+- **Long-horizon continuity:** Main mission registry enforces exactly three active Priority-1 missions (XRP, audio, continuity), with two Priority-2 supporting programs. Cross-run recovery and conflict/staleness handling still require independent execution evidence. #1732 overlaps #1728 and must be reconciled without deleting source history.
+- **Nine platforms:** only the ChatGPT-session GitHub path is verified in this run. No new authentication/data-flow evidence was established for Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle or Databricks.
+- **Commercial objective:** Sellbird scope remains Barrot technology only. No prospect counts, outreach, meetings, proposals or revenue are claimed; sending remains paused pending readiness and explicit campaign authorization.
+
+## DESIGNED / EXECUTED / VERIFIED
+
+- **DESIGNED:** three co-equal Priority-1 missions; V3 shared foundation; one coherent integration stream per workstream; evidence-gated XRP forecasts; professional-audio artifact and rights gates; durable cross-run state; Barrot-only Sellbird scope.
+- **EXECUTED:** fetched live repository metadata, complete recursive main tree, open PR inventory, current main workflows, current handoff, mission registry, PR diffs and exact main-to-head ancestry comparisons; tested branch-protection API access.
+- **VERIFIED:** main SHA/tree and listed main workflow conclusions; PR head SHAs, changed-path counts and ahead/behind counts; current branch-protection endpoint 403; disabled visible fallback ruleset; no merge-ready mission PR.
+- **NEXT ACTION:** reconcile #1728 and #1730 separately against the current main without rewriting branch history; resolve #1728/#1732 shared-file ownership; run exact-head full suite, dependency/security and conflict gates; establish required approvals/branch rules before merge. Keep all three missions active and measure progress independently.
+
+---
+
 # RUN 14 — CURRENT OPERATIONAL HANDOFF — 2026-12-05T05:59Z
 
 ## Repository state and integration — EXECUTED / VERIFIED
