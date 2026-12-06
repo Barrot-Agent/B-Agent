@@ -430,6 +430,7 @@ def test_self_upgrade_workflow_requires_approval_and_proves_main_untouched() -> 
     assert "git ls-remote origin refs/heads/main" in workflow
     assert "Record origin/main before the run" in workflow
     assert "Verify the run did not write main" in workflow
+    assert 'test "${main_after}" = "${MAIN_BEFORE}"' in workflow
     assert "python3 scripts/barrot_self_upgrade.py" in workflow
     assert "--persist-audit-report" not in runs
     assert 'git push origin "HEAD:${GITHUB_REF_NAME}"' not in workflow

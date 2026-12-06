@@ -62,9 +62,9 @@ def _inbound_refusal(verdict: Verdict) -> tuple[int, dict[str, Any]] | None:
     if verdict.allowed:
         return None
     error = (
-        "inbound command denied"
+        "write rejected by inbound authority gate"
         if verdict.severity is Severity.DENY
-        else "inbound command needs operator approval"
+        else "write rejected by inbound authority gate: operator approval required"
     )
     return 403, {
         "error": error,
@@ -131,7 +131,7 @@ def handle_post(
     return 404, {"error": "not found"}
 
 
-def _build_app(config: AppConfig) -> type[BaseHTTPRequestHandler]:
+def _build_app(config: AppConfig, service: Any | None = None) -> type[BaseHTTPRequestHandler]:
     """Return a request handler class bound to the given configuration."""
 
     default_owner = config.github_default_owner or ""
@@ -139,8 +139,8 @@ def _build_app(config: AppConfig) -> type[BaseHTTPRequestHandler]:
     expected_key = config.gpt_actions_api_key or ""
     limiter = SlidingWindowLimiter(config.gpt_api_rate_limit)
     schema = _openapi_schema(auth_required=bool(expected_key))
-    # Build the service once; reuse it for every request in this process.
-    svc = make_service(config.github_token or "")
+    # Build once; tests may inject a fake service to prove rejected writes never reach GitHub.
+    svc = service if service is not None else make_service(config.github_token or "")
 
     class _Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt: str, *args: Any) -> None:  # noqa: D102

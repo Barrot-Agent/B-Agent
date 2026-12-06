@@ -59,6 +59,7 @@ def test_self_upgrade_requires_explicit_approval_and_proves_main_untouched() -> 
     assert "git ls-remote origin refs/heads/main" in content
     assert "Record origin/main before the run" in content
     assert "Verify the run did not write main" in content
+    assert 'test "${main_after}" = "${MAIN_BEFORE}"' in content
     assert "ref: ${{ github.ref_name }}" in content
     assert "python3 scripts/barrot_self_upgrade.py" in content
     assert "--persist-audit-report" not in runs
