@@ -104,3 +104,23 @@ Honest ceiling after all nine: 5-6/10. Not radio-ready. Vocalist-ready = you sin
 Five missions operational first. Then Barrot self-implements future missions via transmutation + RSI. The five are the training ground; the pattern (probe → build → test → measure → decide) is the RSI loop.
 
 **Do not fabricate. Do not overclaim. Probe before build.**
+
+## 11. Update 2026-12-06 — audio pipeline complete, mix chain working
+
+TASK_009, TASK_010, TASK_011 all landed and verified.
+
+**Audio pipeline now:**
+- Loads real WAV samples from tracks/kits/pd/kit.json (TASK_009)
+- Mix chain in barrot_agent/creative/mix_master.py (TASK_011): HP filter, gain staging, pan, drum bus compression, mix bus compression, mid/side widening, LUFS normalization, tanh soft-clip limiter
+- Vocalist-ready gate in production_qc.py: refuses "ready" unless peak≤-1.0, RMS≥-18, phase 0.30-0.95, 0 clipping, all stems audible (TASK_010)
+
+**Current verified output (Darkchild Fm 95):**
+- RMS: -16.497 dBFS (was -21.8)
+- Peak: -1.5 dBFS
+- Phase: 0.833 (was 0.974)
+- LUFS: -14.19 (was -37.4)
+- READY: True
+
+**User rating after mix chain:** "genuinely happy with the flow" — improved from 3/10. Remaining weakness: "plinky, generic instruments" (sound design, deferred).
+
+**Next mission focus:** Transmutation (M5). Specialist role registry in barrot_agent/inbound/transmutation.py. Goal: Barrot can shift into named roles (audio_producer, xrp_analyst, etc.) with domain-specific vocabulary, tools, validation criteria. That's the mechanism by which Barrot self-improves future mission work — including fixing the plinky instruments without hand-patching.
