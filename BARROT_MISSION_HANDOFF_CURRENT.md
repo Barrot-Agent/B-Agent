@@ -4952,3 +4952,44 @@ This addendum supersedes the earlier Run 83 sentence saying exact-phrase and Ste
 - Next bounded action per co-equal mission: **XRP** — close event-to-primary-receipt linkage and obtain a usable drift baseline before any forecast; **audio** — level-matched listening/mono translation review and a reproducible native DAW/interchange project; **continuity** — demonstrate signed transfer and replay protection between independent hosts. Shared gate: resolve #1721 approval/protection/Pages blockers without bypassing them. Commercial: re-audit #302 and complete Sellbird safeguards before any Barrot-only prospecting test; no outbound authorization.
 - **DESIGNED:** three equal primary missions on shared V3, with recursive self-improvement/transmutation subordinate. **EXECUTED:** current main/tree/open-PR/branch/diff/CI audit; exact-head test/security review; XRP raw-artifact and book-depth inspection; audio QC artifact inspection; Sellbird upstream code/config audit. **VERIFIED:** current main SHA/tree, exact-head main and #1721 full-suite results, current XRP receipt chain and market snapshot, audio technical bundle and its stated numeric QC. **NOT_VERIFIED:** three-priority policy on main, merge readiness/approval, predictive edge/calibration, complete event receipts, subjective audio quality, native DAW project, independent-host continuity, eight external platform connections, Sellbird readiness or commercial conversion.
 - No merge, deployment, Pages publication, branch rewrite, secret change, Space restart, outbound message, external-model transfer, Kaggle submission, paper trade, funds transfer or real-money action occurred in this run.
+
+
+---
+
+# RUN 15 — INTEGRATION RECONCILIATION CHECKPOINT — 2026-12-06T10:02Z
+
+## Repository state — EXECUTED / VERIFIED
+
+- Live main: `0d13215f20f97ee338895dae9ab7754a14fa5ea0` (commit message: `docs(ops): clarify handoff commit and main checkpoint`). Repository tree fetched recursively: **3,287 entries, not truncated**. Default branch is `main`; GitHub access remains authenticated with admin/push metadata.
+- Canonical `AGENTS.md` confirms exactly three co-equal P1 missions and Barrot V3 as their shared execution/orchestration/safety/provenance/authorization/verification foundation. RSI/transmutation remain P2 supporting programs. Sellbird remains Barrot-technology-only, with outbound paused.
+- Open PR inventory: **7** — #1738, #1736, #1734, #1733, #1732, #1730, #1728, #1727 (eight entries; inventory count is eight). No new branch or PR created.
+- Main scheduled XRP ingestion [47631912570](https://github.com/Barrot-Agent/B-Agent/actions/runs/47631912570) completed successfully on main SHA above. Cross Analysis [47635334270](https://github.com/Barrot-Agent/B-Agent/actions/runs/47635334270) also completed successfully on the same SHA. These are ingestion/analysis workflow successes, not forecast-readiness evidence.
+- The most recent 12 main workflow runs show repeated successful scheduled XRP Public Market Ingestion and Cross Analysis executions. Paid-issue publishing workflow remains skipped/disabled.
+
+## Integration branches — fresh live-main comparisons
+
+- **#1728 audio + shared V3 integration:** head `be154df0977a91131c0e8f7ce05c22c07db75ff0`; comparison against current main is **diverged, 136 ahead / 8 behind**, merge base `1c66549f1d60dd037c7a75b30897e6885520a18b`. 32 changed paths. Material overlaps include `.github/workflows/audio-render-integration.yml`, conflict-integrity and gated-merge workflows, CI, money audit, `AGENTS.md`, canonical handoff (4,961 changed lines), nine-platform operational map (8,898 changed lines), production pipeline and audio tests. Existing branch preserved. Prior full-suite/security/audio-render successes are historical and do not validate a reconciled head. Gated readiness previously failed; no Pages publication authorization is granted. Zero submitted reviews. Fresh findings posted on #1728.
+- **#1730 XRP receipt-recovery integration:** head `4e4ecf8cb87e6dc39cf362bb9ec54a09650073fa`; comparison against current main is **diverged, 19 ahead / 8 behind**, same merge base. 12 changed paths, including XRP ingestion workflow, event discovery, public ingestion and primary-source research artifacts. Prior green full suite and readiness gate are historical; zero submitted reviews. Fresh findings posted on #1730.
+- **#1738 capability synthesis/self-bundle:** head `fb7680398001bcbf4b83f4ec3b1aed07efee30bb`; comparison against current main is **diverged, 42 ahead / 1,444 behind**, merge base `9914503ae356915638d6b43f92c8242bc62bf99f`. Its reported 1,857-pass full suite and focused checks are PR-description claims; current head check-runs query returned no checks. This branch is substantially stale and must not be merged or treated as current integration. Preserve its work for selective gap review against main.
+- **#1732:** unique continuity source work; not closed. **#1727:** draft audio source work; not closed. **#1736:** unique/partial B-ACES candidate factory. **#1734/#1733:** dependency updates requiring current compatibility/security validation. No source PR closed.
+
+## Mission state
+
+- **XRP — EXECUTED / VERIFIED:** scheduled public ingestion and Cross Analysis succeeded on current main. **NOT_VERIFIED:** complete raw receipt linkage, point-in-time admission, leakage-safe walk-forward superiority, calibration, drift and independent shadow outcomes. No directional forecast.
+- **Audio — DESIGNED / PARTIALLY EXECUTED:** main contains audio render workflow and production pipeline; #1728 carries the larger full-song integration. **NOT_VERIFIED:** reconciled exact-head full-suite/render, blind or level-matched listening acceptance, mono translation acceptance, and native editable DAW project on current main.
+- **Long-horizon — DESIGNED / PARTIALLY EXECUTED:** canonical mission state and continuity handoff are present; #1732 and #1728 contain additional candidate integration work. **NOT_VERIFIED:** independent-host signed transfer/replay protection and durable cross-host recovery.
+- **Commercial:** Sellbird remains not prospecting-tested per prior verified handoff; no qualified prospects, approved campaign, messages, replies, meetings, proposals or collected revenue. Outbound remains paused and Barrot-only.
+
+## Next concrete actions and safeguards
+
+1. Reconcile the eight current-main commits into the existing #1728 and #1730 branches by non-destructive merge, only after inspecting every overlapping diff and workflow side effect; preserve branch history and user changes.
+2. Run exact-head full repository suite, dependency/security, conflict-integrity and mission-specific checks after each reconciliation. Do not rely on old green checks.
+3. Resolve the Pages-publication authorization and independent-review/branch-protection requirements separately; do not apply an authorization label, bypass a gate, or merge without the required approval.
+4. Treat #1738 as stale historical work; identify only concrete non-duplicative capability gaps before any successor integration.
+5. Continue XRP ingestion in read-only mode; no forecast until all admission criteria pass. Keep audio quality claims gated by comparative listening and editable deliverables. Keep independent-host continuity unverified until an actual cross-host replay test.
+6. No deployment, Pages publication, secret operation, external message, provider write, Kaggle submission, paper trade, funds movement or real-money action performed.
+
+**DESIGNED:** three co-equal P1 missions on shared V3 foundation.
+**EXECUTED:** fetched current main, complete recursive tree, AGENTS policy, canonical handoff, open PR inventory, live branch comparisons, latest main workflows and current mission registry; posted fresh comparison findings on #1728 and #1730.
+**VERIFIED:** main SHA/tree size; latest scheduled ingestion and cross-analysis success; exact divergence counts/merge bases/path overlaps; current review absence and stale #1738 ancestry.
+**NOT_VERIFIED:** reconciled branches, new exact-head full-suite/security evidence, merge approval, XRP predictive edge, audio artistic acceptance, independent-host continuity or commercial conversion.
