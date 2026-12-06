@@ -158,3 +158,17 @@ TASK_013 complete. `_persist_shift()` in transmutation.py appends every role shi
 **TASK_014 (next):** `current_role()` — read ledger, return last recorded role, or None. ~25 lines, one more test.
 
 **TASK_015 (later):** wire shift_specialist into autonomous_loop.py — scheduler uses role to select tools/validation.
+
+## 13. Update 2026-12-06 — TASK_013 persistence live
+
+TASK_013 complete. `_persist_shift()` in transmutation.py appends every role shift to the MMI ledger. 8 tests passing (`test_specialist_roles.py`). Shift records include: shift_id, from, to, reason, evidence, timestamp. Ledger entry is hash-chained.
+
+**What works now (Mission 5):**
+- SPECIALIST_ROLES registry (4 roles)
+- get_specialist(key) with error on unknown
+- shift_specialist(from, to, evidence, reason) — evidence-required, appends to ledger
+- Full audit trail of every shift
+
+**TASK_014 (next):** `current_role()` — read ledger, return last recorded role, or None. ~25 lines, one more test.
+
+**TASK_015 (later):** wire shift_specialist into autonomous_loop.py — scheduler uses role to select tools/validation.
