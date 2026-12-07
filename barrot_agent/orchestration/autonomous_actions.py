@@ -82,6 +82,16 @@ class BarrotActionLoop:
         )
 
     @staticmethod
+    def _redact_memory_text(value: str) -> str:
+        """Remove common credential formats before persisted memory enters a prompt."""
+        value = str(value)
+        value = re.sub(r"(?i)\b(api[_-]?key|token|secret|password)\b(\s*[:=]\s*)[^\s,;]+", r"\1\2[REDACTED]", value)
+        value = re.sub(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]+=*", "Bearer [REDACTED]", value)
+        value = re.sub(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b", "[REDACTED_GITHUB_TOKEN]", value)
+        value = re.sub(r"\bsk-[A-Za-z0-9_-]{20,}\b", "[REDACTED_API_KEY]", value)
+        return value
+
+    @staticmethod
     def _parse_json(response: str) -> dict:
         """Extract a JSON object from model output."""
         response = response.strip()
@@ -113,12 +123,12 @@ class BarrotActionLoop:
             verified_memories = self.learning_store.retrieve_relevant(goal, limit=5)
             knowledge_memories = self.knowledge_store.search(goal, limit=5)
             memory_lines = [
-                f"[VERIFIED LESSON] {item['lesson']}"
+                f"[VERIFIED LESSON] {self._redact_memory_text(item['lesson'])}"
                 for item in verified_memories
             ]
             memory_lines.extend(
-                f"[KNOWLEDGE | source={item['source']} | confidence={item.get('confidence', 0.0)}] "
-                f"{item['subject']}: {item['content']}"
+                f"[KNOWLEDGE | source={self._redact_memory_text(item['source'])} | confidence={item.get('confidence', 0.0)}] "
+                f"{self._redact_memory_text(item['subject'])}: {self._redact_memory_text(item['content'])}"
                 for item in knowledge_memories
             )
             memory_context = "\n\n".join(memory_lines) if memory_lines else "No relevant persisted memory found."
