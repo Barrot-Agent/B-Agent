@@ -1,0 +1,134 @@
+"""Bounded RSI loop machinery with deterministic mock proposals.
+
+Phase 3 proves observe -> propose -> evaluate -> gate -> record without editing
+any production or pipeline file. A proposal only transforms a metrics mapping;
+the input mapping is never mutated, so the pre-cycle state remains the rollback.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Callable
+
+from barrot_agent.rsi.budget import Budget, BudgetExhausted
+from barrot_agent.rsi.evaluator import evaluate
+
+__all__ = ["ChangeProposal", "PROPOSALS", "RSILoop"]
+
+LEDGER_EVENT = "RSI_CYCLE_LOOP"
+
+
+def _number(metrics: dict, key: str) -> float | None:
+    value = metrics.get(key)
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    return None
+
+
+def _increase_gain(metrics: dict) -> dict:
+    proposed = dict(metrics)
+    rms = _number(metrics, "rms_dbfs")
+    if rms is not None:
+        proposed["rms_dbfs"] = rms + 3.0
+    return proposed
+
+
+def _widen_stereo(metrics: dict) -> dict:
+    proposed = dict(metrics)
+    phase = _number(metrics, "phase_correlation")
+    if phase is not None:
+        proposed["phase_correlation"] = phase - 0.15
+    return proposed
+
+
+def _reduce_clipping(metrics: dict) -> dict:
+    proposed = dict(metrics)
+    if _number(metrics, "clipping_count") is not None:
+        proposed["clipping_count"] = 0
+    return proposed
+
+
+@dataclass(frozen=True)
+class ChangeProposal:
+    key: str
+    description: str
+    transform: Callable[[dict], dict]
+
+
+PROPOSALS: dict[str, ChangeProposal] = {
+    "increase_gain": ChangeProposal(
+        key="increase_gain",
+        description="Add +3.0 dB to rms_dbfs (mock transform, no file edits).",
+        transform=_increase_gain,
+    ),
+    "widen_stereo": ChangeProposal(
+        key="widen_stereo",
+        description="Subtract 0.15 from phase_correlation (mock transform).",
+        transform=_widen_stereo,
+    ),
+    "reduce_clipping": ChangeProposal(
+        key="reduce_clipping",
+        description="Set clipping_count to 0 (mock transform, no file edits).",
+        transform=_reduce_clipping,
+    ),
+}
+
+
+class RSILoop:
+    """One bounded cycle: propose, evaluate independently, gate, and record.
+
+    ``ledger`` is either a list, which receives a flat event dict per cycle, or
+    an object with ``append(event, payload)`` such as ``MMILedger``.
+    """
+
+    def __init__(self, baseline: dict, budget: Budget, ledger,
+                 approval_granted: bool = False):
+        if not isinstance(baseline, dict):
+            raise TypeError("baseline must be a mapping")
+        self.baseline = baseline
+        self.budget = budget
+        self.ledger = ledger
+        self.approval_granted = approval_granted
+
+    def propose(self, deficiency_key: str) -> ChangeProposal | None:
+        return PROPOSALS.get(deficiency_key)
+
+    def charge_budget(self, tokens: int = 0, compute: int = 0) -> None:
+        self.budget.charge_tokens(tokens)
+        self.budget.charge_compute(compute)
+
+    def _record(self, outcome: str, proposal_key: str, deltas: dict) -> None:
+        payload = {"outcome": outcome, "proposal_key": proposal_key, "deltas": deltas}
+        if isinstance(self.ledger, list):
+            self.ledger.append({"event": LEDGER_EVENT, **payload})
+        else:
+            self.ledger.append(LEDGER_EVENT, payload)
+
+    def run_cycle(self, deficiency_key: str, current: dict) -> dict:
+        proposal = self.propose(deficiency_key)
+        if proposal is None:
+            return {"outcome": "no_proposal"}
+
+        try:
+            self.charge_budget(compute=1)
+        except BudgetExhausted:
+            self._record("budget_exhausted", proposal.key, {})
+            raise
+
+        proposed_metrics = proposal.transform(current)
+        verdict = evaluate(self.baseline, proposed_metrics)
+
+        if verdict["outcome"] == "improved":
+            outcome = "promoted" if self.approval_granted else "needs_approval"
+        elif verdict["outcome"] == "regressed":
+            outcome = "reverted"
+        else:
+            outcome = "rejected_neutral"
+
+        deltas = verdict.get("deltas", {})
+        self._record(outcome, proposal.key, deltas)
+        return {
+            "outcome": outcome,
+            "proposal_key": proposal.key,
+            "deltas": deltas,
+            "verdict": verdict,
+        }
