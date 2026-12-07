@@ -107,6 +107,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 ## docs/handoffs
 
 - docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - BARROT DIRECTIVE v3 — corrected 2026-11-30
+- docs/handoffs/2026-12-07-five-mission-portfolio.md - BARROT FIVE-MISSION PORTFOLIO HANDOFF — 2026-12-07
 
 ## docs/handoffs/archive
 
