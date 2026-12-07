@@ -35,15 +35,26 @@ class BarrotAutonomousLoop:
 
     def __init__(
         self,
-        brain,
+        brain=None,
         workspace: str = ".",
         max_attempts: int = 5,
         goal_verifier: Callable[[str, dict], dict] | None = None,
     ):
         if isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1:
             raise ValueError("max_attempts must be a positive integer")
-        self.brain = brain
         self.workspace = Path(workspace).resolve()
+        if brain is None:
+            # Use Barrot's existing native ScriptBrain runtime by default.
+            # Import lazily to avoid loading provider configuration for callers
+            # that inject a test brain or another approved implementation.
+            try:
+                from scripts.barrot_agent import ScriptBrain
+            except Exception as exc:
+                raise RuntimeError(
+                    "Barrot default brain could not be loaded from scripts.barrot_agent.ScriptBrain"
+                ) from exc
+            brain = ScriptBrain(repo_root=self.workspace, enable_tools=True)
+        self.brain = brain
         self.executor = BarrotExecutor(self.workspace)
         self.verifier = BarrotVerifier(self.executor)
         self.store = AutonomousTaskStore(self.workspace)
