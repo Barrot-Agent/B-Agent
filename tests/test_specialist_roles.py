@@ -57,3 +57,43 @@ def test_shift_persists_to_ledger(tmp_path, monkeypatch):
     assert "SPECIALIST_SHIFT" in text
     assert "security_auditor" in text
     assert rec["shift_id"] in text
+
+
+def test_current_role_none_initially(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".barrot" / "mmi").mkdir(parents=True, exist_ok=True)
+    import importlib
+    import barrot_agent.inbound.transmutation as tr
+    importlib.reload(tr)
+    assert tr.current_role() is None
+
+
+def test_current_role_returns_last(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".barrot" / "mmi").mkdir(parents=True, exist_ok=True)
+    import importlib
+    import barrot_agent.inbound.transmutation as tr
+    importlib.reload(tr)
+    tr.shift_specialist(None, "audio_producer", evidence="e1", reason="r1")
+    tr.shift_specialist("audio_producer", "xrp_analyst", evidence="e2", reason="r2")
+    assert tr.current_role() == "xrp_analyst"
+
+
+def test_current_role_none_initially(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".barrot" / "mmi").mkdir(parents=True, exist_ok=True)
+    import importlib
+    import barrot_agent.inbound.transmutation as tr
+    importlib.reload(tr)
+    assert tr.current_role() is None
+
+
+def test_current_role_returns_last(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".barrot" / "mmi").mkdir(parents=True, exist_ok=True)
+    import importlib
+    import barrot_agent.inbound.transmutation as tr
+    importlib.reload(tr)
+    tr.shift_specialist(None, "audio_producer", evidence="e1", reason="r1")
+    tr.shift_specialist("audio_producer", "xrp_analyst", evidence="e2", reason="r2")
+    assert tr.current_role() == "xrp_analyst"

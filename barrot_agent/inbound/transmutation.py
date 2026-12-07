@@ -1651,3 +1651,17 @@ def shift_specialist(from_role, to_role, *, evidence, reason):
     record = _original_shift(from_role, to_role, evidence=evidence, reason=reason)
     _persist_shift(record)
     return record
+
+
+def current_role() -> str | None:
+    """Read MMI ledger, return last recorded SPECIALIST_SHIFT role key, or None."""
+    try:
+        from barrot_agent.ingestion.mmi_ledger import MMILedger
+        ledger = MMILedger()
+        for rec in reversed(ledger._records()):
+            if rec.get("event") == "SPECIALIST_SHIFT":
+                payload = rec.get("payload") or {}
+                return payload.get("to")
+        return None
+    except Exception:
+        return None
