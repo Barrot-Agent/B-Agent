@@ -49,7 +49,7 @@ for mission objectives, decisions, evidence and cross-workspace exchange.
 
 The ledger provides the persistence and reconciliation mechanism; it does not connect
 remote providers. The higher-level `MissionRegistry.sync_project_state()` materializes
-each of the three priority-1 missions from the versioned repository manifest. The
+the five co-equal primary missions from the versioned repository manifest. The
 `LearningCurriculum.next_goal()` path invokes this synchronization before selecting a
 mission. Identical manifest revisions are idempotent; a changed revision creates new
 immutable mission records that explicitly supersede the prior active records without
@@ -89,3 +89,28 @@ This authenticates the sender and detects tampering; it does not encrypt the bun
 or establish a network connection. Use an authorized encrypted transport, protect
 private keys, distribute trusted public keys out of band, and explicitly review key
 rotation. If the replay-guard file is lost, its replay history is lost.
+
+## Portable autonomous task checkpoints
+
+Each task lifecycle record now carries a redacted, bounded checkpoint snapshot in its
+immutable project-state value: task identity, goal hash (never raw goal text), status,
+attempt count, recent execution/planning history, and archive metadata. The autonomous
+loop writes this snapshot at attempt and command boundaries. When a task is absent from
+the local `AutonomousTaskStore`, a new workspace can recover its checkpoint from an
+imported project ledger, provided the record is current, unique, non-conflicted, and
+bound to the same goal hash. A checkpoint left in `running` by interruption is resumed
+as `paused`; a changed goal under the same task ID is rejected.
+
+For independent-host recovery, export the ledger in an Ed25519-signed envelope and
+transfer it through an authorized encrypted channel. The receiver must explicitly
+trust the sender public-key fingerprint before import. The receiving workspace
+validates signature, expiry, project identity, bundle integrity and monotonic sequence,
+then persists the replay receipt before reconciling state. The receiving task loop can
+then resume from the imported checkpoint without requiring the source host's local
+checkpoint file.
+
+This is authenticated state transfer, not automatic network synchronization or
+unattended remote execution. Transport, private-key custody, trusted-key distribution,
+and any external execution authorization remain explicit operator responsibilities.
+The end-to-end test exercises two independent workspaces and fresh loop instances;
+it does not claim a live network connection or prove arbitrary multi-hour task success.
