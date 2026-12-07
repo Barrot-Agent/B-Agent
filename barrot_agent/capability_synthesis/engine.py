@@ -17,8 +17,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import subprocess
-import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,7 +47,9 @@ from .models import (
     ResolutionStrategy,
     SynthesisReport,
     SynthesisStatus,
+    TestCommand,
 )
+from .sandbox import SANDBOX_POLICY_VERSION, SandboxBackend, SandboxPolicyError
 from .skills import SkillInstallation, SkillInstaller, SkillIntegrationError
 
 
@@ -109,6 +109,7 @@ class CapabilitySynthesizer:
         allow_acquisition: bool = False,
         max_depth: int = 4,
         command_timeout: int = 120,
+        sandbox: SandboxBackend | None = None,
     ):
         self.catalog = catalog
         self.workspace = Path(workspace).resolve()
@@ -134,7 +135,9 @@ class CapabilitySynthesizer:
         self.skill_installer = SkillInstaller(
             skills_root=self.skills_root,
             command_timeout=self.command_timeout,
+            sandbox=sandbox,
         )
+        self.sandbox = self.skill_installer.sandbox
         self._resolved: dict[str, CapabilityResolution] = {}
         self._order: list[CapabilityResolution] = []
         self._visiting: set[str] = set()
@@ -568,7 +571,9 @@ class CapabilitySynthesizer:
         tests = list(installation.evidence) + self._run_acceptance_tests(
             requirement.acceptance_tests
         )
-        passed = installation.verified and all(item.passed for item in tests)
+        passed = installation.verified and all(
+            item.passed and item.sandbox_enforced for item in tests
+        )
         evidence = {
             "installation": installation.to_dict(),
             "strategy_evidence": strategy.value,
@@ -649,50 +654,30 @@ class CapabilitySynthesizer:
 
     # ------------------------------------------------------------------ evidence
 
-    def _run_acceptance_tests(self, commands: Iterable[str]) -> list[CommandEvidence]:
+    def _run_acceptance_tests(self, commands: Iterable[TestCommand]) -> list[CommandEvidence]:
+        """Run declared acceptance tests in the same enforcing sandbox."""
         evidence: list[CommandEvidence] = []
         for command in commands:
-            if not isinstance(command, str) or not command.strip():
+            if not isinstance(command, TestCommand):
                 continue
-            started = time.monotonic()
             try:
-                completed = subprocess.run(
-                    command,
-                    shell=True,
-                    cwd=self.workspace,
-                    capture_output=True,
-                    text=True,
-                    timeout=self.command_timeout,
-                )
-                duration_ms = int((time.monotonic() - started) * 1000)
-                output = (completed.stdout or "") + (completed.stderr or "")
+                evidence.append(self.sandbox.run_test(command, cwd=self.workspace))
+            except SandboxPolicyError as error:
                 evidence.append(
                     CommandEvidence(
-                        command=command,
-                        passed=completed.returncode == 0,
-                        exit_code=completed.returncode,
-                        output=output[-4000:],
-                        duration_ms=duration_ms,
-                    )
-                )
-            except subprocess.TimeoutExpired as exc:
-                evidence.append(
-                    CommandEvidence(
-                        command=command,
+                        command=command.display(),
                         passed=False,
                         exit_code=-1,
-                        output=f"timed out after {self.command_timeout}s: {exc}",
-                        duration_ms=int((time.monotonic() - started) * 1000),
-                    )
-                )
-            except OSError as exc:
-                evidence.append(
-                    CommandEvidence(
-                        command=command,
-                        passed=False,
-                        exit_code=-1,
-                        output=f"{type(exc).__name__}: {exc}",
-                        duration_ms=int((time.monotonic() - started) * 1000),
+                        output="",
+                        policy_version=SANDBOX_POLICY_VERSION,
+                        sandbox={
+                            "backend": "policy-rejected",
+                            "enforced": False,
+                            "controls": {},
+                            "detail": str(error),
+                            "policy_version": SANDBOX_POLICY_VERSION,
+                        },
+                        blocked_reason=f"sandbox policy rejected the command: {error}",
                     )
                 )
         return evidence

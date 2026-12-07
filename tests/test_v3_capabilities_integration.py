@@ -10,10 +10,12 @@ from barrot_agent.capability_synthesis import (
     CapabilityRequirement,
     CapabilitySynthesizer,
     SynthesisLearningLedger,
+    TestCommand,
 )
 from barrot_agent.ingestion.mmi_ledger import MMILedger
 from barrot_agent.orchestration.self_bundle import SelfBundler
 from barrot_agent.orchestration.verified_learning_store import VerifiedLearningStore
+from tests.sandbox_support import StrictSandboxDouble
 
 
 def test_ccs_result_survives_self_drop_and_feeds_verified_learning(tmp_path):
@@ -36,6 +38,7 @@ def test_ccs_result_survives_self_drop_and_feeds_verified_learning(tmp_path):
         verified_learning=VerifiedLearningStore(lessons),
         mmi_ledger_path=mmi_path,
         command_timeout=30,
+        sandbox=StrictSandboxDouble(),
     )
     recipe = CapabilityRecipe(
         files={"probe.py": 'def probe():\n    return "OK"\n'},
@@ -49,7 +52,7 @@ def test_ccs_result_survives_self_drop_and_feeds_verified_learning(tmp_path):
                 'print("PASS")\n'
             )
         },
-        test_command="python tests/test_probe.py",
+        test=TestCommand("python3", ("tests/test_probe.py",)),
         procedure=("Run the deterministic probe test.",),
     )
     report = engine.synthesize(
@@ -82,7 +85,7 @@ def test_ccs_result_survives_self_drop_and_feeds_verified_learning(tmp_path):
         dependencies=["skill:integration_probe"],
         tests=[
             {
-                "command": recipe.test_command,
+                "command": recipe.test.display(),
                 "passed": True,
                 "exit_code": 0,
                 "output": "PASS",

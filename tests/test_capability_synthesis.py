@@ -13,9 +13,11 @@ from barrot_agent.capability_synthesis import (
     ResolutionStrategy,
     SynthesisLearningLedger,
     SynthesisStatus,
+    TestCommand,
 )
 from barrot_agent.ingestion.mmi_ledger import MMILedger
 from barrot_agent.orchestration.verified_learning_store import VerifiedLearningStore
+from tests.sandbox_support import StrictSandboxDouble
 
 
 def _recipe(
@@ -35,7 +37,7 @@ def _recipe(
     return CapabilityRecipe(
         files={f"{module}.py": f'def probe():\n    return {expected!r}\n'},
         test_files={"tests/test_probe.py": test_file},
-        test_command="python tests/test_probe.py",
+        test=TestCommand("python3", ("tests/test_probe.py",)),
         procedure=("Run the deterministic probe test.",),
     )
 
@@ -56,6 +58,7 @@ def _engine(tmp_path: Path, **kwargs) -> CapabilitySynthesizer:
         verified_learning=VerifiedLearningStore(tmp_path / "verified_lessons.jsonl"),
         mmi_ledger_path=tmp_path / "mmi_ledger.jsonl",
         command_timeout=30,
+        sandbox=kwargs.pop("sandbox", StrictSandboxDouble()),
         **kwargs,
     )
 
@@ -151,7 +154,7 @@ def test_existing_verified_skill_is_reused_without_writing(tmp_path):
         CapabilityRequirement(
             capability_id="known_cap",
             description="known capability",
-            acceptance_tests=('python -c "print(\'KNOWN_OK\')"',),
+            acceptance_tests=(TestCommand("python3", ("-c", "print('KNOWN_OK')")),),
         )
     )
 
@@ -267,7 +270,7 @@ def test_acquisition_requires_explicit_provider_and_allow_flag(tmp_path):
     requirement = CapabilityRequirement(
         capability_id="acquired_cap",
         description="acquired capability",
-        acceptance_tests=('python -c "print(\'ACQUIRED_OK\')"',),
+        acceptance_tests=(TestCommand("python3", ("-c", "print('ACQUIRED_OK')")),),
         strategy=ResolutionStrategy.ACQUIRE,
     )
     blocked = engine.synthesize(requirement)

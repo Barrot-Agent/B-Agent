@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shlex
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Mapping
@@ -29,14 +30,68 @@ class SynthesisStatus(str, Enum):
 
 
 @dataclass(frozen=True)
+class TestCommand:
+    """An executable plus an argument vector.
+
+    There is deliberately no shell: ``executable`` is a single allowlisted
+    program name and ``args`` is passed verbatim to ``execve``. Nothing in
+    either field is ever interpreted by a shell.
+    """
+
+    __test__ = False  # not a pytest test class despite the name
+
+    executable: str
+    args: tuple[str, ...] = ()
+    timeout_s: int | None = None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.executable, str):
+            raise TypeError("executable must be a string")
+        if isinstance(self.args, str):
+            raise TypeError("args must be a sequence of strings, not a string")
+        object.__setattr__(self, "args", tuple(self.args))
+        for item in self.args:
+            if not isinstance(item, str):
+                raise TypeError("every argv entry must be a string")
+
+    def display(self) -> str:
+        """Human-readable rendering. Never passed to a shell."""
+        return shlex.join((self.executable, *self.args))
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "executable": self.executable,
+            "args": list(self.args),
+            "timeout_s": self.timeout_s,
+        }
+
+
+@dataclass(frozen=True)
 class CommandEvidence:
-    """Result of one deterministic command used as proof."""
+    """Result of one sandboxed command used as proof.
+
+    ``passed`` only records the process outcome. It is not verification: a
+    caller must also consult the ``sandbox`` and audit records.
+    """
 
     command: str
     passed: bool
     exit_code: int
     output: str = ""
     duration_ms: int = 0
+    executable: str = ""
+    executable_path: str = ""
+    executable_sha256: str = ""
+    argv: tuple[str, ...] = ()
+    policy_version: str = ""
+    sandbox: Mapping[str, Any] = field(default_factory=dict)
+    timed_out: bool = False
+    output_truncated: bool = False
+    blocked_reason: str = ""
+
+    @property
+    def sandbox_enforced(self) -> bool:
+        return bool(self.sandbox.get("enforced")) and not self.blocked_reason
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -45,6 +100,16 @@ class CommandEvidence:
             "exit_code": self.exit_code,
             "output": self.output,
             "duration_ms": self.duration_ms,
+            "executable": self.executable,
+            "executable_path": self.executable_path,
+            "executable_sha256": self.executable_sha256,
+            "argv": list(self.argv),
+            "policy_version": self.policy_version,
+            "sandbox": dict(self.sandbox),
+            "timed_out": self.timed_out,
+            "output_truncated": self.output_truncated,
+            "blocked_reason": self.blocked_reason,
+            "sandbox_enforced": self.sandbox_enforced,
         }
 
 
@@ -53,12 +118,13 @@ class CapabilityRecipe:
     """A deterministic construction recipe.
 
     ``files`` and ``test_files`` are written into the new B-ACES skill
-    directory. ``test_command`` is the only accepted proof of success.
+    directory. ``test`` is the only accepted proof of success, and it is an
+    executable-plus-argv contract rather than a shell string.
     """
 
     files: Mapping[str, str]
     test_files: Mapping[str, str]
-    test_command: str
+    test: TestCommand
     procedure: tuple[str, ...] = ()
     version: str = "1.0.0"
 
@@ -66,7 +132,7 @@ class CapabilityRecipe:
         return {
             "files": dict(self.files),
             "test_files": dict(self.test_files),
-            "test_command": self.test_command,
+            "test": self.test.to_dict(),
             "procedure": list(self.procedure),
             "version": self.version,
         }
@@ -81,7 +147,7 @@ class CapabilityRequirement:
     dependencies: tuple[str, ...] = ()
     module: str | None = None
     skill: str | None = None
-    acceptance_tests: tuple[str, ...] = ()
+    acceptance_tests: tuple[TestCommand, ...] = ()
     strategy: ResolutionStrategy | None = None
     recipe: CapabilityRecipe | None = None
     metadata: Mapping[str, Any] = field(default_factory=dict)
@@ -137,10 +203,11 @@ class CapabilityResolution:
 
     @property
     def verified(self) -> bool:
+        """True only when status, process outcome and sandbox enforcement agree."""
         return (
             self.status is SynthesisStatus.RESOLVED
             and bool(self.tests)
-            and all(item.passed for item in self.tests)
+            and all(item.passed and item.sandbox_enforced for item in self.tests)
         )
 
     def to_dict(self) -> dict[str, Any]:

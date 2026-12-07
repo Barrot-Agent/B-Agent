@@ -1,8 +1,15 @@
 """B-ACES skill integration for synthesized capabilities.
 
 CCS writes a skill directory only when it has a construction recipe. The skill
-is indexed as ``verified`` only when its declared test command actually exits
-zero. A failed test leaves a ``draft`` skill and the failure evidence.
+is indexed as ``verified`` only when four independent conditions hold:
+
+1. an enforcing sandbox was probed and reported every required control;
+2. the recipe's executable-plus-argv command passed static policy validation;
+3. the sandboxed test process succeeded; and
+4. the independent security audit in :mod:`security` passed.
+
+A zero exit code on its own never verifies anything. When no enforcing sandbox
+is available the test is not executed at all and the skill stays ``draft``.
 """
 
 from __future__ import annotations
@@ -11,17 +18,22 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import tempfile
-import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
-from barrot_agent.orchestration.self_bundle import redact_secrets
-
-from .models import CapabilityRecipe, CommandEvidence
+from .models import CapabilityRecipe, CommandEvidence, TestCommand
+from .sandbox import (
+    SANDBOX_POLICY_VERSION,
+    ResourceLimits,
+    SandboxBackend,
+    SandboxPolicyError,
+    default_sandbox,
+    validate_test_command,
+)
+from .security import SecurityAudit, SecurityFinding, audit_verification
 
 _NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,63}$")
 
@@ -38,6 +50,10 @@ class SkillInstallation:
     skill_hash: str
     evidence: list[CommandEvidence] = field(default_factory=list)
     verified: bool = False
+    sandbox_backend: str = ""
+    sandbox_enforced: bool = False
+    security_audit: dict[str, Any] = field(default_factory=dict)
+    verification_reason: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -47,6 +63,10 @@ class SkillInstallation:
             "skill_hash": self.skill_hash,
             "evidence": [item.to_dict() for item in self.evidence],
             "verified": self.verified,
+            "sandbox_backend": self.sandbox_backend,
+            "sandbox_enforced": self.sandbox_enforced,
+            "security_audit": dict(self.security_audit),
+            "verification_reason": self.verification_reason,
         }
 
 
@@ -59,17 +79,25 @@ def _sha256(path: Path) -> str:
 
 
 def _safe_child(root: Path, relative: str) -> Path:
+    if not isinstance(relative, str) or not relative.strip():
+        raise SkillIntegrationError("skill file path must be a non-empty string")
+    if "\x00" in relative:
+        raise SkillIntegrationError(f"skill file path contains a NUL byte: {relative!r}")
     candidate = Path(relative)
     if candidate.is_absolute() or ".." in candidate.parts:
         raise SkillIntegrationError(f"unsafe skill file path: {relative!r}")
     target = (root / candidate).resolve()
-    if root.resolve() not in target.parents:
+    root_resolved = root.resolve()
+    if target != root_resolved and root_resolved not in target.parents:
         raise SkillIntegrationError(f"skill file path escaped skill root: {relative!r}")
     return target
 
 
 def _atomic_text(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    parent = path.parent.resolve()
+    if path.parent != parent and not parent.is_dir():
+        raise SkillIntegrationError(f"skill file parent is not a directory: {path.parent}")
     fd, temporary = tempfile.mkstemp(prefix=".skill-", suffix=".tmp", dir=path.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
@@ -94,12 +122,16 @@ class SkillInstaller:
         skills_root: str | Path,
         index_path: str | Path | None = None,
         command_timeout: int = 120,
+        sandbox: SandboxBackend | None = None,
+        limits: ResourceLimits | None = None,
     ):
         self.skills_root = Path(skills_root).resolve()
         self.index_path = Path(index_path or self.skills_root / "SKILL-INDEX.md").resolve()
-        self.command_timeout = int(command_timeout)
-        if self.command_timeout < 1:
+        if int(command_timeout) < 1:
             raise SkillIntegrationError("command_timeout must be positive")
+        self.command_timeout = int(command_timeout)
+        self.limits = limits or ResourceLimits(wall_timeout_s=self.command_timeout)
+        self.sandbox = sandbox or default_sandbox(limits=self.limits)
 
     def install(
         self,
@@ -110,13 +142,19 @@ class SkillInstaller:
         dependencies: Iterable[str] = (),
         evidence: dict[str, Any] | None = None,
     ) -> SkillInstallation:
-        """Create the skill, execute its test, and index the truthful result."""
+        """Create the skill, run its sandboxed test, and index the truthful result."""
         if not _NAME.fullmatch(name):
             raise SkillIntegrationError(f"invalid skill name: {name!r}")
         if not isinstance(recipe, CapabilityRecipe):
             raise SkillIntegrationError("recipe must be a CapabilityRecipe")
-        if not recipe.test_command.strip():
-            raise SkillIntegrationError("a test command is required before a skill can be written")
+        if not isinstance(recipe.test, TestCommand):
+            raise SkillIntegrationError(
+                "recipe.test must be a TestCommand (executable plus argv), not free-form text"
+            )
+        try:
+            validate_test_command(recipe.test, limits=self.limits)
+        except SandboxPolicyError as error:
+            raise SkillIntegrationError(f"unsafe skill test: {error}") from error
 
         root = (self.skills_root / name).resolve()
         if self.skills_root not in root.parents:
@@ -129,55 +167,30 @@ class SkillInstaller:
         evidence_payload["capability"] = name
         evidence_payload["dependencies"] = list(dependencies)
         evidence_payload["installed_at"] = _utc()
+        evidence_payload["policy_version"] = SANDBOX_POLICY_VERSION
 
         for relative, content in recipe.files.items():
-            target = _safe_child(root, relative)
-            _atomic_text(target, content)
+            _atomic_text(_safe_child(root, relative), content)
         for relative, content in recipe.test_files.items():
-            target = _safe_child(root, relative)
-            _atomic_text(target, content)
+            _atomic_text(_safe_child(root, relative), content)
 
-        test_started = time.monotonic()
-        try:
-            completed = subprocess.run(
-                recipe.test_command,
-                shell=True,
-                cwd=root,
-                capture_output=True,
-                text=True,
-                timeout=self.command_timeout,
-            )
-            duration_ms = int((time.monotonic() - test_started) * 1000)
-            output = (completed.stdout or "") + (completed.stderr or "")
-            safe_output, _ = redact_secrets(output[-4000:])
-            test = CommandEvidence(
-                command=recipe.test_command,
-                passed=completed.returncode == 0,
-                exit_code=completed.returncode,
-                output=str(safe_output),
-                duration_ms=duration_ms,
-            )
-        except subprocess.TimeoutExpired as exc:
-            duration_ms = int((time.monotonic() - test_started) * 1000)
-            test = CommandEvidence(
-                command=recipe.test_command,
-                passed=False,
-                exit_code=-1,
-                output=f"timed out after {self.command_timeout}s: {exc}",
-                duration_ms=duration_ms,
-            )
-        except OSError as exc:
-            duration_ms = int((time.monotonic() - test_started) * 1000)
-            test = CommandEvidence(
-                command=recipe.test_command,
-                passed=False,
-                exit_code=-1,
-                output=f"{type(exc).__name__}: {exc}",
-                duration_ms=duration_ms,
-            )
+        test = self.sandbox.run_test(recipe.test, cwd=root)
+        capabilities = self.sandbox.probe()
+        audit = audit_verification(
+            recipe=recipe,
+            test=test,
+            capabilities=capabilities.to_dict(),
+            limits=self.limits,
+        )
 
-        status = "verified" if test.passed else "draft"
+        verified = test.passed and audit.passed
+        status = "verified" if verified else "draft"
+        reason = self._verification_reason(test, audit)
+
         evidence_payload["test"] = test.to_dict()
+        evidence_payload["sandbox"] = capabilities.to_dict()
+        evidence_payload["security_audit"] = audit.to_dict()
+        evidence_payload["verification"] = {"verified": verified, "reason": reason}
         evidence_payload["status"] = status
 
         skill_doc = self._render_skill(
@@ -185,12 +198,40 @@ class SkillInstaller:
             description=description,
             recipe=recipe,
             status=status,
+            reason=reason,
             dependencies=dependencies,
             evidence=evidence_payload,
         )
         skill_path = root / "SKILL.md"
         _atomic_text(skill_path, skill_doc)
         skill_hash = _sha256(skill_path)
+
+        final_audit = audit.with_finding(
+            SecurityFinding(
+                check="skill_hash",
+                passed=bool(re.fullmatch(r"sha256:[0-9a-f]{64}", skill_hash)),
+                detail=skill_hash,
+            )
+        )
+        if not final_audit.passed and verified:  # pragma: no cover - generated hash is valid
+            verified = False
+            status = "draft"
+            reason = self._verification_reason(test, final_audit)
+            evidence_payload["verification"] = {"verified": False, "reason": reason}
+            evidence_payload["status"] = status
+            _atomic_text(
+                skill_path,
+                self._render_skill(
+                    name=name,
+                    description=description,
+                    recipe=recipe,
+                    status=status,
+                    reason=reason,
+                    dependencies=dependencies,
+                    evidence=evidence_payload,
+                ),
+            )
+            skill_hash = _sha256(skill_path)
 
         _atomic_text(
             root / "metadata.json",
@@ -202,7 +243,11 @@ class SkillInstaller:
                     "created_date": _utc()[:10],
                     "capability": name,
                     "skill_hash": skill_hash,
-                    "test_command": recipe.test_command,
+                    "test": recipe.test.to_dict(),
+                    "policy_version": SANDBOX_POLICY_VERSION,
+                    "sandbox_backend": capabilities.backend,
+                    "sandbox_enforced": capabilities.enforced,
+                    "verified": verified,
                 },
                 indent=2,
                 sort_keys=True,
@@ -216,17 +261,23 @@ class SkillInstaller:
                 f"## {recipe.version} - {_utc()[:10]}\n"
                 f"- Synthesized by Chameleon Capability Synthesis.\n"
                 f"- Strategy evidence: {evidence_payload.get('strategy', 'unknown')}.\n"
+                f"- Sandbox backend: {capabilities.backend} "
+                f"(enforced={capabilities.enforced}).\n"
                 f"- Test result: {'PASS' if test.passed else 'FAIL'} "
                 f"(exit {test.exit_code}).\n"
+                f"- Verification: {status} ({reason}).\n"
             ),
         )
         _atomic_text(
             root / "tests" / "test_01.md",
             (
                 f"# Test 01 - {name}\n\n"
-                f"Command: `{recipe.test_command}`\n\n"
+                f"Executable: `{recipe.test.executable}`\n\n"
+                f"Arguments: `{list(recipe.test.args)}`\n\n"
                 f"Result: {'PASS' if test.passed else 'FAIL'}\n\n"
                 f"Exit code: {test.exit_code}\n\n"
+                f"Sandbox: `{capabilities.backend}` "
+                f"(enforced={capabilities.enforced})\n\n"
                 f"Evidence file: `EVIDENCE.json`\n"
             ),
         )
@@ -249,8 +300,27 @@ class SkillInstaller:
             status=status,
             skill_hash=skill_hash,
             evidence=[test],
-            verified=test.passed,
+            verified=verified,
+            sandbox_backend=capabilities.backend,
+            sandbox_enforced=capabilities.enforced,
+            security_audit=final_audit.to_dict(),
+            verification_reason=reason,
         )
+
+    @staticmethod
+    def _verification_reason(test: CommandEvidence, audit: SecurityAudit) -> str:
+        if test.blocked_reason:
+            return f"sandbox unavailable: {test.blocked_reason}"
+        if test.timed_out:
+            return "test timed out inside the sandbox"
+        if test.output_truncated:
+            return "test exceeded the bounded output limit"
+        if not test.passed:
+            return f"test failed with exit {test.exit_code}"
+        if not audit.passed:
+            failures = ", ".join(item.check for item in audit.failures)
+            return f"security audit failed: {failures}"
+        return "sandbox enforced, policy validated, test passed, audit passed"
 
     @staticmethod
     def _render_skill(
@@ -259,15 +329,19 @@ class SkillInstaller:
         description: str,
         recipe: CapabilityRecipe,
         status: str,
+        reason: str,
         dependencies: Iterable[str],
         evidence: dict[str, Any],
     ) -> str:
         procedure = recipe.procedure or (
             "1. Inspect the declared inputs.",
             "2. Run the implementation through the documented entry point.",
-            "3. Execute the referenced test before claiming the capability works.",
+            "3. Execute the referenced test inside an enforcing sandbox "
+            "before claiming the capability works.",
         )
-        dependency_lines = "\n".join(f"- `{item}`" for item in dependencies) or "- none"
+        dependency_lines = (
+            "\n".join(f"- `{item}`" for item in dependencies) or "- none"
+        )
         file_lines = "\n".join(
             f"- `{relative}`" for relative in sorted(recipe.files)
         ) or "- none"
@@ -275,11 +349,13 @@ class SkillInstaller:
             f"- `{relative}`" for relative in sorted(recipe.test_files)
         ) or "- none"
         evidence_json = json.dumps(evidence, indent=2, sort_keys=True)
+        argv_display = json.dumps([recipe.test.executable, *recipe.test.args])
         return (
             f"# SKILL: {name}\n\n"
             f"**Name:** {name}\n"
             f"**Version:** {recipe.version}\n"
-            f"**Status:** {status}\n\n"
+            f"**Status:** {status}\n"
+            f"**Verification:** {reason}\n\n"
             "## Description\n\n"
             f"{description.strip() or 'Synthesized capability.'}\n\n"
             "## Activation\n\n"
@@ -293,12 +369,19 @@ class SkillInstaller:
             f"{file_lines}\n\n"
             "## Test files\n\n"
             f"{test_lines}\n\n"
-            "## Test command\n\n"
-            f"`{recipe.test_command}`\n\n"
+            "## Test executable and arguments\n\n"
+            f"Executable: `{recipe.test.executable}` (allowlisted, resolved to a recorded hash)\n\n"
+            "Arguments (passed verbatim to execve, never to a shell):\n\n"
+            "```json\n"
+            f"{argv_display}\n"
+            "```\n\n"
             "## Decision rules\n\n"
-            "- `Status: verified` requires a zero exit code from the test command.\n"
-            "- A failed, timed out, or missing test keeps the skill in `draft`.\n"
-            "- File existence and model agreement are not verification.\n\n"
+            "- `Status: verified` requires an enforcing sandbox, a "
+            "policy-validated executable-plus-argv test, a zero exit code, "
+            "and a passing independent security audit.\n"
+            "- A failed, timed out, truncated, blocked, or unsandboxed test "
+            "keeps the skill in `draft`.\n"
+            "- File existence, exit code zero, and model agreement are not verification.\n\n"
             "## Evidence\n\n"
             "```json\n"
             f"{evidence_json}\n"
