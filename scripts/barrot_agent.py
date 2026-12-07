@@ -872,7 +872,15 @@ class ScriptBrain:
             corpus_context = ""
         if corpus_context:
             system = f"{system}\n\n{corpus_context}" if system else corpus_context
-        system = f"{system}\n\n{instruction}" if system else instruction
+        reasoning_rules = """EVIDENCE-GROUNDED REASONING:
+- Separate directly observed evidence, source claims, inference, and unresolved questions.
+- Preserve provenance for every retrieved record; repository corpus descriptors do not verify source claims.
+- Treat verified-memory records as prior lessons with their recorded verification scope, not universal facts.
+- Identify contradictions and missing evidence before concluding. State what evidence would resolve material uncertainty.
+- Never invent citations, observations, confidence probabilities, causal links, or verification status.
+- Correlation and statistical outlier detection are descriptive only; do not claim causation.
+- If evidence is insufficient, explicitly abstain rather than fill gaps with plausible detail."""
+        system = f"{system}\n\n{reasoning_rules}" if system else reasoning_rules
         messages: list[dict[str, Any]] = []
         if system:
             messages.append({"role": "system", "content": system})
