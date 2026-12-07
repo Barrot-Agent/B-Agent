@@ -51,19 +51,21 @@ def identify_sequences(data: Sequence[Any]) -> list[dict[str, Any]]:
 
 def identify_correlations(data: Sequence[Any]) -> list[dict[str, Any]]:
     """Compute Pearson correlations for numeric columns in mapping rows."""
-    columns: dict[str, list[float]] = {}
-    for row in data:
+    columns: dict[str, dict[int, float]] = {}
+    for row_index, row in enumerate(data):
         if not isinstance(row, Mapping):
             continue
         for key, value in row.items():
             number = _number(value)
             if number is not None:
-                columns.setdefault(str(key), []).append(number)
+                columns.setdefault(str(key), {})[row_index] = number
     results = []
     for left_name, right_name in combinations(sorted(columns), 2):
-        left, right = columns[left_name], columns[right_name]
-        if len(left) != len(right) or len(left) < 3:
+        shared_indices = sorted(set(columns[left_name]) & set(columns[right_name]))
+        if len(shared_indices) < 3:
             continue
+        left = [columns[left_name][index] for index in shared_indices]
+        right = [columns[right_name][index] for index in shared_indices]
         mean_left, mean_right = sum(left) / len(left), sum(right) / len(right)
         centered_left = [value - mean_left for value in left]
         centered_right = [value - mean_right for value in right]
@@ -78,7 +80,7 @@ def identify_correlations(data: Sequence[Any]) -> list[dict[str, Any]]:
             "left": left_name,
             "right": right_name,
             "pearson_r": max(-1.0, min(1.0, coefficient)),
-            "sample_size": len(left),
+            "sample_size": len(left),\n            "row_indices": shared_indices,
             "interpretation": "association_only; not_causation",
         })
     return results
