@@ -113,3 +113,4 @@ data/telegram/
 .barrot/telegram_inbox.jsonl
 .barrot/telegram_offset.txt
 *.before_*
+*.before_*
