@@ -21,8 +21,46 @@ from .project_state import ProjectStateLedger
 from .executor import BarrotExecutor
 from .verifier import BarrotVerifier
 
+def _pip_acquirer(requirement):
+    """Safely run pip install for a missing module. Returns AcquisitionResult."""
+    import re
+    import subprocess
+    import sys
+    import importlib
+    from barrot_agent.capability_synthesis import AcquisitionResult
+
+    _safe_module = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+    module = (requirement.module or "").strip()
+    if not module or not _safe_module.match(module):
+        return AcquisitionResult(acquired=False, detail=f"unsafe module name: {module!r}")
+
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-m", "pip", "install", module],
+            capture_output=True, text=True, timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        return AcquisitionResult(acquired=False, detail="pip timed out", module=module)
+    except Exception as exc:
+        return AcquisitionResult(acquired=False, detail=f"acquirer error: {exc}", module=module)
+
+    if proc.returncode != 0:
+        tail = (proc.stderr or proc.stdout or "")[-300:]
+        return AcquisitionResult(acquired=False, detail=f"pip rc={proc.returncode}: {tail}", module=module)
+
+    try:
+        importlib.invalidate_caches()
+        importlib.import_module(module.split(".")[0])
+        return AcquisitionResult(acquired=True, detail="pip install succeeded", module=module, verified=True)
+    except Exception as exc:
+        return AcquisitionResult(acquired=False, detail=f"pip ok, import failed: {exc}", module=module)
+
+
+
 
 @dataclass
+
+
 class AutonomousResult:
     success: bool
     attempts: int
@@ -180,11 +218,17 @@ class BarrotAutonomousLoop:
         self._ccs_attempted.add(module_name)
         try:
             from barrot_agent.capability_synthesis import (
+                CapabilityCatalog,
                 CapabilityRequirement,
                 CapabilitySynthesizer,
                 SynthesisStatus,
             )
-            synthesizer = CapabilitySynthesizer()
+            catalog = CapabilityCatalog(workspace=".")
+            synthesizer = CapabilitySynthesizer(
+                catalog=catalog,
+                acquirer=_pip_acquirer,
+                allow_acquisition=True,
+            )
             requirement = CapabilityRequirement(
                 capability_id=module_name,
                 description=f"missing module requested by task: {module_name}",
