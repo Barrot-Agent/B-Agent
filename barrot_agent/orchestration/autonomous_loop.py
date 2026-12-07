@@ -166,13 +166,13 @@ class BarrotAutonomousLoop:
             "[CURRENT PROJECT RECORD | type={record_type} | key={key} | status={status} | "
             "confidence={confidence:.2f} | observed={observed} | source={source_type}:{source_ref}] {value}".format(
                 record_type=item["record_type"],
-                key=item["key"],
+                key=self._redact(item["key"]),
                 status=item["status"],
                 confidence=item["confidence"],
                 observed=item["observed_at_utc"],
-                source_type=item["provenance"]["source_type"],
-                source_ref=item["provenance"]["source_ref"],
-                value=json.dumps(item["value"], sort_keys=True, ensure_ascii=False),
+                source_type=self._redact(item["provenance"]["source_type"]),
+                source_ref=self._redact(item["provenance"]["source_ref"]),
+                value=json.dumps(self._redact_value(item["value"]), sort_keys=True, ensure_ascii=False),
             )
             for _, _, _, item in ranked[:limit]
         ]
