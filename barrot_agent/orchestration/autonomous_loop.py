@@ -154,6 +154,56 @@ class BarrotAutonomousLoop:
             return [cls._redact_value(item) for item in value]
         return value
 
+    # ---- Chameleon Capability Synthesis (CCS) hooks ----
+    _CCS_MODULE_RE = __import__("re").compile(r"""No module named ['"]([^'"]+)['"]""")
+
+    def _is_module_missing(self, stderr: str) -> bool:
+        return bool(stderr) and "No module named" in stderr
+
+    def _extract_module_name(self, stderr: str) -> str | None:
+        match = self._CCS_MODULE_RE.search(stderr or "")
+        if not match:
+            return None
+        head = match.group(1).split(".")[0].strip()
+        return head or None
+
+    def _try_ccs_synthesis(self, module_name: str, record: dict) -> bool:
+        """Ask Chameleon Capability Synthesis to build a missing module.
+
+        Returns True only when CCS reports RESOLVED, which authorizes a single
+        command retry. All failures are captured in the record and never raised.
+        """
+        if not hasattr(self, "_ccs_attempted"):
+            self._ccs_attempted = set()
+        if module_name in self._ccs_attempted:
+            return False
+        self._ccs_attempted.add(module_name)
+        try:
+            from barrot_agent.capability_synthesis import (
+                CapabilityRequirement,
+                CapabilitySynthesizer,
+                SynthesisStatus,
+            )
+            synthesizer = CapabilitySynthesizer()
+            requirement = CapabilityRequirement(
+                capability_id=module_name,
+                description=f"missing module requested by task: {module_name}",
+                module=module_name,
+            )
+            report = synthesizer.synthesize(requirement)
+            status = getattr(report, "status", None)
+            resolved = status == SynthesisStatus.RESOLVED or str(status) == "RESOLVED"
+            record.setdefault("ccs_synthesis", []).append(
+                {"module": module_name, "resolved": resolved, "status": str(status)}
+            )
+            return resolved
+        except Exception as exc:  # noqa: BLE001 - CCS must never break the loop
+            record.setdefault("ccs_synthesis", []).append(
+                {"module": module_name, "resolved": False,
+                 "error": self._redact(str(exc))}
+            )
+            return False
+
     def run(self, goal: str, *, task_id: str | None = None) -> AutonomousResult:
         """Run or resume a durable task; pass the returned task_id to continue later."""
         if not isinstance(goal, str) or not goal.strip():
@@ -267,6 +317,10 @@ CRITICAL EXECUTION RULES:
                 else:
                     try:
                         result = self.executor.run(command)
+                        if not result.success and self._is_module_missing(result.stderr):
+                            missing_module = self._extract_module_name(result.stderr)
+                            if missing_module and self._try_ccs_synthesis(missing_module, record):
+                                result = self.executor.run(command)
                         record["execution"].append({
                             "command": command,
                             "success": result.success,
