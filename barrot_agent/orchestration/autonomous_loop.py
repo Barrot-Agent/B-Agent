@@ -198,7 +198,7 @@ class BarrotAutonomousLoop:
             (item["record_type"], item["key"])
             for item in state["conflicts"]
         }
-        terms = set(re.findall(r"[a-z0-9_]{3,}", goal.lower()))
+        terms = set(re.findall(r"[a-z0-9]{3,}", goal.lower()))
         ranked = []
         for item in state["records"]:
             if item["record_id"] in stale_ids or item["record_id"] in superseded:
@@ -209,7 +209,7 @@ class BarrotAutonomousLoop:
                 item["record_type"], item["key"], json.dumps(item["value"], sort_keys=True, ensure_ascii=False),
                 item["provenance"]["source_type"], item["provenance"]["source_ref"],
             ))
-            words = set(re.findall(r"[a-z0-9_]{3,}", searchable.lower()))
+            words = set(re.findall(r"[a-z0-9]{3,}", searchable.lower()))
             overlap = terms & words
             if not overlap:
                 continue
@@ -237,7 +237,7 @@ class BarrotAutonomousLoop:
         relevant_conflicts = [
             item for item in state["conflicts"]
             if not terms or terms.intersection(
-                set(re.findall(r"[a-z0-9_]{3,}", f"{item['record_type']} {item['key']}".lower()))
+                set(re.findall(r"[a-z0-9]{3,}", f"{item['record_type']} {item['key']}".lower()))
             )
         ]
         lines.extend(
@@ -399,7 +399,6 @@ CRITICAL EXECUTION RULES:
                             "error": self._redact(str(exc)),
                         })
                 self.store.save(task_id, state)
-                self._record_task_state(task_id, goal_hash, state)
             verification = self.verifier.verify_python()
             record["verification"] = self._redact_value(verification.checks)
             commands_ok = len(record["execution"]) > 0 and all(
