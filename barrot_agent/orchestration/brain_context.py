@@ -12,6 +12,14 @@ _MAX_FILES = 48
 _MAX_RECORDS = 4
 _MAX_CONTEXT_CHARS = 3200
 _TOKEN = re.compile(r"[a-z0-9]{3,}")
+_STOPWORDS = frozenset({
+    "about", "after", "again", "also", "and", "are", "because", "been",
+    "before", "being", "between", "but", "can", "could", "does", "for",
+    "from", "have", "into", "its", "just", "more", "most", "not", "of",
+    "our", "should", "that", "the", "their", "them", "there", "these",
+    "this", "those", "through", "under", "use", "using", "was", "were",
+    "what", "when", "where", "which", "while", "with", "would", "your",
+})
 _CACHE: dict[str, tuple[int, dict[str, Any]]] = {}
 
 
@@ -42,7 +50,7 @@ def build_brain_context(task: str, repo_root: Path) -> str:
     corpus = Path(repo_root) / "brain_corpus"
     if not corpus.is_dir() or not task.strip():
         return ""
-    query = set(_TOKEN.findall(task.lower()))
+    query = set(_TOKEN.findall(task.lower())) - _STOPWORDS
     if not query:
         return ""
     ranked = []
@@ -55,7 +63,7 @@ def build_brain_context(task: str, repo_root: Path) -> str:
             *(record.get("frameworks", []) if isinstance(record.get("frameworks"), list) else []),
         ]
         text = " ".join(str(value) for value in fields)
-        tokens = set(_TOKEN.findall(text.lower()))
+        tokens = set(_TOKEN.findall(text.lower())) - _STOPWORDS
         overlap = len(query & tokens)
         if overlap:
             ranked.append((overlap / max(len(query), 1), overlap, path.name, record))
