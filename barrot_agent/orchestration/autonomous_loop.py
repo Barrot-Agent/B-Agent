@@ -305,6 +305,15 @@ class BarrotAutonomousLoop:
             record.setdefault("ccs_synthesis", []).append(
                 {"module": module_name, "resolved": resolved, "status": str(status)}
             )
+            if not resolved:
+                try:
+                    from barrot_agent.rsi.gap_ledger import record_gap
+                    reason = ""
+                    if getattr(report, "resolutions", None):
+                        reason = str(report.resolutions[0].reason or "")
+                    record_gap(module=module_name, reason=reason or str(status))
+                except Exception:
+                    pass
             return resolved
         except Exception as exc:  # noqa: BLE001 - CCS must never break the loop
             record.setdefault("ccs_synthesis", []).append(
