@@ -588,6 +588,15 @@ def _landlock_ruleset(
 
 def _landlock_preexec(ruleset_fd: int):
     def apply() -> None:  # pragma: no cover - runs in the forked child
+        # Landlock network rules cover TCP only. A private network namespace is
+        # required to deny UDP and every other protocol; refuse to run rather
+        # than leave egress open when it cannot be created.
+        if not hasattr(os, "unshare") or not hasattr(os, "CLONE_NEWNET"):
+            os._exit(126)
+        try:
+            os.unshare(os.CLONE_NEWNET)
+        except OSError:
+            os._exit(126)
         libc = ctypes.CDLL(None, use_errno=True)
         libc.prctl(_PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)
         result = libc.syscall(_LL_RESTRICT_SELF, ctypes.c_int(ruleset_fd), ctypes.c_uint32(0))
@@ -664,12 +673,21 @@ try:
     result["network"] = "allowed"
 except OSError:
     result["network"] = "denied"
+# Landlock network rules cover TCP only, so a datagram must be tested too.
+try:
+    datagram = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    datagram.settimeout(2)
+    datagram.sendto(b"probe", ("1.1.1.1", 53))
+    datagram.close()
+    result["udp"] = "allowed"
+except OSError:
+    result["udp"] = "denied"
 try:
     with open("/etc/passwd", "ab"):
         pass
-    result["outside_write"] = "allowed"
+    result["etc_write"] = "allowed"
 except OSError:
-    result["outside_write"] = "denied"
+    result["etc_write"] = "denied"
 try:
     with open("/etc/shadow", "rb") as handle:
         handle.read(1)
@@ -684,7 +702,10 @@ def _probe_ok(payload: Mapping[str, Any]) -> bool:
     return (
         payload.get("protected_root_write") == "allowed"
         and payload.get("network") == "denied"
+        and payload.get("udp") == "denied"
         and payload.get("outside_write") == "denied"
+        and payload.get("etc_write") == "denied"
+        and payload.get("host_secret_read") == "denied"
     )
 
 
@@ -717,7 +738,7 @@ class SandboxBackend:
         limits = limits or self.limits
         resolved = validate_test_command(command, limits=limits)
         capabilities = self.probe()
-        if not capabilities.enforced:
+        if not capabilities.enforced or capabilities.missing_controls:
             return self._blocked(resolved, command, capabilities)
 
         workspace = Path(cwd).resolve()
@@ -897,20 +918,27 @@ class LandlockSandbox(SandboxBackend):
                 evidence={"output": outcome.output[-500:]},
             )
 
-        enforced = _probe_ok(payload) and outcome.exit_code == 0
+        controls = {
+            "no_shell": True,
+            "filesystem_confined": (
+                payload.get("outside_write") == "denied"
+                and payload.get("etc_write") == "denied"
+                and payload.get("host_secret_read") == "denied"
+            ),
+            "network_denied": (
+                payload.get("network") == "denied"
+                and payload.get("udp") == "denied"
+            ),
+            "clean_environment": True,
+            "resource_limits": True,
+            "output_bounded": True,
+            "provenance_recorded": True,
+        }
+        enforced = outcome.exit_code == 0 and all(controls.values())
         return SandboxCapabilities(
             backend=self.name,
             enforced=enforced,
-            controls={
-                "no_shell": True,
-                "filesystem_confined": payload.get("outside_write") == "denied"
-                and payload.get("host_secret_read") == "denied",
-                "network_denied": payload.get("network") == "denied",
-                "clean_environment": True,
-                "resource_limits": True,
-                "output_bounded": True,
-                "provenance_recorded": True,
-            },
+            controls=controls,
             detail=(
                 "landlock probe passed"
                 if enforced
@@ -1055,20 +1083,27 @@ class BubblewrapSandbox(SandboxBackend):
                 detail=f"bwrap probe produced no parseable result (exit {outcome.exit_code})",
                 evidence={"output": outcome.output[-500:]},
             )
-        enforced = _probe_ok(payload) and outcome.exit_code == 0
+        controls = {
+            "no_shell": True,
+            "filesystem_confined": (
+                payload.get("outside_write") == "denied"
+                and payload.get("etc_write") == "denied"
+                and payload.get("host_secret_read") == "denied"
+            ),
+            "network_denied": (
+                payload.get("network") == "denied"
+                and payload.get("udp") == "denied"
+            ),
+            "clean_environment": True,
+            "resource_limits": True,
+            "output_bounded": True,
+            "provenance_recorded": True,
+        }
+        enforced = outcome.exit_code == 0 and all(controls.values())
         return SandboxCapabilities(
             backend=self.name,
             enforced=enforced,
-            controls={
-                "no_shell": True,
-                "filesystem_confined": payload.get("outside_write") == "denied"
-                and payload.get("host_secret_read") == "denied",
-                "network_denied": payload.get("network") == "denied",
-                "clean_environment": True,
-                "resource_limits": True,
-                "output_bounded": True,
-                "provenance_recorded": True,
-            },
+            controls=controls,
             detail=(
                 "bubblewrap probe passed"
                 if enforced

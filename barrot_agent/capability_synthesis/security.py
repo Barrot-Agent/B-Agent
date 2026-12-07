@@ -105,10 +105,14 @@ def audit_verification(
 
     # 1. A real backend must have demonstrated enforcement, and the executor
     #    must not have been blocked from running.
+    missing_declared = list(sandbox.get("missing_controls") or [])
     record(
         "sandbox_enforced",
-        sandbox.get("enforced") is True and evidence_sandbox.get("enforced") is True,
-        f"backend={sandbox.get('backend')!r} enforced={sandbox.get('enforced')!r}",
+        sandbox.get("enforced") is True
+        and evidence_sandbox.get("enforced") is True
+        and not missing_declared,
+        f"backend={sandbox.get('backend')!r} enforced={sandbox.get('enforced')!r} "
+        f"missing={missing_declared}",
     )
     record("not_blocked", not test.blocked_reason, test.blocked_reason)
 

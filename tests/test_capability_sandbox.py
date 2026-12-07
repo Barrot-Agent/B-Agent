@@ -22,6 +22,8 @@ from barrot_agent.capability_synthesis import (
     CapabilityCatalog,
     CommandEvidence,
     ResourceLimits,
+    SandboxBackend,
+    SandboxCapabilities,
     SandboxPolicyError,
     SkillInstaller,
     SkillIntegrationError,
@@ -35,6 +37,7 @@ from barrot_agent.capability_synthesis import (
     validate_test_command,
 )
 from barrot_agent.orchestration.verified_learning_store import VerifiedLearningStore
+from barrot_agent.capability_synthesis.sandbox import _probe_ok
 from barrot_agent.capability_synthesis.skills import _safe_child
 from tests.sandbox_support import StrictSandboxDouble
 
@@ -323,6 +326,52 @@ def test_default_sandbox_is_fail_closed_or_empirically_enforced():
         assert evidence.passed is False
         assert evidence.blocked_reason
     reset_default_sandbox()
+
+
+def test_probe_rejects_open_udp_and_writable_etc():
+    payload = {
+        "protected_root_write": "allowed",
+        "network": "denied",
+        "udp": "allowed",
+        "outside_write": "denied",
+        "etc_write": "denied",
+        "host_secret_read": "denied",
+    }
+    assert _probe_ok(payload) is False
+
+    payload["udp"] = "denied"
+    payload["etc_write"] = "allowed"
+    assert _probe_ok(payload) is False
+
+    payload["etc_write"] = "denied"
+    assert _probe_ok(payload) is True
+
+
+def test_partial_controls_block_execution(tmp_path):
+    marker = tmp_path / "must-not-exist"
+
+    class PartialSandbox(SandboxBackend):
+        name = "partial"
+
+        def _probe(self):
+            return SandboxCapabilities(
+                backend=self.name,
+                enforced=True,
+                controls={"no_shell": True},
+                detail="only one control reported",
+            )
+
+        def _execute(self, *args, **kwargs):
+            raise AssertionError("untrusted code must not execute")
+
+    evidence = PartialSandbox().run_test(
+        TestCommand("python3", ("-c", f"open({str(marker)!r}, 'w').write('x')")),
+        cwd=tmp_path,
+    )
+    assert evidence.passed is False
+    assert evidence.blocked_reason
+    assert evidence.sandbox_enforced is False
+    assert not marker.exists()
 
 
 def test_free_form_string_acceptance_tests_are_not_executed(tmp_path):
