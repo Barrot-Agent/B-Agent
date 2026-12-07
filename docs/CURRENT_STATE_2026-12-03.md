@@ -172,3 +172,40 @@ TASK_013 complete. `_persist_shift()` in transmutation.py appends every role shi
 **TASK_014 (next):** `current_role()` — read ledger, return last recorded role, or None. ~25 lines, one more test.
 
 **TASK_015 (later):** wire shift_specialist into autonomous_loop.py — scheduler uses role to select tools/validation.
+
+## 14. Update 2026-12-07 — Mission 4 RSI PROVEN end-to-end
+
+**APPROVAL GATE WORKS.** Full cycle verified with real pipeline execution:
+- Baseline rms=-20, current rms=-20, proposed boost_3db
+- Cycle 1 (approval=False): verdict=improved, outcome=needs_approval
+- Cycle 2 (approval=True): verdict=improved, outcome=promoted
+- production_pipeline ran both times (`mix chain applied`)
+
+**Mission 4 components all live:**
+- rsi/budget.py — resource tracker
+- rsi/evaluator.py — independent scorer
+- rsi/loop.py — propose/test/evaluate/promote machinery
+- rsi/real_proposals.py — real callables that re-run pipeline
+- rsi/integration.py — autonomous_loop hook
+- scripts/rsi_cycle.py — manual full-cycle orchestrator
+- Tests: 46 passed, 1 skipped (RSI suite)
+
+**TASK_020 landed.** `produce()` gained `gain_offset_db` kwarg. `mix_master.py` accepts gain offset before LUFS normalization (verified +2.57 dB RMS delta with peak locked at -1.50 — limiter correct).
+
+**What RSI can now do:**
+- Observe task outcome, compare to baseline
+- Propose one bounded parameter change
+- Actually re-run the pipeline with the new parameter
+- Measure the new output
+- Evaluate improvement independently
+- Block promotion until approval granted
+- Promote with approval, record to ledger
+
+**What RSI still cannot do:**
+- Compose better music (sound design is not parameter search)
+- Write new code autonomously (loop only handles numeric metrics, not code diffs)
+- Run continuously without autonomous_loop invocation (integration is wired but not yet exercised in production)
+
+**TASK_021 candidates:**
+- A: Wire integration so autonomous_loop runs RSI cycles during real task execution (proves production trigger)
+- B: Document RSI ceiling honestly and pivot to Mission 1 (XRP) where parameter search has real value (calibration tuning)
