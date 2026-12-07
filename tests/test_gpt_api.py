@@ -28,7 +28,10 @@ class FakeGitHubService:
 @pytest.fixture
 def api():
     service = FakeGitHubService()
-    server = HTTPServer(("127.0.0.1", 0), _build_app(AppConfig(), service=service))
+    server = HTTPServer(
+        ("127.0.0.1", 0),
+        _build_app(AppConfig(gpt_actions_api_key="test-key-not-a-real-secret"), service=service),
+    )
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -45,7 +48,10 @@ def post(port: int, path: str, payload: dict) -> tuple[int, dict]:
         "POST",
         path,
         body=json.dumps(payload),
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": "Bearer test-key-not-a-real-secret",
+        },
     )
     response = connection.getresponse()
     status = response.status
@@ -59,7 +65,12 @@ def test_create_issue_allowed_request_reaches_fake_service(api):
     status, body = post(
         port,
         "/issues",
-        {"owner": "example", "repo": "project", "title": "Document setup", "body": "Add setup notes."},
+        {
+            "owner": "example",
+            "repo": "project",
+            "title": "Document setup",
+            "body": "Add setup notes.",
+        },
     )
     assert status == 201
     assert body["number"] == 17

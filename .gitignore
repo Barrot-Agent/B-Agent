@@ -104,5 +104,11 @@ data/ingest_queue.json
 data/ingest_events.jsonl
 data/refinement_log.jsonl
 data/environment.json
+
+# network guard rate-limit state (runtime, not source)
+.cache/
+
+# Telegram bridge runtime state + audit log
+data/telegram/
 .barrot/telegram_inbox.jsonl
 .barrot/telegram_offset.txt

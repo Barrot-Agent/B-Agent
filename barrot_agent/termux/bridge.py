@@ -15,6 +15,14 @@ class TermuxDropResult:
     reason: str
 
 
+@dataclass
+class TermuxReadResult:
+    success: bool
+    path: str
+    content: str
+    reason: str
+
+
 class TermuxBridge:
     """Create files inside explicitly allowed Termux roots without overwriting user data."""
 
@@ -137,6 +145,46 @@ class TermuxBridge:
         if not isinstance(content, str):
             return TermuxDropResult(False, str(path), "Text content must be a string.")
         return self._create_only(path=path, content=content.encode("utf-8"))
+
+    def read_text(
+        self,
+        *,
+        path: str,
+    ) -> TermuxReadResult:
+        """Read UTF-8 text from an approved Termux filesystem path."""
+
+        try:
+            target = self._resolve_target(path)
+        except ValueError as exc:
+            return TermuxReadResult(
+                success=False,
+                path=str(path),
+                content="",
+                reason=str(exc),
+            )
+
+        try:
+            if not target.is_file():
+                return TermuxReadResult(
+                    success=False,
+                    path=str(target),
+                    content="",
+                    reason="Target is not a file.",
+                )
+
+            return TermuxReadResult(
+                success=True,
+                path=str(target),
+                content=target.read_text(encoding="utf-8"),
+                reason="File read from Termux.",
+            )
+        except Exception as exc:
+            return TermuxReadResult(
+                success=False,
+                path=str(target),
+                content="",
+                reason=str(exc),
+            )
 
     def drop_bytes(
         self,

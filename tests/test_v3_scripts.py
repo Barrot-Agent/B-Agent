@@ -421,6 +421,9 @@ def test_persist_audit_report_is_idempotent_when_main_already_matches(tmp_path: 
 
 def test_self_upgrade_workflow_has_no_active_execution_path_until_dedup_is_verified() -> None:
     workflow = SELF_UPGRADE_WORKFLOW.read_text(encoding="utf-8")
+    runs = "\n".join(
+        line for line in workflow.splitlines() if not line.lstrip().startswith("#")
+    )
 
     assert "workflow_dispatch: {}" in workflow
     assert "permissions: {}" in workflow
