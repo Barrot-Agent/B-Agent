@@ -33,7 +33,7 @@ def test_autonomous_loop_recalls_current_project_memory_but_excludes_stale_and_c
     ledger.add_record(_record(
         "decision",
         "xrp_prediction_strategy",
-        {"strategy": "point-in-time features", "cutoff": "verified"},
+        {"strategy": "point-in-time features", "cutoff": "verified", "credential": "api_key=continuity-secret"},
         source="verified-research-note",
     ))
     old = datetime.now(timezone.utc) - timedelta(days=30)
@@ -71,6 +71,8 @@ def test_autonomous_loop_recalls_current_project_memory_but_excludes_stale_and_c
     assert "candidate-alpha" not in prompt
     assert "candidate-beta" not in prompt
     assert "stale-price" not in prompt
+    assert "continuity-secret" not in prompt
+    assert "[REDACTED]" in prompt
     assert "stale and superseded records excluded" in prompt
 
 
