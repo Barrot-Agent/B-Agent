@@ -49,7 +49,12 @@ from .models import (
     SynthesisStatus,
     TestCommand,
 )
-from .sandbox import SANDBOX_POLICY_VERSION, SandboxBackend, SandboxPolicyError
+from .sandbox import (
+    SANDBOX_POLICY_VERSION,
+    SandboxBackend,
+    SandboxError,
+    SandboxPolicyError,
+)
 from .skills import SkillInstallation, SkillInstaller, SkillIntegrationError
 
 
@@ -668,7 +673,7 @@ class CapabilitySynthesizer:
                         limits=self.skill_installer.limits,
                     )
                 )
-            except SandboxPolicyError as error:
+            except (SandboxPolicyError, SandboxError, OSError) as error:
                 evidence.append(
                     CommandEvidence(
                         command=command.display(),
@@ -683,7 +688,9 @@ class CapabilitySynthesizer:
                             "detail": str(error),
                             "policy_version": SANDBOX_POLICY_VERSION,
                         },
-                        blocked_reason=f"sandbox policy rejected the command: {error}",
+                        blocked_reason=(
+                            f"sandbox refused the command: {error}"
+                        ),
                     )
                 )
         return evidence

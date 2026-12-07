@@ -37,6 +37,7 @@ import json
 import os
 import re
 import select
+import shlex
 import shutil
 import signal
 import subprocess
@@ -740,7 +741,7 @@ class SandboxBackend:
 
         safe_output, _ = redact_secrets(outcome.output[-limits.max_output_bytes :])
         return CommandEvidence(
-            command=" ".join(resolved.argv[:1]) + " " + " ".join(resolved.argv[1:]),
+            command=shlex.join(resolved.argv),
             passed=outcome.exit_code == 0 and not outcome.timed_out and not outcome.truncated,
             exit_code=outcome.exit_code,
             output=str(safe_output),
@@ -763,7 +764,7 @@ class SandboxBackend:
     ) -> CommandEvidence:
         reason = capabilities.detail or "sandbox enforcement is unavailable"
         return CommandEvidence(
-            command=resolved.executable + " " + " ".join(resolved.argv[1:]),
+            command=shlex.join(resolved.argv),
             passed=False,
             exit_code=-1,
             output="",
