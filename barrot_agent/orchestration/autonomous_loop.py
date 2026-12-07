@@ -278,6 +278,14 @@ class BarrotAutonomousLoop:
         """
         if not hasattr(self, "_ccs_attempted"):
             self._ccs_attempted = set()
+            # Pre-load known gaps from disk so we don't waste time on known dead ends
+            try:
+                from barrot_agent.rsi.gap_ledger import read_gaps
+                for gap in read_gaps(limit=100):
+                    if "module" in gap:
+                        self._ccs_attempted.add(gap["module"])
+            except Exception:
+                pass
         if module_name in self._ccs_attempted:
             return False
         self._ccs_attempted.add(module_name)

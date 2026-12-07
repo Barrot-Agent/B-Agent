@@ -77,3 +77,15 @@ def read_gaps(*, ledger_path: str | Path | None = None, limit: int = 100) -> lis
         if len(out) >= limit:
             break
     return out
+
+
+if __name__ == "__main__":
+    import sys
+    gaps = read_gaps(limit=50)
+    if not gaps:
+        print("No capability gaps recorded.")
+        sys.exit(0)
+    print(f"Last {len(gaps)} capability gaps:")
+    for g in gaps:
+        when = g.get("recorded_at", "?")[:19].replace("T", " ")
+        print(f"  [{when}] {g.get('module')} — {g.get('reason', '')[:60]}")
