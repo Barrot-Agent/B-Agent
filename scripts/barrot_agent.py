@@ -872,6 +872,7 @@ class ScriptBrain:
             corpus_context = ""
         if corpus_context:
             system = f"{system}\n\n{corpus_context}" if system else corpus_context
+        system = f"{system}\n\n{instruction}" if system else instruction
         messages: list[dict[str, Any]] = []
         if system:
             messages.append({"role": "system", "content": system})
