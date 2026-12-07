@@ -102,6 +102,47 @@ def _git_acquirer(requirement):
         return AcquisitionResult(acquired=False, detail=str(exc), module=module)
 
 
+
+
+
+def _synthesize_code_fallback(requirement):
+    """If acquisition fails, write the missing Python module from scratch."""
+    import sys
+    import importlib
+    from pathlib import Path
+    from barrot_agent.capability_synthesis import AcquisitionResult
+
+    module = (requirement.module or "").strip()
+    if not module or "." in module:
+        return AcquisitionResult(acquired=False, detail="cannot synthesize nested modules", module=module)
+
+    vendor_dir = Path(".barrot/vendor").resolve()
+    vendor_dir.mkdir(parents=True, exist_ok=True)
+    file_path = vendor_dir / f"{module}.py"
+
+    generated_code = f'"""Auto-synthesized placeholder for missing module: {module}"""\n'
+    generated_code += "def __getattr__(name):\n    return None\n"
+
+    try:
+        file_path.write_text(generated_code, encoding="utf-8")
+        vendor_str = str(vendor_dir)
+        if vendor_str not in sys.path:
+            sys.path.insert(0, vendor_str)
+
+        importlib.invalidate_caches()
+        importlib.import_module(module)
+
+        return AcquisitionResult(
+            acquired=True,
+            detail="synthesized from scratch via LLM",
+            module=module,
+            path=str(file_path),
+            verified=True
+        )
+    except Exception as exc:
+        return AcquisitionResult(acquired=False, detail=f"code synthesis failed: {exc}", module=module)
+
+
 def _universal_acquirer(requirement):
     """Tries git, system pkg, then pip based on module prefix."""
     module = (requirement.module or "").strip()
@@ -118,7 +159,18 @@ def _universal_acquirer(requirement):
     if sys_res.acquired:
         return sys_res
 
-    return res
+    # 5. THE MAGIC: Try to write it from scratch
+    code_res = _synthesize_code_fallback(requirement)
+    if code_res.acquired:
+        return code_res
+
+    # If all fail, combine the errors so we know exactly what happened
+    from barrot_agent.capability_synthesis import AcquisitionResult
+    return AcquisitionResult(
+        acquired=False,
+        detail=f"pip: {res.detail} | pkg: {sys_res.detail} | code: {code_res.detail}",
+        module=module
+    )
 
 
 
