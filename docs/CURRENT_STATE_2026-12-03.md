@@ -209,3 +209,26 @@ TASK_013 complete. `_persist_shift()` in transmutation.py appends every role shi
 **TASK_021 candidates:**
 - A: Wire integration so autonomous_loop runs RSI cycles during real task execution (proves production trigger)
 - B: Document RSI ceiling honestly and pivot to Mission 1 (XRP) where parameter search has real value (calibration tuning)
+
+## 18. Update 2026-12-07 — Universal Acquirer (three tiers)
+
+Barrot now has multi-tier capability acquisition, all proven end-to-end:
+
+| Tier | Prefix | Command | Proof |
+|---|---|---|---|
+| Python | (none) | `pip install <module>` | `cowsay` -> RESOLVED |
+| System | `pkg:` or `apt:` | `pkg install <name>` | `pkg:jq` -> RESOLVED |
+| Git | `git:<url>` | `git clone --depth 1` into `.barrot/vendor/` | `git:github.com/psf/requests` -> RESOLVED |
+
+- `_universal_acquirer` in `autonomous_loop.py` routes by prefix.
+- Fallback: pip first, system package manager if pip fails.
+- All acquisitions timeout-bounded (120s pip/git, 300s system).
+- Fake packages still fail honestly (`xyzzy_nonexistent_zz` -> BLOCKED with real pip error).
+- Wired into `_try_ccs_synthesis`, which the loop calls when a command fails with `ModuleNotFoundError`.
+
+**What this unlocks:** the autonomous loop can now self-heal when any dependency tier is missing, not just pip packages. `ImportError: libsndfile` and "binary not found: ffmpeg" are both resolvable now.
+
+**What's still missing toward "Barrot drops his own bundles":**
+1. Capability gap ledger — when CCS returns BLOCKED, the gap is lost. It should queue for review/retry.
+2. Self-bundling wiring — `self_bundle.py` exists (962 lines) but is unwired.
+3. Task discovery — Barrot doesn't proactively scan for gaps, only reacts to runtime failures.
