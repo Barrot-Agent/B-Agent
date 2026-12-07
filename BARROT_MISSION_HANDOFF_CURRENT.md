@@ -5213,3 +5213,12 @@ Barrot V3 remains the shared execution, orchestration, safety, provenance, autho
 7. Keep Sellbird discovery read-only and Barrot-only until implementation, compliance and campaign approvals are verified.
 
 No merge, branch rewrite, force-push, deployment, secret rotation, Space restart, outbound message, external model transfer, Kaggle submission, paper trade, funds transfer or real-money action occurred.
+
+
+## RUN 20 ADDENDUM — exact-head PR gate evidence — 2026-12-07T02:06Z
+
+Fresh check-runs lookup on the current #1728 head `8b5f5916c2cafb1fe1aae80b0d360a1e5076d240` returned eight checks. The core Tests job passed; dependency `pip-audit` passed; Pages validation passed; **Full repository test suite failed** ([job](https://github.com/Barrot-Agent/B-Agent/actions/runs/47701462263/job/146246238636)); **Verify PR merge tree against current base failed** ([job](https://github.com/Barrot-Agent/B-Agent/actions/runs/47701462261/job/146246238384)); **Merge readiness failed** ([job](https://github.com/Barrot-Agent/B-Agent/actions/runs/47701462325/job/146246238321)). Therefore #1728 is explicitly blocked, not merely awaiting fresh tests. Failure root cause has not yet been retrieved from job logs; do not infer it.
+
+#1730's latest returned check-runs are old (run IDs from 2026-12-02); they show prior green full suite and readiness, but do not certify its current 13-commit-behind state against main. It remains unmergeable as an integration candidate until non-destructive reconciliation and exact-head checks.
+
+The canonical handoff update itself created main commit `e402f4fb7b341beeb882a9a6de694992e1f3ae74`. New main CI, dependency audit and Barrot Auto PR runs were still in progress at the last read: CI `47733061955`, dependency audit `47733061889`, Barrot Auto PR `47733061935`; no conclusions claimed yet. Pages workflow `47733060020` was also running as an automatic push side effect. No integration PR was merged.
