@@ -485,7 +485,29 @@ class BarrotAutonomousLoop:
                 "storage_error": self._redact(str(exc)),
             }
 
+
+    def _write_file(self, path: str, content: str) -> dict:
+        """Safely write a file, preventing path traversal and bad extensions."""
+        from pathlib import Path
+        try:
+            workspace = Path(".").resolve()
+            target = (workspace / path).resolve()
+            
+            # Security: Ensure target is inside workspace
+            target.relative_to(workspace)
+            
+            # Security: Only allow text files
+            if target.suffix not in {".py", ".md", ".json", ".txt", ".yaml", ".yml", ".toml"}:
+                return {"success": False, "error": f"Extension {target.suffix} not allowed"}
+                
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+            return {"success": True, "stdout": f"Wrote {len(content)} bytes to {path}", "stderr": ""}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
     def run(self, goal: str, *, task_id: str | None = None) -> AutonomousResult:
+
         """Run or resume a durable task; pass the returned task_id to continue later."""
         if not isinstance(goal, str) or not goal.strip():
             raise ValueError("goal must be a non-empty string")
@@ -562,7 +584,9 @@ Return ONLY valid JSON using this exact schema:
 }}
 
 CRITICAL EXECUTION RULES:
-- Every command is parsed into argv and executed with shell=False.
+- To write or edit a file, use a JSON object instead of a string:
+  {{"action": "write_file", "path": "barrot_agent/example.py", "content": "print('hello')"}}
+- Every STRING command is parsed into argv and executed with shell=False.
 - There is no shell, pipeline, redirection, command substitution, or command chaining.
 - Use one command per string. Never include shell operators such as semicolon, &&, ||, pipe, >, <, backticks, or command substitution.
 - Never invoke sh, bash, powershell, cmd, curl, wget, pip, npm, or arbitrary executables.
@@ -594,8 +618,20 @@ CRITICAL EXECUTION RULES:
                 self.store.save(task_id, state)
                 continue
             for command in commands:
-                if not isinstance(command, str):
-                    record["execution"].append({"success": False, "error": "Command was not a string"})
+                if isinstance(command, dict) and command.get("action") == "write_file":
+                    try:
+                        res = self._write_file(command.get("path", ""), command.get("content", ""))
+                        record["execution"].append({
+                            "command": f"write_file {command.get('path')}",
+                            "success": res.get("success", False),
+                            "stdout": res.get("stdout", ""),
+                            "stderr": res.get("stderr", ""),
+                            "error": res.get("error", "")
+                        })
+                    except Exception as e:
+                        record["execution"].append({"command": "write_file", "success": False, "error": str(e)})
+                elif not isinstance(command, str):
+                    record["execution"].append({"success": False, "error": "Command was not a string or valid action dict"})
                 else:
                     try:
                         result = self.executor.run(command)
