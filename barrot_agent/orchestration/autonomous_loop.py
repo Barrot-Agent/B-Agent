@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from ..rsi import integration
 from .autonomous_state import AutonomousTaskStore
 from .project_state import ProjectStateLedger
 from .executor import BarrotExecutor
@@ -51,6 +52,28 @@ class BarrotAutonomousLoop:
         self.max_attempts = max_attempts
         self.goal_verifier = goal_verifier
 
+    def _run_rsi_cycle_once(self) -> None:
+        """Run one RSI cycle on the newest build QC report; never fail the loop."""
+        try:
+            builds = self.workspace / "tracks" / "builds"
+            reports = sorted(builds.glob("*/qc_report.json"),
+                             key=lambda path: path.stat().st_mtime)
+            if not reports:
+                return
+            current = json.loads(reports[-1].read_text(encoding="utf-8"))
+            baseline_path = self.workspace / ".barrot" / "rsi" / "baseline.json"
+            baseline = (json.loads(baseline_path.read_text(encoding="utf-8"))
+                        if baseline_path.is_file() else None)
+            result = integration.maybe_run_rsi_cycle(
+                workspace=self.workspace,
+                baseline=baseline,
+                current=current,
+                deficiency_key="increase_gain",
+                approval_granted=False,
+            )
+            print(f"RSI cycle: ran={result['ran']} outcome={result['outcome']}")
+        except Exception as exc:
+            print(f"RSI cycle skipped: {self._redact(str(exc))}")
 
     def _record_task_state(self, task_id: str, goal_hash: str, state: dict) -> dict:
         """Persist a redacted task lifecycle record without copying the goal text."""
@@ -294,6 +317,7 @@ CRITICAL EXECUTION RULES:
                 state["status"] = "complete"
                 self.store.save(task_id, state)
                 self._record_task_state(task_id, goal_hash, state)
+                self._run_rsi_cycle_once()
                 return AutonomousResult(True, len(history), history, task_id, "complete", str(checkpoint))
             self.store.save(task_id, state)
         state["status"] = "paused"
