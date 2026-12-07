@@ -55,11 +55,76 @@ def _pip_acquirer(requirement):
     except Exception as exc:
         return AcquisitionResult(acquired=False, detail=f"pip ok, import failed: {exc}", module=module)
 
+def _system_acquirer(requirement):
+    """Installs system packages via pkg or apt-get."""
+    import subprocess
+    import shutil
+    from barrot_agent.capability_synthesis import AcquisitionResult
+    module = (requirement.module or "").strip()
+    if module.startswith(("pkg:", "apt:")):
+        module = module.split(":", 1)[1]
+
+    pkg_mgr = "pkg" if shutil.which("pkg") else "apt-get" if shutil.which("apt-get") else None
+    if not pkg_mgr:
+        return AcquisitionResult(acquired=False, detail="no system package manager found", module=module)
+
+    try:
+        cmd = [pkg_mgr, "install", "-y", module]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        if proc.returncode != 0:
+            return AcquisitionResult(acquired=False, detail=f"{pkg_mgr} rc={proc.returncode}: {proc.stderr[-300:]}", module=module)
+        return AcquisitionResult(acquired=True, detail=f"{pkg_mgr} install succeeded", module=module, verified=True)
+    except Exception as exc:
+        return AcquisitionResult(acquired=False, detail=str(exc), module=module)
+
+
+def _git_acquirer(requirement):
+    """Clones a git repository into a local vendor directory."""
+    import subprocess
+    from pathlib import Path
+    from barrot_agent.capability_synthesis import AcquisitionResult
+    module = (requirement.module or "").strip()
+    url = module.split(":", 1)[1] if module.startswith("git:") else module
+    vendor_dir = Path(".barrot/vendor")
+    vendor_dir.mkdir(parents=True, exist_ok=True)
+    repo_name = url.rstrip("/").split("/")[-1].replace(".git", "")
+    dest = vendor_dir / repo_name
+
+    if dest.exists():
+        return AcquisitionResult(acquired=True, detail="already cloned", module=module, path=str(dest), verified=True)
+
+    try:
+        proc = subprocess.run(["git", "clone", "--depth", "1", url, str(dest)], capture_output=True, text=True, timeout=120)
+        if proc.returncode != 0:
+            return AcquisitionResult(acquired=False, detail=f"git rc={proc.returncode}: {proc.stderr[-300:]}", module=module)
+        return AcquisitionResult(acquired=True, detail="git clone succeeded", module=module, path=str(dest), verified=True)
+    except Exception as exc:
+        return AcquisitionResult(acquired=False, detail=str(exc), module=module)
+
+
+def _universal_acquirer(requirement):
+    """Tries git, system pkg, then pip based on module prefix."""
+    module = (requirement.module or "").strip()
+    if module.startswith("git:") or module.endswith(".git") or module.startswith("http"):
+        return _git_acquirer(requirement)
+    if module.startswith(("pkg:", "apt:")):
+        return _system_acquirer(requirement)
+
+    res = _pip_acquirer(requirement)
+    if res.acquired:
+        return res
+
+    sys_res = _system_acquirer(requirement)
+    if sys_res.acquired:
+        return sys_res
+
+    return res
+
+
 
 
 
 @dataclass
-
 
 class AutonomousResult:
     success: bool
@@ -226,7 +291,7 @@ class BarrotAutonomousLoop:
             catalog = CapabilityCatalog(workspace=".")
             synthesizer = CapabilitySynthesizer(
                 catalog=catalog,
-                acquirer=_pip_acquirer,
+                acquirer=_universal_acquirer,
                 allow_acquisition=True,
             )
             requirement = CapabilityRequirement(
