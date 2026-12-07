@@ -103,6 +103,34 @@ class VerifiedLearningStore:
             if self._is_verified_payload(record)
         ]
 
+    def retrieve_relevant(self, query: str, *, limit: int = 5) -> list[dict]:
+        """Retrieve verified lessons by deterministic lexical relevance.
+
+        Returned records retain canonical lesson text; generated summaries are
+        never substituted for the underlying evidence.
+        """
+        if not isinstance(query, str) or not query.strip():
+            return []
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise ValueError("limit must be a positive integer")
+
+        import re
+
+        terms = {term for term in re.findall(r"[a-z0-9_]{3,}", query.lower())}
+        if not terms:
+            return []
+        ranked = []
+        for record in self.read_verified():
+            lesson = record["lesson"]
+            words = set(re.findall(r"[a-z0-9_]{3,}", lesson.lower()))
+            overlap = terms & words
+            if not overlap:
+                continue
+            score = len(overlap) / len(terms)
+            ranked.append((score, len(overlap), record.get("recorded_at", ""), record))
+        ranked.sort(key=lambda item: (-item[0], -item[1], item[2], item[3]["lesson_id"]))
+        return [item[3] for item in ranked[:limit]]
+
     def contains(self, lesson: str) -> bool:
         """Return True only when an identical structurally verified lesson exists."""
         lesson_id = self._lesson_id(lesson)
