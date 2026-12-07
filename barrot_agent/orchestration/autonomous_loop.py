@@ -188,7 +188,7 @@ class BarrotAutonomousLoop:
             "obtain current evidence and explicit resolution before relying on this decision."
             for item in relevant_conflicts
         )
-        return "\\n\\n".join(lines) if lines else "No relevant current project records or unresolved conflicts."
+        return "\n\n".join(lines) if lines else "No relevant current project records or unresolved conflicts."
 
     def run(self, goal: str, *, task_id: str | None = None) -> AutonomousResult:
         """Run or resume a durable task; pass the returned task_id to continue later."""
