@@ -863,6 +863,15 @@ class ScriptBrain:
         return _truncate_tool_result(result, self.max_tool_result_chars)
 
     def think(self, message: str, history: list[dict[str, str]] | None = None, system: str | None = None, use_tools: bool | None = None, max_output_tokens: int | None = None) -> str:
+        # Add a bounded, task-relevant slice of the committed corpus to inference.
+        # Corpus retrieval is local and fail-open; provider and token controls are unchanged.
+        try:
+            from barrot_agent.orchestration.brain_context import build_brain_context
+            corpus_context = build_brain_context(message, Path(self.repo_browser.root))
+        except Exception:
+            corpus_context = ""
+        if corpus_context:
+            system = f"{system}\n\n{corpus_context}" if system else corpus_context
         messages: list[dict[str, Any]] = []
         if system:
             messages.append({"role": "system", "content": system})
