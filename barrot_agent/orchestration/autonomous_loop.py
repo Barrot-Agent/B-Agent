@@ -74,6 +74,7 @@ class BarrotAutonomousLoop:
                 "goal_sha256": goal_hash,
                 "execution_status": raw_status,
                 "attempts_completed": int(state.get("attempts_completed", 0)),
+                "checkpoint": self._redact_value(state),
                 "priority": 100,
             },
             "status": status,
@@ -83,6 +84,52 @@ class BarrotAutonomousLoop:
             "supersedes": [item["record_id"] for item in active],
         }
         return self.project_state.add_record(record)
+
+    def _recover_task_checkpoint(self, task_id: str, goal_hash: str) -> dict | None:
+        """Restore a task checkpoint imported from another trusted workspace."""
+        snapshot = self.project_state.load()
+        if any(
+            item["record_type"] == "task" and item["key"] == task_id
+            for item in snapshot["conflicts"]
+        ):
+            raise RuntimeError(f"unresolved project-state conflict for task {task_id!r}")
+        superseded = {
+            rid for item in snapshot["records"] for rid in item["supersedes"]
+        }
+        stale = set(self.project_state.stale_record_ids())
+        candidates = [
+            item for item in snapshot["records"]
+            if item["record_type"] == "task"
+            and item["key"] == task_id
+            and item["record_id"] not in superseded
+            and item["record_id"] not in stale
+            and item["status"] != "rejected"
+        ]
+        if not candidates:
+            return None
+        if len(candidates) != 1:
+            raise RuntimeError(f"ambiguous project-state checkpoints for task {task_id!r}")
+        value = candidates[0]["value"]
+        if value.get("goal_sha256") != goal_hash:
+            raise ValueError("task_id is already bound to a different goal")
+        checkpoint = value.get("checkpoint")
+        if not isinstance(checkpoint, dict):
+            return None
+        if (
+            checkpoint.get("task_id") != task_id
+            or checkpoint.get("goal_sha256") != goal_hash
+            or not isinstance(checkpoint.get("history"), list)
+            or type(checkpoint.get("attempts_completed")) is not int
+            or checkpoint.get("attempts_completed", -1) < 0
+            or checkpoint.get("status") not in {
+                "queued", "running", "paused", "complete", "awaiting_goal_verification"
+            }
+        ):
+            raise ValueError("imported autonomous task checkpoint is malformed")
+        restored = self._redact_value(checkpoint)
+        if restored.get("status") == "running":
+            restored["status"] = "paused"
+        return restored
 
     def record_project_state(self, record: dict) -> dict:
         """Append an objective, decision, evidence item, lesson or other project record."""
@@ -200,6 +247,10 @@ class BarrotAutonomousLoop:
         goal_hash = hashlib.sha256(goal.encode("utf-8")).hexdigest()
         state = self.store.load(task_id)
         if state is None:
+            state = self._recover_task_checkpoint(task_id, goal_hash)
+            if state is not None:
+                self.store.save(task_id, state)
+        if state is None:
             state = {
                 "task_id": task_id,
                 "goal_sha256": goal_hash,
@@ -310,6 +361,7 @@ CRITICAL EXECUTION RULES:
             except Exception as exc:
                 record["planning_error"] = self._redact(str(exc))
                 self.store.save(task_id, state)
+                self._record_task_state(task_id, goal_hash, state)
                 continue
             commands = plan.get("commands", [])
             if not isinstance(commands, list):
@@ -335,6 +387,7 @@ CRITICAL EXECUTION RULES:
                             "error": self._redact(str(exc)),
                         })
                 self.store.save(task_id, state)
+                self._record_task_state(task_id, goal_hash, state)
             verification = self.verifier.verify_python()
             record["verification"] = self._redact_value(verification.checks)
             commands_ok = len(record["execution"]) > 0 and all(
