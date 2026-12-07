@@ -7,6 +7,7 @@ audio pipeline or QC implementation.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from barrot_agent.ingestion.mmi_ledger import MMILedger
@@ -54,6 +55,9 @@ def maybe_run_rsi_cycle(
     Returns {ran, outcome, proposal_key, reason}. A budget stop or any other
     failure is reported as an outcome, never propagated to the task loop.
     """
+    _disabled = os.environ.get("BARROT_RSI_DISABLED", "").strip().lower()
+    if _disabled in ("1", "true", "yes"):
+        return _result(False, "disabled", None, "BARROT_RSI_DISABLED set")
     key = (deficiency_key
            if isinstance(deficiency_key, str) and deficiency_key in PROPOSALS
            else None)
