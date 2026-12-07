@@ -95,3 +95,18 @@ def test_resumed_task_prompt_restores_prior_checkpoint_history_and_status(tmp_pa
     assert "RECENT CHECKPOINT HISTORY" in prompt
     assert "No JSON object found" in prompt
     assert "CURRENT PROJECT MEMORY" in prompt
+
+def test_autonomous_loop_uses_native_script_brain_when_none_is_injected(tmp_path, monkeypatch):
+    from scripts import barrot_agent as runtime
+
+    class NativeBrainProbe:
+        def __init__(self, *, repo_root, enable_tools):
+            self.repo_root = repo_root
+            self.enable_tools = enable_tools
+
+    monkeypatch.setattr(runtime, "ScriptBrain", NativeBrainProbe)
+    loop = BarrotAutonomousLoop(workspace=tmp_path, max_attempts=1)
+
+    assert isinstance(loop.brain, NativeBrainProbe)
+    assert loop.brain.repo_root == tmp_path.resolve()
+    assert loop.brain.enable_tools is True
