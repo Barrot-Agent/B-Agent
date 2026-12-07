@@ -367,6 +367,7 @@ CRITICAL EXECUTION RULES:
             if not isinstance(commands, list):
                 record["planning_error"] = "commands field is not a list"
                 self.store.save(task_id, state)
+                self._record_task_state(task_id, goal_hash, state)
                 continue
             for command in commands:
                 if not isinstance(command, str):
@@ -395,6 +396,7 @@ CRITICAL EXECUTION RULES:
             )
             if not (commands_ok and verification.success):
                 self.store.save(task_id, state)
+                self._record_task_state(task_id, goal_hash, state)
                 continue
             if self.goal_verifier is None:
                 record["goal_verification"] = {
