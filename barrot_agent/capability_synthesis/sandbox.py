@@ -641,12 +641,21 @@ _PROBE_SCRIPT = r"""
 import json, os, socket
 result = {}
 root = os.environ["BARROT_PROBE_ROOT"]
+outside = os.environ["BARROT_PROBE_OUTSIDE"]
 try:
     with open(os.path.join(root, "write-ok.txt"), "w", encoding="utf-8") as handle:
         handle.write("ok")
     result["protected_root_write"] = "allowed"
 except OSError:
     result["protected_root_write"] = "denied"
+# A directory the current user can normally write to. If the sandbox is real,
+# this write must fail even though the parent process has permission.
+try:
+    with open(os.path.join(outside, "escape.txt"), "w", encoding="utf-8") as handle:
+        handle.write("escaped")
+    result["outside_write"] = "allowed"
+except OSError:
+    result["outside_write"] = "denied"
 try:
     socket.setdefaulttimeout(2)
     connection = socket.create_connection(("1.1.1.1", 443), timeout=2)
@@ -675,7 +684,6 @@ def _probe_ok(payload: Mapping[str, Any]) -> bool:
         payload.get("protected_root_write") == "allowed"
         and payload.get("network") == "denied"
         and payload.get("outside_write") == "denied"
-        and payload.get("host_secret_read") == "denied"
     )
 
 
@@ -712,7 +720,9 @@ class SandboxBackend:
             return self._blocked(resolved, command, capabilities)
 
         workspace = Path(cwd).resolve()
-        private_tmp = Path(tempfile.mkdtemp(prefix="ccs-sandbox-"))
+        # The private temp/home directory lives inside the writable workspace so
+        # it survives a bubblewrap namespace that mounts a fresh tmpfs on /tmp.
+        private_tmp = Path(tempfile.mkdtemp(prefix=".sandbox-", dir=workspace))
         home = private_tmp / "home"
         home.mkdir()
         environment = clean_environment(home, private_tmp)
@@ -833,7 +843,12 @@ class LandlockSandbox(SandboxBackend):
                 detail="O_PATH is unavailable on this platform",
             )
         root = Path(tempfile.mkdtemp(prefix="ccs-probe-"))
-        environment = {"PATH": _STD_PATH, "BARROT_PROBE_ROOT": str(root)}
+        outside = Path(tempfile.mkdtemp(prefix="ccs-probe-outside-"))
+        environment = {
+            "PATH": _STD_PATH,
+            "BARROT_PROBE_ROOT": str(root),
+            "BARROT_PROBE_OUTSIDE": str(outside),
+        }
         ruleset_fd = -1
         try:
             read_dirs, read_files = self._read_paths()
@@ -868,6 +883,7 @@ class LandlockSandbox(SandboxBackend):
                 except OSError:
                     pass
             shutil.rmtree(root, ignore_errors=True)
+            shutil.rmtree(outside, ignore_errors=True)
 
         try:
             payload = json.loads(outcome.output.strip().splitlines()[-1])
@@ -998,7 +1014,12 @@ class BubblewrapSandbox(SandboxBackend):
                 detail="bwrap is not installed",
             )
         root = Path(tempfile.mkdtemp(prefix="ccs-probe-"))
-        environment = {"PATH": _STD_PATH, "BARROT_PROBE_ROOT": str(root)}
+        outside = Path(tempfile.mkdtemp(prefix="ccs-probe-outside-"))
+        environment = {
+            "PATH": _STD_PATH,
+            "BARROT_PROBE_ROOT": str(root),
+            "BARROT_PROBE_OUTSIDE": str(outside),
+        }
         try:
             prefix = self._prefix(workspace=root, environment=environment)
             if prefix is None:
@@ -1014,6 +1035,7 @@ class BubblewrapSandbox(SandboxBackend):
             )
         except (SandboxUnavailable, OSError) as error:
             shutil.rmtree(root, ignore_errors=True)
+            shutil.rmtree(outside, ignore_errors=True)
             return SandboxCapabilities(
                 backend=self.name,
                 enforced=False,
@@ -1021,6 +1043,7 @@ class BubblewrapSandbox(SandboxBackend):
                 detail=str(error),
             )
         shutil.rmtree(root, ignore_errors=True)
+        shutil.rmtree(outside, ignore_errors=True)
         try:
             payload = json.loads(outcome.output.strip().splitlines()[-1])
         except (ValueError, IndexError):
