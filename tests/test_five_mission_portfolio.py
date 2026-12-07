@@ -90,7 +90,7 @@ def test_registry_rejects_sixth_mission(tmp_path: Path) -> None:
     extra = copy.deepcopy(manifest["mission_portfolio"]["missions"][4])
     extra["mission_id"] = "us_cohosting_revenue"
     manifest["mission_portfolio"]["missions"].append(extra)
-    with pytest.raises(MissionRegistryError, match="three co-equal"):
+    with pytest.raises(MissionRegistryError, match="five co-equal"):
         MissionRegistry(_write(tmp_path, manifest))
 
 
