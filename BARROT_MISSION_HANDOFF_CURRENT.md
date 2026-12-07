@@ -5222,3 +5222,43 @@ Fresh check-runs lookup on the current #1728 head `8b5f5916c2cafb1fe1aae80b0d360
 #1730's latest returned check-runs are old (run IDs from 2026-12-02); they show prior green full suite and readiness, but do not certify its current 13-commit-behind state against main. It remains unmergeable as an integration candidate until non-destructive reconciliation and exact-head checks.
 
 The canonical handoff update itself created main commit `e402f4fb7b341beeb882a9a6de694992e1f3ae74`. New main CI, dependency audit and Barrot Auto PR runs were still in progress at the last read: CI `47733061955`, dependency audit `47733061889`, Barrot Auto PR `47733061935`; no conclusions claimed yet. Pages workflow `47733060020` was also running as an automatic push side effect. No integration PR was merged.
+
+
+## RUN 21 — integrated checkpoint — 2026-12-07T05:00Z
+
+### Repository state — EXECUTED / VERIFIED
+- Current main at start: `9d64b5668f4541ea5df5a39618d869585e3777a7`; recursive tree: 3,287 entries, complete. Repository access has admin/maintain/push/pull permissions.
+- Latest current-main scheduled XRP Public Market Ingestion: [47748190000](https://github.com/Barrot-Agent/B-Agent/actions/runs/47748190000) — success on exact main SHA. Latest Cross Analysis: [47752194957](https://github.com/Barrot-Agent/B-Agent/actions/runs/47752194957) — success on exact main SHA. Riemann Research Harvest [47742541564](https://github.com/Barrot-Agent/B-Agent/actions/runs/47742541564) — success on exact main SHA. Workflow success does not establish forecast eligibility.
+- No merge performed.
+
+### Current open integration inventory
+- **#1728 audio + V3 continuity — BLOCKED.** Head `8b5f5916c2cafb1fe1aae80b0d360a1e5076d240`; current main comparison: 137 ahead / 15 behind, diverged; merge base `1c66549f1d60dd037c7a75b30897e6885520a18b`; 32 changed paths; GitHub mergeable=false. Exact-head full suite [47701462263](https://github.com/Barrot-Agent/B-Agent/actions/runs/47701462263) failed one test: `tests/test_mission_handoff_contract.py::test_current_mission_handoff_is_concise_and_has_required_state_sections`, because the handoff measured 18,111 characters against a 12,000-character limit (4,894 passed, 1 failed, 4 skipped, 11 warnings, 21 subtests). Exact-head merge-tree [47701462261](https://github.com/Barrot-Agent/B-Agent/actions/runs/47701462261) failed with a content conflict in `BARROT_MISSION_HANDOFF_CURRENT.md` (base blob `17ffdea...`, merge-base blob `7fcce46...`, PR blob `75aaf58...`). Merge readiness [47701462325](https://github.com/Barrot-Agent/B-Agent/actions/runs/47701462325) failed: PR not mergeable, 12 commits behind at that run, Pages approval label absent, and exact-head merge-tree check failed. Core tests, dependency audit and Pages validation passed on that head. Do not merge or force-resolve the handoff conflict.
+- **#1730 XRP receipt continuity — BLOCKED / unique.** Head `4e4ecf8cb87e6dc39cf362bb9ec54a09650073fa`; 19 ahead / 15 behind, diverged; merge base `1c66549f1d60dd037c7a75b30897e6885520a18b`; 12 changed paths. Prior green CI/readiness is stale relative to current main. No independent review submitted. Preserve distinct receipt-recovery and primary-source corrections; reconcile non-destructively before exact-head retest.
+- **#1738 capability synthesis/self-bundling — BLOCKED / mixed scope.** Current head `0d97c7c9cf41a2c417c6768b49391edd62e1476e`; 49 commits, 183 changed files, based on current main at time of PR update. Body claims typed argv, shell=False, OS-level bubblewrap/Landlock probes, default-deny, bounded resources, redacted evidence and 17 adversarial tests. These are PR claims, not independently verified execution evidence. Its five-mission scheduler/manifest changes conflict with the controlling three-mission portfolio; keep supporting capabilities subordinate. Inspect exact diff and exact-head checks before selective extraction. Do not merge wholesale.
+- **#1736** B-ACES candidate factory: unique/partial, unreviewed. **#1734** Hugging Face dependency update: blocked pending compatibility proof. **#1733** Databricks CLI update: unique/unreviewed. **#1727** audio sample playback and **#1732** continuity are source/overlap work; do not close until a verified successor is merged and exact supersession is established.
+
+### Three co-equal mission state
+1. **XRP intelligence/prediction — active.** Scheduled ingestion and cross-analysis execute on main. Event-to-primary-byte receipt linkage, point-in-time reconstruction, leakage-safe chronological tests, baseline superiority, calibration, drift adequacy and shadow outcomes remain insufficient for a directional forecast. Status remains `NOT_ISSUED`; no paper trading or real-money action.
+2. **Professional audio — active.** Main and #1728 contain deterministic composition/rendering, MIDI, aligned-stem and QC paths. The #1728 integration is blocked by full-suite handoff-length failure and a real merge-tree conflict. No new accepted full-song render, blind/level-matched listening, commercial sample-rights clearance or native DAW project is verified in this run. Do not market audio services before finished accepted tracks exist.
+3. **Long-horizon continuity/capability — active.** Main has durable handoff/state and mission coordination infrastructure. The #1728 conflict is specifically in the canonical handoff; do not overwrite either side. Independent-host encrypted recovery and replay-protected transfer remain unverified.
+
+Barrot V3 remains the shared execution, orchestration, provenance, safety, authorization and verification foundation. Exactly these three missions remain co-equal P1. RSI/transmutation are supporting capabilities only.
+
+### Research, platform and commercial controls
+- Existing main research artifacts distinguish SBIC East/Central/West from SBI Holdings; Circle SBI Japan from SBI Ripple Asia; USDC network economics from XRP demand; ASK Coin from XRPL XRP; and public channel attribution from verified personal identity. No new primary-source research claim was independently added in this run.
+- Only ChatGPT-session-to-GitHub authentication/data flow is verified. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks are not proven live connections.
+- Sellbird remains Barrot-technology-only. No new verified prospects, outreach, replies, meetings, proposals or revenue. Sending remains paused.
+
+### DESIGNED / EXECUTED / VERIFIED / NOT VERIFIED
+- **DESIGNED:** three co-equal P1 missions on V3; separate acceptance gates; forecast withholding; one coherent integration per mission; preserve branch history; Barrot-only customer acquisition.
+- **EXECUTED:** fetched current main ref/tree, complete open-PR inventory, current PR metadata, branch ancestry and changed paths, scheduled workflow results, #1728 full-suite log, merge-tree log and readiness log.
+- **VERIFIED:** main SHA/tree; current scheduled ingestion/cross-analysis success; #1728 exact failed test and 18,111-character measurement; actual merge conflict path and conflicting blob identities; #1728 readiness blockers; #1730 current divergence and lack of recorded review; current #1738 head/size and stated scope conflict.
+- **NOT VERIFIED:** new exact-head results after reconciliation; #1738 claimed sandbox remediation; predictive edge; new professional audio quality acceptance; independent-host continuity; other eight platform connections; Sellbird prospecting or revenue.
+
+### Next concrete actions
+1. Keep #1728 as the single audio/continuity integration source. Reconcile its canonical handoff conflict deliberately against current main, preserve both histories, reduce the branch handoff below 12,000 characters, and rerun full suite, conflict-integrity, dependency/security and fail-closed readiness on the exact resulting head. Do not force-push.
+2. Reconcile #1730 independently against current main, retain all unique XRP receipt work, and rerun exact-head tests/security/readiness; obtain required independent review before merge.
+3. Review #1738's current security-remediation diff and adversarial tests, but extract only bounded V3 capabilities compatible with exactly three P1 missions and verified current-main architecture.
+4. Keep forecasts withheld until event receipts and chronological evaluation pass; keep audio commercial use gated by rights and listening acceptance; keep Sellbird outbound paused.
+
+No merge, PR closure, branch rewrite, deployment, Pages authorization, secret operation, provider write, external publication, Kaggle submission, paper trade, funds transfer or outbound message occurred.
