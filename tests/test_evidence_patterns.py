@@ -56,3 +56,23 @@ def test_pattern_report_does_not_fabricate_confidence_or_emergence():
 def test_pattern_report_rejects_string_as_dataset():
     with pytest.raises(TypeError):
         pattern_report("not a dataset")
+
+def test_correlations_pair_values_by_original_row_not_compacted_order():
+    result = identify_correlations([
+        {"x": 1, "y": 2},
+        {"x": 2},
+        {"x": 3, "y": 6},
+        {"x": 4, "y": 8},
+    ])
+    assert len(result) == 1
+    assert result[0]["row_indices"] == [0, 2, 3]
+    assert result[0]["pearson_r"] == pytest.approx(1.0)
+
+
+def test_agi_engine_exposes_pattern_report_without_fixed_confidence():
+    from barrot_agent.agi.agi_reasoning import AGIReasoningEngine
+
+    report = AGIReasoningEngine().advanced_pattern_recognition([1, 2, 3])
+    assert report["patterns"]["sequences"][0]["direction"] == "increasing"
+    assert report["confidence"] is None
+    assert report["timestamp"]
