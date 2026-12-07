@@ -80,7 +80,8 @@ def identify_correlations(data: Sequence[Any]) -> list[dict[str, Any]]:
             "left": left_name,
             "right": right_name,
             "pearson_r": max(-1.0, min(1.0, coefficient)),
-            "sample_size": len(left),\n            "row_indices": shared_indices,
+            "sample_size": len(left),
+            "row_indices": shared_indices,
             "interpretation": "association_only; not_causation",
         })
     return results
