@@ -661,7 +661,13 @@ class CapabilitySynthesizer:
             if not isinstance(command, TestCommand):
                 continue
             try:
-                evidence.append(self.sandbox.run_test(command, cwd=self.workspace))
+                evidence.append(
+                    self.sandbox.run_test(
+                        command,
+                        cwd=self.workspace,
+                        limits=self.skill_installer.limits,
+                    )
+                )
             except SandboxPolicyError as error:
                 evidence.append(
                     CommandEvidence(

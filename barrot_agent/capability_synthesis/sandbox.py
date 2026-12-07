@@ -175,11 +175,12 @@ class _Outcome:
     duration_ms: int
 
 
-def _read_chunk(stream: Any) -> bytes:
+def _read_chunk(stream: Any) -> bytes | None:
+    """Read one chunk. ``None`` means no data yet, ``b""`` means end of file."""
     try:
         return os.read(stream.fileno(), 65536)
     except BlockingIOError:
-        return b""
+        return None
     except OSError:
         return b""
 
@@ -375,6 +376,8 @@ def bounded_run(
                         if not ready:
                             break
                         chunk = _read_chunk(stream)
+                        if chunk is None:
+                            continue
                         if not chunk:
                             eof = True
                             break
@@ -387,6 +390,8 @@ def bounded_run(
                     eof = True
                 continue
             chunk = _read_chunk(stream)
+            if chunk is None:
+                continue
             if not chunk:
                 eof = True
                 break
@@ -693,8 +698,15 @@ class SandboxBackend:
         raise NotImplementedError
 
     # -- execution -------------------------------------------------------
-    def run_test(self, command: TestCommand, *, cwd: Path) -> CommandEvidence:
-        resolved = validate_test_command(command, limits=self.limits)
+    def run_test(
+        self,
+        command: TestCommand,
+        *,
+        cwd: Path,
+        limits: ResourceLimits | None = None,
+    ) -> CommandEvidence:
+        limits = limits or self.limits
+        resolved = validate_test_command(command, limits=limits)
         capabilities = self.probe()
         if not capabilities.enforced:
             return self._blocked(resolved, command, capabilities)
@@ -711,11 +723,12 @@ class SandboxBackend:
                 environment=environment,
                 tmpdir=private_tmp,
                 timeout_s=resolved.timeout_s,
+                limits=limits,
             )
         finally:
             shutil.rmtree(private_tmp, ignore_errors=True)
 
-        safe_output, _ = redact_secrets(outcome.output[-self.limits.max_output_bytes :])
+        safe_output, _ = redact_secrets(outcome.output[-limits.max_output_bytes :])
         return CommandEvidence(
             command=" ".join(resolved.argv[:1]) + " " + " ".join(resolved.argv[1:]),
             passed=outcome.exit_code == 0 and not outcome.timed_out and not outcome.truncated,
@@ -762,6 +775,7 @@ class SandboxBackend:
         environment: Mapping[str, str],
         tmpdir: Path,
         timeout_s: int,
+        limits: ResourceLimits,
     ) -> _Outcome:  # pragma: no cover - overridden
         raise NotImplementedError
 
@@ -888,7 +902,7 @@ class LandlockSandbox(SandboxBackend):
             evidence={"probe": payload, "landlock_abi": _landlock_abi()},
         )
 
-    def _execute(self, resolved, *, workspace, environment, tmpdir, timeout_s) -> _Outcome:
+    def _execute(self, resolved, *, workspace, environment, tmpdir, timeout_s, limits) -> _Outcome:
         read_dirs, read_files = self._read_paths()
         ruleset_fd = _landlock_ruleset(
             read_dirs=read_dirs,
@@ -900,10 +914,10 @@ class LandlockSandbox(SandboxBackend):
                 resolved.argv,
                 cwd=workspace,
                 env=environment,
-                limits=self.limits,
+                limits=limits,
                 preexec=_combined_preexec(
                     _landlock_preexec(ruleset_fd),
-                    _rlimit_preexec(self.limits),
+                    _rlimit_preexec(limits),
                 ),
                 pass_fds=(ruleset_fd,),
                 timeout_s=timeout_s,
@@ -936,9 +950,21 @@ class BubblewrapSandbox(SandboxBackend):
             "--tmpfs",
             "/tmp",
         ]
-        for directory in ("/usr", "/bin", "/sbin", "/lib", "/lib64", "/lib32", "/etc"):
+        for directory in ("/usr", "/bin", "/sbin", "/lib", "/lib64", "/lib32"):
             if Path(directory).exists():
                 args += ["--ro-bind", directory, directory]
+        # Never bind /etc wholesale: that would expose host secrets such as
+        # /etc/shadow to the test. Only the loader, locale and identity files
+        # a Python process actually needs are visible.
+        for etc_file in (
+            "/etc/ld.so.cache",
+            "/etc/localtime",
+            "/etc/nsswitch.conf",
+            "/etc/passwd",
+            "/etc/group",
+        ):
+            if Path(etc_file).exists():
+                args += ["--ro-bind", etc_file, etc_file]
         args += [
             "--bind",
             str(workspace),
@@ -1027,7 +1053,7 @@ class BubblewrapSandbox(SandboxBackend):
             evidence={"probe": payload},
         )
 
-    def _execute(self, resolved, *, workspace, environment, tmpdir, timeout_s) -> _Outcome:
+    def _execute(self, resolved, *, workspace, environment, tmpdir, timeout_s, limits) -> _Outcome:
         prefix = self._prefix(workspace=workspace, environment=environment)
         if prefix is None:
             raise SandboxUnavailable("bwrap is not installed")
@@ -1035,8 +1061,8 @@ class BubblewrapSandbox(SandboxBackend):
             resolved.argv,
             cwd=workspace,
             env=environment,
-            limits=self.limits,
-            preexec=_rlimit_preexec(self.limits),
+            limits=limits,
+            preexec=_rlimit_preexec(limits),
             timeout_s=timeout_s,
             prefix=prefix,
         )

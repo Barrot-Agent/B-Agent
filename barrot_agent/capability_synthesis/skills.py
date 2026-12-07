@@ -29,6 +29,7 @@ from .sandbox import (
     SANDBOX_POLICY_VERSION,
     ResourceLimits,
     SandboxBackend,
+    SandboxError,
     SandboxPolicyError,
     default_sandbox,
     validate_test_command,
@@ -174,7 +175,23 @@ class SkillInstaller:
         for relative, content in recipe.test_files.items():
             _atomic_text(_safe_child(root, relative), content)
 
-        test = self.sandbox.run_test(recipe.test, cwd=root)
+        try:
+            test = self.sandbox.run_test(recipe.test, cwd=root, limits=self.limits)
+        except (SandboxError, OSError) as error:
+            test = CommandEvidence(
+                command=recipe.test.display(),
+                passed=False,
+                exit_code=-1,
+                policy_version=SANDBOX_POLICY_VERSION,
+                sandbox={
+                    "backend": "unavailable",
+                    "enforced": False,
+                    "controls": {},
+                    "detail": str(error),
+                    "policy_version": SANDBOX_POLICY_VERSION,
+                },
+                blocked_reason=f"sandbox execution failed: {error}",
+            )
         capabilities = self.sandbox.probe()
         audit = audit_verification(
             recipe=recipe,

@@ -45,11 +45,11 @@ class StrictSandboxDouble(SandboxBackend):
             evidence={"probe": "test-double", "simulated": True},
         )
 
-    def _execute(self, resolved, *, workspace, environment, tmpdir, timeout_s):
+    def _execute(self, resolved, *, workspace, environment, tmpdir, timeout_s, limits):
         return bounded_run(
             resolved.argv,
             cwd=workspace,
             env=environment,
-            limits=self.limits,
+            limits=limits,
             timeout_s=timeout_s,
         )
