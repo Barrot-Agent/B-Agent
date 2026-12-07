@@ -100,7 +100,7 @@ TOOLS = [
     {
         "name": "flight_recorder_replay",
         "title": "Replay a recorded mission",
-        "description": "Compare two runs of the same mission and skill version. Refuses when fewer than two comparable runs are recorded.",
+        "description": "Compare two runs of the same mission and skill version. Refuses when fewer than two comparable runs are recorded. Records without a version stamp are grouped as 'unstamped'.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -181,20 +181,43 @@ def run_foundry_cycle(goal: str) -> dict:
 
 
 def flight_recorder_replay(mission_id: str, skill_version: str) -> dict:
+    from barrot_agent.flight_recorder import mission_of, version_of
+
     matches = []
+    stamped = True
     for path in sorted(RECORDER.glob("*.jsonl")):
-        for line in path.read_text(encoding="utf-8").splitlines():
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate(lines, 1):
             if not line.strip():
                 continue
             try:
                 record = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if str(record.get("task", "")) == mission_id and str(record.get("skill_version", "")) == skill_version:
-                matches.append({"file": path.name, "cost_usd": record.get("cost_usd"), "minutes": record.get("minutes")})
+            if mission_of(record) != mission_id or version_of(record) != skill_version:
+                continue
+            stamped = stamped and bool(record.get("skill_version"))
+            matches.append(
+                {
+                    "file": path.name,
+                    "line": number,
+                    "round": record.get("round"),
+                    "role": record.get("role"),
+                    "kept": len(record.get("kept") or []),
+                    "rejected": len(record.get("rejected") or []),
+                }
+            )
     if len(matches) < 2:
-        raise ToolError(f"INSUFFICIENT_DATA: {len(matches)} comparable run(s) recorded, 2 required")
-    return {"mission_id": mission_id, "skill_version": skill_version, "runs": matches}
+        raise ToolError(
+            f"INSUFFICIENT_DATA: {len(matches)} comparable run(s) recorded for "
+            f"mission={mission_id!r} skill_version={skill_version!r}, 2 required"
+        )
+    return {
+        "mission_id": mission_id,
+        "skill_version": skill_version,
+        "version_stamped": stamped,
+        "runs": matches,
+    }
 
 
 def reverse_engineer(claims_file: str) -> dict:

@@ -73,6 +73,14 @@ def maybe_run_rsi_cycle(
                 json.dumps(current, indent=2, sort_keys=True) + "\n",
                 encoding="utf-8",
             )
+            _bl = MMILedger(root / ".barrot" / "mmi" / "execution_ledger.jsonl")
+            _bl.append(
+                "RSI_CYCLE",
+                {"outcome": "baseline_established",
+                 "baseline_path": str(baseline_path),
+                 "current": current},
+                source_id="rsi",
+            )
             return _result(True, "baseline_established", None,
                            "baseline established at .barrot/rsi/baseline.json")
 

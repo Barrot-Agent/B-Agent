@@ -421,6 +421,9 @@ def test_persist_audit_report_is_idempotent_when_main_already_matches(tmp_path: 
 
 def test_self_upgrade_workflow_has_no_active_execution_path_until_dedup_is_verified() -> None:
     workflow = SELF_UPGRADE_WORKFLOW.read_text(encoding="utf-8")
+    runs = "\n".join(
+        line for line in workflow.splitlines() if not line.lstrip().startswith("#")
+    )
 
     assert "workflow_dispatch: {}" in workflow
     assert "permissions: {}" in workflow
@@ -483,6 +486,7 @@ def test_barrot_groq_daily_token_limit_fails_without_retry_or_fallback(monkeypat
     import urllib.error
 
     monkeypatch.setenv("REPO", "Barrot-Agent/B-Agent")
+    monkeypatch.setenv("BARROT_LLM_PROVIDER", "groq")
     module = load_script(
         REPO_ROOT / "scripts" / "barrot_agent.py",
         "barrot_agent_groq_daily_limit_no_retry_test",
@@ -514,6 +518,7 @@ def test_barrot_groq_tpm_limit_fails_without_retry_or_waiting(monkeypatch) -> No
     import urllib.error
 
     monkeypatch.setenv("REPO", "Barrot-Agent/B-Agent")
+    monkeypatch.setenv("BARROT_LLM_PROVIDER", "groq")
     module = load_script(
         REPO_ROOT / "scripts" / "barrot_agent.py",
         "barrot_agent_groq_tpm_no_retry_test",
@@ -636,6 +641,7 @@ def test_groq_json_validation_failure_retries_without_response_format(monkeypatc
     import urllib.error
 
     monkeypatch.setenv("REPO", "Barrot-Agent/B-Agent")
+    monkeypatch.setenv("BARROT_LLM_PROVIDER", "groq")
     module = load_script(
         REPO_ROOT / "scripts" / "barrot_agent.py",
         "barrot_agent_json_mode_fallback_test",
@@ -793,6 +799,7 @@ def test_barrot_groq_tpm_413_fails_once_without_retry_or_fallback(monkeypatch) -
     import urllib.error
 
     monkeypatch.setenv("REPO", "Barrot-Agent/B-Agent")
+    monkeypatch.setenv("BARROT_LLM_PROVIDER", "groq")
     monkeypatch.setenv("BRAIN_MODEL", "openai/gpt-oss-120b")
     monkeypatch.delenv("BRAIN_FALLBACK_MODELS", raising=False)
     module = load_script(

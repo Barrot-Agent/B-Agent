@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import math
 import os
+import shutil
 import struct
 import sys
 import tempfile
@@ -904,7 +905,7 @@ def write_pattern_txt(cfg, path, total_bars):
 
 
 def _write_midi_exclusive(midi, path: str | Path) -> None:
-    """Atomically publish a complete MIDI file without replacing an existing path."""
+    """Publish a complete MIDI file without replacing an existing path."""
     target = Path(path)
     fd, temporary_name = tempfile.mkstemp(
         prefix=f".{target.name}.", suffix=".tmp", dir=target.parent
@@ -913,9 +914,34 @@ def _write_midi_exclusive(midi, path: str | Path) -> None:
     temporary = Path(temporary_name)
     try:
         midi.write(str(temporary))
+        if not hasattr(os, "link"):
+            # Termux/Android Python can omit os.link. Reserve the target with
+            # O_EXCL so an existing file is never replaced, then publish the
+            # complete payload. The no-overwrite invariant is preserved; the
+            # publish is exclusive but not hard-link atomic on this platform.
+            try:
+                target_fd = os.open(
+                    target, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644
+                )
+            except FileExistsError:
+                raise FileExistsError(
+                    f"Refusing to overwrite existing MIDI: {target}"
+                ) from None
+            try:
+                with os.fdopen(target_fd, "wb") as destination:
+                    with temporary.open("rb") as source:
+                        shutil.copyfileobj(source, destination)
+                    destination.flush()
+                    os.fsync(destination.fileno())
+            except BaseException:
+                try:
+                    target.unlink()
+                except FileNotFoundError:
+                    pass
+                raise
+            return
         try:
             # Same-directory hard-link publication is atomic and refuses an existing target.
-            # Unsupported filesystems fail closed; never fall back to an overwrite-capable write.
             os.link(temporary, target)
         except FileExistsError:
             raise FileExistsError(

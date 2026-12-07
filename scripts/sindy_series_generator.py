@@ -47,8 +47,10 @@ def generate_series(num_episodes=10):
                 with open(f"{ep_dir}/script.json", "w") as f:
                     json.dump(script, f, indent=2)
                 print(f"✓ Episode {ep_num}")
-            except:
-                print(f"✗ Episode {ep_num} parse error")
+            except (OSError, TypeError, ValueError):
+                # Keep the episode number and the failure class visible; the
+                # next episode still runs.
+                print(f"✗ Episode {ep_num} parse/write error")
 
 if __name__ == "__main__":
     generate_series(10)

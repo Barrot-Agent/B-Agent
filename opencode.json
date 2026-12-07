@@ -19,10 +19,7 @@
       "docling": {
         "type": "local",
         "command": [
-          "uvx",
-          "--from",
-          "docling-mcp[local]",
-          "docling-mcp-server",
+          "/root/.local/bin/docling-mcp-server",
           "--transport",
           "stdio"
         ],
@@ -31,22 +28,20 @@
           "UV_LINK_MODE": "copy"
         },
         "timeout": {
-          "startup": 240000,
+          "startup": 120000,
           "catalog": 120000
         }
       },
       "searxng": {
         "type": "local",
         "command": [
-          "npx",
-          "-y",
-          "mcp-searxng"
+          "/usr/bin/mcp-searxng"
         ],
         "environment": {
           "SEARXNG_URL": "http://127.0.0.1:8888"
         },
         "timeout": {
-          "startup": 90000
+          "startup": 20000
         }
       },
       "barrot": {

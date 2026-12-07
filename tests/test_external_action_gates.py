@@ -292,6 +292,7 @@ def test_dependency_audit_covers_all_declared_manifests_and_runtime_imports() ->
         assert dependency in requirements
         assert dependency in pyproject
 
+
 def test_a2a_worker_deployment_uploads_only_its_required_authentication_secret() -> None:
     content = _read("deploy-a2a-worker.yml")
     assert "workflow_dispatch:" in content

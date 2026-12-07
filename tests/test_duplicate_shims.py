@@ -118,3 +118,16 @@ def test_grant_generator_copies_are_byte_identical():
     stay and are hash-locked instead."""
     assert _sha256("barrot_agent/monetization/grant_generator.py") == \
         _sha256("barrot_agent/tools/grant_generator.py")
+
+
+def test_gemini_client_copies_are_byte_identical():
+    """hf_space/gemini_client.py is imported directly by the standalone Space
+    (and by hf_space/sentiment.py), so it mirrors the canonical module."""
+    assert _sha256("barrot_agent/orchestration/gemini_client.py") == \
+        _sha256("hf_space/gemini_client.py")
+
+
+def test_news_sentiment_copies_are_byte_identical():
+    """hf_space/sentiment.py is the Space's copy of the canonical classifier."""
+    assert _sha256("barrot_agent/analysis/news_sentiment.py") == \
+        _sha256("hf_space/sentiment.py")

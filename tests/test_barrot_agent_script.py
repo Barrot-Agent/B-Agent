@@ -20,6 +20,14 @@ _SINGLE_TASK_BUNDLE = {
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "barrot_agent.py"
 
+@pytest.fixture(autouse=True)
+def select_explicit_groq_test_provider(monkeypatch):
+    # These legacy entrypoint tests exercise the Groq-compatible request path.
+    monkeypatch.setenv("BARROT_LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
+
+
+
 
 def load_script_module(name: str):
     spec = importlib.util.spec_from_file_location(name, SCRIPT_PATH)

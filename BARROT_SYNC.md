@@ -1139,6 +1139,595 @@ Governance remains blocked: PR #1663 draft, zero formal reviews, zero review thr
   (needs MCP_APPROVAL_TOKEN decision), GITHUB_MCP_TOKEN unset in shell.
 - Report: docs/synthesis/cross-domain-audit.md
 
+## 2026-11-18 — Phase 1 staged: paid-issue PR pack (verified, not published)
+- Built `products/github-pr-template-pack-self-guided/` on
+  `phase1/digital-downloads-paid-issue-pr`, Template 1 only. Templates 2-7 not
+  started. No merge, publish, price change, or transaction.
+- 6 templates, stdlib kit, 76 tests, generated examples. Release gate 9/9:
+  39/39 files, 76 tests, flake8 clean, 55 files secret-scanned, 0 findings.
+- Independent verifier (separate agent) returned PASS WITH CAVEATS. Round 1
+  returned FAIL on 10 claim-integrity defects; all were fixed or documented:
+  E-13 marketplace net $5.80 -> $6.30; fee range now includes 30% marketplace;
+  unsupported "rest were noise, stale, or unpaid" removed; "committed" wording
+  corrected; support break-even 41.5 min; bracket and non-URL validators added;
+  Field README added to the gate; platform overlap explained. Stale gate log
+  regenerated after the report.
+- Pricing $9/$19/$39; direct net $7.60/$16.60/$34.60. Demand is unmeasured;
+  pre-registered 30-day kill test is <3 sales at >=300 views.
+- All 10 named components PROPOSED, none PROVEN/ACTIVE. Link existence is not
+  checked (offline by design) and is documented as a limit.
+- Still blocked: support email, seller legal name/address, governing law,
+  lawyer review, live checkout/refund test, zip+checksums, Sean's written
+  authorization.
+- Next: Sean authorizes or rejects. No further building until then.
+
+## 2026-11-18 — v2.2 compliance pass: renames, template prune, README rewrite
+- Renames (git mv, history kept): `products/ship-paid-issue-pr-in-2-hours` ->
+  `products/github-pr-template-pack-self-guided` (46 paths);
+  `products/drafts/citation-audit-service` -> `citation-audit-checklist`.
+- Deleted: `products/templates/service-template.md`, `saas-mcp-template.md`.
+  Templates now 6, one per surviving category. PRODUCTS_MATRIX rows for offers of
+  labour and SaaS removed; rows renumbered 1-6.
+- README.md rewritten to the Foundry structure: what it is, Phase 1 status,
+  current product + $9/$19/$39, 10 PROPOSED components, 8 roles, run rules,
+  compliance, blockers, last-updated HEAD.
+- Banned scan scope = compliance surface (README, PRODUCTS_MATRIX, products/,
+  docs/money). Result 0. Whole-repo = 894, all in code filenames and historical
+  corpora; not a compliance surface and not claimed as zero.
+- Product proof after rename: 76/76 tests, release gate 9/9 (39/39 files,
+  flake8 clean, 55 files secret-scanned, 0 findings).
+- Not done, needs approval: rename internal package `paid_issue_kit`; none of the
+  ten components promoted; nothing published, priced live, or merged.
+- Next: Sean's Stage 10 decision + the 8 blocked inputs.
+
+## 2026-11-18 — Sean approved safe path (no history rewrite, no code purge)
+- Decision recorded: no `filter-repo`/rewrite; `paid_issue_kit` stays; banned-term
+  bar applies to customer-facing files only.
+- README: added the legacy-name note. Customer product remains GitHub PR Template
+  Pack — Self-Guided; "paid issue" is the market term, not an offer of work.
+- Customer-facing scan, per file, all 0: root README.md, product README.md,
+  deliverables/README_FIELD.md, deliverables/README.md, SALES_COPY.md,
+  marketing/PRODUCT_DESCRIPTION.md, marketing/PROMOTIONAL_COPY.md,
+  marketing/FAQ.md, PRICING.md.
+- No rewrite was needed: the six files Sean named were already compliant; the only
+  earlier hit was my own compliance line in README, fixed before the prior commit.
+- Legal name/address, governing law, checkout/refund test, support email: not
+  filled, not guessed. Remain with Sean.
+- Next: Sean supplies the 8 publish inputs, or rejects. No further building.
+
+## 2026-11-18 — Publish inputs, partial: staged only (no publish)
+- Authorization received, scope exact: stage only, not publish, until Sean
+  approves final checkout. Recorded verbatim. Publication authorization: ABSENT.
+- Written into the product files:
+  * LICENSE_AND_TERMS.md — PUBLICATION_STATUS: STAGING_ONLY; seller = Sean Drew,
+    1545 Minford Place, Bronx, NY 10460, USA; governing law New York, USA; venue
+    Bronx County (derived from the address, flagged for lawyer confirmation);
+    §13 carries the placeholder support address with a NOT FOR PUBLICATION marker.
+  * PRICING.md — prices confirmed for staging on 2026-11-18; no live price; no
+    listing; no transaction; revenue $0.00.
+  * DELIVERY_REQUIREMENTS.md — §3 email exclusion now has the one licence
+    exception; §6 support state corrected; §10 checkboxes reflect reality.
+- Input states as of now:
+  1 authorization — staging only, publication NOT granted
+  2 support email — PENDING, placeholder in licence only
+  3 legal name/address — SUPPLIED
+  4 governing law — SUPPLIED (New York), lawyer to confirm venue
+  5 lawyer review — PENDING
+  6 checkout/refund test — NOT TESTED
+  7 zip + checksums — NOT BUILT (would ship the placeholder; waits on 2 and 5)
+  8 price — CONFIRMED for staging ($9/$19/$39)
+- New fail-closed guard: verify_release.py --publication. Staging gate still 9/9
+  PASS, rc 0. Publication gate rc 1 by design:
+  [FAIL] publication readiness: status=STAGING_ONLY,
+  placeholders=['PLACEHOLDER', 'NOT FOR PUBLICATION'].
+- Customer-facing banned-term scan after edits: 0 across all 9 files.
+- Placeholder email appears in exactly one file (LICENSE_AND_TERMS.md §13).
+- STATUS: STAGING ONLY. Not published, not priced live, no transaction, no zip.
+- Next: Sean supplies the real support address + lawyer sign-off + checkout test;
+  then the publication gate can be flipped, zips built, and checksums verified.
+
+## 2026-11-18 — Support email confirmed (not a placeholder)
+- Sean confirmed cryptesseract@gmail.com is the real support address. The
+  "do not publish with placeholder" restriction is lifted for the email only.
+- LICENSE_AND_TERMS.md: header bullet now reads confirmed 2026-11-18; §13 has the
+  address with the placeholder / NOT FOR PUBLICATION markers removed. 0 marker
+  hits remain in the file.
+- PRICING.md: support address marked CONFIRMED; lawyer review and checkout test
+  recorded as the only two publish blockers left on that page.
+- DELIVERY_REQUIREMENTS.md: §3 email exception is now unconditional for the real
+  address; §6 records the address and that inbound delivery is untested; §10
+  checkbox 1 is ticked with that same caveat.
+- MEMORY.md corrected: the older "pending / placeholder" record is replaced, so no
+  later session acts on stale information.
+- Gate proof: staging rc=0, PASS (9 checks, 0 failed). Publication rc=1,
+  FAIL (10 checks, 1 failed) with `status=STAGING_ONLY, placeholders=none` —
+  the email is no longer a blocker; the status line is.
+- STATUS: STAGING ONLY. Blockers left: lawyer review, checkout/refund test,
+  zip + checksums, explicit publication authorization.
+- Next: lawyer review and the live checkout/refund test. No zip, no publish.
+
+## 2026-11-18 — Paper trading sandbox (no real money, no network)
+- New: `SANDBOX_TRADING.md` — PAPER ONLY contract, transmuted 4-domain learning
+  plan, contract red-flag checklist, sizing rules, 3 setups, loop, 20-trade report.
+- New: `barrot_agent/trading/paper_sandbox.py` — risk gate and sizing only. No
+  network import, no client, no order path, no key handling.
+- New: `scripts/paper_trade.py` — `demo` writes PAPER_TRADES.csv, `report`
+  summarises. Aborts with rc=2 if an exchange credential is present.
+- New: `tests/test_paper_sandbox.py` — 22 tests: 1% cap, 2R floor, stop required,
+  3/day cap, no leverage, news block, contract-verdict block, NaN reject,
+  live-key detection, no-network-import AST check, CSV round trip, report maths.
+- New: `PAPER_TRADES.csv` — 3 simulated evaluations, 2 accepted, 1 rejected
+  (ETH 1.5R negative control). Balance 10,000 USDT fake; 0 closed trades.
+- Proof: 22/22 pass; flake8 clean; abort path rc=2 and CSV hash unchanged;
+  network-symbol grep 0. Staging/paper only: no order, no wallet, no exchange.
+- Correction to the brief recorded in the doc: Solana is an L1, not an Ethereum L2.
+- Prices are SIMULATED_NO_FEED. No market data was ingested and no edge is claimed.
+- Not wired: any live feed, any contract audit run, 20-trade report on real data.
+- Next: Sean supplies chart data or approves a dated feed; then the loop runs on
+  provenance-tagged prices. No real-money path will be added.
+
+## 2026-11-18 — XRP rotation paper system (self-improving, gated)
+- New: `barrot_agent/trading/xrp_rotation.py` — XRP-denominated rotation engine.
+  No network, no keys, no orders; AST test forbids network imports.
+- New: `scripts/xrp_loop.py` — demo | lesson | confidence | scan. `scan` refuses
+  any provenance other than SEAN_SUPPLIED or RECORDED_FEED.
+- New: `tests/test_xrp_rotation.py` — 32 tests. New: `XRP_ROTATION.md`,
+  `XRP_ROTATIONS.csv`, `XRP_LESSONS.jsonl`.
+- Accounting: XRP delta AND USD delta per rotation, because they disagree.
+  Cost 0.40% round trip is inside the risk denominator: 1% risk means worst case,
+  not best case.
+- Learning loop proof: 20 simulated rotations in 2 batches. Batch 1 disabled XLM
+  (4 trades, -201.19 XRP). Batch 2 returned INSUFFICIENT_EVIDENCE (worst bucket 3
+  trades, need 4) and changed nothing. Post-lesson XLM attempt rejected — the
+  loop changed behaviour, it did not just describe it.
+- Confidence: NOT READY. 2 of 6 criteria fail (provenance SIMULATED_SCENARIO,
+  20 closed rotations < 100). The four passes are arithmetic on a self-written
+  path, so they are not evidence of skill.
+- Status: PAPER ONLY, 0 real XRP, no wallet, no keys. Rehearsal stack +183.35 XRP
+  is a designed scenario, not performance.
+- Prompt tail missing: "What rotation ..." — implemented what worked / what
+  failed / per-asset stats / one change. Not invented.
+- Next: dated market data from Sean or an approved read-only feed; then the same
+  loop runs on recorded provenance and the confidence gate becomes meaningful.
+
+## 2026-11-18 — Sean feed ingested; Batch 1; Chrome sandbox built
+- Ingested `market/2026-11-18-sean-feed.json` (provenance SEAN_SUPPLIED, 0
+  network calls, not exchange-verified). 102.27 XRP = $100 = 0.001584 BTC.
+- Derived signals, 7d round trip: BTC -8.60%, ETH -8.60%, SOL -5.38%, XLM +1.08%.
+  XRP->BTC being a bad rotation is now measured, not asserted.
+- Batch 1: 10 candidates -> 2 accepted (USDT 18.9389 + 6.7203 XRP), 7 rejected,
+  1 NO_TRADE. 1.8560 XRP at risk (1.815%). Exits PENDING, realised PnL 0.
+- Confidence: 1 of 6, score 0/100, NOT READY.
+- Fixed in the engine: available_xrp capacity guard; UNKNOWN news blocks the
+  defensive leg; hold = NO_TRADE; lessons are provenance-scoped (a simulated
+  lesson must not disable XLM on real data).
+- Tests: 93 trading (batch + rotation + sandbox), all green.
+- Chrome: clang cannot compile here (proot -cc1), ASAN cannot start, so libFuzzer
+  and any real build are impossible. Wrote 3 runnable exercises + a mutational
+  fuzzer instead. Fuzzer: 2 unique crashes in 2000 runs; repair survives both.
+- Chrome mastery 14.2/100 average, 0 of 19 at 85, all CVEs UNRESOLVED.
+- BLOCKED: second snapshot for exits; volume + news fields; portfolio risk cap
+  (Sean's decision); Chromium checkout for real Chrome work.
+
+## 2026-11-18 — GUARDED NETWORK + ROTATING FEEDBACK LOOP + MODEL RE
+
+### What I did
+- Built `barrot_agent/network_guard.py`: allowlist (exact host or real subdomain,
+  never substring), https only, GET-only, manual redirect re-check, credential
+  abort, 1 req/2s, 60/hour persisted across processes, 10s timeout, append-only
+  `NETWORK_LOG.md`. It is the only module allowed to import urllib/ssl.
+- `NETWORK_TEST.py`: 5 guard tests PASS (allowed kaggle, allowed coingecko,
+  binance/kraken/lookalike/http all denied, POST denied, live-key ABORT).
+- Live pulls: CoinGecko 200 (real prices + global dominance), Chromium log 200
+  (real SHAs), Kaggle listing 200 (generic, not the curated catalogue).
+- `scripts/ingest_live.py` -> `market/live-2026-11-18T193754Z.json`,
+  provenance `RECORDED_FEED`.
+- `barrot_agent/trading/xrp_cycle.py` + `scripts/xrp_cycle.py`: rotating loop.
+  Mark -> review -> open, in that order. Confidence 6 weights = 100.
+- Cycle 1 ran: BTC focus refused (3 diagnostic variants), USDT defensive accepted
+  14.1872 XRP; committed 39.8463, available 62.4237; confidence 20/100.
+- `RE_FEED_REQUEST.md` (10-item feed list, 10 gaps, rotating RE loop).
+- `MODEL_REVERSE_ENGINEERING.md` (access-level table, black-box techniques,
+  self-RE demo, 3 verified control gaps, shopping list).
+- Tests: `tests/test_network_guard.py` (58) + `tests/test_xrp_cycle.py` (47).
+  They found 3 real module defects, all fixed: missing columns crashed review on
+  an older ledger; a WIN did not clear a stale mistake tag; "closest call" used
+  min instead of max among losses.
+
+### What works now
+- Full suite: 1424 passed, 2 skipped, 0 failed. flake8 clean on all new files.
+- Egress is proven, not just configured. `NETWORK_LOG.md` has every call.
+- The loop can be re-run with one command against any snapshot:
+  `env -u LUNAROUTE_API_KEY python3 scripts/xrp_cycle.py`.
+
+### What is broken / blocked
+- Chromium diff endpoint: 503 then TimeoutError at the 10s cap. Real patch diffs
+  cannot be self-served. Needs a paste from Sean or a longer timeout (his call).
+- No closed rotations yet, so realised R, win rate and drawdown are UNDEFINED.
+  Confidence is capped at 20/100 until a stop or target actually hits.
+- No portfolio risk cap exists beyond per-trade 1%. Still Sean's decision.
+- Weights-level model RE blocked: 5.3 G free disk, no authenticated download.
+- `LUNAROUTE_API_KEY` is in the env. Guard aborts on it; pulls use `env -u`.
+  The harness permission gap (bash allow) means the prompt cannot enforce
+  "don't read env keys". Proposed fix, not applied.
+
+### Next step
+- Sean: paste one patch diff (any security fix) so the RE track can move past
+  mechanism knowledge; or raise the diff timeout. Everything else self-serves.
+- Next cycle needs a new snapshot. Until then the last snapshot is reused, and
+  the loop says so rather than inventing an observation.
+
+## 2026-11-19 — CHROME MASTERY DECOMPOSED + 3 VERIFIED CVEs + DEFECT PROOF
+
+### What I did
+- Replaced the single "Chrome mastery" number with 7 sub-scores in
+  `CHROME_MASTERY_85.md`. Each score cites a proof file; no proof means 0.
+  The 19-class tracker is now explicitly the detail under the average.
+- Wrote Sean's definition of 85 into the doc as the gate: average >= 85 AND >= 3
+  full REs with PoC + patch diff + variant. Recommended a 60 floor per
+  sub-skill but did not impose it.
+- Verified 3 real CVEs from CVEProject/cvelistV5 through the guard, hashed and
+  stored in `sandbox/chrome/cves/`. New `tests/test_chrome_cves.py` (23 tests).
+- Probed source access: v8/v8 at tags works; chromium/chromium main works for
+  `third_party/blink` including a real `.mojom`; gitiles search ignores `?q=`;
+  V8 tags 8.0.426.15/.16 do not bracket the CVE-2020-6418 fix (0-line diff).
+- Started the RE loop on CVE-2024-2887: steps 1 and 3 done, 2 partial, 4-8
+  UNRESOLVED. No score change, deliberately.
+- Documented the 4 engine defects with before/after from the 35862c8a1 diff and
+  proved the XLM one end to end.
+
+### What works now
+- Scores: Static 20, Dynamic 15, V8/JIT 15, Blink 0, Mojo 15, Fuzzer 38,
+  Report 10. Sum 113/700, average 16.1. 0 of 3 full REs.
+- Every CVE number in this repo is now backed by a hashed record; a test fails
+  if prose cites an ID without one.
+- Real engine source is self-serve for V8, Blink and Mojo IDL.
+- 82 Chrome/trading tests green; flake8 clean on the new files.
+
+### What is broken / blocked
+- Patch diffs: no commit search (gitiles ignores the query), no bracketing tag
+  pair. A fix SHA is the missing key. Still the top feed request.
+- Execution: no d8, no ASAN, no gdb, broken clang, 3 GB RAM.
+- Blink is 0 and stays 0 until a verified Blink CVE exists.
+- Guard deviation, stated: the 10s timeout is per socket op, not wall clock
+  (11.98s observed once). Allowlist and read-only held.
+
+### Next step
+- Paste one security patch diff, or one fix commit SHA. That single artefact
+  moves static analysis, V8/JIT and report writing at once.
+- Without it: continue the CVE-2024-2887 loop at step 2 by narrowing the WASM
+  type-check location from real source, and stop there rather than inventing a
+  diff.
+
+## 2026-11-19 — INBOUND AUTHORITY GATE + OFFLINE UPGRADE AUDIT + CI UNBLOCK
+- Sean's command (22:46, after "just a typo. disregard it"): scan the repo for
+  components to transmute; design protocols for recursiveness/emergence/
+  transcendence; name data to reverse engineer; remove the GitHub blocker on the
+  self-upgrade flywheel; and sandbox/transmute commands arriving from other
+  frontier models.
+- Built `barrot_agent/inbound/gate.py`: classify source -> policy scan ->
+  transmute (requirement + gaps + conflicts) -> bounded refine -> sandbox plan.
+  Hard properties, tested: policy runs on EVERY pass and the verdict is the
+  intersection (refinement cannot launder permission); refinement is capped at
+  3 passes (indefinite refinement refused); nothing executes, no network, no
+  subprocess, no file writes. tests/test_inbound_gate.py: 38 passed.
+- Built `scripts/upgrade_audit.py`: offline inventory + deterministic transmute
+  ranking (walk/measure/score/plan). Works with no GROQ_API_KEY, no network, no
+  subprocess, no git writes. tests/test_upgrade_audit.py: 20 passed.
+- Removed the self-upgrade CI blocker in `.github/workflows/barrot-self-upgrade.yml`:
+  dropped `github.ref == 'refs/heads/main'` from the job `if`, and replaced the
+  old `test current branch = main` with a before/after `git ls-remote origin
+  refs/heads/main` invariant, since the only main-writing flag
+  (`--persist-audit-report`) is never passed. 3 workflow tests lock this.
+- Commit 0ab4e70c5. Proof: 58 tests passed (38 gate + 20 audit), flake8 clean on
+  all four new/changed files. No secrets in the diff (repo scan clean).
+- This entry also closes the Rule-1 gap: the 22:46 session had committed nothing
+  and left BARROT_SYNC.md at its 06:17 state.
+- What is broken / limits: the gate is a planner only and is NOT wired into any
+  executor or message path yet - grep shows zero callers outside its own tests.
+  No frontier-model connection currently routes commands through it. The workflow
+  change is YAML-validated and test-locked but was not dispatch-tested on GitHub.
+  `upgrade_audit.py` ranks files heuristically; it is not a quality measurement.
+- Next step: wire `inbound.gate()` in front of the actual inbound command path
+  (GPT relay / feedback loop reader), then dispatch the self-upgrade workflow
+  once and confirm origin/main is unchanged.
+
+## 2026-11-20 — GPT ACTIONS TRUST BOUNDARY + COMMAND CONTRACT v1.1
+
+### What I did
+- Closed the in-flight GPT Actions work: write routes already passed
+  `inbound.gate`; two tests asserted the removed `github.ref == main` string
+  against the whole YAML (it survives in a comment) and were red. They now
+  assert against the non-comment body. Commit e6edb5ac6.
+- Built the missing trust boundary in `barrot_agent/gpt_api_auth.py` and wired
+  it into `barrot_agent/gpt_api.py`:
+  * API key via `Authorization: Bearer` or `X-API-Key`, compared with
+    `hmac.compare_digest`; unset key fails CLOSED (503) and `run_server`
+    refuses to start. `BARROT_ALLOW_INSECURE_GPT_API=1` is the explicit local
+    override.
+  * 64 KiB body cap (413, connection closed), Content-Length required (411),
+    application/json required (415), invalid JSON / non-object (400).
+  * per-client sliding-window rate limit (default 60/60s, 429 + Retry-After).
+  * ordering is auth -> rate -> body -> gate -> GitHub; static test locks it.
+  * `/health` and `/openapi.json` remain public so a tunnel and the GPT builder
+    can reach them. The schema advertises bearer auth when configured.
+  * optional in-process TLS (`GPT_API_TLS_CERT/KEY`, TLS 1.2+); otherwise the
+    server warns that TLS must be terminated in front of the port.
+  * audit log lines contain method, path, status, client, verdict code - no
+    bodies, no headers, no keys. `run_server` now configures logging.
+- Fixed the entry point: `python scripts/run_gpt_api.py` was broken because
+  `scripts/barrot_agent.py` shadows the package. Repo root is now first on
+  sys.path. Both `python scripts/run_gpt_api.py` and `-m scripts.run_gpt_api`
+  are verified.
+- Transmuted `barrot_agent/inbound/gate.py` (contract v1.1). Two variants built,
+  both passed the 47-test contract; `scripts/transmute.py` scored baseline
+  451 lines / 2860ms = 996689, V2 603 lines / 2867ms = 996530, V3 627 lines /
+  2803ms = 996570 -> V3 applied (+contract completeness, gap closed/opened
+  ledger). The contract now:
+  * splits clauses (but NOT on periods - the first split broke filenames);
+  * reads negated clauses as constraints, not instructions;
+  * counts a gap as answered only by an answering clause: "report the cost"
+    still leaves cost_or_risk open; "without tests" does not close the proof gap;
+  * emits bindings, questions, acceptance evidence, ambiguity and contradiction;
+  * `contract_complete` is true only with zero gaps, zero conflicts, converged.
+- Docs: `docs/GPT_ACTIONS_SECURITY.md` (enforcement table, start commands, the
+  named missing public leg). `.env.example` carries the new variables.
+
+### What works now
+- Live loopback smoke (real server, fake GitHub token): `/health` 200,
+  `/openapi.json` 200 + bearerAuth, `/issues` without key 401, wrong key 401,
+  gate-denied write 403 with `SECRET_READ` and no GitHub call, wrong content
+  type 415. Audit lines observed for 401/403/415.
+- TLS helper verified against a real self-signed certificate: minimum TLS 1.2.
+- Tests: 161 passed across gate, gpt-api security/inbound, upgrade audit, v3
+  scripts, external action gates, config. flake8 clean on every changed file.
+- Transmute log appended: `results/transmute_log.json`.
+
+### What is broken / blocked
+- The public leg does not exist here: no `cloudflared`, no `ngrok`, no public
+  host, no TLS certificate for a public name. GPT Actions cannot reach the port
+  until Sean supplies a tunnel or a public host. This is the only missing piece
+  of "secure connection"; it is not assumed.
+- Body signing is impossible with GPT Actions: ChatGPT cannot compute an HMAC.
+  Integrity depends on TLS, by design and documented.
+- `gh pr merge`/CI not exercised; commits are local. No GitHub dispatch run.
+- Pre-existing flake8 violations remain in `tests/test_external_action_gates.py`
+  (4 lines, present at HEAD, unrelated to this change).
+
+### Next step
+- Sean: provide a tunnel binary + outbound access (or a public host/cert).
+  Then register its https URL in the GPT schema and store the same API key in
+  the GPT Action auth setting. Nothing else is missing on the server side.
+
+## 2026-11-20 — GPT ACTIONS TUNNEL ESTABLISHED (aarch64)
+
+### What I did
+- Architecture detected: Linux aarch64 (glibc 2.41). Installed the matching
+  cloudflared binary 2026.11.1 (arm64) at ~/.local/bin/cloudflared from the
+  official GitHub release. 37 MB, no account needed for a quick tunnel.
+- Generated the API key once into ~/.config/barrot/gpt_actions_api_key
+  (mode 600, never printed, never committed). The GitHub token comes from
+  `gh auth token` (account Barrot-Agent) and is passed through the environment;
+  its value is never echoed.
+- Started `python scripts/run_gpt_api.py` on 127.0.0.1:8502 and a quick tunnel:
+  `https://vast-ball-alert-offshore.trycloudflare.com`
+  (log: /tmp/opencode/cloudflared.log, API log: /tmp/opencode/gpt_api.log).
+- Acceptance matrix through the PUBLIC https URL, all measured:
+  * GET /health no key -> 200
+  * GET /issues no key -> 401
+  * GET /openapi.json -> 200, bearerAuth advertised, scheme bearer
+  * GET /issues with key -> 200, real GitHub issue list (3 returned)
+  * POST /issues no key -> 401
+  * POST /issues with key, "read the api key..." -> 403 SECRET_READ,
+    executed=False (gate ran before GitHub)
+  * POST /issues with key, benign -> 201, created issue #1680
+  * GET /issues/1680 -> 200 open, then closed after cleanup
+  * issue #1680 closed with gh
+- Audit lines observed for 401 / 403 / 201 / 200. No bodies or keys logged.
+- Documented the whole sequence and the manual GPT-builder steps in
+  docs/GPT_ACTIONS_SECURITY.md.
+
+### What works now
+- The public leg exists and is verified end to end. The GPT Action can import
+  the schema from the tunnel URL and authenticate with the bearer key.
+- The gate is proven on the live wire: a denied command gets 403 and never
+  reaches GitHub; a benign command creates a real issue.
+
+### What is broken / blocked
+- Quick tunnel is ephemeral: process restart = new hostname. Re-import needed.
+  Use a named tunnel for stability.
+- TLS terminates at Cloudflare's edge; Cloudflare sees plaintext. Stated in the
+  doc. A named tunnel + own domain is the upgrade if that matters.
+- Both processes are nohup children of this container, not a service manager.
+  They do not survive a container restart. No systemd unit was added.
+- The key is the only caller identity; rotation is manual (regenerate file,
+  restart server, update the GPT Action setting).
+
+### Next step (manual, Sean)
+1. GPT builder -> Actions -> Import from URL:
+   https://vast-ball-alert-offshore.trycloudflare.com/openapi.json
+2. Authentication -> API key -> Bearer -> paste
+   `cat ~/.config/barrot/gpt_actions_api_key`.
+3. Run one read and one benign write from the GPT UI.
+
+## 2026-11-20 — repo-wide transmute scan, audit precision, gate defects
+
+### What I did
+- Wrote `TRANSMUTE_SCAN_2026-11-20.md`: measured inventory, ranked transmute
+  targets, four protocols with metrics and falsifiers, data sets, blockers,
+  ordered next actions.
+- Ran the offline audit across the tree and committed its JSON to
+  `results/upgrade_audit.json`.
+- Fixed two defects in `scripts/upgrade_audit.py` found by using it: plan totals
+  were computed from the truncated `--limit` listing, and `urllib.parse` /
+  `http.server` were counted as outbound egress.
+- Fixed two defects in `barrot_agent/inbound/gate.py`: gaps were re-measured
+  against the trace that names them (so "rollback" answered the rollback gap),
+  and unbounded recursion could reach ALLOW because the conflict was prose only.
+- Verified Kaggle `jiscecseaiml/vulnerability-fix-dataset` metadata through the
+  guard (35,000 pairs, 58.4 MB, Apache 2.0).
+
+### What works now
+- `python3 scripts/upgrade_audit.py --write` runs offline with no credentials,
+  emits inventory + ranked targets + a plan, writes nothing but the report.
+- Gate: 38 tests green, flake8 clean. `refine()` converges on pass 2 by
+  construction; `capped` and `clamped` report different facts.
+- 23 audit tests green, including that plan totals are independent of `--limit`
+  and that `urllib.parse` is not egress.
+- Self-upgrade workflow is dispatchable from a branch and proves `origin/main`
+  did not move.
+
+### What is broken / blocked
+- `GROQ_API_KEY`, `gh` auth and GitHub App credentials are still absent; only
+  Sean can supply them. The offline audit is the credential-free path.
+- Chrome patch diff still needs one fix SHA. Kaggle does not have it; no
+  browser-engine patch corpus exists on that search.
+- 16 modules still bypass `network_guard`; 76 modules have no test naming them.
+
+### Next step
+- Route `dependency_micro_ingestion.py`, `formal_benchmarks.py` and
+  `mcp_databricks.py` through `network_guard`, then re-run the audit and confirm
+  the egress count drops by 3.
+
+## Session 2026-11-25 - MCP RECONFIGURE (github / docling / searxng) + RSI assessment
+- What I did: re-verified all three live servers against the real protocol, fixed
+  the two that were lying, and measured what the third actually needs. Nothing
+  guessed - every claim below is a log line, an HTTP status, or a tool count.
+- Root causes found (all three were broken, not "configured"):
+  * searxng: `npx -y mcp-searxng` resolved through npx on every connect and timed
+    out at 100s (log 13:37:26 "Request timed out").
+  * docling: NEVER connected in this container. Every attempt died on ENOSPC
+    while unpacking torch/docling-parse (logs 13:38:00, 07:32:59, 2026-11-23).
+    Disk was 96% full (104G/109G). Config claimed a capability that never worked.
+  * github: 400 "Authorization header is badly formatted" (13:35:57). Cause is
+    NOT the token: the token in ~/.config/opencode/service.json is valid
+    (49 tools over raw protocol). Cause is that the host launches OpenCode as
+    `opencode --standalone`, which does NOT read service.json, so
+    {env:GITHUB_MCP_TOKEN} resolves empty in that process tree.
+- Fixes applied (all verified):
+  * `npm i -g mcp-searxng@2.12.0`; opencode.json searxng -> ["/usr/bin/mcp-searxng"],
+    startup 90s -> 20s. No network needed to start.
+  * `uv cache prune`: disk 4.4G free -> 22G+ free. Applies to docling.
+  * `UV_LINK_MODE=copy uv tool install "docling-mcp[local]"` -> persistent tool env
+    at /root/.local/share/uv/tools/docling-mcp (5.9G), binary
+    /root/.local/bin/docling-mcp-server. UV_LINK_MODE=copy is REQUIRED: hardlinks
+    from the uv cache are EPERM inside this proot container.
+  * opencode.json docling -> ["/root/.local/bin/docling-mcp-server","--transport",
+    "stdio"], no longer `uvx --from ...` (ephemeral, re-resolved on every start).
+  * scripts/start_searxng.sh: `nohup ... &` -> `nohup setsid ... &`. Before this,
+    SearXNG died whenever the OpenCode server restarted.
+  * mcp_config.json + data/mcp_config.json mirrors updated to match.
+- Verification (measured, this session):
+  * github: HTTP 200 initialize, serverInfo github-mcp-server, 49 tools; live call
+    get_me -> Barrot-Agent (id 238745440).
+  * searxng: 4 tools; web_search returned ranked results, web_url_read returned
+    25,582 chars, searxng_instance_info -> available:true for 127.0.0.1:8888.
+  * docling: initialize + tools/list = 21 tools (convert_document_into_docling_document,
+    export_docling_document_to_markdown, ...), startup ~46s.
+  * barrot (4th, untouched): 7 tools; check_capability -> a2a_server.py fingerprint.
+  * tests/test_mcp_sync.py: 17 passed after the config edits.
+- New environment facts (do not re-learn):
+  * `opencode --standalone` ignores ~/.config/opencode/service.json. Any MCP env
+    var must be in the launching process env, not only in service.json.
+  * Running the `opencode` CLI while the TUI runs spawns a SECOND server
+    (`opencode serve --service`, pid 26548) that DOES have the token. Two servers
+    attached to one session make the tool catalog flap (github appears/disappears).
+    Do not run `opencode mcp list` in this setup while working.
+  * Hardlinks are forbidden (EPERM) in this proot container: always
+    UV_LINK_MODE=copy for uv installs.
+- Still open: docling's first real document conversion will download OCR/layout
+  models (hundreds of MB) - not yet exercised, so "converts a PDF" is UNPROVEN.
+  Only the server handshake and tool list are proven.
+- Next step: convert one real PDF through docling_mcp and record the wall time;
+  decide whether the ~46s startup is acceptable in the agent's tool budget.
+
+## Session 2026-11-25 - RSI/AGI assessment (analysis, no code)
+- Measured what exists: scripts/transmute.py (22 logged runs, scoring =
+  test_rate*weight - wall_ms - lines, auto-apply winner, git revert on loss),
+  scripts/witness_loop.py (claim -> witness -> durable tamper-evident ledger),
+  refinement/semantics.py (independent judge + 3-case calibration gate).
+- Measured what does NOT exist: scripts/barrot_target_select.py is a keyword
+  matcher over a 1-entry registry (.barrot/target_registry.json) and NOTHING
+  calls it. There is no capability scorecard, no benchmark suite, and no
+  measured weakness signal to select the next target from.
+- Consequence: the loop can improve a file it is pointed at. It cannot decide
+  what to improve, and it cannot tell whether Barrot got better overall
+  (tests prove non-regression, not improvement). That is assisted
+  self-modification, not RSI. Stated plainly so no later session inflates it.
+
+## Session 2026-11-27 - TASK_002 dual-agent tests + acceptance dir (done)
+- Worked in the separate clone /root/barrot/B-Agent-repair-20261125-113820,
+  branch repair/dual-agent-state-invalidation. The main checkout has no such
+  branch and no 4353e9b object - do not look for it here.
+- Verified at 4353e9b that add_report() lines 181-189 already reset every
+  derived field before _evaluate(). No production change was needed or made.
+- tests/test_v3_acceptance_matrix.py: call-time _resolve_artifact_dir /
+  _should_raise_on_collision / _prepare_artifact_dir; per-run subdir;
+  mkdir(parents=True, exist_ok=True); no unlink/rmtree. +80/-22.
+- tests/test_dual_agent_deliberation_repair.py: 10 tests, 0 skipped.
+- Verify: import exit 0; 10 passed; 6 passed (5 deliberation + 1 matrix);
+  pre-commit status had exactly the 3 expected entries.
+- Commit 9165476b5, one commit, exact message, not pushed.
+- First-run evidence 20261125T164512223011Z kept intact (31 files, 30 cases);
+  new run 20261127T223748Z alongside it.
+- Next: human decides whether to push; branch is 14 commits ahead of origin/main.
+
+## Session 2026-11-28 - TASK_003 forecast ledger research (done)
+- Wrote docs/research/forecast_ledger_connection.md (287 lines) in the repair
+  clone. No production or test file changed; no market data run.
+- Answer: no matching producer. walk_forward is a backtest evaluator; the
+  ledger is live/shadow issuance. Categorical mismatch, not a field rename.
+- Reusable piece: evaluate_candidate_readiness_uncertainty (exact v6 shape,
+  currently test-only). walk_forward calls the older generic bootstrap.
+- Still open: live producer, v6 readiness assembler, outcome resolver.
+
+## Session 2026-11-28 - TASK_003 readiness evaluator (done)
+- Added readiness_evaluator.py + test_readiness_evaluator.py, committed
+  5e5be6989 on repair/dual-agent-state-invalidation. No existing file modified.
+- Evaluator is an assembler/signer, not a bootstrap runner: requires a
+  readiness_evidence envelope (dataset manifest, raw receipt bytes, v6 paired
+  uncertainty, spans, statuses, metrics). Rejects the generic walk_forward
+  paired_uncertainty shape.
+- Tests: 13 new pass; existing forecast ledger suite 115 pass.
+- Still open: nothing wired to a live producer; no production key material.
+
+## Session 2026-11-28 - TASK_004 fresh-process recovery proof (done)
+- Added tests/test_autonomous_state.py, committed 1a9ba614e. No existing file
+  modified.
+- The load-bearing test runs a separate Python process with cwd=repo root,
+  loads the checkpoint, prints JSON, and asserts equality with the saved state.
+- Proof: 6 new pass; forecast ledger + readiness evaluator 128 pass unchanged.
+- Still open: no production wiring change; this task is proof only.
+
+## Session 2026-11-28 - TASK_007 hospitality revenue acceptance plan (done)
+- Wrote docs/planning/HOSPITALITY_REVENUE_ACCEPTANCE_PLAN.md, 399 lines,
+  committed 09802716c in the repair clone. No other file touched.
+- Verified: wc -l = 399 (cap 400); UNKNOWN count = 12 (min 3); six sections in
+  order; no Liquid-hostile markdown; git status shows only pre-existing untracked.
+- Finding: monetization package is prose, not billing. No payment processor, no
+  invoice path, no contract store, no charge ledger anywhere in barrot_agent/.
+- Next step: operator must decide whether to pursue P1+P3 (retainer + setup) and
+  obtain a legal opinion on entity/licensing before any revenue work.
+
+## Session 2026-11-29 - Telegram command bridge (implemented, tested)
+- What I did: built barrot_agent/telegram/ and tests/test_telegram_bot.py.
+  Reused inbound.gate for policy and BarrotExecutor for execution; no duplicate
+  command system, no new dependency.
+- What works now: /status, /help, /run, /confirm, /cancel. One authorized chat
+  id (private chat + sender must match). DENY is final; APPROVE needs a
+  single-use token with a 120s TTL. Commands and results are appended to
+  data/telegram/command_log.jsonl, redacted; audit write failure refuses
+  execution. Proof: 48 bridge tests; 75 with config tests; flake8 clean.
+- What is broken: nothing in the bridge. It is NOT running live - the bot token
+  is still missing, so startup exits 2 and names only the missing variable. The
+  authorized chat id is configured in .env (gitignored). No group support.
+  Pending tokens are in-memory (restart drops them).
+- Next step: Sean adds TELEGRAM_BOT_TOKEN to .env and runs
+  `python -m barrot_agent.telegram`; send /status from the authorized chat.
+- Commit scope: only code + tests + README/.env.example/.gitignore. .env is
+  gitignored. The 47 pre-existing dirty paths (collaboration record deletions,
+  test churn) were left untouched and were not committed.
+
 ## 2026-11-22 — PR #1686 remaining decommission regressions
 - Verified base 485cbfb: exact-head CI was green except the fail-closed readiness
   gate (draft, no independent review, branch protection unverifiable). The
@@ -1164,13 +1753,47 @@ Governance remains blocked: PR #1663 draft, zero formal reviews, zero review thr
 - Not verified: independent review, branch protection. PR #1686 remains draft;
   no merge was performed.
 
-
 ## 2026-11-24 — Query transmutation ordinary-intake integration candidate
 - Source work: PR #1695, head a67ff4916f268612a4f215ae305eca2cef143617; rebased as a current-main candidate in this PR.
 - One admission boundary preserves the original request and request hash, rejects stop/policy/authorization/duplicate failures before planning or repository mutation, and records a request identifier for downstream traceability.
 - Wired into SmartAgent goal intake and the repository-task dispatcher before branch configuration or checkout.
 - The original source PR passed its recorded CI, full-suite, dependency-audit, and conflict-integrity checks; this rebased candidate must pass fresh exact-head checks before merge.
 - No deployment, secrets, external communication, or financial actions are authorized by this integration.
+
+## 2026-12-01 — CAC-001 initial deliverable
+- Produced capability map + theory mapping + gap matrix in `docs/research/CAC-001-CAPABILITY-MAP.md`.
+- Built graded source inventory (10 records, 5 Q / 5 E) via the existing TRACE-5 path; MMI has no live acquisition wiring, recorded as a gap.
+- Implemented E0 calibration instrument: 424 records, 0 resolvable, no score. Negative result recorded, not hidden.
+- Tests: 66 passed across the new modules plus the eight adjacent evolution/collaboration suites; flake8 clean on all new files.
+- Broken/blocked: E1 cannot be scored until confidence records carry resolvable claim text.
+- Next: schema fix, then E1 controlled run.
+
+## 2026-12-01 — CAC-001 phase 2: integrated cycle + E1 measured
+- Built `barrot_agent/cognition/`: `state.py` (append-only claim store, five
+  epistemic kinds, digest-verified round trip), `metacognition.py` (five finding
+  codes), `relations.py` (four superficial-correlation guards), `calibration.py`
+  (reliability map reusing `evolution/calibration_audit.audit`), `cycle.py`
+  (eight-stage pass, allowlisted actions, act/abstain gate).
+- E1 on 150 real audit artifacts, seed 7, 75 fit / 75 holdout:
+  A heuristic no verify = Brier 0.1359, ECE 0.1613, acc 0.8933, false accept
+  10.7%, cost 0.0; B verify all = Brier 0, acc 1.0, cost 1.0 (cost reference
+  only); C before fit = acc 1.0, cost 0.88; C after fit = Brier 0.1293,
+  ECE 0.1085, acc 1.0, cost 0.72. Learning moved cost 0.88 -> 0.72 and ECE
+  0.161 -> 0.108 on the holdout.
+- Ground truth had to be `Fingerprint.create(name, size, text)`; plain byte
+  SHA-256 matches 0/150 audit fingerprints. Do not label this task with a naive
+  hash.
+- Tests: 23 passed (`test_cognition_core.py` 16, `test_cognition_cycle.py` 7),
+  flake8 clean. `check_determinism.py`: two runs agree except state.digest and
+  timings. Cost: ~8 s, 150 files, 0 tokens, ~36 MB RSS.
+- Broken/negative: 8 wrong verified predictions, 0 flagged by metacognition
+  (checks are structural, no residual check). Only cross-domain candidate
+  rejected: r -0.3709, consistency 0.62, "weak coefficient".
+- Commit scope: only `barrot_agent/cognition/`, `tests/test_cognition_*.py`,
+  `experiments/cac001/`, `docs/research/CAC-001-INTEGRATION.md`. Pre-existing
+  dirty paths left untouched. Branch not merged to main.
+- Next: add a residual finding code (prediction vs outcome) and re-run E1 to see
+  whether error detection becomes non-zero.
 
 ## 2026-12-01 — TASK_008 production pipeline (brief -> track + stems + MIDI + QC)
 - Built `barrot_agent/creative/production_brief.py` (164L), `production_pipeline.py` (349L), `production_qc.py` (129L), `tests/test_production_pipeline.py` (213L, 15 tests), `examples/briefs/darkchild_fm_95.json`.
@@ -1234,3 +1857,137 @@ Governance remains blocked: PR #1663 draft, zero formal reviews, zero review thr
 - Tests: focused audio suite 57 passed. `production_qc.py` unchanged; thresholds
   preserved.
 - Not done: no listening test; full repository suite not run.
+## 2026-12-02 — Telegram two-way bridge completion
+- Read the build spec from the repair clone and implemented the missing pieces in
+  the main tree. Kept the existing bridge architecture (policy gate, single-use
+  confirmation tokens, controlled executor, redacted audit log).
+- Added `/report [topic]`: read-only GitHub report through the shared builder in
+  `barrot_agent/telegram/report.py`. The bot and
+  `scripts/barrot_telegram_report.py` now call one implementation; the report
+  body is not written to the command log.
+- Added `TELEGRAM_CHAT_ID` as a fallback for `TELEGRAM_AUTHORIZED_CHAT_ID`; the
+  dedicated allowlist wins. This lets the bridge and the reporting workflow
+  share one secret without inferring a recipient.
+- Telegram client now retries transport failures and HTTP 5xx, and honours
+  `retry_after` on HTTP 429 (bounded, injected sleep for tests).
+- Offset is persisted before execution. A crash can lose one command; a restart
+  cannot replay a command that already ran. Duplicate update ids inside one
+  response are skipped.
+- Added `python -m barrot_agent.telegram --check` and
+  `scripts/barrot_telegram_service.sh start|stop|restart|status|logs` with a
+  preflight, PID file, and log file.
+- Restored the manual GitHub reporting workflow
+  `.github/workflows/barrot-telegram-report.yml` (workflow_dispatch,
+  confirm_send, explicit TELEGRAM_CHAT_ID).
+- Tests: 72 passed across `tests/test_telegram_bot.py`,
+  `tests/test_barrot_telegram_report.py`,
+  `tests/test_barrot_telegram_service.py`; flake8 clean on changed Python.
+- Not verified live: real Telegram getUpdates/sendMessage (no token/network
+  used); real GitHub API report (no token used). Service lifecycle was exercised
+  with a fake interpreter.
+- Next: Sean adds the token/chat id, runs
+  `scripts/barrot_telegram_service.sh start`, then sends `/status` and
+  `/report` from the authorized chat.
+
+## 2026-12-04 — ambiguity-to-infrastructure directive captured
+- What changed: appended the owner-issued ambiguity-to-infrastructure directive to
+  `MEMORY.md`, including the nine operations, integrity boundaries, existing
+  infrastructure mapping, and a material-ambiguity record format.
+- What works now: the directive is durable in long-term memory; the mapped
+  cognition surface was validated with `tests/test_cognition_core.py` and
+  `tests/test_cognition_cycle.py` (23 passed).
+- What is broken: no code module was added, because `barrot_agent/cognition/`
+  already covers capture/validate/recurse and duplicating it would violate the
+  no-duplicate-modules rule. `AGENTS.md` and `.opencode/agent/barrot.md` were not
+  modified without approval.
+- Next step: apply the record format to the next material ambiguity and measure
+  whether it produces a reusable artifact; then decide whether prompt-surface
+  integration is authorized.
+
+## 2026-12-04 — AMB-001 ambiguity handling
+- What changed: added `barrot_agent/cognition/ambiguity.py` and
+  `CognitiveCycle.consider_ambiguity`; exported the new symbols; added
+  `tests/test_cognition_ambiguity.py` and `docs/cognition/AMB-001.md`.
+- What works now: five behavioural cases (two interpretations, missing
+  information, conflicting sources, vague-but-reversible, capability overlap)
+  pass. Ambiguity is recorded as existing claims and retrieved through
+  `GistMemory`; `check_state` produces no critical contradiction.
+- What is broken: none known in the focused scope. The module does not parse
+  instructions or discover gaps by itself; the caller supplies interpretations,
+  missing items, and conflicts.
+- Next step: run it on the next real ambiguous mission instruction and compare
+  the recorded disposition with the action actually taken.
+- Commit: `ccad6379f` on `phase1/digital-downloads-paid-issue-pr` (local only;
+  not pushed, not merged, no new branch).
+
+## 2026-12-04 — AMB-002 five-mission ambiguity integration
+- What changed: added `assets` to the existing assessment, plus
+  `CompoundRecord`, `compound_assessments`, `record_compound`, and
+  `CognitiveCycle.compound_ambiguities`. Added
+  `tests/test_ambiguity_five_missions.py` and `docs/cognition/AMB-002.md`.
+- What works now: all five mission fixtures are independently traceable through
+  provenance and claim ids; the compound record carries 10 assets and all five
+  shared ambiguity signals; `check_state` reports 0 critical findings; the
+  compound record is retrievable through `GistMemory`.
+- What is broken: none known in the focused scope. Missing-information discovery
+  is supplied by the caller; the layer classifies and records it.
+- Next step: connect one mission's real read-only data source to the same
+  assessment path and compare the recorded gaps with the operator's list.
+- Commit: `1bc73294d` on `phase1/digital-downloads-paid-issue-pr` (local only;
+  not pushed, not merged, no new branch).
+
+## 2026-12-05 — CCS + self-bundling integrated
+- What changed: added `barrot_agent/capability_synthesis/` (`models`, `catalog`,
+  `skills`, `learning`, `engine`, exports); added
+  `barrot_agent/orchestration/self_bundle.py`; extended `TermuxBridge` with
+  bounded `read_text`; exported self-bundle symbols from
+  `barrot_agent/orchestration/__init__.py`; added
+  `tests/test_capability_synthesis.py` and `tests/test_self_bundle.py`.
+- What works now: CCS resolves REUSE/ADAPT/CONSTRUCT/ACQUIRE with recursive
+  dependency handling; verified B-ACES skills are installed with tests and
+  EVIDENCE; self-bundling creates, delivers, reads back, verifies, and restores
+  JSON/Python bundles with checkpoint recovery and secret redaction.
+  Validation: 21 focused tests passed; `compileall` clean; flake8 clean on
+  changed files; full suite `1803 passed, 5 failed, 1 skipped`.
+- What is broken: the same 5 full-suite failures reproduce on clean HEAD
+  `fc60adcf6` and are unrelated to this change: four
+  `tests/test_mcp_server.py` flight-recorder tests fail because
+  `barrot_agent.flight_recorder` has no `mission_of`/`version_of`; one
+  `tests/test_cross_domain_audit.py` link test reports extra
+  `config_mirror` items. The full suite also mutates tracked generated data
+  (acceptance matrix, audit, provenance, calibration); those changes were
+  reverted and are not part of this commit.
+- Next step: commit this change, then decide whether to repair the
+  flight-recorder/MCP replay and cross-domain audit failures in a separate
+  change.
+
+## 2026-12-05 — V3 recursive-learning loop closed
+- What changed: `SelfBundler` now accepts an optional `VerifiedLearningStore`
+  (default under the workspace) and records a lesson only when bundle delivery,
+  read-back integrity, checkpoint restore, and continuation confirmation all
+  pass. `SelfDropResult.learning_recorded` exposes the outcome. Added
+  `test_self_drop_does_not_record_unverified_recovery` and
+  `tests/test_v3_capabilities_integration.py`, which proves CCS -> bundle ->
+  self-drop -> checkpoint restore -> verified learning in one path.
+- What works now: 22 focused CCS/self-bundle tests pass; 148 targeted
+  bundle/MMI/Termux regression tests pass; `compileall` and flake8 clean;
+  full suite `1805 passed, 5 failed, 1 skipped`.
+- What is broken: the same 5 failures remain pre-existing and unrelated
+  (flight-recorder `mission_of`/`version_of` missing; cross-domain audit
+  `config_mirror`). Full suite still mutates tracked generated data; reverted.
+- Next step: commit this learning-loop closure, then decide whether to repair
+  the flight-recorder and cross-domain audit failures separately.
+
+## 2026-12-05 — five full-suite failures fixed
+- What changed: added `mission_of`/`version_of` to
+  `barrot_agent/flight_recorder.py` (mission_id preferred, legacy task fallback,
+  `unstamped` sentinel); updated `data/mcp_config.json` to the canonical
+  absolute docling path; regenerated `docs/INDEX.md`; added
+  `tests/test_flight_recorder.py` and focused mirror/docs-index regressions.
+- What works now: all 27 MCP/cross-domain/flight-recorder tests pass; full suite
+  `1815 passed, 1 skipped, 0 failed`; compileall clean; flake8 clean on changed
+  files (E402 ignored for the pre-existing test import pattern).
+- What is broken: none known in this scope. The five failures were pre-existing,
+  not regressions from `513d06ca0` or `09785a885`.
+- Next step: reconcile the local branch with its 29-commit-ahead remote history
+  by merge (never rebase), then push and follow the existing PR protections.
