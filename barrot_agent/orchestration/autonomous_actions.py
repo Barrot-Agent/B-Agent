@@ -121,7 +121,7 @@ class BarrotActionLoop:
                 f"{item['subject']}: {item['content']}"
                 for item in knowledge_memories
             )
-            memory_context = "\\n\\n".join(memory_lines) if memory_lines else "No relevant persisted memory found."
+            memory_context = "\n\n".join(memory_lines) if memory_lines else "No relevant persisted memory found."
 
             prompt = f"""
 You are the Barrot autonomous repository engineer.
