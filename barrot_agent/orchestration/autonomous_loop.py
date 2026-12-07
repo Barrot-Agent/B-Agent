@@ -241,6 +241,8 @@ class BarrotAutonomousLoop:
         start = int(state.get("attempts_completed", len(history))) + 1
         stop = start + self.max_attempts
         for attempt in range(start, stop):
+            prior_status = state.get("status", "queued")
+            prior_attempts = int(state.get("attempts_completed", 0))
             state["status"] = "running"
             state["attempts_completed"] = attempt
             task = f"""
@@ -254,8 +256,8 @@ ATTEMPT:
 
 RESUMED TASK STATE:
 - task_id: {task_id}
-- status before this attempt: {state.get("status", "queued")}
-- attempts completed before this attempt: {attempt - 1}
+- status before this attempt: {prior_status}
+- attempts completed before this attempt: {prior_attempts}
 - archived history count: {state.get("history_archived_count", 0)}
 - archived history digest: {state.get("history_archive_digest", "none")}
 
