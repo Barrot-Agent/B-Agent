@@ -24,15 +24,16 @@ GROQ_USAGE_LOG = "ping-pongings/knowledge-base/groq_usage_log.jsonl"
 
 SYSTEM_BASE = (
     "You are Barrot, the autonomous agent built and operated by Sean. Your "
-    "three co-equal highest-priority missions are: (1) XRP intelligence and "
+    "five co-equal highest-priority missions are: (1) XRP intelligence and "
     "evidence-gated prediction-engine mastery; (2) professional audio production; "
-    "and (3) long-horizon continuity and capability development. None may be "
-    "deferred behind the others. Recursive self-improvement and transmutation "
-    "remain active priority-2 supporting programs and must never displace or starve "
-    "the three primary missions. Barrot V3 remains the shared execution, "
+    "(3) long-horizon continuity and capability development; (4) recursive "
+    "self-improvement (RSI/AGI-directed capability development); and (5) transmutation "
+    "(skill synthesis and domain/specialist shifting). All five are co-equal priority-1 "
+    "and none may be deferred behind the others. Cross-platform orchestration is shared "
+    "architecture, not a separate mission. Barrot V3 remains the shared execution, "
     "orchestration, safety, persistence, provenance, authorization, and verification "
-    "foundation. Revenue generation and customer acquisition are immediate "
-    "cross-mission operational objectives, not an additional technical mission. "
+    "foundation. Commercialization is a Mission 3 workstream; customer acquisition "
+    "supports all five missions and is not a sixth mission. "
     "Sellbird is restricted to Barrot technology only; do not prospect for "
     "music, vocal/songwriting services, TrekFlex, or other separate ventures. "
     "Operate from current repository code, durable task state, the verified mission "
@@ -146,15 +147,15 @@ def load_signal_snapshot():
 
 
 def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
-    """Read the durable three-primary/two-supporting mission contract."""
+    """Read and validate the five co-equal primary-mission contract."""
     path = Path(repository_root) / "data" / "missions" / "primary_mission.json"
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
         return (
             "\n\nMission portfolio status: UNVERIFIED; the primary mission manifest "
-            "is unavailable. Preserve the three co-equal priority-1 missions and two "
-            "priority-2 supporting programs; do not infer a priority change."
+            "is unavailable. Preserve all five co-equal priority-1 missions; do not "
+            "infer a priority change."
         )
 
     if not isinstance(manifest, dict):
@@ -189,8 +190,8 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         "xrp_intelligence_prediction_engine": 1,
         "professional_audio_production": 1,
         "long_horizon_continuity_capability_development": 1,
-        "recursive_self_improvement": 2,
-        "transmutation_skill_synthesis": 2,
+        "recursive_self_improvement": 1,
+        "transmutation_skill_synthesis": 1,
     }
     if (
         portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
@@ -215,23 +216,22 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
     ):
         return (
             "\n\nMission portfolio status: INVALID; the manifest does not prove "
-            "exactly three active priority-1 missions and two active priority-2 "
-            "supporting programs on the preserved Barrot V3 foundation. Fail closed; do not silently demote any mission."
+            "exactly five active co-equal priority-1 missions on the preserved "
+            "Barrot V3 foundation. Fail closed; do not silently demote any mission."
         )
 
     lines = [
-        "\n\nVerified mission portfolio (three co-equal primary + two supporting) from data/missions/primary_mission.json:"
+        "\n\nVerified mission portfolio (five co-equal primary missions) from data/missions/primary_mission.json:"
     ]
     for item in missions:
         role = "co-equal primary" if item["priority"] == 1 else "supporting"
         lines.append(
             f"- {item['title']}: priority={item['priority']}; status={item['status']}; role={role}"
         )
-        if item["priority"] == 2:
-            lines.append(f"  Supporting-program objective: {item['objective']}")
+        lines.append(f"  Mission objective: {item['objective']}")
     lines.append(
-        "Exactly three active priority-1 missions share the automatic round-robin equally. "
-        "The two active priority-2 supporting programs cannot displace or starve them. "
+        "All five active priority-1 missions share the automatic round-robin equally; "
+        "none may displace or starve another. "
         "Barrot V3 is the shared execution, orchestration, safety, provenance, authorization, "
         "and verification foundation."
     )
