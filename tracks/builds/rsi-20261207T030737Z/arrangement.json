@@ -1,0 +1,118 @@
+{
+  "title": "Darkchild FM 95",
+  "bpm": 95.0,
+  "key": "F minor",
+  "time_signature": "4/4",
+  "duration_bars": 32,
+  "duration_seconds": 80.842105,
+  "reference_family": "darkchild-90s-rnb",
+  "seed": 9501,
+  "sections": [
+    {
+      "name": "intro",
+      "start_bar": 1,
+      "bars": 4,
+      "energy": 0.3
+    },
+    {
+      "name": "verse-1",
+      "start_bar": 5,
+      "bars": 8,
+      "energy": 0.55
+    },
+    {
+      "name": "hook",
+      "start_bar": 13,
+      "bars": 8,
+      "energy": 0.85
+    },
+    {
+      "name": "verse-2",
+      "start_bar": 21,
+      "bars": 8,
+      "energy": 0.55
+    },
+    {
+      "name": "outro",
+      "start_bar": 29,
+      "bars": 4,
+      "energy": 0.3
+    }
+  ],
+  "parts": [
+    {
+      "name": "drums",
+      "kind": "drums",
+      "sample": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/kick_808.wav"
+    },
+    {
+      "name": "bass",
+      "kind": "bass",
+      "sample": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/squelch_F1.wav"
+    },
+    {
+      "name": "keys",
+      "kind": "keys",
+      "sample": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/harp_F4.wav"
+    },
+    {
+      "name": "lead",
+      "kind": "lead",
+      "sample": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/steelpan_C5.wav"
+    },
+    {
+      "name": "fx",
+      "kind": "fx",
+      "sample": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/logdrum_C.wav"
+    }
+  ],
+  "drum_kit": {
+    "status": "loaded",
+    "index": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/kit.json",
+    "roles": [
+      "clap",
+      "conga_hi",
+      "conga_low",
+      "conga_mid",
+      "cowbell",
+      "hat_closed",
+      "hat_open",
+      "kick",
+      "maraca",
+      "rim",
+      "snare",
+      "tom"
+    ],
+    "sample_count": 12,
+    "sample_rates": {
+      "kick": 44100,
+      "snare": 44100,
+      "clap": 44100,
+      "rim": 44100,
+      "hat_closed": 44100,
+      "hat_open": 44100,
+      "tom": 44100,
+      "conga_low": 44100,
+      "conga_mid": 44100,
+      "conga_hi": 44100,
+      "cowbell": 44100,
+      "maraca": 44100
+    },
+    "sources": {
+      "kick": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/kick_808.wav",
+      "snare": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/snare_808.wav",
+      "clap": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/clap_808.wav",
+      "rim": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/rimshot_808.wav",
+      "hat_closed": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/hihat_closed_808.wav",
+      "hat_open": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/hihat_open_808.wav",
+      "tom": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/tom_mid_808.wav",
+      "conga_low": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/conga_low_808.wav",
+      "conga_mid": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/conga_mid_808.wav",
+      "conga_hi": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/conga_hi_808.wav",
+      "cowbell": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/cowbell_808.wav",
+      "maraca": "/data/data/com.termux/files/home/barrot/B-Agent-repair-20261125-113820/tracks/kits/pd/maraca_808.wav"
+    },
+    "libsndfile_version": "1.2.2"
+  },
+  "master_gain": 1.0
+}
