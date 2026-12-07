@@ -64,7 +64,7 @@ def test_action_loop_injects_relevant_persisted_memory_into_brain_prompt(tmp_pat
     KnowledgeStore(tmp_path / "data/knowledge/knowledge.jsonl").add(
         kind="verified_lesson",
         subject="Termux sandbox",
-        content="Interpreter sibling lookup avoids trusting arbitrary PATH entries.",
+        content="Interpreter sibling lookup avoids trusting arbitrary PATH entries; token=memory-secret.",
         source="test.verified",
         confidence=1.0,
     )
@@ -76,6 +76,8 @@ def test_action_loop_injects_relevant_persisted_memory_into_brain_prompt(tmp_pat
     assert "RELEVANT PERSISTED MEMORY" in brain.prompt
     assert "Termux executable resolution" in brain.prompt
     assert "source=test.verified" in brain.prompt
+    assert "memory-secret" not in brain.prompt
+    assert "[REDACTED]" in brain.prompt
     assert "re-check facts against the current workspace" in brain.prompt
 
 
