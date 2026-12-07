@@ -6,6 +6,7 @@ from .bundle_delivery import BundleDelivery, deliver_bundle
 from .bundle_validation import validate_python_bundle, BundleValidationError
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
