@@ -317,7 +317,8 @@ def _manifest(brief: dict, part: dict, events: list[dict], sections: list[dict])
     )
 
 
-def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
+def produce(brief_path: str | Path, output_dir: str | Path, *,
+            gain_offset_db: float = 0.0) -> dict:
     """Render one brief into a new output directory; refuse a non-empty target."""
     brief = load_brief(brief_path)
     out = Path(output_dir)
@@ -360,7 +361,8 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
     if peak > 0.98:
         mix *= 0.98 / peak
     try:
-        _mixed, _mix_rep = mix_and_master({f"s{i}": s for i, s in enumerate(_stem_capture)}, sr=44100)
+        _mixed, _mix_rep = mix_and_master({f"s{i}": s for i, s in enumerate(_stem_capture)}, sr=44100,
+                                          gain_offset_db=gain_offset_db)
         (out / "mix_report.json").write_text(__import__("json").dumps(_mix_rep, indent=2), encoding="utf-8")
         mix = _mixed
         print(f"production_pipeline: mix chain applied")

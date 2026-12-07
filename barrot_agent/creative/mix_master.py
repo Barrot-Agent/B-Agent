@@ -199,8 +199,15 @@ def _phase_corr(x):
 
 
 def mix_and_master(stems: dict[str, np.ndarray], *, sr: int = SR_DEFAULT,
-                   target_lufs: float = -14.0, target_true_peak_dbtp: float = -1.0):
-    """Stems dict: name -> (n,) or (n,ch) float32 at sr. Returns (final, mix_report)."""
+                   target_lufs: float = -14.0, target_true_peak_dbtp: float = -1.0,
+                   gain_offset_db: float = 0.0):
+    """Stems dict: name -> (n,) or (n,ch) float32 at sr. Returns (final, mix_report).
+
+    ``gain_offset_db`` trims the summed mix before loudness normalization and
+    shifts the normalization target by the same amount, so the requested level
+    change survives normalization (and still applies when the loudness meter
+    is unavailable). Default 0.0 leaves the signal path byte-identical.
+    """
     hpf = {"kick": 30, "snare": 100, "hat": 200, "bass": 30, "keys": 80, "pad": 80, "lead": 150, "fx": 100}
     gain_db = {"kick": 0.0, "snare": -2.0, "bass": -1.0, "keys": -8.0, "pad": -8.0, "lead": 2.0, "hat": -6.0, "fx": -4.0}
     pan = {"kick": 0.0, "snare": 0.0, "bass": 0.0, "lead": 0.0, "hat": 0.0, "keys": 30.0, "pad": 30.0, "fx": 15.0}
@@ -235,7 +242,10 @@ def mix_and_master(stems: dict[str, np.ndarray], *, sr: int = SR_DEFAULT,
     mix = _compress(mix, sr, thresh_db=-16.0, ratio=2.0, attack_ms=30.0, release_ms=200.0)
     mix = _ms_widen(mix, sr, width=1.3, mono_below_hz=200.0)
 
-    mix, pre_lufs, applied_db = _normalize_loudness(mix, sr, target_lufs)
+    if gain_offset_db:
+        mix = (mix * (10 ** (gain_offset_db / 20.0))).astype(np.float32)
+    mix, pre_lufs, applied_db = _normalize_loudness(
+        mix, sr, target_lufs + gain_offset_db)
     mix = _limiter(mix, ceiling_dbtp=target_true_peak_dbtp, sr=sr)
 
     report["pre_normalization_lufs"] = float(pre_lufs)

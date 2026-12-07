@@ -52,6 +52,7 @@ class ChangeProposal:
     key: str
     description: str
     transform: Callable[[dict], dict]
+    real_callable: Callable[[dict, object, object], dict] | None = None
 
 
 PROPOSALS: dict[str, ChangeProposal] = {
@@ -81,20 +82,44 @@ class RSILoop:
     """
 
     def __init__(self, baseline: dict, budget: Budget, ledger,
-                 approval_granted: bool = False):
+                 approval_granted: bool = False,
+                 proposals_override: dict | None = None,
+                 brief_path: object | None = None,
+                 workspace: object | None = None):
         if not isinstance(baseline, dict):
             raise TypeError("baseline must be a mapping")
         self.baseline = baseline
         self.budget = budget
         self.ledger = ledger
         self.approval_granted = approval_granted
+        self.proposals = PROPOSALS if proposals_override is None else proposals_override
+        self.brief_path = brief_path
+        self.workspace = workspace
 
     def propose(self, deficiency_key: str) -> ChangeProposal | None:
-        return PROPOSALS.get(deficiency_key)
+        entry = self.proposals.get(deficiency_key)
+        if entry is None or isinstance(entry, ChangeProposal):
+            return entry
+        if not isinstance(entry, dict):
+            return None
+        return ChangeProposal(
+            key=deficiency_key,
+            description=str(entry.get("description", deficiency_key)),
+            transform=entry.get("transform") or (lambda metrics: dict(metrics)),
+            real_callable=entry.get("real_callable"),
+        )
 
     def charge_budget(self, tokens: int = 0, compute: int = 0) -> None:
         self.budget.charge_tokens(tokens)
         self.budget.charge_compute(compute)
+
+    def _apply(self, proposal: ChangeProposal, current: dict) -> dict:
+        if proposal.real_callable is None:
+            return proposal.transform(current)
+        if self.brief_path is None or self.workspace is None:
+            raise ValueError(
+                f"real proposal {proposal.key!r} needs brief_path and workspace")
+        return proposal.real_callable(current, self.brief_path, self.workspace)
 
     def _record(self, outcome: str, proposal_key: str, deltas: dict) -> None:
         payload = {"outcome": outcome, "proposal_key": proposal_key, "deltas": deltas}
@@ -114,7 +139,7 @@ class RSILoop:
             self._record("budget_exhausted", proposal.key, {})
             raise
 
-        proposed_metrics = proposal.transform(current)
+        proposed_metrics = self._apply(proposal, current)
         verdict = evaluate(self.baseline, proposed_metrics)
 
         if verdict["outcome"] == "improved":
