@@ -537,12 +537,12 @@ def test_curriculum_persists_coequal_missions_to_project_state_idempotently(tmp_
         "xrp_intelligence_prediction_engine": 1,
         "professional_audio_production": 1,
         "long_horizon_continuity_capability_development": 1,
-        "recursive_self_improvement": 2,
-        "transmutation_skill_synthesis": 2,
+        "recursive_self_improvement": 1,
+        "transmutation_skill_synthesis": 1,
     }
-    assert {item["value"]["priority"] for item in missions} == {1, 2}
-    assert sum(item["value"]["priority"] == 1 for item in missions) == 3
-    assert sum(item["value"]["priority"] == 2 for item in missions) == 2
+    assert {item["value"]["priority"] for item in missions} == {1}
+    assert sum(item["value"]["priority"] == 1 for item in missions) == 5
+    assert sum(item["value"]["priority"] == 2 for item in missions) == 0
     assert all(item["value"]["priority"] == priority_by_id[item["key"]] for item in missions)
     assert all(
         item["provenance"]["source_sha256"] == curriculum.mission_registry.manifest_sha256
