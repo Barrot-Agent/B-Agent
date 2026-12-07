@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shlex
 import uuid
 from datetime import datetime, timezone
 from dataclasses import dataclass
@@ -20,6 +21,9 @@ from .autonomous_state import AutonomousTaskStore
 from .project_state import ProjectStateLedger
 from .executor import BarrotExecutor
 from .verifier import BarrotVerifier
+from .learning_filter import LearningFilter
+from .verified_learning_store import VerifiedLearningStore
+from ..knowledge.knowledge_store import KnowledgeStore
 
 def _pip_acquirer(requirement):
     """Safely run pip install for a missing module. Returns AcquisitionResult."""
@@ -191,11 +195,25 @@ class BarrotAutonomousLoop:
 
     def __init__(
         self,
-        brain,
+        brain=None,
         workspace: str = ".",
         max_attempts: int = 5,
         goal_verifier: Callable[[str, dict], dict] | None = None,
     ):
+        if brain is None:
+            try:
+                import sys
+                vendor = Path(self_workspace := workspace).resolve() / ".barrot" / "vendor"
+                if str(vendor) not in sys.path:
+                    sys.path.insert(0, str(vendor))
+                from brain_adapter import FreeBrain
+                brain = FreeBrain()
+                print("AutonomousLoop: using synthesized FreeBrain")
+            except Exception as exc:
+                raise ValueError(
+                    f"No brain provided and vendor brain could not be loaded: {exc}"
+                ) from exc
+
         if isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1:
             raise ValueError("max_attempts must be a positive integer")
         self.brain = brain
@@ -206,6 +224,13 @@ class BarrotAutonomousLoop:
         self.project_state = ProjectStateLedger(self.workspace)
         self.max_attempts = max_attempts
         self.goal_verifier = goal_verifier
+        self.learning_filter = LearningFilter()
+        self.verified_learning_store = VerifiedLearningStore(
+            self.workspace / "data/evolution/verified_lessons.jsonl"
+        )
+        self.knowledge_store = KnowledgeStore(
+            self.workspace / "data/knowledge/knowledge.jsonl"
+        )
 
     def _run_rsi_cycle_once(self) -> None:
         """Run one RSI cycle on the newest build QC report; never fail the loop."""
@@ -382,6 +407,84 @@ class BarrotAutonomousLoop:
             )
             return False
 
+    def _record_verified_learning(self, goal: str, record: dict, task_id: str) -> None:
+        """Persist reusable learning only after successful goal-specific verification."""
+        try:
+            verification = record.get("goal_verification", {})
+            if not (
+                isinstance(verification, dict)
+                and verification.get("success") is True
+                and bool(verification.get("evidence"))
+            ):
+                return
+
+            results = []
+            for item in record.get("execution", []):
+                if not item.get("success"):
+                    continue
+                try:
+                    argv = shlex.split(item.get("command", ""))
+                except (TypeError, ValueError):
+                    continue
+                if not argv:
+                    continue
+
+                program = Path(argv[0]).name
+                if program in {"cat", "sed"}:
+                    action = "READ_FILE"
+                elif program == "grep":
+                    action = "SEARCH_TEXT"
+                elif program == "pytest" or (
+                    program in {"python", "python3"}
+                    and len(argv) >= 3
+                    and argv[1:3] == ["-m", "pytest"]
+                ):
+                    action = "RUN_TESTS"
+                else:
+                    continue
+
+                output = str(item.get("stdout", "")).strip()
+                if output:
+                    results.append({
+                        "action": action,
+                        "success": True,
+                        "output": output,
+                    })
+
+            learning = self.learning_filter.filter(
+                goal=goal,
+                results=results,
+                verification_success=True,
+            )
+            if not learning.accepted:
+                record["learning"] = {
+                    "accepted": False,
+                    "reason": learning.reason,
+                }
+                return
+
+            stored = self.verified_learning_store.append(learning)
+            already_verified = stored or self.verified_learning_store.contains(learning.lesson)
+            knowledge_stored = self.knowledge_store.add(
+                kind="verified_lesson",
+                subject=goal.strip(),
+                content=learning.lesson,
+                source="autonomous_loop.goal_verified",
+                confidence=1.0,
+                metadata={"task_id": task_id, "verification": verification},
+            )
+            record["learning"] = {
+                "accepted": True,
+                "verified_lesson_persisted": already_verified,
+                "new_verified_lesson": stored,
+                "knowledge_persisted": knowledge_stored,
+            }
+        except Exception as exc:
+            record["learning"] = {
+                "accepted": False,
+                "storage_error": self._redact(str(exc)),
+            }
+
     def run(self, goal: str, *, task_id: str | None = None) -> AutonomousResult:
         """Run or resume a durable task; pass the returned task_id to continue later."""
         if not isinstance(goal, str) or not goal.strip():
@@ -422,6 +525,7 @@ class BarrotAutonomousLoop:
             renewed_evidence = renewed.get("evidence")
             if renewed.get("success") is True and isinstance(renewed_evidence, (dict, list, str)) and bool(renewed_evidence):
                 last_record["goal_verification"] = renewed
+                self._record_verified_learning(goal, last_record, task_id)
                 self.store.save(task_id, state)
                 self._record_task_state(task_id, goal_hash, state)
                 return AutonomousResult(True, len(history), history, task_id, "complete", str(checkpoint))
@@ -547,6 +651,7 @@ CRITICAL EXECUTION RULES:
                 and bool(goal_result.get("evidence"))
             ):
                 state["status"] = "complete"
+                self._record_verified_learning(goal, record, task_id)
                 self.store.save(task_id, state)
                 self._record_task_state(task_id, goal_hash, state)
                 self._run_rsi_cycle_once()

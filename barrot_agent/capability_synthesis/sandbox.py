@@ -200,24 +200,30 @@ def _sha256_file(path: Path) -> str:
 def resolve_executable(
     name: str, *, allowlist: Sequence[str] = DEFAULT_EXECUTABLE_ALLOWLIST
 ) -> Path | None:
-    """Resolve an allowlisted program name to one concrete executable path.
-
-    Only bare program names are accepted. The resolved path must be the running
-    interpreter or a standard-PATH hit, so an attacker-controlled relative path
-    or a ``PATH`` injection cannot select the binary.
-    """
+    """Resolve an allowlisted program without trusting arbitrary PATH entries."""
     if name not in allowlist:
         return None
-    candidates: list[str] = []
+
+    interpreter_dir = Path(sys.executable).resolve().parent
+    sibling = interpreter_dir / name
+
+    if sibling.is_file() and os.access(sibling, os.X_OK):
+        resolved = sibling.resolve()
+        if resolved.parent == interpreter_dir:
+            return resolved
+
     if Path(sys.executable).name == name:
-        candidates.append(sys.executable)
-    found = shutil.which(name, path=_STD_PATH)
-    if found:
-        candidates.append(found)
-    for candidate in candidates:
-        path = Path(candidate)
-        if path.is_file() and os.access(path, os.X_OK):
-            return path.resolve()
+        current = Path(sys.executable).resolve()
+        if current.is_file() and os.access(current, os.X_OK):
+            return current
+
+    for root in (Path(p).resolve() for p in _STD_PATH.split(":") if p):
+        candidate = root / name
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            resolved = candidate.resolve()
+            if resolved.parent == root:
+                return resolved
+
     return None
 
 
