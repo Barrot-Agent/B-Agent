@@ -114,3 +114,5 @@ data/telegram/
 .barrot/telegram_offset.txt
 *.before_*
 *.before_*
+.barrot/autonomous_tasks/
+.barrot/vendor/

@@ -612,6 +612,14 @@ CRITICAL EXECUTION RULES:
                 record["planning_error"] = self._redact(str(exc))
                 self.store.save(task_id, state)
                 continue
+            # Handle LLM returning either a dict {"commands": [...]} or a raw list
+            if isinstance(plan, list):
+                plan = {"analysis": "LLM returned raw command list", "commands": plan}
+            elif not isinstance(plan, dict):
+                record["planning_error"] = "plan is neither dict nor list"
+                self.store.save(task_id, state)
+                continue
+
             commands = plan.get("commands", [])
             if not isinstance(commands, list):
                 record["planning_error"] = "commands field is not a list"
