@@ -95,17 +95,12 @@ def test_structurally_verified_xrp_lesson_advances_without_starving_other_missio
 def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_path: Path) -> None:
     store = VerifiedLearningStore(tmp_path / "verified_lessons.jsonl")
     expected = [
-        ("x", "r"),
-        ("a", "u"),
-        ("c", "o"),
-        ("r", "s"),
-        ("t", "r"),
-        ("x", "r"),
-        ("a", "u"),
-        ("c", "o"),
-        ("r", "s"),
-        ("t", "r"),
-    ]
+        ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
+        ("professional_audio_production", "audio_capability_inventory"),
+        ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
+        ("recursive_self_improvement", "rsi_capability_inventory"),
+        ("transmutation_skill_synthesis", "transmutation_capability_inventory"),
+    ] * 2
 
     goals = [
         LearningCurriculum(learning_store=store).next_goal()
