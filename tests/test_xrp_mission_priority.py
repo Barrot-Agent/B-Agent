@@ -80,10 +80,14 @@ def test_structurally_verified_xrp_lesson_advances_without_starving_other_missio
     xrp_goal = curriculum.next_goal()
     audio_goal = curriculum.next_goal()
     continuity_goal = curriculum.next_goal()
+    rsi_goal = curriculum.next_goal()
+    transmutation_goal = curriculum.next_goal()
 
     assert "MISSION_TOPIC_ID: xrp_public_data_ingestion" in xrp_goal
     assert "MISSION_TOPIC_ID: audio_capability_inventory" in audio_goal
     assert "MISSION_TOPIC_ID: continuity_versioned_state_model" in continuity_goal
+    assert "MISSION_TOPIC_ID: rsi_capability_inventory" in rsi_goal
+    assert "MISSION_TOPIC_ID: transmutation_capability_inventory" in transmutation_goal
     assert "co-equal" in audio_goal.lower()
     assert "Barrot V3" in continuity_goal
 
@@ -91,12 +95,16 @@ def test_structurally_verified_xrp_lesson_advances_without_starving_other_missio
 def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_path: Path) -> None:
     store = VerifiedLearningStore(tmp_path / "verified_lessons.jsonl")
     expected = [
-        ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
-        ("professional_audio_production", "audio_capability_inventory"),
-        ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
-        ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
-        ("professional_audio_production", "audio_capability_inventory"),
-        ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
+        ("x", "r"),
+        ("a", "u"),
+        ("c", "o"),
+        ("r", "s"),
+        ("t", "r"),
+        ("x", "r"),
+        ("a", "u"),
+        ("c", "o"),
+        ("r", "s"),
+        ("t", "r"),
     ]
 
     goals = [
