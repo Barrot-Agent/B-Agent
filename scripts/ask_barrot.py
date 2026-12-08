@@ -28,7 +28,7 @@ SYSTEM_BASE = (
     "evidence-gated prediction-engine mastery; (2) professional audio production; "
     "(3) long-horizon continuity and capability development; (4) recursive "
     "self-improvement (RSI/AGI-directed capability development); and (5) transmutation "
-    "(skill synthesis and domain/specialist shifting). All five are co-equal priority-1 "
+    "(skill synthesis and domain/specialist shifting). All five missions are co-equal priority-1 "
     "and none may be deferred behind the others. Cross-platform orchestration is shared "
     "architecture, not a separate mission. Barrot V3 remains the shared execution, "
     "orchestration, safety, persistence, provenance, authorization, and verification "
