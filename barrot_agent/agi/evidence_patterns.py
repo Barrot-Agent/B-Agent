@@ -105,13 +105,19 @@ def identify_anomalies(data: Sequence[Any]) -> list[dict[str, Any]]:
         ordered = sorted(value for _, value in indexed)
         if len(ordered) < 4:
             continue
-        midpoint = len(ordered) // 2
-        lower_half = ordered[:midpoint]
-        upper_half = ordered[(midpoint + 1 if len(ordered) % 2 else midpoint):]
-        def median(items: list[float]) -> float:
-            size = len(items)
-            return (items[(size - 1) // 2] + items[size // 2]) / 2
-        q1, q3 = median(lower_half), median(upper_half)
+        def quantile(values: list[float], probability: float) -> float:
+            # Linear interpolation at (n - 1) * p. This keeps quartiles
+            # deterministic for odd and even sample sizes and matches the
+            # documented test convention for small samples.
+            position = (len(values) - 1) * probability
+            lower = math.floor(position)
+            upper = math.ceil(position)
+            if lower == upper:
+                return values[lower]
+            weight = position - lower
+            return values[lower] * (1.0 - weight) + values[upper] * weight
+
+        q1, q3 = quantile(ordered, 0.25), quantile(ordered, 0.75)
         spread = q3 - q1
         low, high = q1 - 1.5 * spread, q3 + 1.5 * spread
         for index, value in indexed:
