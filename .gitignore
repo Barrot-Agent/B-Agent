@@ -118,3 +118,5 @@ data/telegram/
 .barrot/vendor/
 .barrot/autonomous_tasks/
 .barrot/vendor/
+.barrot/autonomous_tasks/
+.barrot/vendor/
