@@ -125,3 +125,35 @@ Fetch the completed status of #1739 CI run 47831072163 and gated-merge run 47831
 
 ### Next concrete executable action
 Fetch the current main tip and compare it with #1742 head. Reconcile the one missing main commit on the existing #1742 branch without force-push or history rewrite; inspect the resulting exact diff, then rerun full-suite CI, dependency/security checks, conflict-integrity and gated readiness on the new exact head. If the reconciliation creates overlap or changes scope, stop and preserve both histories rather than overwriting.
+
+
+## RUN 12 — execution resumption checkpoint — 2026-12-10
+
+### Repository and prior-action reconciliation — EXECUTED / VERIFIED
+- Current main: `24b9cd5ec0d53ab512b816fdbd05161e44ac2e98` (commit dated 2026-12-09T13:33:35Z). Repository metadata reports latest push 2026-12-10T09:01:54Z; main tip above was fetched directly and is the authoritative inspected SHA.
+- Refreshed repository metadata, root contents, recursive main tree, open PR collection, canonical handoff, PR #1742 diff, exact-head workflow runs and compare result.
+- The previous next action was to reconcile #1742 against current main. PR #1742 remains open, ready (not draft), head `d681c55b40c011309ae001f1fbea2447b22d1552`, base SHA `6e01e3e7c7aa7462e5bda26ccfb4cf0d2f8eebbb`.
+- Fresh comparison of main against #1742: DIVERGED; #1742 is 10 commits ahead and 2 behind; merge base is `6e01e3e7c7aa7462e5bda26ccfb4cf0d2f8eebbb`. Current main has advanced two commits since that merge base. Changed paths remain five: `barrot_agent/agi/agi_reasoning.py`, new `barrot_agent/agi/evidence_patterns.py`, handoff, `scripts/barrot_agent.py`, and `tests/test_evidence_patterns.py`.
+- Exact-head workflow runs on #1742 remain: CI 48066722871 SUCCESS; Dependency Audit 48066722873 SUCCESS; Money audit 48066722922 SUCCESS; Conflict Integrity 48066722957 SUCCESS; Gated Merge 48066722767 FAILURE. The gate failure is the known current-main ancestry blocker; no directional inference that #1742 is merge-ready is permitted. Combined commit status returned no statuses, so Actions evidence is the available check record.
+- No branch update, merge, force-push, or source-history rewrite was attempted. The GitHub connector exposes no safe branch-update/rebase operation here; direct ref movement would require constructing and validating a merge tree and must not be improvised.
+
+### Portfolio status — exactly five missions
+1. XRP intelligence/prediction: #1730 remains the unique XRP receipt workstream in the prior ledger; current predictive admission remains NOT VERIFIED. No forecast issued.
+2. Professional audio: #1728 remains the integration candidate; current-main compatibility, sample rights, listening acceptance and editable DAW project remain NOT VERIFIED.
+3. Continuity: #1739 and #1741 remain recorded as merged in the prior checkpoint; this run did not revalidate their runtime recovery tests on current main.
+4. RSI: #1742 implementation remains committed on its branch and its listed CI/security workflows passed on that exact head; current-main integration and held-out generalization remain NOT VERIFIED.
+5. Transmutation: #1736 remains unique/partial and blocked by prior divergence; no new transfer test was executed this run.
+
+### Shared foundations and cross-cutting controls
+- Barrot V3, MMI and CAC-001 remain shared foundations, not extra missions.
+- Only ChatGPT-session GitHub connector access is evidenced. No additional platform authentication/data flow was tested.
+- Sellbird remains Barrot-only; outbound remains paused. No prospect or revenue claims.
+
+### DESIGNED / IMPLEMENTED / EXECUTED / TESTED / VERIFIED
+- EXECUTED: fresh GitHub repository/main/PR/tree/handoff inspection and #1742 exact-head status/workflow retrieval.
+- VERIFIED: #1742 has 2-commit ancestry divergence from current main; the old exact-head checks do not clear the ancestry gate.
+- TESTED: no new code tests run; no code changed. Historical #1742 CI/dependency/money/conflict results remain tied only to head `d681c55...`.
+- NOT VERIFIED: #1742 current-main compatibility, full-suite status on any reconciled head, mission-level acceptance, forecast eligibility, audio quality/rights, continuity cross-process recovery, RSI generalization, transmutation transfer, platform connections, or commercial conversion.
+
+### Next concrete executable action
+Use a normal Git worktree on the existing #1742 branch to merge current main `24b9cd5...` into it (no rebase, reset, force-push or history rewrite); inspect and resolve only the actual conflicts while preserving both sides. Then run the repository's full test suite and required CI/security/conflict/gated-readiness workflows on the resulting exact head. If local Git execution is unavailable, do not update the PR head through raw ref APIs; switch to the next independent safe mission task and retain #1742 as blocked.
