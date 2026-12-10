@@ -1,0 +1,21 @@
+{
+  "schema_version": "barrot.xrp_source_locator_correction.v1",
+  "artifact_id": "youtube_kamilah_channel_locator_correction_20261202",
+  "research_cutoff_date": "2026-12-02",
+  "supersedes": [
+    "research/xrp_intelligence/20261202T020138Z-primary-source-ask-sbic-creator-identity-update.json#source_registry.youtube_dr_kamilah_channel"
+  ],
+  "correction": {
+    "source_id": "youtube_dr_kamilah_channel",
+    "use_url": "https://www.youtube.com/@drkamilahstevenson",
+    "prior_locator_status": "UNVERIFIED",
+    "reason": "The channel handle is directly visible in the public search result and is the stable public locator. The numeric channel ID previously written in the first artifact was not independently verified and must not be relied on.",
+    "identity_status": "PARTIAL_SUPPORT_STRICT_IDENTITY_GATE_NOT_MET",
+    "handling": "Do not attribute or inventory channel videos as the iHeart podcast guest's videos until a first-party cross-link from the guest's official website or social account is obtained."
+  },
+  "admission": {
+    "raw_bytes_preserved": false,
+    "model_eligible": false,
+    "feature_store_admission": "NOT_ADMITTED"
+  }
+}

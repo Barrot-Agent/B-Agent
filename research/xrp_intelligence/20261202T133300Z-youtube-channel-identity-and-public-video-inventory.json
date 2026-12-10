@@ -1,0 +1,914 @@
+{
+  "schema_version": "barrot.xrp_creator_channel_identity_and_video_inventory.v1",
+  "artifact_id": "youtube_kamilah_channel_identity_public_video_inventory_20261202",
+  "captured_at_utc": "2026-12-02T13:33:00Z",
+  "supersedes": [
+    "research/xrp_intelligence/20261202T020800Z-youtube-channel-locator-correction.json"
+  ],
+  "identity_resolution": {
+    "status": "VERIFIED_CHANNEL_TO_BRAND_ASSOCIATION",
+    "scope": "The public YouTube channel is linked to the Prescribe Wealth brand through a channel-supplied URL on the prescribewealth.com domain. The brand's public site identifies Kamilah. An iHeart episode independently names Dr. Kamilah Stevenson. This supports attribution of this channel to the Kamilah Stevenson / Prescribe Wealth public brand; it does not establish civil identity, academic credentials, licensure, or every same-name account.",
+    "channel_title": "Kamilah Stevenson",
+    "channel_handle": "@drkamilahstevenson",
+    "channel_id": "UCqUPJMQdkCN6lsLVDnichPA",
+    "channel_url": "https://www.youtube.com/channel/UCqUPJMQdkCN6lsLVDnichPA",
+    "channel_handle_url": "https://www.youtube.com/@drkamilahstevenson",
+    "channel_supplied_brand_link": "https://go.prescribewealth.com/yt-bio",
+    "brand_site_reference": "https://prescribewealth.com/the-inner-circle",
+    "indexed_subscribers_display": "142K",
+    "indexed_total_videos_display": "1.2K",
+    "name_variant_note": "The 2026-06-11 iHeart episode title uses Kamilah; the auto-generated transcript renders the host's spoken greeting as Camilla. Treat Camilla as a transcription/pronunciation variant in that transcript, not as a separately verified person.",
+    "civil_identity_status": "NOT_VERIFIED",
+    "professional_credentials_status": "NOT_INDEPENDENTLY_VERIFIED",
+    "confidence": "HIGH_FOR_CHANNEL_TO_BRAND_ASSOCIATION; LIMITED_FOR_CIVIL_IDENTITY"
+  },
+  "evidence": [
+    {
+      "source_id": "youtube_channel_public_metadata",
+      "source_url": "https://www.youtube.com/channel/UCqUPJMQdkCN6lsLVDnichPA",
+      "source_type": "first_party_platform_channel_metadata",
+      "observed": "Channel title, channel ID, handle, subscriber/video counts, and channel-supplied link to go.prescribewealth.com/yt-bio."
+    },
+    {
+      "source_id": "prescribe_wealth_brand_site",
+      "source_url": "https://prescribewealth.com/the-inner-circle",
+      "source_type": "brand_first_party_site",
+      "observed": "Public brand page names Kamilah and presents the Wealth Architecture / Inner Circle offering."
+    },
+    {
+      "source_id": "iheart_kamilah_stevenson_interview",
+      "source_url": "https://www.iheart.com/podcast/1333-the-xrptracer-podcast-284128923/episode/crypto-panics-with-dr-kamilah-stevenson-336576069/",
+      "source_type": "publisher_episode_page",
+      "observed": "Episode titled Crypto Panics! with Dr. Kamilah Stevenson, dated 2026-06-11; transcript is automatically generated and uses the spoken variant Camilla in the host greeting."
+    }
+  ],
+  "exclusions": [
+    {
+      "locator": "https://www.youtube.com/@KamilahStevensonXrpStocks",
+      "status": "UNVERIFIED_NAME_COLLISION_EXCLUDED",
+      "reason": "Search-indexed channel shows 2 subscribers and 14 videos but no first-party link to Prescribe Wealth or the verified channel. Do not attribute its videos to the verified creator."
+    },
+    {
+      "locator": "https://www.youtube.com/watch?v=RXfkQx5Q0wA",
+      "status": "UNVERIFIED_SAME_NAME_CONTEXT_EXCLUDED",
+      "reason": "A 2016 video titled From Perversion to Purity names Apostle Kamilah Stevenson in a different context; no evidence establishes that it is the same person as the current finance channel."
+    }
+  ],
+  "public_video_inventory": {
+    "status": "CURATED_PUBLIC_CHANNEL_INDEX",
+    "inventory_method": "YouTube channel public-page index categories: latest public videos, popular public videos, past public live streams, public shorts, and Wealth Transfer live replays. Exact-title duplicates are merged into one record with multiple category labels. Members-only videos are excluded.",
+    "category_listing_count": 68,
+    "unique_title_count": 67,
+    "direct_video_urls_verified": 1,
+    "channel_indexed_video_count_display": "1.2K",
+    "exhaustive": false,
+    "completeness_note": "This is a reproducible partial index, not a complete export of all approximately 1.2K channel videos. The public index exposed titles and display metadata for 68 category placements; only one direct video ID/URL was exposed in the retrieved evidence. Do not synthesize video IDs or claim complete coverage.",
+    "members_only_excluded": true,
+    "captured_at_utc": "2026-12-02T13:33:00Z",
+    "channel_page_url": "https://www.youtube.com/channel/UCqUPJMQdkCN6lsLVDnichPA",
+    "records": [
+      {
+        "title": "$100M Into Crypto Funds in One Week, Price Failed. Here's Why",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.8K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "10 Million Payments and Not One Made by a Human",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "1.7K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "191,000 Traders Got Wiped Out While XRP Became Wall Street Collateral",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "22K",
+        "published_age_display": "10d",
+        "duration": "1:01:24",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "A $119 Billion African Bank Just Put Its License Behind XRP",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "27K",
+        "published_age_display": "9d",
+        "duration": "13:38",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "A Nasdaq Company Raised Over A Billion Just To Hold XRP",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "4.2K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "A New XRP Tool Can Buy and Sell for You",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "13K",
+        "published_age_display": "11d",
+        "duration": "16:45",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "AI vs. Your Money: Who Wins?",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "2.9K",
+        "published_age_display": "1y",
+        "duration": "42:08",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "America's Biggest Banks Just Picked Quant. XRP Was Never the Competition.",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "42K",
+        "published_age_display": "3w",
+        "duration": "1:15:30",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Bad Jobs. Higher Rates. Something Just Broke. Watch Your XRP.",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "—",
+        "published_age_display": "2w",
+        "duration": "1:12:11",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Bank Of America's CEO Just ADMITTED What XRP Holders Already Knew",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "20K",
+        "published_age_display": "6d",
+        "duration": "1:16:42",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Banks Just Got The GREEN LIGHT On Crypto - Are You Positioned",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "139K",
+        "published_age_display": "7mo",
+        "duration": "15:18",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Bitcoin Went Up. Why Did You Make Less?",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "1.7K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "BlackRock Is Moving Wall Street Onchain. XRP Holders, Pay Attention.",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "21K",
+        "published_age_display": "8d",
+        "duration": "11:37",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Central Banks Bought Almost 300 Tons Of Gold In One Quarter",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.6K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Crypto is CRASHING... should you SELL? #XRP #Bitcoin",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "8.3K",
+        "published_age_display": "11mo",
+        "duration": "54:26",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Did SWIFT Just Change XRP Forever? (The Truth)",
+        "categories": [
+          "latest_public_videos",
+          "popular_public_videos"
+        ],
+        "views_display": "77K",
+        "published_age_display": "5d",
+        "duration": "13:09",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "DON'T DIE BROKE: What's Coming & How to Prepare",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "6.7K",
+        "published_age_display": "11mo",
+        "duration": "53:54",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Exactly How to Retire With Your XRP Portfolio (Even If You're Cash Poor)",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "41K",
+        "published_age_display": "4d",
+        "duration": "15:45",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Flare Is Putting 100 Million XRP to Work. Holders Can Earn From It",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "148K",
+        "published_age_display": "1mo",
+        "duration": "12:16",
+        "direct_video_url": "https://www.youtube.com/watch?v=qtT2hLeFkM0",
+        "video_id": "qtT2hLeFkM0",
+        "locator_status": "DIRECT_VIDEO_URL_VERIFIED"
+      },
+      {
+        "title": "How AI Is Creating the Biggest WEALTH Shift of Our Lifetime",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "6.2K",
+        "published_age_display": "1y",
+        "duration": "42:08",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "How Evernorth Plans To Add More XRP",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "4.9K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "How the Wealthy Will Use XRP (Most People Won't Understand)",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "151K",
+        "published_age_display": "8mo",
+        "duration": "21:36",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "HSBC, Lloyds And NatWest Ran Real Transactions On Quant",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.2K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "I Bought NETFLIX & META Using The ONE Indicator Everyone Misses (200 EMA SECRET)",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "3.3K",
+        "published_age_display": "11mo",
+        "duration": "33:29",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "I Was WRONG About XRP. The Timeline Just Changed.",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "35K",
+        "published_age_display": "8d",
+        "duration": "1:18:41",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "If You Have $100, BUY THIS NOW (3 Top Tech ETFs for 2025)",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "22K",
+        "published_age_display": "1y",
+        "duration": "38:53",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Invest NOW or Get Left Behind. Institutions Are Already Moving.",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "16K",
+        "published_age_display": "12d",
+        "duration": "8:33",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Japan Just Ended 30 Years of ZERO Interest Rates-Why XRP Could Explode",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "253K",
+        "published_age_display": "10mo",
+        "duration": "22:13",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Japan's Top Financial CEO Just Publicly DEMANDED The US Senate Act On XRP",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "82K",
+        "published_age_display": "4mo",
+        "duration": "11:31",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Most XRP Holders Don't Understand What They're Actually Holding",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "83K",
+        "published_age_display": "7mo",
+        "duration": "13:54",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Ripple Unlocked 1 Billion XRP Again. Most Of It Went Back Under Lock",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "4.6K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "SBI Used XRP To Send Money From Japan To The Philippines",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "3.9K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Scammers Target Grieving Families For The 24 Word Recovery Phrase",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "1.2K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "SEC Silent, CFTC Approved: XRP Just Got Treated Like Gold",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "135K",
+        "published_age_display": "10mo",
+        "duration": "15:18",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "SoFi Is Buying And Selling Crypto. The Direction Is Set",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.6K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "SWIFT Just Connected 11,000 Banks - And XRP Is At The CENTER",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "86K",
+        "published_age_display": "6mo",
+        "duration": "12:43",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The AI Plays That Could 10X (Or Go to Zero)",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "3K",
+        "published_age_display": "1y",
+        "duration": "36:03",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The CFTC Just Said What XRP Holders Waited Years to Hear",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "44K",
+        "published_age_display": "12d",
+        "duration": "10:27",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The CLARITY Act Exposed the Banks. XRP Just Became More Important",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "23K",
+        "published_age_display": "4w",
+        "duration": "1:08:55",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The CLARITY Act Just Failed in the Senate. What This Means for XRP",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "129K",
+        "published_age_display": "1mo",
+        "duration": "9:22",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The CLARITY Act Vote Failed. XRP Ran 580% Without It",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "22K",
+        "published_age_display": "1mo",
+        "duration": "1:10:28",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The Clearing House Moves Over $2 Trillion a Day and Picked Quant",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "4K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The Fed Rate Just Moved. What It Does to Your Money",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.6K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The SEC Just Approved Stocks Onchain. XRP Was Built for What Comes Next",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "24K",
+        "published_age_display": "1mo",
+        "duration": "49:51",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The Wealth Transfer Has Already Started (Most People Don't See It)",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "29K",
+        "published_age_display": "1y",
+        "duration": "1:01:54",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "The White House Is Done Waiting on Congress. XRP Moves Forward Anyway",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "19K",
+        "published_age_display": "3w",
+        "duration": "1:11:57",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "THEY CHOSE ELECTRIC SHOCK: The 95% REASON Your Brain Chooses PAIN Over TRUTH",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "2.3K",
+        "published_age_display": "1y",
+        "duration": "40:28",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "They Pay $24 Billion in Interest Every Week",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.9K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "This NEW Bank Deal Shows Exactly Where XRP Is Headed",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "29K",
+        "published_age_display": "1d",
+        "duration": "12:58",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "This New SEC Proposal Could Unlock Trillions for XRP (and nobody realizes)",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "28K",
+        "published_age_display": "2d",
+        "duration": "11:33",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "This Quietly BREAKS Your LLC Protection",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.7K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Wall Street Is Paying To Build The Tokenized World, Where XRP Fits",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.9K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Wall Street Is Quietly Moving Real Money Onto Blockchain",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "8.3K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Wall Street Just Got a Company Built to Keep BUYING XRP",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "16K",
+        "published_age_display": "2w",
+        "duration": "12:51",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "While You're Fighting Politics, They're Building Portfolios (The Real Game)",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "3.2K",
+        "published_age_display": "11mo",
+        "duration": "45:52",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Why Banks Need XRP to Be Expensive (Retail Is Thinking About It Wrong)",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "84K",
+        "published_age_display": "7mo",
+        "duration": "11:16",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Why Banks Want You in Debt for 50 Years (And How to Protect Yourself)",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "2.2K",
+        "published_age_display": "11mo",
+        "duration": "59:43",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Why Japan Is Bringing Its Money Home",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "2.6K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Why XRP Could Be Repriced (Banks Aren't Trading It)",
+        "categories": [
+          "popular_public_videos"
+        ],
+        "views_display": "143K",
+        "published_age_display": "10mo",
+        "duration": "11:54",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Why Your Portfolio DROPPED: The 10 Year Yield Just Passed 5%",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "1.9K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "XRP ETF Goes LIVE! The SHOCKING TRUTH About the WEALTH TRANSFER & The WIDENING GAP",
+        "categories": [
+          "wealth_transfer_public_live_replays"
+        ],
+        "views_display": "6.3K",
+        "published_age_display": "11mo",
+        "duration": "49:50",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "XRP Got Everything We Waited For. So Why Isn't It Soaring?",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "19K",
+        "published_age_display": "1d",
+        "duration": "1:07:44",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "XRP Ledger Technology Just Reached Europe's Central Bank",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "11K",
+        "published_age_display": "2w",
+        "duration": "14:41",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "XRP vs Banks: Why Your Money Needs Autonomy NOW",
+        "categories": [
+          "latest_public_videos"
+        ],
+        "views_display": "9.8K",
+        "published_age_display": "5d",
+        "duration": "11:41",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "XRP's Next Big Move Could Come Down to These 4 Days",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "26K",
+        "published_age_display": "3d",
+        "duration": "54:00",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Your Crypto Is In Your Name. That's The Problem.",
+        "categories": [
+          "public_shorts"
+        ],
+        "views_display": "3.8K",
+        "published_age_display": null,
+        "duration": null,
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      },
+      {
+        "title": "Your XRP Can Now Trade Without You",
+        "categories": [
+          "past_public_live_streams"
+        ],
+        "views_display": "21K",
+        "published_age_display": "2w",
+        "duration": "56:45",
+        "direct_video_url": null,
+        "video_id": null,
+        "locator_status": "TITLE_ONLY_CHANNEL_INDEX_RECORD"
+      }
+    ]
+  },
+  "claim_reviews": [
+    {
+      "claim_id": "standard_chartered_rlusd_custody_and_collateral",
+      "associated_video_title": "This NEW Bank Deal Shows Exactly Where XRP Is Headed",
+      "status": "RLUSD_CUSTODY_LIVE_RLUSD_COLLATERAL_PLANNED_NO_XRP_COLLATERAL_EVIDENCE",
+      "primary_sources": [
+        "https://www.sc.com/en/press-release/standard-chartered-launches-rlusd-custody-and-joins-planned-collateral-integration-with-ripple-and-lmax-group/",
+        "https://ripple.com/ripple-press/standard-chartered-launches-rlusd-custody-and-joins-planned-collateral-integration-with-ripple-and-lmax-group/"
+      ],
+      "findings": [
+        "Standard Chartered announced institutional custody for RLUSD issued on XRPL as live through its DIFC branch on 2026-10-12.",
+        "The planned LMAX collateral-mirroring integration concerns RLUSD and remains subject to final documentation, successful testing, applicable law, regulation, internal approvals, and jurisdictional readiness.",
+        "The official announcements do not say XRP itself is eligible collateral in this arrangement."
+      ],
+      "interpretation": "Classify this as RLUSD custody and planned RLUSD collateral infrastructure on XRPL, not proof of XRP collateral adoption or direct native XRP demand."
+    },
+    {
+      "claim_id": "flare_fxrp_100m",
+      "associated_video_title": "Flare Is Putting 100 Million XRP to Work. Holders Can Earn From It",
+      "direct_video_url": "https://www.youtube.com/watch?v=qtT2hLeFkM0",
+      "status": "CHANNEL_DESCRIPTION_SAYS_BACKING_XRP_IS_REDEEMABLE_NOT_PERMANENTLY_REMOVED",
+      "findings": [
+        "The channel's video description says FXRP is a one-to-one representation backed by XRP.",
+        "The same description says underlying XRP is locked as backing and can later return to circulation through redemption; it explicitly says the XRP is not permanently removed or burned.",
+        "The channel description includes an affiliate disclosure and a financial-risk disclaimer."
+      ],
+      "interpretation": "Do not count wrapped/bridged XRP as permanently burned or irreversibly removed from supply. Track outstanding FXRP, backing custody, redemption, and bridge risk separately."
+    }
+  ],
+  "admission": {
+    "raw_bytes_preserved": false,
+    "immutable_raw_sha256": null,
+    "feature_store_admission": "NOT_ADMITTED",
+    "model_eligible": false,
+    "forecast_issued": false,
+    "reason": "This is a research locator and curated index derived from public channel metadata/search indexing and publisher pages. Raw HTML/API response bytes and a complete YouTube video export were not preserved. It is not a market feature or forecast input."
+  }
+}
