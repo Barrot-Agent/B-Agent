@@ -88,7 +88,7 @@ def test_run175_preserves_verified_opencode_default_and_disables_unverified_luna
     assert agents.count("## Permanent memory") == 1
     prompt = (ROOT / ".opencode/agent/barrot.md").read_text(encoding="utf-8")
     assert "offline phone deployment in Termux" in prompt
-    assert "Highest priority: XRP intelligence" in prompt
+    assert "five co-equal priority-1 missions" in prompt
     assert "transmute.py" in prompt and "QUARANTINED" in prompt
     assert "git add -A" in prompt
 
