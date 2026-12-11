@@ -1,0 +1,3045 @@
+[
+  {
+    "id": "analysis.character_capability_analyzer.create_character_database",
+    "domain": "analysis",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "analysis.character_capability_analyzer.main",
+    "domain": "analysis",
+    "signature": "()",
+    "deps": [
+      "analysis.character_capability_analyzer.create_character_database"
+    ]
+  },
+  {
+    "id": "analysis.character_capability_analyzer.sanitize_name",
+    "domain": "analysis",
+    "signature": "(name: str, separator: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "analysis.character_figure_search.main",
+    "domain": "analysis",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "analysis.email_analyzer.analyze_email",
+    "domain": "analysis",
+    "signature": "(email_data: Dict[str, Any]) -> Dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "analysis.email_analyzer.analyze_emails",
+    "domain": "analysis",
+    "signature": "(emails: List[Dict[str, Any]]) -> Dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "analysis.math_corpus_parser.load_math_nodes",
+    "domain": "analysis",
+    "signature": "(file_path: str) -> list[MathNode]",
+    "deps": []
+  },
+  {
+    "id": "analysis.math_hypothesis_formalizer._identifier",
+    "domain": "analysis",
+    "signature": "(value: object, fallback: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "analysis.math_pattern_miner._initial_hashes",
+    "domain": "analysis",
+    "signature": "(all_nodes: dict[str, MathNode]) -> dict[str, str]",
+    "deps": [
+      "analysis.math_pattern_miner._sha"
+    ]
+  },
+  {
+    "id": "analysis.math_pattern_miner._sha",
+    "domain": "analysis",
+    "signature": "(text: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "analysis.math_pattern_miner.mine_patterns",
+    "domain": "analysis",
+    "signature": "(nodes: list[MathNode]) -> list[dict]",
+    "deps": [
+      "analysis.math_pattern_miner.wl_hash"
+    ]
+  },
+  {
+    "id": "analysis.math_pattern_miner.wl_hash",
+    "domain": "analysis",
+    "signature": "(node: MathNode, all_nodes: dict[str, MathNode], depth: int) -> str",
+    "deps": [
+      "analysis.math_pattern_miner._initial_hashes",
+      "analysis.math_pattern_miner._sha"
+    ]
+  },
+  {
+    "id": "analysis.news_sentiment._build_prompt",
+    "domain": "analysis",
+    "signature": "(headlines: list[str]) -> str",
+    "deps": []
+  },
+  {
+    "id": "analysis.news_sentiment._classify_with_groq",
+    "domain": "analysis",
+    "signature": "(prompt: str, timeout: int) -> str",
+    "deps": []
+  },
+  {
+    "id": "analysis.news_sentiment._coerce_score",
+    "domain": "analysis",
+    "signature": "(payload: dict) -> float",
+    "deps": []
+  },
+  {
+    "id": "analysis.news_sentiment._reasoning",
+    "domain": "analysis",
+    "signature": "(payload: dict) -> str",
+    "deps": []
+  },
+  {
+    "id": "analysis.news_sentiment._result_from_response",
+    "domain": "analysis",
+    "signature": "(raw: str, provider: str, thinking_level: str) -> SentimentResult",
+    "deps": [
+      "analysis.news_sentiment._coerce_score",
+      "analysis.news_sentiment._reasoning",
+      "analysis.news_sentiment.signal_from_score"
+    ]
+  },
+  {
+    "id": "analysis.news_sentiment.classify_headlines",
+    "domain": "analysis",
+    "signature": "(headlines: list[str]) -> SentimentResult",
+    "deps": [
+      "analysis.news_sentiment._build_prompt",
+      "analysis.news_sentiment._classify_with_groq",
+      "analysis.news_sentiment._result_from_response"
+    ]
+  },
+  {
+    "id": "analysis.news_sentiment.classify_xrp_sentiment",
+    "domain": "analysis",
+    "signature": "(feeds: tuple[str, ...], timeout: int) -> SentimentResult",
+    "deps": [
+      "analysis.news_sentiment.classify_headlines",
+      "analysis.news_sentiment.fetch_headlines"
+    ]
+  },
+  {
+    "id": "analysis.news_sentiment.fetch_headlines",
+    "domain": "analysis",
+    "signature": "(url: str, timeout: int, limit: int) -> list[str]",
+    "deps": [
+      "analysis.news_sentiment.parse_headlines"
+    ]
+  },
+  {
+    "id": "analysis.news_sentiment.parse_headlines",
+    "domain": "analysis",
+    "signature": "(xml_text: str, limit: int) -> list[str]",
+    "deps": []
+  },
+  {
+    "id": "analysis.news_sentiment.signal_from_score",
+    "domain": "analysis",
+    "signature": "(score: float) -> tuple[int, float]",
+    "deps": []
+  },
+  {
+    "id": "analysis.score_to_signal.score_to_unit",
+    "domain": "analysis",
+    "signature": "(score: float) -> float",
+    "deps": []
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._build_closing_frames",
+    "domain": "analysis",
+    "signature": "(episode: Episode) -> List[bytes]",
+    "deps": [
+      "analysis.sindy_video_pipeline._make_png_bytes"
+    ]
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._build_frames",
+    "domain": "analysis",
+    "signature": "(episode: Episode) -> List[bytes]",
+    "deps": [
+      "analysis.sindy_video_pipeline._make_png_bytes"
+    ]
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._build_frames_for_scene",
+    "domain": "analysis",
+    "signature": "(episode: Episode, scene_index: int) -> List[bytes]",
+    "deps": [
+      "analysis.sindy_video_pipeline._make_png_bytes"
+    ]
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._build_title_frames",
+    "domain": "analysis",
+    "signature": "(episode: Episode) -> List[bytes]",
+    "deps": [
+      "analysis.sindy_video_pipeline._make_png_bytes"
+    ]
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._make_png_bytes",
+    "domain": "analysis",
+    "signature": "(width: int, height: int, bg: tuple, lines: List[str]) -> bytes",
+    "deps": [
+      "analysis.sindy_video_pipeline._make_png_bytes_pillow"
+    ]
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._make_png_bytes_pillow",
+    "domain": "analysis",
+    "signature": "(width: int, height: int, bg: tuple, lines: List[str]) -> bytes",
+    "deps": []
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._pack_mjpeg_mp4",
+    "domain": "analysis",
+    "signature": "(jpegs: List[bytes], fps: int, out_path: Path) -> None",
+    "deps": []
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._write_minimal_mp4",
+    "domain": "analysis",
+    "signature": "(frames_png: List[bytes], fps: int, out_path: Path) -> None",
+    "deps": [
+      "analysis.sindy_video_pipeline._write_mp4_pillow",
+      "analysis.sindy_video_pipeline._write_mp4_placeholder"
+    ]
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._write_mp4_pillow",
+    "domain": "analysis",
+    "signature": "(frames_png: List[bytes], fps: int, out_path: Path) -> None",
+    "deps": [
+      "analysis.sindy_video_pipeline._pack_mjpeg_mp4"
+    ]
+  },
+  {
+    "id": "analysis.sindy_video_pipeline._write_mp4_placeholder",
+    "domain": "analysis",
+    "signature": "(out_path: Path) -> None",
+    "deps": []
+  },
+  {
+    "id": "analysis.vision_pipeline._build_messages",
+    "domain": "analysis",
+    "signature": "(prompt: str, has_images: bool) -> list",
+    "deps": []
+  },
+  {
+    "id": "analysis.vision_pipeline._load_images",
+    "domain": "analysis",
+    "signature": "(images)",
+    "deps": []
+  },
+  {
+    "id": "analysis.vision_pipeline._load_model_and_processor",
+    "domain": "analysis",
+    "signature": "(model_id: str)",
+    "deps": []
+  },
+  {
+    "id": "evolution.calibration_audit._confidence",
+    "domain": "evolution",
+    "signature": "(value) -> float",
+    "deps": []
+  },
+  {
+    "id": "evolution.calibration_audit._outcome",
+    "domain": "evolution",
+    "signature": "(value) -> float | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.calibration_audit.audit",
+    "domain": "evolution",
+    "signature": "(records: list[dict], bins: int) -> CalibrationAudit",
+    "deps": [
+      "evolution.calibration_audit._confidence",
+      "evolution.calibration_audit._outcome"
+    ]
+  },
+  {
+    "id": "evolution.calibration_audit.audit_file",
+    "domain": "evolution",
+    "signature": "(path: str | Path | None, bins: int) -> CalibrationAudit",
+    "deps": [
+      "evolution.calibration_audit.audit"
+    ]
+  },
+  {
+    "id": "evolution.cftc_legacy._all_values",
+    "domain": "evolution",
+    "signature": "(line: str, field: str, count: int) -> list[int | float | None] | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_legacy._clean_lines",
+    "domain": "evolution",
+    "signature": "(value: str) -> list[str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_legacy._date",
+    "domain": "evolution",
+    "signature": "(value: str, field: str)",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_legacy._row",
+    "domain": "evolution",
+    "signature": "(lines: list[str], start: int, end: int, field: str, count: int) -> list[int | float | None]",
+    "deps": [
+      "evolution.cftc_legacy._all_values"
+    ]
+  },
+  {
+    "id": "evolution.cftc_legacy._unlabelled_row",
+    "domain": "evolution",
+    "signature": "(lines: list[str], start: int, end: int, field: str, count: int) -> list[int | float | None]",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_legacy.parse_cftc_legacy_futures_only_report",
+    "domain": "evolution",
+    "signature": "(html_text: str, contract_status_html: str | None) -> dict",
+    "deps": [
+      "evolution.cftc_legacy._clean_lines",
+      "evolution.cftc_legacy._date",
+      "evolution.cftc_legacy._row",
+      "evolution.cftc_legacy._unlabelled_row",
+      "evolution.cftc_tff.parse_cftc_contract_status"
+    ]
+  },
+  {
+    "id": "evolution.cftc_tff._codes_in_section",
+    "domain": "evolution",
+    "signature": "(plain: str, start_heading: str, end_heading: str) -> list[str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_tff._contract_label_positions",
+    "domain": "evolution",
+    "signature": "(plain: str, spec: dict) -> list[int]",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_tff._missing_optional_contract",
+    "domain": "evolution",
+    "signature": "(spec: dict, contract_status: dict | None) -> dict",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_tff._parse_integer",
+    "domain": "evolution",
+    "signature": "(token: str, field: str) -> int",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_tff._parse_optional_integer",
+    "domain": "evolution",
+    "signature": "(token: str, field: str) -> int | None",
+    "deps": [
+      "evolution.cftc_tff._parse_integer"
+    ]
+  },
+  {
+    "id": "evolution.cftc_tff._plain_text",
+    "domain": "evolution",
+    "signature": "(html_text: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.cftc_tff.parse_cftc_contract_status",
+    "domain": "evolution",
+    "signature": "(html_text: str) -> dict",
+    "deps": [
+      "evolution.cftc_tff._codes_in_section",
+      "evolution.cftc_tff._plain_text"
+    ]
+  },
+  {
+    "id": "evolution.cftc_tff.parse_cftc_tff_report",
+    "domain": "evolution",
+    "signature": "(html_text: str, contract_status_html: str | None) -> dict",
+    "deps": [
+      "evolution.cftc_tff._contract_label_positions",
+      "evolution.cftc_tff._missing_optional_contract",
+      "evolution.cftc_tff._parse_integer",
+      "evolution.cftc_tff._parse_optional_integer",
+      "evolution.cftc_tff._plain_text",
+      "evolution.cftc_tff.parse_cftc_contract_status"
+    ]
+  },
+  {
+    "id": "evolution.event_discovery._candidate_identity",
+    "domain": "evolution",
+    "signature": "(source_id: str, source_uri: str, title: str, published_at: str | None, published_date: str | None) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery._canonical_item_uri",
+    "domain": "evolution",
+    "signature": "(item_uri: str, expected_host: str) -> str | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery._child_text",
+    "domain": "evolution",
+    "signature": "(element: ET.Element, names: tuple[str, ...]) -> str",
+    "deps": [
+      "evolution.event_discovery._element_text",
+      "evolution.event_discovery._local_name"
+    ]
+  },
+  {
+    "id": "evolution.event_discovery._element_text",
+    "domain": "evolution",
+    "signature": "(element: ET.Element | None) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery._feed_items",
+    "domain": "evolution",
+    "signature": "(raw_bytes: bytes) -> list[ET.Element]",
+    "deps": [
+      "evolution.event_discovery._local_name"
+    ]
+  },
+  {
+    "id": "evolution.event_discovery._item_link",
+    "domain": "evolution",
+    "signature": "(element: ET.Element, feed_uri: str) -> str",
+    "deps": [
+      "evolution.event_discovery._element_text",
+      "evolution.event_discovery._local_name"
+    ]
+  },
+  {
+    "id": "evolution.event_discovery._local_name",
+    "domain": "evolution",
+    "signature": "(tag: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery._matched_topics",
+    "domain": "evolution",
+    "signature": "(text: str) -> tuple[list[str], list[str]]",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery._published_fields",
+    "domain": "evolution",
+    "signature": "(value: str) -> tuple[str | None, str | None]",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery._received_at",
+    "domain": "evolution",
+    "signature": "(response: Mapping[str, Any], fallback: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery._utc_capture",
+    "domain": "evolution",
+    "signature": "(value: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery._write_json",
+    "domain": "evolution",
+    "signature": "(path: Path, value: Any) -> None",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_discovery.capture_event_discovery",
+    "domain": "evolution",
+    "signature": "(output_dir: str | Path, captured: datetime, fetcher: Callable[[str, str], Mapping[str, Any]], feed_specs: tuple[Mapping[str, str], ...]) -> dict[str, Any]",
+    "deps": [
+      "evolution.event_discovery._candidate_identity",
+      "evolution.event_discovery._canonical_item_uri",
+      "evolution.event_discovery._child_text",
+      "evolution.event_discovery._feed_items",
+      "evolution.event_discovery._item_link",
+      "evolution.event_discovery._matched_topics",
+      "evolution.event_discovery._published_fields",
+      "evolution.event_discovery._received_at",
+      "evolution.event_discovery._utc_capture",
+      "evolution.event_discovery._write_json"
+    ]
+  },
+  {
+    "id": "evolution.event_discovery.fetch_public_xml",
+    "domain": "evolution",
+    "signature": "(source_id: str, url: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._open_public_request"
+    ]
+  },
+  {
+    "id": "evolution.event_discovery.main",
+    "domain": "evolution",
+    "signature": "() -> None",
+    "deps": [
+      "evolution.event_discovery.capture_event_discovery"
+    ]
+  },
+  {
+    "id": "evolution.event_timeline._audit_receipt_linkage",
+    "domain": "evolution",
+    "signature": "(timeline: list[dict[str, Any]], raw_receipts: Sequence[Mapping[str, Any]] | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.event_timeline._normalize_receipt_url",
+      "evolution.event_timeline._text",
+      "evolution.event_timeline._utc"
+    ]
+  },
+  {
+    "id": "evolution.event_timeline._canonical_hash",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_timeline._normalize_event",
+    "domain": "evolution",
+    "signature": "(record: Any, index: int, cutoff: datetime, horizon_end: datetime) -> tuple[dict[str, Any] | None, dict[str, Any] | None, dict[str, Any] | None]",
+    "deps": [
+      "evolution.event_timeline._strings",
+      "evolution.event_timeline._text",
+      "evolution.event_timeline._utc",
+      "evolution.source_independence.canonical_publisher_group"
+    ]
+  },
+  {
+    "id": "evolution.event_timeline._normalize_receipt_url",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> tuple[str, str, str, str]",
+    "deps": [
+      "evolution.event_timeline._text"
+    ]
+  },
+  {
+    "id": "evolution.event_timeline._strings",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str, required: bool) -> list[str]",
+    "deps": [
+      "evolution.event_timeline._text"
+    ]
+  },
+  {
+    "id": "evolution.event_timeline._text",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.event_timeline._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> tuple[datetime, str]",
+    "deps": [
+      "evolution.event_timeline._text"
+    ]
+  },
+  {
+    "id": "evolution.event_timeline.build_event_timeline",
+    "domain": "evolution",
+    "signature": "(asset: str, data_cutoff_utc: str, horizon_seconds: int, event_records: Sequence[Mapping[str, Any]], raw_receipts: Sequence[Mapping[str, Any]] | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.event_timeline._audit_receipt_linkage",
+      "evolution.event_timeline._canonical_hash",
+      "evolution.event_timeline._normalize_event",
+      "evolution.event_timeline._text",
+      "evolution.event_timeline._utc",
+      "evolution.scenario_hypotheses.build_scenario_hypotheses",
+      "evolution.source_independence.canonical_independence_groups"
+    ]
+  },
+  {
+    "id": "evolution.feature_drift._available_at",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> datetime",
+    "deps": [
+      "evolution.feature_drift._utc"
+    ]
+  },
+  {
+    "id": "evolution.feature_drift._canonical_hash",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_drift._categorical_psi",
+    "domain": "evolution",
+    "signature": "(reference: Counter[str], current: Counter[str]) -> float | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_drift._dimensions",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> tuple[Any, ...]",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_drift._groups",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> list[str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_drift._iso",
+    "domain": "evolution",
+    "signature": "(value: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_drift._psi",
+    "domain": "evolution",
+    "signature": "(reference: list[float], current: list[float], bin_count: int) -> tuple[float, int]",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_drift._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_drift._window_coverage",
+    "domain": "evolution",
+    "signature": "(records: list[Mapping[str, Any]], start: datetime, window_days: int) -> tuple[int, float]",
+    "deps": [
+      "evolution.feature_drift._utc"
+    ]
+  },
+  {
+    "id": "evolution.feature_drift.monitor_feature_drift",
+    "domain": "evolution",
+    "signature": "(records: Iterable[Mapping[str, Any]], cutoff_utc: str, reference_days: int, current_days: int, min_samples_per_window: int, min_window_coverage_ratio: float, bin_count: int, warning_psi: float, drift_psi: float) -> dict[str, Any]",
+    "deps": [
+      "evolution.feature_drift._available_at",
+      "evolution.feature_drift._canonical_hash",
+      "evolution.feature_drift._categorical_psi",
+      "evolution.feature_drift._dimensions",
+      "evolution.feature_drift._groups",
+      "evolution.feature_drift._iso",
+      "evolution.feature_drift._psi",
+      "evolution.feature_drift._utc",
+      "evolution.feature_drift._window_coverage",
+      "evolution.point_in_time_features.validate_feature_record"
+    ]
+  },
+  {
+    "id": "evolution.feature_store._base_record_id",
+    "domain": "evolution",
+    "signature": "(record_id: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_store._canonical",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_store._record_identity",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> tuple[Any, ...]",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_store._record_semantics",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> str",
+    "deps": [
+      "evolution.feature_store._canonical"
+    ]
+  },
+  {
+    "id": "evolution.feature_store._sha256",
+    "domain": "evolution",
+    "signature": "(value: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_store._stored_record",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any], stored_at_utc: str, as_of_utc: str, snapshot_id: str) -> dict[str, Any] | None",
+    "deps": [
+      "evolution.feature_store._utc",
+      "evolution.point_in_time_features.validate_feature_record"
+    ]
+  },
+  {
+    "id": "evolution.feature_store._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> tuple[datetime, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.feature_store._validate_manifest",
+    "domain": "evolution",
+    "signature": "(snapshot: Mapping[str, Any]) -> dict[str, Any]",
+    "deps": [
+      "evolution.feature_store._canonical",
+      "evolution.feature_store._sha256",
+      "evolution.feature_store._utc",
+      "evolution.point_in_time_features.validate_feature_record"
+    ]
+  },
+  {
+    "id": "evolution.forecast_ledger._class",
+    "domain": "evolution",
+    "signature": "(realized_return: float, flat_band_bps: float) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.forecast_ledger._hash",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": [
+      "evolution.forecast_ledger._json"
+    ]
+  },
+  {
+    "id": "evolution.forecast_ledger._json",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.forecast_ledger._load_trusted_evaluator_keys",
+    "domain": "evolution",
+    "signature": "(configured: Mapping[str, bytes | str] | None) -> dict[str, Ed25519PublicKey]",
+    "deps": []
+  },
+  {
+    "id": "evolution.forecast_ledger._number",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str, minimum: float) -> float",
+    "deps": []
+  },
+  {
+    "id": "evolution.forecast_ledger._probs",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> dict[str, float]",
+    "deps": [
+      "evolution.forecast_ledger._number"
+    ]
+  },
+  {
+    "id": "evolution.forecast_ledger._scores",
+    "domain": "evolution",
+    "signature": "(probabilities: Mapping[str, float], actual: str) -> tuple[float, float, bool, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.forecast_ledger._strings",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> list[str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.forecast_ledger._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> tuple[datetime, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.forecast_ledger._validate_canonical_raw_receipt",
+    "domain": "evolution",
+    "signature": "(receipt: Mapping[str, Any], index: int, raw_bytes: bytes | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.forecast_ledger._json"
+    ]
+  },
+  {
+    "id": "evolution.forecast_ledger._validate_readiness_report",
+    "domain": "evolution",
+    "signature": "(report: Any) -> dict[str, Any]",
+    "deps": [
+      "evolution.forecast_ledger._hash",
+      "evolution.forecast_ledger._number",
+      "evolution.forecast_ledger._utc",
+      "evolution.forecast_ledger._validate_canonical_raw_receipt",
+      "evolution.source_independence.canonical_independence_groups"
+    ]
+  },
+  {
+    "id": "evolution.forecast_ledger._verify_evaluator_attestation",
+    "domain": "evolution",
+    "signature": "(report: Mapping[str, Any], trusted_keys: Mapping[str, Ed25519PublicKey], registered_at_utc: str) -> None",
+    "deps": [
+      "evolution.forecast_ledger._json",
+      "evolution.forecast_ledger._utc"
+    ]
+  },
+  {
+    "id": "evolution.ledger_maintenance.compact_ledger",
+    "domain": "evolution",
+    "signature": "(max_records: int) -> dict[str, int]",
+    "deps": []
+  },
+  {
+    "id": "evolution.paired_block_bootstrap._contiguous_block_windows",
+    "domain": "evolution",
+    "signature": "(values: list[float], times: list[datetime], block_length: int, max_gap_multiple: float, expected_cadence_seconds: float | None) -> tuple[list[tuple[float, ...]], dict[str, Any]]",
+    "deps": []
+  },
+  {
+    "id": "evolution.paired_block_bootstrap._loss",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> float",
+    "deps": []
+  },
+  {
+    "id": "evolution.paired_block_bootstrap._moving_block_sample",
+    "domain": "evolution",
+    "signature": "(windows: list[tuple[float, ...]], sample_size: int, rng: random.Random) -> list[float] | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.paired_block_bootstrap._percentile",
+    "domain": "evolution",
+    "signature": "(values: list[float], probability: float) -> float",
+    "deps": []
+  },
+  {
+    "id": "evolution.paired_block_bootstrap._source_cluster_interval",
+    "domain": "evolution",
+    "signature": "(clusters: Mapping[str, list[tuple[datetime, float]]], block_length: int, replicates: int, seed: int, confidence_level: float, max_gap_multiple: float, expected_cadence_seconds_by_group: Mapping[str, float] | None) -> tuple[list[float] | None, float, dict[str, Any]]",
+    "deps": [
+      "evolution.paired_block_bootstrap._contiguous_block_windows",
+      "evolution.paired_block_bootstrap._moving_block_sample",
+      "evolution.paired_block_bootstrap._percentile"
+    ]
+  },
+  {
+    "id": "evolution.paired_block_bootstrap._temporal_interval",
+    "domain": "evolution",
+    "signature": "(values: list[float], times: list[datetime], block_length: int, replicates: int, seed: int, confidence_level: float, max_gap_multiple: float, expected_cadence_seconds: float | None) -> tuple[list[float] | None, dict[str, Any]]",
+    "deps": [
+      "evolution.paired_block_bootstrap._contiguous_block_windows",
+      "evolution.paired_block_bootstrap._moving_block_sample",
+      "evolution.paired_block_bootstrap._percentile"
+    ]
+  },
+  {
+    "id": "evolution.paired_block_bootstrap._timestamp",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.paired_block_bootstrap.evaluate_candidate_readiness_uncertainty",
+    "domain": "evolution",
+    "signature": "(out_of_sample_observations: Iterable[Mapping[str, Any]], shadow_observations: Iterable[Mapping[str, Any]], candidate_model_id: str, expected_cadence_seconds: float, expected_source_cadence_seconds_by_group: Mapping[str, float], familywise_confidence_level: float, bootstrap_replicates: int, minimum_paired_origins: int, block_length_origins: int, minimum_source_clusters: int, minimum_origins_per_source_cluster: int, max_gap_multiple: float, random_seed: int) -> dict[str, Any]",
+    "deps": [
+      "evolution.paired_block_bootstrap.evaluate_paired_block_bootstrap"
+    ]
+  },
+  {
+    "id": "evolution.paired_block_bootstrap.evaluate_paired_block_bootstrap",
+    "domain": "evolution",
+    "signature": "(observations: Iterable[Mapping[str, Any]], benchmark_model_id: str, block_length_origins: int, bootstrap_replicates: int, minimum_origins: int, minimum_source_clusters: int, minimum_origins_per_source_cluster: int, random_seed: int, confidence_level: float, max_gap_multiple: float, expected_cadence_seconds: float | None, expected_source_cadence_seconds_by_group: Mapping[str, float] | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.paired_block_bootstrap._loss",
+      "evolution.paired_block_bootstrap._source_cluster_interval",
+      "evolution.paired_block_bootstrap._temporal_interval",
+      "evolution.paired_block_bootstrap._timestamp"
+    ]
+  },
+  {
+    "id": "evolution.point_in_time_features._canonical_hash",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.point_in_time_features._source",
+    "domain": "evolution",
+    "signature": "(value: Any, index: int) -> dict[str, str]",
+    "deps": [
+      "evolution.point_in_time_features._text"
+    ]
+  },
+  {
+    "id": "evolution.point_in_time_features._strings",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str, required: bool) -> list[str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.point_in_time_features._text",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.point_in_time_features._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> tuple[datetime, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.point_in_time_features._value",
+    "domain": "evolution",
+    "signature": "(value: Any) -> Any",
+    "deps": []
+  },
+  {
+    "id": "evolution.point_in_time_features.build_feature_snapshot",
+    "domain": "evolution",
+    "signature": "(records: Iterable[Mapping[str, Any]], cutoff_utc: str, captured_at_utc: str, asset_scope: list[str] | None, max_source_age_seconds: int | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.point_in_time_features._canonical_hash",
+      "evolution.point_in_time_features._strings",
+      "evolution.point_in_time_features._utc",
+      "evolution.point_in_time_features.independent_source_groups",
+      "evolution.point_in_time_features.validate_feature_record"
+    ]
+  },
+  {
+    "id": "evolution.point_in_time_features.independent_source_groups",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> list[str]",
+    "deps": [
+      "evolution.source_independence.canonical_independence_groups"
+    ]
+  },
+  {
+    "id": "evolution.point_in_time_features.validate_feature_record",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any], cutoff_utc: str, captured_at_utc: str | None, max_source_age_seconds: int | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.point_in_time_features._canonical_hash",
+      "evolution.point_in_time_features._source",
+      "evolution.point_in_time_features._strings",
+      "evolution.point_in_time_features._text",
+      "evolution.point_in_time_features._utc",
+      "evolution.point_in_time_features._value",
+      "evolution.source_independence.canonical_independence_groups"
+    ]
+  },
+  {
+    "id": "evolution.probability_calibration._apply_temperature",
+    "domain": "evolution",
+    "signature": "(probabilities: Mapping[str, float], temperature: float) -> dict[str, float]",
+    "deps": []
+  },
+  {
+    "id": "evolution.probability_calibration._format",
+    "domain": "evolution",
+    "signature": "(value: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.probability_calibration._mean_log_loss",
+    "domain": "evolution",
+    "signature": "(samples: list[dict[str, Any]], temperature: float) -> float",
+    "deps": [
+      "evolution.probability_calibration._apply_temperature"
+    ]
+  },
+  {
+    "id": "evolution.probability_calibration._normalize",
+    "domain": "evolution",
+    "signature": "(probabilities: Mapping[str, Any], field: str) -> dict[str, float]",
+    "deps": []
+  },
+  {
+    "id": "evolution.probability_calibration._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.probability_calibration.apply_temporal_temperature_calibration",
+    "domain": "evolution",
+    "signature": "(history: Iterable[Mapping[str, Any]], probabilities: Mapping[str, Any], calibration_cutoff_utc: str, min_samples: int, validation_fraction: float, minimum_log_loss_improvement: float, max_history: int) -> dict[str, Any]",
+    "deps": [
+      "evolution.probability_calibration._apply_temperature",
+      "evolution.probability_calibration._format",
+      "evolution.probability_calibration._mean_log_loss",
+      "evolution.probability_calibration._normalize",
+      "evolution.probability_calibration._utc"
+    ]
+  },
+  {
+    "id": "evolution.readiness_evaluator._canonical_bytes",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> bytes",
+    "deps": []
+  },
+  {
+    "id": "evolution.readiness_evaluator._digest",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": [
+      "evolution.readiness_evaluator._text"
+    ]
+  },
+  {
+    "id": "evolution.readiness_evaluator._format_utc",
+    "domain": "evolution",
+    "signature": "(value: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.readiness_evaluator._integer",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str, minimum: int | None) -> int",
+    "deps": []
+  },
+  {
+    "id": "evolution.readiness_evaluator._mapping",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> Mapping[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.readiness_evaluator._metrics_pair",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> dict[str, float]",
+    "deps": [
+      "evolution.readiness_evaluator._mapping",
+      "evolution.readiness_evaluator._number"
+    ]
+  },
+  {
+    "id": "evolution.readiness_evaluator._number",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> float",
+    "deps": []
+  },
+  {
+    "id": "evolution.readiness_evaluator._sha256_hex",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": [
+      "evolution.readiness_evaluator._canonical_bytes"
+    ]
+  },
+  {
+    "id": "evolution.readiness_evaluator._string_list",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> list[str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.readiness_evaluator._text",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.readiness_evaluator._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": [
+      "evolution.readiness_evaluator._text"
+    ]
+  },
+  {
+    "id": "evolution.readiness_evaluator.produce_signed_readiness_report",
+    "domain": "evolution",
+    "signature": "(walk_forward_result: Mapping[str, Any], signing_key: Ed25519PrivateKey, key_id: str, asset: str, horizon_seconds: int) -> tuple[bytes, str, Mapping[str, bytes]]",
+    "deps": [
+      "evolution.forecast_ledger._validate_readiness_report",
+      "evolution.readiness_evaluator._canonical_bytes",
+      "evolution.readiness_evaluator._digest",
+      "evolution.readiness_evaluator._format_utc",
+      "evolution.readiness_evaluator._integer",
+      "evolution.readiness_evaluator._mapping",
+      "evolution.readiness_evaluator._metrics_pair",
+      "evolution.readiness_evaluator._number",
+      "evolution.readiness_evaluator._sha256_hex",
+      "evolution.readiness_evaluator._string_list",
+      "evolution.readiness_evaluator._text",
+      "evolution.readiness_evaluator._utc",
+      "evolution.source_independence.canonical_independence_groups"
+    ]
+  },
+  {
+    "id": "evolution.research_artifact_clock._parse_utc",
+    "domain": "evolution",
+    "signature": "(value: str, field: str) -> tuple[datetime, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_artifact_clock.validate_capture_before_commit",
+    "domain": "evolution",
+    "signature": "(captured_at_utc: str, commit_created_at_utc: str) -> dict[str, str]",
+    "deps": [
+      "evolution.research_artifact_clock._parse_utc"
+    ]
+  },
+  {
+    "id": "evolution.research_eligibility._canonical_json",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_eligibility._json_object",
+    "domain": "evolution",
+    "signature": "(content: bytes, field: str) -> dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_eligibility._observation_index",
+    "domain": "evolution",
+    "signature": "(source_document: Mapping[str, Any], raw_receipt_bytes: Mapping[str, bytes]) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]",
+    "deps": [
+      "evolution.research_eligibility._source_registry",
+      "evolution.research_eligibility._timestamp",
+      "evolution.source_independence.canonical_independence_groups"
+    ]
+  },
+  {
+    "id": "evolution.research_eligibility._repo_path",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_eligibility._sha256",
+    "domain": "evolution",
+    "signature": "(value: bytes) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_eligibility._source_registry",
+    "domain": "evolution",
+    "signature": "(source_document: Mapping[str, Any], raw_receipt_bytes: Mapping[str, bytes]) -> dict[str, dict[str, Any]]",
+    "deps": [
+      "evolution.research_eligibility._canonical_json",
+      "evolution.research_eligibility._sha256",
+      "evolution.research_eligibility._timestamp"
+    ]
+  },
+  {
+    "id": "evolution.research_eligibility._timestamp",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_eligibility._validate_feature_binding",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any], observation: Mapping[str, Any], registry: Mapping[str, Mapping[str, Any]], identifier: str) -> None",
+    "deps": [
+      "evolution.research_eligibility._timestamp"
+    ]
+  },
+  {
+    "id": "evolution.research_eligibility.build_feature_snapshot_with_research_overlay",
+    "domain": "evolution",
+    "signature": "(records: Iterable[Mapping[str, Any]], overlay: Mapping[str, Any], source_artifact_path: str, source_artifact_bytes: bytes, overlay_artifact_path: str, overlay_artifact_bytes: bytes, raw_receipt_bytes: Mapping[str, bytes], cutoff_utc: str, captured_at_utc: str, asset_scope: list[str] | None, max_source_age_seconds: int | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.point_in_time_features.build_feature_snapshot",
+      "evolution.research_eligibility._canonical_json",
+      "evolution.research_eligibility._json_object",
+      "evolution.research_eligibility._observation_index",
+      "evolution.research_eligibility._repo_path",
+      "evolution.research_eligibility._sha256",
+      "evolution.research_eligibility._validate_feature_binding",
+      "evolution.research_eligibility.git_blob_sha1"
+    ]
+  },
+  {
+    "id": "evolution.research_eligibility.git_blob_sha1",
+    "domain": "evolution",
+    "signature": "(content: bytes) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_timestamp_audit.build_audit_payload",
+    "domain": "evolution",
+    "signature": "(repository_root: str | Path) -> dict[str, Any]",
+    "deps": [
+      "evolution.research_timestamp_corrections.apply_research_timestamp_correction_overlays"
+    ]
+  },
+  {
+    "id": "evolution.research_timestamp_audit.main",
+    "domain": "evolution",
+    "signature": "(argv: list[str] | None) -> int",
+    "deps": [
+      "evolution.research_timestamp_audit.build_audit_payload"
+    ]
+  },
+  {
+    "id": "evolution.research_timestamp_corrections._nested_value",
+    "domain": "evolution",
+    "signature": "(document: Mapping[str, Any], dotted_path: str) -> Any",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_timestamp_corrections._set_nested_value",
+    "domain": "evolution",
+    "signature": "(document: dict[str, Any], dotted_path: str, value: Any) -> None",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_timestamp_corrections._utc_timestamp",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.research_timestamp_corrections._validate_capture_window_correction_addendum",
+    "domain": "evolution",
+    "signature": "(document: Mapping[str, Any], relative_path: str, repository_root: Path, archive_resolved: Path) -> str",
+    "deps": [
+      "evolution.research_eligibility._repo_path",
+      "evolution.research_eligibility.git_blob_sha1",
+      "evolution.research_timestamp_corrections._utc_timestamp"
+    ]
+  },
+  {
+    "id": "evolution.research_timestamp_corrections._validate_issuer_file_timestamps",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> None",
+    "deps": [
+      "evolution.research_timestamp_corrections._utc_timestamp"
+    ]
+  },
+  {
+    "id": "evolution.research_timestamp_corrections._validate_legacy_untyped_timestamp_correction",
+    "domain": "evolution",
+    "signature": "(document: Mapping[str, Any], relative_path: str, repository_root: Path, archive_resolved: Path) -> str",
+    "deps": [
+      "evolution.research_eligibility._repo_path",
+      "evolution.research_eligibility.git_blob_sha1",
+      "evolution.research_timestamp_corrections._utc_timestamp"
+    ]
+  },
+  {
+    "id": "evolution.research_timestamp_corrections.apply_capture_time_interval_correction_overlay",
+    "domain": "evolution",
+    "signature": "(source_artifact_path: str, source_artifact_bytes: bytes, overlay_artifact_path: str, overlay_artifact_bytes: bytes) -> dict[str, Any]",
+    "deps": [
+      "evolution.research_eligibility._canonical_json",
+      "evolution.research_eligibility._json_object",
+      "evolution.research_eligibility._repo_path",
+      "evolution.research_eligibility.git_blob_sha1",
+      "evolution.research_timestamp_corrections._nested_value",
+      "evolution.research_timestamp_corrections._set_nested_value",
+      "evolution.research_timestamp_corrections._utc_timestamp"
+    ]
+  },
+  {
+    "id": "evolution.research_timestamp_corrections.apply_research_timestamp_correction_overlays",
+    "domain": "evolution",
+    "signature": "(repository_root: str | Path) -> dict[str, Any]",
+    "deps": [
+      "evolution.research_eligibility._json_object",
+      "evolution.research_eligibility._repo_path",
+      "evolution.research_timestamp_corrections._validate_capture_window_correction_addendum",
+      "evolution.research_timestamp_corrections._validate_legacy_untyped_timestamp_correction",
+      "evolution.research_timestamp_corrections.apply_capture_time_interval_correction_overlay",
+      "evolution.research_timestamp_corrections.apply_source_timestamp_correction_overlay"
+    ]
+  },
+  {
+    "id": "evolution.research_timestamp_corrections.apply_source_timestamp_correction_overlay",
+    "domain": "evolution",
+    "signature": "(source_artifact_path: str, source_artifact_bytes: bytes, overlay_artifact_path: str, overlay_artifact_bytes: bytes) -> dict[str, Any]",
+    "deps": [
+      "evolution.research_eligibility._canonical_json",
+      "evolution.research_eligibility._json_object",
+      "evolution.research_eligibility._repo_path",
+      "evolution.research_eligibility.git_blob_sha1",
+      "evolution.research_timestamp_corrections._utc_timestamp",
+      "evolution.research_timestamp_corrections._validate_issuer_file_timestamps"
+    ]
+  },
+  {
+    "id": "evolution.rlusd_cross_chain_research._blocked",
+    "domain": "evolution",
+    "signature": "(status: str, reason: str, receipt: dict[str, Any] | None) -> dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.rlusd_cross_chain_research._decimal",
+    "domain": "evolution",
+    "signature": "(payload: dict[str, Any], key: str, allow_negative: bool) -> Decimal",
+    "deps": []
+  },
+  {
+    "id": "evolution.rlusd_cross_chain_research._extract_js_object",
+    "domain": "evolution",
+    "signature": "(html: str) -> dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.rlusd_cross_chain_research._parse_utc",
+    "domain": "evolution",
+    "signature": "(value: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.rlusd_cross_chain_research.build_research_snapshot",
+    "domain": "evolution",
+    "signature": "(input_dir: Path, max_cache_age_seconds: int) -> dict[str, Any]",
+    "deps": [
+      "evolution.rlusd_cross_chain_research._blocked",
+      "evolution.rlusd_cross_chain_research._decimal",
+      "evolution.rlusd_cross_chain_research._extract_js_object",
+      "evolution.rlusd_cross_chain_research._parse_utc"
+    ]
+  },
+  {
+    "id": "evolution.rlusd_cross_chain_research.main",
+    "domain": "evolution",
+    "signature": "() -> int",
+    "deps": [
+      "evolution.rlusd_cross_chain_research.build_research_snapshot"
+    ]
+  },
+  {
+    "id": "evolution.scenario_hypotheses._canonical_hash",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.scenario_hypotheses._independent_groups",
+    "domain": "evolution",
+    "signature": "(records: list[dict[str, Any]]) -> list[str]",
+    "deps": [
+      "evolution.source_independence.canonical_independence_groups"
+    ]
+  },
+  {
+    "id": "evolution.scenario_hypotheses._normalize_evidence",
+    "domain": "evolution",
+    "signature": "(record: Any, index: int, cutoff: datetime) -> tuple[dict[str, Any] | None, dict[str, str] | None]",
+    "deps": [
+      "evolution.scenario_hypotheses._source_url",
+      "evolution.scenario_hypotheses._string_list",
+      "evolution.scenario_hypotheses._text",
+      "evolution.scenario_hypotheses._utc"
+    ]
+  },
+  {
+    "id": "evolution.scenario_hypotheses._source_url",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": [
+      "evolution.scenario_hypotheses._text"
+    ]
+  },
+  {
+    "id": "evolution.scenario_hypotheses._string_list",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str, required: bool) -> list[str]",
+    "deps": [
+      "evolution.scenario_hypotheses._text"
+    ]
+  },
+  {
+    "id": "evolution.scenario_hypotheses._text",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.scenario_hypotheses._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> tuple[datetime, str]",
+    "deps": [
+      "evolution.scenario_hypotheses._text"
+    ]
+  },
+  {
+    "id": "evolution.scenario_hypotheses.build_scenario_hypotheses",
+    "domain": "evolution",
+    "signature": "(asset: str, data_cutoff_utc: str, horizon_seconds: int, evidence_records: Sequence[Mapping[str, Any]]) -> dict[str, Any]",
+    "deps": [
+      "evolution.scenario_hypotheses._canonical_hash",
+      "evolution.scenario_hypotheses._independent_groups",
+      "evolution.scenario_hypotheses._normalize_evidence",
+      "evolution.scenario_hypotheses._text",
+      "evolution.scenario_hypotheses._utc"
+    ]
+  },
+  {
+    "id": "evolution.sec_edgar._accession",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._capital_fact_category",
+    "domain": "evolution",
+    "signature": "(fact_name: str, label: str) -> tuple[str, str, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._capture_http_headers",
+    "domain": "evolution",
+    "signature": "(headers: Any) -> dict[str, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._cik",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._date",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str, required: bool) -> str | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._iso",
+    "domain": "evolution",
+    "signature": "(value: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._normalized_name",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._open_sec_request",
+    "domain": "evolution",
+    "signature": "(request: Request, timeout: int)",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._primary_document",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._require_sec_user_agent",
+    "domain": "evolution",
+    "signature": "() -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.sec_edgar.capture_sec_edgar",
+    "domain": "evolution",
+    "signature": "(fetcher: Callable[[str, str], Mapping[str, Any]], archive: Any, captured_at: datetime, include_companyfacts: bool) -> dict[str, Any]",
+    "deps": [
+      "evolution.sec_edgar._iso",
+      "evolution.sec_edgar._utc",
+      "evolution.sec_edgar.parse_companyfacts",
+      "evolution.sec_edgar.parse_submissions"
+    ]
+  },
+  {
+    "id": "evolution.sec_edgar.fetch_sec_document",
+    "domain": "evolution",
+    "signature": "(source_id: str, url: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.sec_edgar._accession",
+      "evolution.sec_edgar._capture_http_headers",
+      "evolution.sec_edgar._open_sec_request",
+      "evolution.sec_edgar._primary_document",
+      "evolution.sec_edgar._require_sec_user_agent"
+    ]
+  },
+  {
+    "id": "evolution.sec_edgar.fetch_sec_json",
+    "domain": "evolution",
+    "signature": "(source_id: str, url: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.sec_edgar._capture_http_headers",
+      "evolution.sec_edgar._open_sec_request",
+      "evolution.sec_edgar._require_sec_user_agent"
+    ]
+  },
+  {
+    "id": "evolution.sec_edgar.parse_companyfacts",
+    "domain": "evolution",
+    "signature": "(payload: Mapping[str, Any], issuer: Mapping[str, str], filings_by_accession: Mapping[str, Mapping[str, Any]], captured_at_utc: str)",
+    "deps": [
+      "evolution.sec_edgar._capital_fact_category",
+      "evolution.sec_edgar._cik",
+      "evolution.sec_edgar._date",
+      "evolution.sec_edgar._normalized_name",
+      "evolution.sec_edgar._utc"
+    ]
+  },
+  {
+    "id": "evolution.sec_edgar.parse_submissions",
+    "domain": "evolution",
+    "signature": "(payload: Mapping[str, Any], issuer: Mapping[str, str], captured_at_utc: str)",
+    "deps": [
+      "evolution.sec_edgar._accession",
+      "evolution.sec_edgar._cik",
+      "evolution.sec_edgar._date",
+      "evolution.sec_edgar._iso",
+      "evolution.sec_edgar._normalized_name",
+      "evolution.sec_edgar._primary_document",
+      "evolution.sec_edgar._utc"
+    ]
+  },
+  {
+    "id": "evolution.source_independence.canonical_independence_groups",
+    "domain": "evolution",
+    "signature": "(sources: list[Mapping]) -> list[str]",
+    "deps": [
+      "evolution.source_independence.canonical_publisher_group"
+    ]
+  },
+  {
+    "id": "evolution.source_independence.canonical_publisher_group",
+    "domain": "evolution",
+    "signature": "(source_url: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.walk_forward._available_at",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> datetime",
+    "deps": [
+      "evolution.walk_forward._utc"
+    ]
+  },
+  {
+    "id": "evolution.walk_forward._bar_event_time",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> datetime",
+    "deps": [
+      "evolution.walk_forward._utc"
+    ]
+  },
+  {
+    "id": "evolution.walk_forward._class_prior",
+    "domain": "evolution",
+    "signature": "(returns: list[float], flat_band: float, alpha: float) -> dict[str, float]",
+    "deps": [
+      "evolution.walk_forward._classify",
+      "evolution.walk_forward._normalize_probabilities"
+    ]
+  },
+  {
+    "id": "evolution.walk_forward._classify",
+    "domain": "evolution",
+    "signature": "(value: float, flat_band: float) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.walk_forward._directional_baseline",
+    "domain": "evolution",
+    "signature": "(trailing_class: str | None, direction: str, prior: Mapping[str, float], directional_confidence: float, flat_probability: float) -> dict[str, float]",
+    "deps": [
+      "evolution.walk_forward._normalize_probabilities"
+    ]
+  },
+  {
+    "id": "evolution.walk_forward._format",
+    "domain": "evolution",
+    "signature": "(value: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.walk_forward._metrics",
+    "domain": "evolution",
+    "signature": "(forecasts: list[dict[str, Any]], bin_count: int) -> dict[str, Any]",
+    "deps": [
+      "evolution.walk_forward._overlap_adjusted_effective_sample_size"
+    ]
+  },
+  {
+    "id": "evolution.walk_forward._nearest_record",
+    "domain": "evolution",
+    "signature": "(records: list[dict[str, Any]], target_time: datetime, tolerance_seconds: int) -> dict[str, Any] | None",
+    "deps": [
+      "evolution.walk_forward._bar_event_time"
+    ]
+  },
+  {
+    "id": "evolution.walk_forward._normal_probabilities",
+    "domain": "evolution",
+    "signature": "(returns: list[float], flat_band: float, fallback: Mapping[str, float]) -> dict[str, float]",
+    "deps": [
+      "evolution.walk_forward._normalize_probabilities"
+    ]
+  },
+  {
+    "id": "evolution.walk_forward._normalize_probabilities",
+    "domain": "evolution",
+    "signature": "(values: Mapping[str, float]) -> dict[str, float]",
+    "deps": []
+  },
+  {
+    "id": "evolution.walk_forward._overlap_adjusted_effective_sample_size",
+    "domain": "evolution",
+    "signature": "(forecasts: list[dict[str, Any]]) -> dict[str, Any]",
+    "deps": [
+      "evolution.walk_forward._utc"
+    ]
+  },
+  {
+    "id": "evolution.walk_forward._price",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> float",
+    "deps": []
+  },
+  {
+    "id": "evolution.walk_forward._score",
+    "domain": "evolution",
+    "signature": "(probabilities: Mapping[str, float], actual: str) -> dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.walk_forward._utc",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.walk_forward._venue_key",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.walk_forward.evaluate_chronological_walk_forward",
+    "domain": "evolution",
+    "signature": "(records: Iterable[Mapping[str, Any]], feature_id: str, evaluation_as_of_utc: str, horizon_seconds: int, asset: str, venue: str | None, currency_pair: str | None, min_train_samples: int, min_out_of_sample_samples: int, min_effective_out_of_sample_samples: int, flat_band_bps: float, target_tolerance_seconds: int, embargo_seconds: int, max_origin_age_seconds: int | None, prior_alpha: float, directional_confidence: float, flat_probability: float, calibration_bin_count: int, min_calibration_samples: int, calibration_validation_fraction: float, calibration_minimum_log_loss_improvement: float, calibration_max_history: int, max_source_age_seconds: int | None, expected_cadence_seconds: float | None, expected_source_cadence_seconds_by_group: Mapping[str, float] | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.paired_block_bootstrap.evaluate_paired_block_bootstrap",
+      "evolution.point_in_time_features.build_feature_snapshot",
+      "evolution.probability_calibration.apply_temporal_temperature_calibration",
+      "evolution.source_independence.canonical_independence_groups",
+      "evolution.walk_forward._available_at",
+      "evolution.walk_forward._bar_event_time",
+      "evolution.walk_forward._class_prior",
+      "evolution.walk_forward._classify",
+      "evolution.walk_forward._directional_baseline",
+      "evolution.walk_forward._format",
+      "evolution.walk_forward._metrics",
+      "evolution.walk_forward._nearest_record",
+      "evolution.walk_forward._normal_probabilities",
+      "evolution.walk_forward._normalize_probabilities",
+      "evolution.walk_forward._overlap_adjusted_effective_sample_size",
+      "evolution.walk_forward._price",
+      "evolution.walk_forward._score",
+      "evolution.walk_forward._utc",
+      "evolution.walk_forward._venue_key"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._artifact_tree_sha256",
+    "domain": "evolution",
+    "signature": "(root: Path) -> str",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._canonical",
+      "evolution.xrp_feature_store_backfill._sha256_bytes",
+      "evolution.xrp_feature_store_backfill._sha256_file"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._canonical",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._copy_sqlite_database",
+    "domain": "evolution",
+    "signature": "(source_database: Path, destination_database: Path) -> None",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._github_api_server_clock",
+    "domain": "evolution",
+    "signature": "() -> datetime",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._validate_server_receipt_time"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._iso",
+    "domain": "evolution",
+    "signature": "(value: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._read_json",
+    "domain": "evolution",
+    "signature": "(path: Path) -> dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._record_ids",
+    "domain": "evolution",
+    "signature": "(records: list[dict[str, Any]]) -> set[str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._sha256_bytes",
+    "domain": "evolution",
+    "signature": "(value: bytes) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._sha256_file",
+    "domain": "evolution",
+    "signature": "(path: Path) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._validate_server_receipt_time",
+    "domain": "evolution",
+    "signature": "(server_time: datetime, run_started_at: datetime) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._verified_source_snapshot",
+    "domain": "evolution",
+    "signature": "(source_database: Path, snapshot_id: str, expected_manifest_sha256: str, expected_record_count: int, expected_source_count: int, common_snapshot_id: str) -> tuple[dict[str, Any], list[dict[str, str]], str, str]",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._canonical",
+      "evolution.xrp_feature_store_backfill._copy_sqlite_database",
+      "evolution.xrp_feature_store_backfill._sha256_bytes",
+      "evolution.xrp_feature_store_backfill._sha256_file"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._verify_index",
+    "domain": "evolution",
+    "signature": "(path: Path, expected_run_id: str | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._canonical",
+      "evolution.xrp_feature_store_backfill._read_json",
+      "evolution.xrp_feature_store_backfill._sha256_bytes"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._verify_index_chain",
+    "domain": "evolution",
+    "signature": "(current_index_path: Path, ancestry_index_dir: Path, fork_run_id: str) -> list[dict[str, Any]]",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._sha256_file",
+      "evolution.xrp_feature_store_backfill._verify_index"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._verify_raw_artifact",
+    "domain": "evolution",
+    "signature": "(artifact_root: Path, index_path: Path, expected_run_id: str) -> tuple[dict[str, Any], dict[str, dict[str, Any]], str]",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._artifact_tree_sha256",
+      "evolution.xrp_feature_store_backfill._canonical",
+      "evolution.xrp_feature_store_backfill._read_json",
+      "evolution.xrp_feature_store_backfill._sha256_bytes",
+      "evolution.xrp_feature_store_backfill._verify_index"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._verify_sibling_fork",
+    "domain": "evolution",
+    "signature": "(source_index: Mapping[str, Any], fork_index: Mapping[str, Any], parent_run_id: str) -> None",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._verify_source_lineage",
+    "domain": "evolution",
+    "signature": "(lineage: list[dict[str, str]], receipt_by_hash: Mapping[str, Mapping[str, Any]]) -> None",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill._verify_visibility",
+    "domain": "evolution",
+    "signature": "(store: HistoricalFeatureStore, manifest: Mapping[str, Any], stored_at_utc: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._iso",
+      "evolution.xrp_feature_store_backfill._record_ids"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill.main",
+    "domain": "evolution",
+    "signature": "() -> None",
+    "deps": [
+      "evolution.xrp_feature_store_backfill.reconcile_historical_snapshot",
+      "evolution.xrp_feature_store_backfill.verify_existing_reconciliation"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill.reconcile_historical_snapshot",
+    "domain": "evolution",
+    "signature": "(target_database: str | Path, source_database: str | Path, source_raw_artifact_root: str | Path, source_index_path: str | Path, fork_raw_artifact_root: str | Path, fork_index_path: str | Path, ancestry_index_dir: str | Path, current_index_path: str | Path, output_path: str | Path, artifact_inventory_path: str | Path | None, source_run_id: str, fork_run_id: str, common_parent_run_id: str, common_snapshot_id: str, fork_snapshot_id: str, fork_snapshot_manifest_sha256: str, backfill_snapshot_id: str, backfill_manifest_sha256: str, expected_record_count: int, expected_source_count: int, clock: Callable[[], datetime] | None, receipt_clock_source: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._canonical",
+      "evolution.xrp_feature_store_backfill._iso",
+      "evolution.xrp_feature_store_backfill._read_json",
+      "evolution.xrp_feature_store_backfill._sha256_bytes",
+      "evolution.xrp_feature_store_backfill._sha256_file",
+      "evolution.xrp_feature_store_backfill._verified_source_snapshot",
+      "evolution.xrp_feature_store_backfill._verify_index",
+      "evolution.xrp_feature_store_backfill._verify_index_chain",
+      "evolution.xrp_feature_store_backfill._verify_raw_artifact",
+      "evolution.xrp_feature_store_backfill._verify_sibling_fork",
+      "evolution.xrp_feature_store_backfill._verify_source_lineage",
+      "evolution.xrp_feature_store_backfill._verify_visibility",
+      "evolution.xrp_feature_store_backfill.verify_existing_reconciliation"
+    ]
+  },
+  {
+    "id": "evolution.xrp_feature_store_backfill.verify_existing_reconciliation",
+    "domain": "evolution",
+    "signature": "(target_database: str | Path, receipt_path: str | Path) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_feature_store_backfill._canonical",
+      "evolution.xrp_feature_store_backfill._read_json",
+      "evolution.xrp_feature_store_backfill._sha256_bytes",
+      "evolution.xrp_feature_store_backfill._verify_visibility"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._apply_http_cache_age_gate",
+    "domain": "evolution",
+    "signature": "(source_id: str, headers: Mapping[str, Any] | None, records: list[dict[str, Any]]) -> str",
+    "deps": [
+      "evolution.xrp_public_ingestion._http_cache_age_exclusion_reason"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._apply_orderbook_band_coverage_gate",
+    "domain": "evolution",
+    "signature": "(records: list[dict[str, Any]], bids: list[Any], asks: list[Any], mid: float) -> list[dict[str, Any]]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._attach_immutable_sec_event_receipts",
+    "domain": "evolution",
+    "signature": "(event_records: Sequence[Mapping[str, Any]], raw_receipts: Sequence[Mapping[str, Any]] | None, data_cutoff_utc: str) -> tuple[list[Any], dict[str, Any]]",
+    "deps": [
+      "evolution.xrp_public_ingestion._canonical",
+      "evolution.xrp_public_ingestion._from_iso8601",
+      "evolution.xrp_public_ingestion._is_immutable_sec_accession_document"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._attach_public_event_source_receipts",
+    "domain": "evolution",
+    "signature": "(event_records: Sequence[Mapping[str, Any]], raw_receipts: Sequence[Mapping[str, Any]] | None, data_cutoff_utc: str) -> tuple[list[Any], dict[str, Any]]",
+    "deps": [
+      "evolution.xrp_public_ingestion._canonical",
+      "evolution.xrp_public_ingestion._from_iso8601"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._base_feature_record_id",
+    "domain": "evolution",
+    "signature": "(record_id: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._bitbank_circuit_context",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime) -> tuple[str | None, datetime | None, bool, str]",
+    "deps": [
+      "evolution.xrp_public_ingestion._bitbank_data",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._bitbank_data",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_name: str) -> Mapping[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._bitbank_transactions_research_summary",
+    "domain": "evolution",
+    "signature": "(payload: Any) -> dict[str, Any] | None",
+    "deps": [
+      "evolution.xrp_public_ingestion._bitbank_data",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._build_event_source_receipt_archive",
+    "domain": "evolution",
+    "signature": "(previous_entries: Sequence[Mapping[str, Any]], current_receipts: Sequence[Mapping[str, Any]], cross_run_manifest: Mapping[str, Any], branch: str | None, repository: str | None) -> tuple[dict[str, Any], int]",
+    "deps": [
+      "evolution.xrp_public_ingestion._canonical",
+      "evolution.xrp_public_ingestion._validate_event_source_receipt_archive_entry"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._build_morpho_cbxrp_research_snapshot",
+    "domain": "evolution",
+    "signature": "(payloads: Mapping[str, Any], receipts: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._from_iso8601",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._morpho_base_chain_tip_data",
+      "evolution.xrp_public_ingestion._morpho_data",
+      "evolution.xrp_public_ingestion._morpho_market_identity",
+      "evolution.xrp_public_ingestion._morpho_scaled_amount",
+      "evolution.xrp_public_ingestion._morpho_token_metadata_data",
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._bybit_result",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_name: str) -> Mapping[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._canonical",
+    "domain": "evolution",
+    "signature": "(value: Any) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._capture_event_timeline_registry",
+    "domain": "evolution",
+    "signature": "(registry_path: str | Path | None, data_cutoff_utc: str, raw_receipts: Sequence[Mapping[str, Any]] | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.event_timeline.build_event_timeline",
+      "evolution.xrp_public_ingestion._attach_immutable_sec_event_receipts",
+      "evolution.xrp_public_ingestion._attach_public_event_source_receipts"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._capture_http_headers",
+    "domain": "evolution",
+    "signature": "(headers: Any) -> dict[str, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._capture_public_event_sources",
+    "domain": "evolution",
+    "signature": "(registry_path: str | Path | None, fetcher: Callable[[str, str], Mapping[str, Any]], archive: RawReceiptArchive, captured: datetime, receipts: list[dict[str, Any]], failures: list[dict[str, Any]], raw_only: list[dict[str, Any]]) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._normalize_event_marker_text",
+      "evolution.xrp_public_ingestion._normalized_event_source_html_text",
+      "evolution.xrp_public_ingestion._response_received_at",
+      "evolution.xrp_public_ingestion._source_failure_record"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._coinbase_candle_backfill_ranges",
+    "domain": "evolution",
+    "signature": "(oldest_open: datetime, days: int) -> list[tuple[datetime, datetime]]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._coinbase_candle_page_url",
+    "domain": "evolution",
+    "signature": "(start: datetime, end: datetime) -> str",
+    "deps": [
+      "evolution.xrp_public_ingestion._iso"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._default_public_fetcher",
+    "domain": "evolution",
+    "signature": "(source_id: str, url: str) -> Mapping[str, Any]",
+    "deps": [
+      "evolution.sec_edgar.fetch_sec_document",
+      "evolution.sec_edgar.fetch_sec_json",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion.fetch_public_csv",
+      "evolution.xrp_public_ingestion.fetch_public_html",
+      "evolution.xrp_public_ingestion.fetch_public_json",
+      "evolution.xrp_public_ingestion.fetch_public_rpc"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._deribit_xrp_usdc_result",
+    "domain": "evolution",
+    "signature": "(payload: Any, context: str) -> Mapping[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._derive_okx_usd_normalized_features",
+    "domain": "evolution",
+    "signature": "(records: list[dict[str, Any]], captured: datetime) -> tuple[list[dict[str, Any]], dict[str, Any]]",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_iso8601",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._event_source_capture_due",
+    "domain": "evolution",
+    "signature": "(run_started_at: datetime, requested: bool | None) -> bool",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._feature_identity",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> tuple[Any, ...]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._feature_record",
+    "domain": "evolution",
+    "signature": "(feature_id: str, value: float, unit: str, event_time_utc: str, source_data_as_of_utc: str, captured_at_utc: str, source_id: str, source_uri: str, raw_sha256: str, independence_group: str, venue: str, instrument: str, currency_pair: str, market_type: str, aggregation_window: str | None, model_eligible: bool, eligibility_reason: str, quality_status: str, limitations: list[str] | None) -> dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._feature_semantics",
+    "domain": "evolution",
+    "signature": "(record: Mapping[str, Any]) -> tuple[Any, ...]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._from_http_date",
+    "domain": "evolution",
+    "signature": "(value: Any) -> datetime | None",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._from_iso8601",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._from_ms",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._from_seconds",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> datetime",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._http_cache_age_exclusion_reason",
+    "domain": "evolution",
+    "signature": "(source_id: str, headers: Mapping[str, Any] | None) -> str",
+    "deps": [
+      "evolution.xrp_public_ingestion._capture_http_headers"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._is_immutable_sec_accession_document",
+    "domain": "evolution",
+    "signature": "(source_id: Any, source_uri: Any) -> bool",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._iso",
+    "domain": "evolution",
+    "signature": "(value: datetime) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._live_eligibility",
+    "domain": "evolution",
+    "signature": "(source_time: datetime, captured: datetime, max_age: int) -> tuple[bool, str, str]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._load_previous_event_source_receipt_archive",
+    "domain": "evolution",
+    "signature": "(archive_path: str | Path | None, expected_run_id: str | None, previous_manifest_path: str | Path | None, expected_branch: str | None, expected_repository: str | None) -> tuple[list[dict[str, Any]], dict[str, Any]]",
+    "deps": [
+      "evolution.xrp_public_ingestion._canonical",
+      "evolution.xrp_public_ingestion._validate_event_source_receipt_archive_entry"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._morpho_address",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._morpho_base_chain_tip_data",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str) -> Mapping[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._morpho_data",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str) -> Mapping[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._morpho_market_identity",
+    "domain": "evolution",
+    "signature": "(data: Mapping[str, Any], source_id: str, require: bool) -> None",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._morpho_scaled_amount",
+    "domain": "evolution",
+    "signature": "(value: Any, decimals: int, field: str) -> str",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._morpho_token_metadata_data",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str) -> Mapping[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_address",
+      "evolution.xrp_public_ingestion._morpho_data",
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._morpho_uint",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> int",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._normalize_event_marker_text",
+    "domain": "evolution",
+    "signature": "(value: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._normalize_walk_forward_horizons",
+    "domain": "evolution",
+    "signature": "(value: str | tuple[str, ...] | list[str]) -> tuple[str, ...]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._normalized_event_source_html_text",
+    "domain": "evolution",
+    "signature": "(raw_bytes: bytes) -> str",
+    "deps": [
+      "evolution.xrp_public_ingestion._normalize_event_marker_text"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._number",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str, allow_zero: bool) -> float",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._okx_market_row",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_name: str, require_instrument: bool) -> Mapping[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._open_public_request",
+    "domain": "evolution",
+    "signature": "(request: Request, timeout: int)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._ordered_bybit_history_rows",
+    "domain": "evolution",
+    "signature": "(rows: Any, timestamp_key: str, source_name: str, captured: datetime) -> list[tuple[datetime, Mapping[str, Any]]]",
+    "deps": [
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_binance_depth",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._parse_rest_depth_snapshot"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_binance_funding_history",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number",
+      "evolution.xrp_public_ingestion._signed_number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_binance_global_long_short_ratio",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_binance_klines",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_binance_open_interest",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_binance_open_interest_history",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_binance_premium",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_binance_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bitbank_circuit_break",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._bitbank_data",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bitbank_depth",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, circuit_break_info: Any, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._apply_orderbook_band_coverage_gate",
+      "evolution.xrp_public_ingestion._bitbank_circuit_context",
+      "evolution.xrp_public_ingestion._bitbank_data",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bitbank_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, circuit_break_info: Any, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._bitbank_circuit_context",
+      "evolution.xrp_public_ingestion._bitbank_data",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bitbank_transactions",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._bitbank_data",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bitstamp_depth",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._apply_orderbook_band_coverage_gate",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bitstamp_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_seconds",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number",
+      "evolution.xrp_public_ingestion._signed_number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bybit_depth",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._apply_orderbook_band_coverage_gate",
+      "evolution.xrp_public_ingestion._bybit_result",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bybit_linear_funding_history",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._bybit_result",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._ordered_bybit_history_rows",
+      "evolution.xrp_public_ingestion._signed_number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bybit_linear_open_interest_history",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._bybit_result",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number",
+      "evolution.xrp_public_ingestion._ordered_bybit_history_rows"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bybit_linear_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._bybit_result",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number",
+      "evolution.xrp_public_ingestion._signed_number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_bybit_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._bybit_result",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_cftc_contract_status_index",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.cftc_tff.parse_cftc_contract_status",
+      "evolution.xrp_public_ingestion._iso"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_cftc_legacy_futures_only",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, contract_status_html: str | None)",
+    "deps": [
+      "evolution.cftc_legacy.parse_cftc_legacy_futures_only_report",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._iso"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_cftc_tff",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, contract_status_html: str | None)",
+    "deps": [
+      "evolution.cftc_tff.parse_cftc_tff_report",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._iso"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_coinbase_book",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._parse_rest_depth_snapshot"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_coinbase_candles",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, page_start_utc: str | None, page_end_utc: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_iso8601",
+      "evolution.xrp_public_ingestion._from_seconds",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_coinbase_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_http_date",
+      "evolution.xrp_public_ingestion._from_iso8601",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_deribit_xrp_usdc_perpetual_order_book",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._deribit_xrp_usdc_result",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_deribit_xrp_usdc_perpetual_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._deribit_xrp_usdc_result",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_kraken_depth",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._apply_orderbook_band_coverage_gate",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_http_date",
+      "evolution.xrp_public_ingestion._from_seconds",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_kraken_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_http_date",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_okx_depth",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._apply_orderbook_band_coverage_gate",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number",
+      "evolution.xrp_public_ingestion._okx_market_row"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_okx_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number",
+      "evolution.xrp_public_ingestion._okx_market_row"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_okx_usdt_usd_ticker",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_ms",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_rest_depth_snapshot",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None, venue: str, instrument: str, currency_pair: str, quote_unit: str, feature_prefix: str, sequence_field: str, sequence_minimum: int)",
+    "deps": [
+      "evolution.xrp_public_ingestion._apply_orderbook_band_coverage_gate",
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_http_date",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._parse_xrpl_server_info",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, digest: str, captured: datetime, http_date: str | None)",
+    "deps": [
+      "evolution.xrp_public_ingestion._feature_record",
+      "evolution.xrp_public_ingestion._from_http_date",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._live_eligibility",
+      "evolution.xrp_public_ingestion._number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._prepare_feature_delta",
+    "domain": "evolution",
+    "signature": "(history: list[dict[str, Any]], current_records: list[dict[str, Any]], captured_at_utc: str, store_cutoff_utc: str) -> list[dict[str, Any]]",
+    "deps": [
+      "evolution.xrp_public_ingestion._base_feature_record_id",
+      "evolution.xrp_public_ingestion._feature_identity",
+      "evolution.xrp_public_ingestion._feature_semantics"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._public_fetch_error",
+    "domain": "evolution",
+    "signature": "(source_id: str, exc: Exception) -> XRPIngestionError",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_21shares_toxr_issuer_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_bitwise_xrp_etf_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_canary_xrpc_issuer_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_circle_transparency_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_coinbase_cbxrp_proof_of_reserves",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_franklin_xrpz_issuer_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_grayscale_gxrp_issuer_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_morpho_base_chain_indexer_tip",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, captured: datetime, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_base_chain_tip_data"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_morpho_cbxrp_market_liquidity",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, url: str, captured: datetime, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_data",
+      "evolution.xrp_public_ingestion._morpho_market_identity",
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_morpho_cbxrp_market_parameters",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, captured: datetime, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_address",
+      "evolution.xrp_public_ingestion._morpho_data",
+      "evolution.xrp_public_ingestion._morpho_market_identity",
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_morpho_cbxrp_market_state",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, captured: datetime, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_data",
+      "evolution.xrp_public_ingestion._morpho_market_identity",
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_morpho_cbxrp_market_state_history",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, captured: datetime, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_market_identity",
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_morpho_cbxrp_oracle_state",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, captured: datetime, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_address",
+      "evolution.xrp_public_ingestion._morpho_data",
+      "evolution.xrp_public_ingestion._morpho_uint"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_morpho_token_metadata",
+    "domain": "evolution",
+    "signature": "(payload: Any, source_id: str, captured: datetime, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._morpho_token_metadata_data"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_ripple_rlusd_transparency_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_sbi_vc_trade_lending_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_xrp_exchange_balances",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_xrp_insights_etf_csv",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, metadata_payload: Any, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._number",
+      "evolution.xrp_public_ingestion._raw_only_xrp_insights_etf_flows",
+      "evolution.xrp_public_ingestion._signed_number"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_xrp_insights_etf_flows",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": [
+      "evolution.xrp_public_ingestion._from_iso8601"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_xrpldashboard_rlusd_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._raw_only_xrpr_issuer_page",
+    "domain": "evolution",
+    "signature": "(payload: Any, captured: datetime, **_kwargs)",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._reconcile_xrpl_node_records",
+    "domain": "evolution",
+    "signature": "(records: list[dict[str, Any]], payloads: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._response_received_at",
+    "domain": "evolution",
+    "signature": "(response: Mapping[str, Any], fallback: datetime) -> datetime",
+    "deps": [
+      "evolution.xrp_public_ingestion._from_iso8601"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._run_coinbase_candle_backfill",
+    "domain": "evolution",
+    "signature": "(fetcher: Callable[[str, str], Mapping[str, Any]], archive: RawReceiptArchive, captured: datetime, captured_s: str, oldest_open: datetime, days: int, receipts: list[dict[str, Any]], records: list[dict[str, Any]], failures: list[dict[str, Any]], raw_only: list[dict[str, Any]]) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._coinbase_candle_backfill_ranges",
+      "evolution.xrp_public_ingestion._coinbase_candle_page_url",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._response_received_at",
+      "evolution.xrp_public_ingestion._source_failure_record"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._signed_number",
+    "domain": "evolution",
+    "signature": "(value: Any, field: str) -> float",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._source_failure_record",
+    "domain": "evolution",
+    "signature": "(source_id: str, source_uri: str, captured_at_utc: str, exc: Exception) -> dict[str, Any]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._validate_event_source_receipt_archive_entry",
+    "domain": "evolution",
+    "signature": "(entry: Mapping[str, Any], index: int) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._canonical",
+      "evolution.xrp_public_ingestion._from_iso8601"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._walk_forward_report",
+    "domain": "evolution",
+    "signature": "(store: HistoricalFeatureStore, evaluation_as_of_utc: str, horizons: tuple[str, ...] | list[str] | str) -> tuple[dict[str, Any], list[dict[str, Any]]]",
+    "deps": [
+      "evolution.walk_forward.evaluate_chronological_walk_forward",
+      "evolution.xrp_public_ingestion._normalize_walk_forward_horizons"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._weekly_endpoints_for_capture",
+    "domain": "evolution",
+    "signature": "(captured: datetime) -> tuple[tuple[str, str], ...]",
+    "deps": []
+  },
+  {
+    "id": "evolution.xrp_public_ingestion._write_json",
+    "domain": "evolution",
+    "signature": "(path: Path, value: Any) -> None",
+    "deps": [
+      "evolution.xrp_public_ingestion._canonical"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion.fetch_public_csv",
+    "domain": "evolution",
+    "signature": "(source_id: str, url: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._capture_http_headers",
+      "evolution.xrp_public_ingestion._open_public_request",
+      "evolution.xrp_public_ingestion._public_fetch_error"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion.fetch_public_html",
+    "domain": "evolution",
+    "signature": "(source_id: str, url: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._capture_http_headers",
+      "evolution.xrp_public_ingestion._open_public_request",
+      "evolution.xrp_public_ingestion._public_fetch_error"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion.fetch_public_json",
+    "domain": "evolution",
+    "signature": "(source_id: str, url: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._capture_http_headers",
+      "evolution.xrp_public_ingestion._open_public_request",
+      "evolution.xrp_public_ingestion._public_fetch_error"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion.fetch_public_rpc",
+    "domain": "evolution",
+    "signature": "(source_id: str, url: str) -> dict[str, Any]",
+    "deps": [
+      "evolution.xrp_public_ingestion._canonical",
+      "evolution.xrp_public_ingestion._capture_http_headers",
+      "evolution.xrp_public_ingestion._open_public_request"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion.main",
+    "domain": "evolution",
+    "signature": "() -> None",
+    "deps": [
+      "evolution.xrp_public_ingestion._normalize_walk_forward_horizons",
+      "evolution.xrp_public_ingestion.run_ingestion"
+    ]
+  },
+  {
+    "id": "evolution.xrp_public_ingestion.run_ingestion",
+    "domain": "evolution",
+    "signature": "(output_dir: str | Path, fetcher: Callable[[str, str], Mapping[str, Any]], now: datetime | None, include_noncommercial_xrpl_nodes: bool, include_sec_filings: bool, include_sec_companyfacts: bool, coinbase_backfill_days: int, walk_forward_horizons: tuple[str, ...] | list[str] | str, event_registry_path: str | Path | None, previous_receipt_chain_manifest_path: str | Path | None, receipt_chain_continuity_status: str | None, capture_event_sources: bool | None, previous_event_source_receipts_path: str | Path | None, previous_event_source_receipts_run_id: str | None) -> dict[str, Any]",
+    "deps": [
+      "evolution.cftc_legacy.parse_cftc_legacy_futures_only_report",
+      "evolution.cftc_tff.parse_cftc_contract_status",
+      "evolution.feature_drift.monitor_feature_drift",
+      "evolution.point_in_time_features.build_feature_snapshot",
+      "evolution.sec_edgar.capture_sec_edgar",
+      "evolution.xrp_public_ingestion._apply_http_cache_age_gate",
+      "evolution.xrp_public_ingestion._bitbank_transactions_research_summary",
+      "evolution.xrp_public_ingestion._build_event_source_receipt_archive",
+      "evolution.xrp_public_ingestion._build_morpho_cbxrp_research_snapshot",
+      "evolution.xrp_public_ingestion._canonical",
+      "evolution.xrp_public_ingestion._capture_event_timeline_registry",
+      "evolution.xrp_public_ingestion._capture_public_event_sources",
+      "evolution.xrp_public_ingestion._derive_okx_usd_normalized_features",
+      "evolution.xrp_public_ingestion._event_source_capture_due",
+      "evolution.xrp_public_ingestion._from_iso8601",
+      "evolution.xrp_public_ingestion._iso",
+      "evolution.xrp_public_ingestion._load_previous_event_source_receipt_archive",
+      "evolution.xrp_public_ingestion._morpho_base_chain_tip_data",
+      "evolution.xrp_public_ingestion._morpho_token_metadata_data",
+      "evolution.xrp_public_ingestion._normalize_walk_forward_horizons",
+      "evolution.xrp_public_ingestion._prepare_feature_delta",
+      "evolution.xrp_public_ingestion._reconcile_xrpl_node_records",
+      "evolution.xrp_public_ingestion._response_received_at",
+      "evolution.xrp_public_ingestion._run_coinbase_candle_backfill",
+      "evolution.xrp_public_ingestion._source_failure_record",
+      "evolution.xrp_public_ingestion._walk_forward_report",
+      "evolution.xrp_public_ingestion._weekly_endpoints_for_capture",
+      "evolution.xrp_public_ingestion._write_json"
+    ]
+  },
+  {
+    "id": "rsi.evaluator._deltas",
+    "domain": "rsi",
+    "signature": "(baseline: dict, current: dict) -> dict",
+    "deps": [
+      "rsi.evaluator._numeric"
+    ]
+  },
+  {
+    "id": "rsi.evaluator._moved_toward",
+    "domain": "rsi",
+    "signature": "(before: float, after: float, target: float, margin: float) -> bool",
+    "deps": []
+  },
+  {
+    "id": "rsi.evaluator._numeric",
+    "domain": "rsi",
+    "signature": "(value: object) -> bool",
+    "deps": []
+  },
+  {
+    "id": "rsi.evaluator.evaluate",
+    "domain": "rsi",
+    "signature": "(baseline: dict, current: dict, mission: str) -> dict",
+    "deps": [
+      "rsi.evaluator._deltas",
+      "rsi.evaluator._moved_toward",
+      "rsi.evaluator._numeric"
+    ]
+  },
+  {
+    "id": "rsi.evidence.assess_improvement",
+    "domain": "rsi",
+    "signature": "(baseline: EvaluationSnapshot, candidate: EvaluationSnapshot, lower_is_better: frozenset[str], tolerances: Mapping[str, float] | None) -> ImprovementAssessment",
+    "deps": []
+  },
+  {
+    "id": "rsi.gap_ledger._now",
+    "domain": "rsi",
+    "signature": "() -> str",
+    "deps": []
+  },
+  {
+    "id": "rsi.gap_ledger.read_gaps",
+    "domain": "rsi",
+    "signature": "(ledger_path: str | Path | None, limit: int) -> list[dict]",
+    "deps": []
+  },
+  {
+    "id": "rsi.gap_ledger.record_gap",
+    "domain": "rsi",
+    "signature": "(module: str, reason: str, task_id: str | None, ledger_path: str | Path | None, extra: dict[str, Any] | None) -> dict",
+    "deps": [
+      "rsi.gap_ledger._now"
+    ]
+  },
+  {
+    "id": "rsi.integration._result",
+    "domain": "rsi",
+    "signature": "(ran: bool, outcome: str, proposal_key: str | None, reason: str) -> dict",
+    "deps": []
+  },
+  {
+    "id": "rsi.integration._unchanged",
+    "domain": "rsi",
+    "signature": "(baseline: dict, current: dict) -> bool",
+    "deps": [
+      "rsi.evaluator.evaluate"
+    ]
+  },
+  {
+    "id": "rsi.integration.maybe_run_rsi_cycle",
+    "domain": "rsi",
+    "signature": "(workspace: Path, baseline: dict | None, current: dict, deficiency_key: str, approval_granted: bool) -> dict",
+    "deps": [
+      "rsi.integration._result",
+      "rsi.integration._unchanged"
+    ]
+  },
+  {
+    "id": "rsi.loop._increase_gain",
+    "domain": "rsi",
+    "signature": "(metrics: dict) -> dict",
+    "deps": [
+      "rsi.loop._number"
+    ]
+  },
+  {
+    "id": "rsi.loop._number",
+    "domain": "rsi",
+    "signature": "(metrics: dict, key: str) -> float | None",
+    "deps": []
+  },
+  {
+    "id": "rsi.loop._reduce_clipping",
+    "domain": "rsi",
+    "signature": "(metrics: dict) -> dict",
+    "deps": [
+      "rsi.loop._number"
+    ]
+  },
+  {
+    "id": "rsi.loop._widen_stereo",
+    "domain": "rsi",
+    "signature": "(metrics: dict) -> dict",
+    "deps": [
+      "rsi.loop._number"
+    ]
+  },
+  {
+    "id": "rsi.real_proposals._offset",
+    "domain": "rsi",
+    "signature": "(delta_db: float) -> RealCallable",
+    "deps": [
+      "rsi.real_proposals.propose_gain_offset"
+    ]
+  },
+  {
+    "id": "rsi.real_proposals._production_produce",
+    "domain": "rsi",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "rsi.real_proposals.propose_gain_offset",
+    "domain": "rsi",
+    "signature": "(current_qc: dict, delta_db: float, brief_path: Path, workspace: Path) -> dict",
+    "deps": [
+      "rsi.real_proposals._production_produce"
+    ]
+  }
+]
