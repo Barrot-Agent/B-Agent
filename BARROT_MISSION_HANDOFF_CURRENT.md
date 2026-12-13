@@ -1,3 +1,52 @@
+# RUN 20 — AUTHORITATIVE FIVE-MISSION PORTFOLIO HANDOFF — 2026-12-13T12:05Z
+
+## Authority and repository baseline
+
+This section supersedes older portfolio summaries below it. Exactly FIVE co-equal primary missions govern Barrot: XRP intelligence/prediction; professional audio production; long-horizon continuity/capability development; recursive self-improvement (RSI/AGI); and transmutation/skill synthesis. Barrot V3, MMI and CAC-001 are shared foundations, not additional missions. Commercialization, security, platform coordination and repository convergence are cross-cutting objectives. Sellbird is restricted to Barrot technology; outbound sending remains paused pending explicit approval.
+
+- Repository: `Barrot-Agent/B-Agent`
+- Current main SHA: `591b6bd1d99444bdf8632f112f5baf2e62035013`
+- Exact-main push workflows: CI, Dependency Audit, Money audit and Barrot Auto PR all completed successfully on this SHA. This does not certify any PR head.
+- Branch-protection policy is not established by the available connector evidence. Do not infer approval requirements from empty status-check responses.
+- This handoff update is documentation-only and does not authorize deployment, publication, credentials, trading or financial actions.
+
+## Five-mission portfolio
+
+1. **XRP intelligence and prediction-engine mastery — ACTIVE; forecast admission withheld.** Existing research and event-receipt recovery work is represented by #1730. Historical CI evidence is not current-main or current-head proof. Next milestone: restore/verify point-in-time raw-receipt linkage, event chronology, source independence, walk-forward baselines, calibration, drift and shadow outcomes. No directional forecast or real-money action until all gates pass.
+2. **Professional audio production — ACTIVE; integration blocked.** #1728 contains the full-song production and aligned-stem/MIDI workflow, but cited render/QC evidence is historical. Listening/user acceptance, sample rights and native editable DAW project remain unverified. Next milestone: establish exact-head artifact reproducibility, rights clearance, level-matched listening review and editable project handoff.
+3. **Long-horizon continuity and capability development — ACTIVE; handoff repair in progress.** This canonical handoff is stale in its prior top section and incorrectly says three missions. This new section corrects the authority and current repository baseline while preserving prior history. Next milestone: validate independent-host recovery, conflict/staleness handling and retrieval from current evidence.
+4. **Recursive self-improvement (RSI/AGI) — ACTIVE; measured generalization unverified.** #1742 proposes evidence-bounded reasoning/pattern analysis; #1748 includes RSI/math-discovery work. Neither PR's descriptions establish full-repository exact-head CI or generalization. Next milestone: compare against fixed baselines on held-out tasks, quantify regressions and retain only reproducible gains.
+5. **Transmutation — ACTIVE; partial candidate factory, not accepted.** #1736 implements isolated B-ACES candidate staging and fail-closed promotion eligibility; its own description marks overall acceptance PARTIAL/NOT MET. Next milestone: real-task transfer tests, runtime trigger/overlap checks, restart/resume, independent review and regression evidence. No automatic skill promotion.
+
+## Shared foundation map
+
+- **Barrot V3:** shared execution, orchestration, safety, provenance, verification and governance foundation.
+- **MMI:** shared ingestion/provenance methodology.
+- **CAC-001:** shared cognitive architecture/substrate supporting all five missions.
+- **Platform coordination:** only the ChatGPT-session-to-GitHub connector path is verified here. Authentication/data flow for Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks is not established by this run.
+- **Commercialization:** Sellbird scope remains Barrot technology and related services only; no outbound sending, revenue or customer claim.
+
+## Current open PR classifications — 2026-12-13 inspection
+
+- **#1748 — broad math discovery / RSI / audio / foundation integration: BLOCKED FOR PROMOTION.** PR description reports 75 commits ahead / 5 behind main, 132 changed files and 36 generated audio/MIDI binaries. The branch description explicitly records a deliberately dirty MMI ledger and a pre-existing user modification to `barrot_agent/orchestration/autonomous_loop.py`; preserve both. Its reported 30 focused tests are not full-repository CI. Review scope and generated artifacts separately; do not merge wholesale.
+- **#1743 — five-co-equal-mission runtime enforcement: OPEN / UNREVIEWED.** Scope aligns mission manifests, registry, runtime prompts and tests. PR description says exact-head CI/dependency checks and independent review remain outstanding.
+- **#1730 — XRP event-receipt continuity: OPEN / UNREVIEWED.** Historical full-suite/security/gated-readiness evidence is attached to an older head. Its description reports zero independent reviews. Revalidate against current main and obtain required independent review.
+- **#1728 — audio + V3 continuity: OPEN / UNREVIEWED / PUBLICATION GATE.** Historical test evidence is not a current-head qualification. The PR description explicitly says Pages publication requires a separate `pages-deploy-approved` authorization; do not add it or merge without explicit publication approval.
+- **#1736 — B-ACES transmutation candidate factory: OPEN / UNREVIEWED / PARTIAL.** Eight focused local tests are reported; exact-head full-suite/security and independent review remain outstanding.
+- **#1742 — evidence-bounded reasoning: OPEN / UNREVIEWED.** Exact-head CI is pending per PR description.
+- **#1733, #1734, #1744–#1747 — dependency updates: OPEN.** Validate compatibility and dependency/security gates before promotion; do not treat bot PRs as pre-approved.
+- **#1727 and #1732 — preserved superseded source PRs.** Keep until their successor #1728 legitimately merges and every superseded path is verified on main; close only with a cross-reference after that condition.
+- No PR was merged or closed in this handoff update.
+
+## Delivery and governance state
+
+- **VERIFIED:** current main SHA; four successful main push workflows; current open-PR inventory; review-submission reads returned no reviews for #1748, #1743, #1730, #1728, #1736 and #1742.
+- **DESIGNED:** five-mission status and shared-foundation map above.
+- **NOT VERIFIED:** branch protection details, current exact-head full-suite/security status for the listed PRs, independent approvals, audio listening acceptance/rights, XRP forecast admission, transmutation transfer acceptance, and non-GitHub platform authentication.
+- **NEXT:** reconcile #1743 mission-contract implementation and #1748 broad integration as separate scopes; preserve #1748 dirty/user changes and generated binaries pending review. Reconcile #1730 and #1728 independently without rewriting history. Run exact-head full-suite, dependency/security and fail-closed gates, obtain independent review, and respect the separate Pages-publication approval boundary. Maintain all five mission records and report status/evidence/blocker/resource cost separately.
+
+---
+
 # RUN 19 — CURRENT OPERATIONAL HANDOFF — 2026-12-06T23:04Z
 
 ## Repository state — EXECUTED / VERIFIED
