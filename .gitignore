@@ -120,3 +120,6 @@ data/telegram/
 .barrot/vendor/
 .barrot/autonomous_tasks/
 .barrot/vendor/
+
+# Generated track builds (audio/MIDI artifacts, regenerated per run)
+tracks/builds/
