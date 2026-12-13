@@ -59,7 +59,7 @@ def test_mine_patterns_approximate_match() -> None:
     assert link["similarity_score"] == pytest.approx(1.0)
 
 
-def test_mine_patterns_no_match_for_disjoint_dependencies() -> None:
+def test_mine_patterns_disjoint_dependencies_do_not_match() -> None:
     left = MathNode("C", "algebra", "Nat -> Nat", ["p", "q"])
     right = MathNode("D", "geometry", "Int -> Int", ["r", "s"])
     dependencies = [
@@ -73,21 +73,59 @@ def test_mine_patterns_no_match_for_disjoint_dependencies() -> None:
 
     score = structural_similarity(left, right, graph)
 
+    # No dependency evidence, so the 0.50 type term is halved to 0.25 and
+    # shared `->` shape alone cannot reach the 0.40 threshold.
+    assert score == pytest.approx(0.25)
     assert score < SIMILARITY_THRESHOLD
-    assert score == pytest.approx(0.15)
     assert mine_patterns(nodes) == []
 
 
-def test_empty_dependencies_do_not_match() -> None:
+def test_empty_dependencies_are_penalised() -> None:
     left = MathNode("E", "algebra", "Nat -> Nat", [])
     right = MathNode("F", "geometry", "Int -> Int", [])
     graph = _graph(left, right)
 
     score = structural_similarity(left, right, graph)
 
-    assert score <= 0.15
-    assert score == pytest.approx(0.15)
+    # Identical shape, but no dependency evidence: 0.50 * 0.50 = 0.25.
+    assert score == pytest.approx(0.25)
+    assert score < SIMILARITY_THRESHOLD
     assert mine_patterns([left, right]) == []
+
+
+def test_penalty_lifts_once_dependency_evidence_exists() -> None:
+    left = MathNode("K", "algebra", "Nat -> Nat", ["x"])
+    right = MathNode("L", "geometry", "Int -> Int", ["x"])
+    dependencies = [MathNode("x", "foundation", "leaf_x", [])]
+    graph = _graph(left, right, *dependencies)
+
+    score = structural_similarity(left, right, graph)
+
+    # Shared dependency id restores the unpenalised type term:
+    # 0.20*1.0 + 0.30*1.0 + 0.50*1.0 = 1.0.
+    assert score == pytest.approx(1.0)
+
+
+def test_token_candidates_skip_same_domain() -> None:
+    left = MathNode("G", "algebra", "Nat -> Nat", [])
+    right = MathNode("H", "algebra", "Int -> Int", [])
+
+    assert mine_patterns([left, right]) == []
+
+
+def test_pair_scored_once_when_both_indices_agree() -> None:
+    left = MathNode("I", "algebra", "Nat -> Nat", ["x", "y"])
+    right = MathNode("J", "geometry", "Int -> Int", ["x", "y"])
+    dependencies = [
+        MathNode("x", "foundation", "leaf_x", []),
+        MathNode("y", "foundation", "leaf_y", []),
+    ]
+
+    links = mine_patterns([left, right, *dependencies])
+
+    # Reachable via both indices; must be emitted exactly once.
+    assert len(links) == 1
+    assert (links[0]["source_a"], links[0]["source_b"]) == ("I", "J")
 
 
 def test_partial_dependency_overlap_below_threshold() -> None:
@@ -105,7 +143,7 @@ def test_partial_dependency_overlap_below_threshold() -> None:
     score = structural_similarity(left, right, graph)
 
     assert score < SIMILARITY_THRESHOLD
-    assert score == pytest.approx(0.425)
+    assert score == pytest.approx(0.25)
     assert mine_patterns(nodes) == []
 
 
@@ -134,7 +172,7 @@ def test_missing_dependency_id_is_skipped() -> None:
     score = structural_similarity(left, right, graph)
 
     # dep_jaccard = 1/3, dependency-hash overlap = 1.0, type shape = 1.0.
-    assert score == pytest.approx(2 / 3)
+    assert score == pytest.approx(13 / 15)
     assert 0.0 <= score <= 1.0
 
 
@@ -221,5 +259,47 @@ def test_mine_patterns_threshold_parameter() -> None:
     ]
     nodes = [left, right, *dependencies]
 
-    assert mine_patterns(nodes, threshold=0.4) != []
-    assert mine_patterns(nodes, threshold=0.5) == []
+    # This pair scores 0.25: 0.20*0.5 + 0.30*0.5 + 0.50*0.0.
+    assert mine_patterns(nodes, threshold=0.2) != []
+    assert mine_patterns(nodes, threshold=0.3) == []
+
+
+def test_sparse_score_above_threshold_matches() -> None:
+    left = MathNode("A", "algebra", "Nat -> Nat × ∀", ["x", "y", "z"])
+    right = MathNode("B", "geometry", "Int -> Int × ∃ =", ["x", "y", "w"])
+    dependencies = [
+        MathNode("x", "foundation", "leaf_x", []),
+        MathNode("y", "foundation", "leaf_y", []),
+        MathNode("z", "foundation", "leaf_z", []),
+        MathNode("w", "foundation", "leaf_w", []),
+    ]
+    nodes = [left, right, *dependencies]
+    graph = _graph(*nodes)
+
+    score = structural_similarity(left, right, graph)
+
+    # dep 0.5, neighbourhood 0.5, type-shape 2/5 -> 0.10 + 0.15 + 0.20 = 0.45.
+    assert score == pytest.approx(0.45)
+    assert score >= SIMILARITY_THRESHOLD
+    links = mine_patterns(nodes)
+    assert len(links) == 1
+    assert links[0]["similarity_score"] == pytest.approx(0.45)
+
+
+def test_sparse_score_below_threshold_does_not_match() -> None:
+    left = MathNode("A", "algebra", "Nat -> Nat", ["x", "y"])
+    right = MathNode("B", "geometry", "Prop × Type", ["x", "z"])
+    dependencies = [
+        MathNode("x", "foundation", "leaf_x", []),
+        MathNode("y", "foundation", "leaf_y", []),
+        MathNode("z", "foundation", "leaf_z", []),
+    ]
+    nodes = [left, right, *dependencies]
+    graph = _graph(*nodes)
+
+    score = structural_similarity(left, right, graph)
+
+    # dep 1/3, neighbourhood 1/3, no shared type tokens -> 1/6, the low band.
+    assert score == pytest.approx(1 / 6)
+    assert score < SIMILARITY_THRESHOLD
+    assert mine_patterns(nodes) == []

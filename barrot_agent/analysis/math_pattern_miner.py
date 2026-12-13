@@ -12,10 +12,11 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 
-DEPENDENCY_WEIGHT = 0.50
-DEPENDENCY_HASH_WEIGHT = 0.35
-TYPE_SHAPE_WEIGHT = 0.15
-SIMILARITY_THRESHOLD = 0.75
+DEPENDENCY_WEIGHT = 0.20
+DEPENDENCY_HASH_WEIGHT = 0.30
+TYPE_SHAPE_WEIGHT = 0.50
+EMPTY_DEPENDENCY_PENALTY = 0.50
+SIMILARITY_THRESHOLD = 0.40
 
 _STRUCTURAL_SYMBOLS = ("×", "∀", "∃", "=", "∧", "∨", "¬", "∈", "⊆", "≤", "≥", "≃")
 _STRUCTURAL_WORDS = ("Prop", "Type")
@@ -130,10 +131,17 @@ def _similarity(
     tokens_b = _structural_tokens(node_b.type_signature)
     type_shape = _jaccard(tokens_a, tokens_b) if tokens_a or tokens_b else 0.0
 
+    type_component = TYPE_SHAPE_WEIGHT * type_shape
+    if dep_jaccard == 0.0 and dep_hash_overlap == 0.0:
+        # No dependency evidence at all: shared type tokens alone must never
+        # look like a full-strength analogy. This caps the attainable score at
+        # 0.25, below SIMILARITY_THRESHOLD, so shape-only pairs cannot match.
+        type_component *= EMPTY_DEPENDENCY_PENALTY
+
     score = (
         DEPENDENCY_WEIGHT * dep_jaccard
         + DEPENDENCY_HASH_WEIGHT * dep_hash_overlap
-        + TYPE_SHAPE_WEIGHT * type_shape
+        + type_component
     )
     return min(1.0, max(0.0, score))
 
@@ -145,10 +153,11 @@ def structural_similarity(
 ) -> float:
     """Return approximate structural similarity in ``[0.0, 1.0]``.
 
-    Weighted sum of dependency-id Jaccard (0.50), one-hop dependency WL-hash
-    Jaccard (0.35), and structural type-token Jaccard (0.15). Unresolved
-    dependency ids are skipped when hashing. Pairs involving an empty
-    dependency set receive zero for both dependency components.
+    Weighted sum of dependency-id Jaccard (0.20), one-hop dependency WL-hash
+    Jaccard (0.30), and structural type-token Jaccard (0.50). Unresolved
+    dependency ids are skipped when hashing. When both dependency components
+    are zero — empty dependencies, or no shared dependency evidence — the type
+    term is halved, capping the score at 0.25 so shape alone cannot match.
     """
     return _similarity(node_a, node_b, all_nodes)
 
@@ -161,35 +170,53 @@ def _shared_structure(shared_deps: set[str], shared_tokens: set[str]) -> str:
     )
 
 
+def _candidate_pairs(
+    graph: dict[str, MathNode],
+    ordered_ids: list[str],
+) -> set[tuple[str, str]]:
+    """Return cross-domain pairs sharing a dependency id or a type-shape token.
+
+    Two indices are merged because filtered corpora can be dependency-free while
+    still sharing structural shape. Both are inverted, so no n² scan is needed;
+    the same pair reached through several deps or tokens is stored once.
+    """
+    dependency_index: dict[str, set[str]] = defaultdict(set)
+    token_index: dict[str, set[str]] = defaultdict(set)
+    for nid in ordered_ids:
+        node = graph[nid]
+        for dep in set(node.dependencies):
+            dependency_index[dep].add(nid)
+        for token in _structural_tokens(node.type_signature):
+            token_index[token].add(nid)
+
+    candidate_pairs: set[tuple[str, str]] = set()
+    for index in (dependency_index, token_index):
+        for dependent_ids in index.values():
+            ordered = sorted(dependent_ids)
+            for position, source_a in enumerate(ordered):
+                for source_b in ordered[position + 1:]:
+                    if graph[source_a].domain == graph[source_b].domain:
+                        continue
+                    candidate_pairs.add((source_a, source_b))
+    return candidate_pairs
+
+
 def mine_patterns(
     nodes: list[MathNode],
     threshold: float = SIMILARITY_THRESHOLD,
 ) -> list[dict]:
     """Link cross-domain nodes whose structural similarity reaches ``threshold``.
 
-    Candidate pairs must share at least one dependency id; an inverted index
-    avoids comparing all n² pairs. Each unordered pair is scored once. The
-    emitted ``wl_hash`` is the exact WL fingerprint of ``source_a``, while
-    ``shared_structure`` lists the shared dependency ids and structural
+    Candidate pairs share at least one dependency id or one structural type
+    token; both inverted indices avoid an n² scan. Each unordered pair is scored
+    once. The emitted ``wl_hash`` is the exact WL fingerprint of ``source_a``,
+    while ``shared_structure`` lists the shared dependency ids and structural
     tokens. Results are sorted by score descending, then by ids.
     """
     graph = {node.node_id: node for node in nodes}
     ordered_ids = sorted(graph)
     hash_cache = {nid: wl_hash(graph[nid], graph) for nid in ordered_ids}
-
-    dependency_index: dict[str, set[str]] = defaultdict(set)
-    for nid in ordered_ids:
-        for dep in set(graph[nid].dependencies):
-            dependency_index[dep].add(nid)
-
-    candidate_pairs: set[tuple[str, str]] = set()
-    for dependent_ids in dependency_index.values():
-        ordered = sorted(dependent_ids)
-        for index, source_a in enumerate(ordered):
-            for source_b in ordered[index + 1:]:
-                if graph[source_a].domain == graph[source_b].domain:
-                    continue
-                candidate_pairs.add((source_a, source_b))
+    candidate_pairs = _candidate_pairs(graph, ordered_ids)
 
     links: list[dict] = []
     for source_a, source_b in sorted(candidate_pairs):
