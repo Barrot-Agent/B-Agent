@@ -1,11 +1,12 @@
 """Tests for audited RSI math discovery."""
 
 import json
+import sys
 from pathlib import Path
 
 from barrot_agent.ingestion.mmi_ledger import MMILedger
 from barrot_agent.rsi.budget import Budget
-from scripts.rsi_math_discovery import run_math_discovery
+from scripts.rsi_math_discovery import main, run_math_discovery
 
 SAMPLE_PATH = Path(__file__).resolve().parents[1] / "data" / "math_corpus_sample.json"
 
@@ -71,3 +72,56 @@ def test_corpus_error_handling(tmp_path) -> None:
     assert len(events) == 1
     assert events[0]["payload"]["outcome"] == "CORPUS_ERROR"
     assert "not found" in events[0]["payload"]["error"]
+
+
+def test_missing_corpus_exits_loudly(tmp_path, monkeypatch, capsys) -> None:
+    monkeypatch.chdir(tmp_path)
+    missing = tmp_path / "does_not_exist.json"
+    monkeypatch.setattr(sys, "argv", ["rsi_math_discovery.py", str(missing)])
+
+    code = main()
+
+    assert code == 1
+    ledger_path = tmp_path / ".barrot" / "mmi" / "execution_ledger.jsonl"
+    events = [r for r in _records(ledger_path) if r["event"] == "RSI_MATH_DISCOVERY"]
+    assert len(events) == 1
+    assert events[0]["payload"]["outcome"] == "CORPUS_ERROR"
+    assert "does_not_exist.json" in events[0]["payload"]["error"]
+    captured = capsys.readouterr()
+    assert "cannot load corpus" in captured.err
+    assert "does_not_exist.json" in captured.err
+
+
+def test_explicit_corpus_path_is_honored(tmp_path, monkeypatch) -> None:
+    import scripts.rsi_math_discovery as module
+
+    seen: dict[str, str] = {}
+
+    def _capture(_ledger, _budget, corpus_path):
+        seen["corpus"] = corpus_path
+        return {"outcome": "NO_MATCH", "ledger_record": {"record_hash": "0" * 64}}
+
+    monkeypatch.setattr(module, "run_math_discovery", _capture)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["rsi_math_discovery.py", "data/custom.json"])
+
+    assert main() == 0
+    assert seen["corpus"] == "data/custom.json"
+
+
+def test_default_corpus_path(tmp_path, monkeypatch) -> None:
+    import scripts.rsi_math_discovery as module
+
+    seen: dict[str, str] = {}
+
+    def _capture(_ledger, _budget, corpus_path):
+        seen["corpus"] = corpus_path
+        return {"outcome": "NO_MATCH", "ledger_record": {"record_hash": "0" * 64}}
+
+    monkeypatch.setattr(module, "run_math_discovery", _capture)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["rsi_math_discovery.py"])
+
+    assert main() == 0
+    assert seen["corpus"] == module.DEFAULT_CORPUS_PATH
+    assert seen["corpus"] == "data/math_corpus_sample.json"
