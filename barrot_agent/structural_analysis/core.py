@@ -122,6 +122,8 @@ class StructuralInput:
     symmetries: Sequence[str] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
+        if not isinstance(self.representation_type, str):
+            raise TypeError("representation_type must be a string")
         if not self.representation_type.strip():
             raise ValueError("representation_type must be non-empty")
         if self.dimension is not None and self.dimension < 0:
