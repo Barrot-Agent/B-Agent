@@ -2,6 +2,17 @@
 
 This file is the canonical operating contract for agents and automated work in this repository. It supersedes conflicting instructions in older handoffs, archived plans, issue comments, PR descriptions, and duplicated local guidance. Current code, tests, CI results, and live service evidence determine implementation status; historical prose does not.
 
+## Permanent memory
+
+- OpenCode is the owner's invocation client for Barrot. The repository, tests and CI must run without OpenCode installed; never make OpenCode a required runtime dependency or call it from repo code or CI.
+- The verified default model remains the OpenCode free model above.
+- GitHub, Docling, and SearXNG MCP servers are declared in `opencode.json`; none is considered connected until authentication/startup and a test request are verified.
+- `github` requires `GITHUB_MCP_TOKEN`; do not commit it or assume it is configured. Use least privilege.
+- `docling` is a local `uvx` server and has not been launched or tested in this run.
+- `searxng` is local, configured for `127.0.0.1`, and has not been launched or tested in this run. `scripts/start_searxng.sh` is an operator-run local setup script, not an automatic workflow.
+- Image generation/editing is not wired into this OpenCode configuration.
+- No external inference provider is declared in `opencode.json`. External provider authentication and model data-flow have not been verified; do not add or claim one without authentication, permission, and data-flow tests.
+
 ## 1. Ownership and decision authority
 
 - The repository owner is the sole human maintainer and final decision-maker.
