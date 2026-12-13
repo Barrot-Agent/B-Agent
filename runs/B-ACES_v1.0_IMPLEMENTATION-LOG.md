@@ -1,63 +1,47 @@
-# B-ACES v1.0 — IMPLEMENTATION LOG
+# B-ACES v1.0 Implementation Log
 
-Date: 2026-11-16
-Claim permitted: **B-ACES V1 Minimal: spec + 1 template + 1 tested skill**
-Claim NOT permitted: "B-ACES implemented". It is not.
+## 2026-12-02 — Source recovery and first safe implementation stage
 
-## What was created
+### Source recovery
 
-1. `runs/B-ACES_v1.0_SPEC.md` — transmission record. Spec body is MISSING
-   (not present in prompt, not present anywhere in /root/barrot per grep).
-2. `runs/B-ACES_TRANSMUTED_v1.1.md` — status, 3 laws, loop, killed, lives, quarantine.
-3. `barrot_agent/skills/debian-verify/` — SKILL.md, metadata.json, CHANGELOG.md,
-   tests/test_01.md.
-4. `barrot_agent/skills/_template/` — SKILL.md, metadata.json, CHANGELOG.md,
-   tests/, examples/.
-5. `barrot_agent/skills/SKILL-INDEX.md` — index with hash column populated.
-6. `runs/B-ACES_v1.0_IMPLEMENTATION-LOG.md` — this file.
+- Recovered the original eight-page B-ACES v1.0 Permanent V3 Architectural Requirement PDF from the user-provided project sources.
+- Transcribed the source into runs/B-ACES_v1.0_SPEC.md.
+- Source SHA-256: a61e1a7895b868086d6d6c48f69149c34da4051b0f20cb53839eb5d13ad036ec.
+- The source is preserved as proposed-for-integration v1.0. The user authorized implementation on 2026-12-02; that authorization does not imply full acceptance.
 
-## What was NOT created
+### Existing infrastructure findings
 
-- Sections 4-9 and 11-12: NOT implemented.
-- §8 XRP: NOT implemented. Killed.
-- §4-7 Orchestration / MMI / Cross-Agent: NOT implemented. Killed.
-- §11 12-step loop: NOT implemented. Killed.
-- No `phoenix.py`, no orchestrator, no agent mesh, no scheduling, no persistence
-  daemon beyond two markdown files.
-- No second skill. No second test.
+- barrot_agent/inbound/transmutation.py is a bounded, read-only query-transmutation planner; it does not create or activate skills.
+- barrot_agent/infinite_ingest/transmuter.py performs ingestion/data transformation; it is not the B-ACES skill factory.
+- scripts/transmute.py remains quarantined because the prior implementation could mutate live targets and discard losing variants. It was not reactivated.
+- barrot_agent/skills/SKILL-INDEX.md remains the single active skill registry.
 
-## Why
+### Implemented in this stage
 
-The v1.0 spec body never arrived. With no spec text there is nothing to
-implement section by section. The only executable instruction set was the
-operator's minimal-slice order, so that is all that exists: one template, one
-skill, one test, two logs. Scope was held deliberately; building more would
-have been invention.
+- Added barrot_agent/inbound/skill_factory.py.
+- Candidate skills are staged only under runs/B-ACES/candidates/<name>/<version>.
+- The factory validates naming, semantic version progression, required B-ACES sections, two positive examples, one negative example, performance metadata, path containment, symlink boundaries, and artifact SHA-256 hashes.
+- Active skill index is read for collision/version checks and never modified by candidate staging.
+- Promotion eligibility is fail-closed and requires passing test, activation, exclusion, real-case, and regression evidence; a candidate-bound SHA-256; independent review; and explicit approval.
+- The factory does not execute candidate procedures, activate skills, or promote production changes.
 
-## Reality corrections (prompt vs disk)
+### Validation
 
-| Prompt asserted | Disk says |
-|---|---|
-| `barrot_agent/` does not exist | EXISTS (26 entries) |
-| `barrot_agent/phoenix.py` must be created | EXISTS, 22K, sha256 fd83ebfa...893bc0 |
-| `PA1_Complete_Bundle.txt` exists | MISSING |
-| `PA1_FINAL_v1.2.txt` exists | MISSING |
-| `runs/2026-11-16-12AM/` exists | MISSING (no `runs/` at all before this run) |
-| B-ACES v1.0 spec text supplied | MISSING |
+- Local isolated unit tests: 8 passed.
+- Exact-head GitHub CI: pending at time of this record.
+- No candidate has been promoted.
+- No production skill has been modified.
+- Full B-ACES end-to-end acceptance: NOT MET.
 
-## Test 01 result
+### Remaining acceptance gaps
 
-`debian-verify` executed its procedure against
-`/root/barrot/Barrot-Agent/barrot_agent/phoenix.py`.
-Verdict: EXISTS, 22K, hash recorded. Expected: MISSING.
-Outcome: skill behaved per spec; expectation was false. Test marked FAIL,
-not hidden. Skill marked `draft`, not `verified`.
+1. Actual workflow audit and persistent correction-log integration.
+2. Existing-solution and overlap detection connected to the candidate factory.
+3. Runtime activation and exclusion tests through the real Barrot runtime.
+4. Real task comparison against a manual baseline.
+5. Persistent learning-event linkage and restart/resume tests.
+6. Explicitly approved promotion into the active skill library.
+7. Regression demonstration after promotion.
+8. Cross-agent skill request/delegation integration.
 
-## Quarantine
-
-tau = 0.707 — not used anywhere in these files.
-
-## Next step (1 gap)
-
-Replace test_01 with a case whose premise is true (a path that is actually
-absent), so `debian-verify` can reach `verified`.
+Next stage: connect a reviewed transmutation record to SkillDraft, then run one real candidate through trigger checks and a real task test. Do not promote it without independent review and explicit approval.
