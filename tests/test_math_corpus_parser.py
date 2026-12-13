@@ -9,6 +9,9 @@ from barrot_agent.analysis.math_corpus_parser import MathCorpusError, load_math_
 from barrot_agent.analysis.math_pattern_miner import MathNode, mine_patterns
 
 SAMPLE_PATH = Path(__file__).resolve().parents[1] / "data" / "math_corpus_sample.json"
+REAL_PATH = (
+    Path(__file__).resolve().parents[1] / "data" / "math_corpus_real_sample.json"
+)
 
 
 def test_load_valid_corpus(tmp_path) -> None:
@@ -71,3 +74,42 @@ def test_end_to_end_mining() -> None:
         "topology",
     }
     assert {link["source_a"], link["source_b"]} == {"group_def", "topological_group"}
+
+
+@pytest.mark.skipif(
+    not REAL_PATH.exists(), reason="real ProofNet corpus is not present in this checkout"
+)
+def test_boilerplate_filtered() -> None:
+    nodes = load_math_nodes(str(REAL_PATH))
+
+    assert nodes, "real corpus should contain nodes"
+    for node in nodes:
+        for dep in node.dependencies:
+            assert not dep.startswith("import:")
+            assert not dep.startswith("namespace:")
+
+
+def test_boilerplate_prefixes_are_dropped(tmp_path) -> None:
+    raw = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
+    raw.append(
+        {
+            "id": "prefixed",
+            "domain": "algebra",
+            "signature": "x",
+            "deps": [
+                "import:.common",
+                "namespace:ideal",
+                "locale:big_operators",
+                "attribute:simps",
+                "Group.basic",
+                "plain_name",
+            ],
+        }
+    )
+    path = tmp_path / "corpus.json"
+    path.write_text(json.dumps(raw), encoding="utf-8")
+
+    nodes = load_math_nodes(str(path))
+
+    kept = next(node for node in nodes if node.node_id == "prefixed").dependencies
+    assert kept == ["Group.basic", "plain_name"]
