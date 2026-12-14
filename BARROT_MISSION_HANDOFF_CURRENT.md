@@ -5422,3 +5422,36 @@ Reconcile #1728 and #1730 independently against current main without rewriting h
 - **VERIFIED:** current main SHA; three successful exact-main push workflows; #1736 exact-head CI/dependency/audio-render/gated-workflow conclusions; current open status of the listed PRs.
 - **NOT VERIFIED:** effective branch-protection configuration; fresh exact-head checks for #1742/#1743/#1728/#1748; full B-ACES acceptance/skill promotion; XRP forecast admission; audio rights/listening/native project acceptance; independent-host continuity; non-GitHub platform connections.
 - Next: audit #1730's merged receipt/event linkage on main; separately obtain fresh exact-head status for #1742/#1743 without conflating old checks; preserve #1748's dirty/user state and binaries; retain #1728/#1736 publication holds. No mission is demoted or starved.
+
+
+# RUN 22 — POST-MERGE XRP RECEIPT-LINKAGE AUDIT — 2026-12-13T20:01Z
+
+## Repository and delivery evidence
+- Main handoff content is present at blob `c7e52c7586ac00f90a325b49326507b943385258`; the latest recorded handoff baseline is main `085f23d20ada3048dc5b7b8fff16224a2d88978a`, following the #1730 merge commit `26ae5b7369cb1f42751ce6a940b756199e289a58`.
+- Exact push workflows queried for documentation commit `085f23d20ada3048dc5b7b8fff16224a2d88978a`: CI, Dependency Audit and Barrot Auto PR all completed successfully. Money audit was not returned for that SHA. The preceding #1730 merge commit `26ae5b7369cb1f42751ce6a940b756199e289a58` had CI, Dependency Audit, Money audit and Barrot Auto PR all completed successfully. These are distinct commit-specific results.
+- No source code was changed in this audit. No PR was merged, no deployment/publication occurred, and no financial action was taken.
+
+## XRP event-receipt audit — merged implementation versus operational evidence
+- **IMPLEMENTED / TESTED in repository:** `event_timeline.py` requires canonical receipt matching on normalized source URL, exact capture timestamp and raw-content SHA-256; it checks source-ID agreement and records retained-byte versus digest-only status. Missing receipts/hashes, ambiguous matches and mismatches fail closed. Timeline tests cover cutoff leakage, future receipts, malformed hashes, source aliases and missing-receipt abstention.
+- **IMPLEMENTED / TESTED:** `xrp_public_ingestion.py` contains primary-event capture and relinking. Tests verify exact primary-source markers, daily capture scheduling, canonical receipt-ID integrity, capture-time availability, future-receipt rejection, and that model eligibility remains false even when receipt linkage succeeds.
+- **Critical limitation:** the event-source capture tests explicitly assert that primary-event receipts are digest-only: `raw_bytes_retained=false`, `raw_payload_path=null`. This proves URL/time/hash linkage to a receipt record, not preservation of the publisher response bytes. It is not immutable external WORM storage or an independently trusted timestamp anchor.
+- **Operational data gap remains:** `research/xrp_intelligence/event_registry_current.json` still declares 160/160 curated events with `raw_source_sha256=null`, no retained original publisher response bytes, and all events research-only/model-ineligible. Its registry metadata cites an older ingestion run with zero verified event receipt links. The daily event capture workflow is present, but this static registry has not been demonstrated as refreshed and fully relinked by a successful post-merge main run in the evidence inspected here.
+- Consequently #1730's merge verifies integration of recovery/capture/relinkage code, not completed population of the live curated event registry. Do not claim event-receipt continuity complete, and do not admit event features or forecasts on this basis.
+
+## Five-mission status and next milestones
+1. **XRP intelligence/prediction — ACTIVE; integration merged, operational event receipt completeness NOT VERIFIED.** Next: obtain a successful main ingestion run with event-source capture, inspect its generated receipt artifact and event timeline counts, verify raw-byte retention (currently digest-only), source-ID match counts, timestamp ordering and independent publisher groups. Then separately validate point-in-time feature coverage, purged/embargoed walk-forward, effective sample size, calibration, drift and shadow outcomes. Forecast admission remains withheld.
+2. **Professional audio — ACTIVE; integration blocked.** #1728 remains open/non-mergeable with explicit Pages-publication approval boundary. Listening acceptance, rights clearance and native editable DAW delivery remain unverified. No publication authorization.
+3. **Long-horizon continuity — ACTIVE.** Handoff history is preserved and this audit is appended. Independent-host encrypted recovery, signed replay-protected transfer and robust conflict/staleness recovery remain unverified.
+4. **RSI/AGI — ACTIVE; measured generalization unverified.** #1742/#1748 require fresh exact-head evidence; deterministic pattern-analysis tests are not proof of generalized capability improvement.
+5. **Transmutation — ACTIVE; partial B-ACES factory.** #1736's candidate staging implementation remains distinct from accepted transfer capability; explicit Pages-publication hold and independent review remain blockers.
+
+## Open PR governance
+- #1736 remains blocked by its explicit Pages-publication owner hold despite historical successful exact-head workflows; no independent review is recorded in the prior handoff.
+- #1748 remains broad/non-mergeable; preserve its dirty MMI ledger, pre-existing user modification and generated audio/MIDI assets.
+- #1743 and #1742 require fresh exact-head checks and independent review; historical runs are not current-head qualification.
+- #1728 remains blocked by non-mergeability and its explicit Pages-publication authorization boundary. Preserve #1727/#1732 as source records until the successor legitimately merges and exact supersession is verified.
+
+## Shared foundations and platform status
+- Barrot V3, MMI and CAC-001 remain shared foundations, not additional missions.
+- Only ChatGPT-session-to-GitHub data flow is verified. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks remain unverified.
+- Sellbird remains Barrot-technology-only; outbound remains paused.
