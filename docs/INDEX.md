@@ -26,6 +26,8 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/CONNEXT_INTEGRATION.md - 🌉 Connext Protocol Integration
 - docs/CONTRIBUTING.md - Contributing to B-Agent
 - docs/COUNCIL_REVIEW.md - BARROT-Ω COUNCIL REVIEW
+- docs/CURRENT_STATE_2026-12-03.md - BARROT — CURRENT STATE OF TRUTH
+- docs/CURSOR_STORE.md - Mission Portfolio Cursor Store
 - docs/DATA_TRANSFORMATION.md - 🔄 Barrot Data Transformation & Resource Discovery Framework
 - docs/DEPENDENCY_MICRO_INGESTION_README.md - 🐍 Dependency Micro-Ingestion System
 - docs/DEVELOPMENT.md - Development Guide
@@ -35,16 +37,16 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/EMAIL_PROCESSING_GUIDE.md - 📧 Email Intelligence Processing Guide
 - docs/EMAIL_QUICKSTART.md - Quick Start: Email Intelligence for Barrot
 - docs/GETTING_STARTED.md - Getting Started with B-Agent
-- docs/handoff_patch_20261129.md - Run 69 handoff patch and integration notes
-- docs/GLOBAL_STATE_MANIFEST.md - Barrot-Ω State Manifest
 - docs/GLOBAL_STATE_MANIFEST.md - Barrot-\Omega State Manifest
 - docs/GPT_ACTIONS_SECURITY.md - GPT Actions connection contract
 - docs/GRANITE_INTEGRATION.md - IBM Granite 4.0-3b-vision Integration
 - docs/IMPLEMENTATION_SUMMARY.md - Character Capability Expansion - Implementation Summary
 - docs/INFINITE_INGESTION.md - Infinite Ingestion + Transmutation
 - docs/INGESTION_MANIFEST.md - 🧠 Barrot Advanced Ingestion Manifest
+- docs/INGESTION_REACH_AND_EXPERIMENTAL_DESIGN_ASSESSMENT.md - (no heading)
 - docs/INGESTION_RESPONSE_2025-12-30.md - 📋 Ingestion Response: Vibe-Kanban AI Orchestration Platform
 - docs/INGESTION_RESPONSE_2025-12-31.md - 📋 Ingestion Response: Multi-Source Knowledge Base Enhancement
+- docs/MATH_DATA_CONVERGENCE_REPORT.md - Math Data Convergence Report
 - docs/MERGE_CONFLICT_RESOLUTION_GUIDE.md - 🔀 Merge Conflict Resolution Guide
 - docs/MILLENNIUM_PROBLEMS_IMPLEMENTATION_COMPLETE.md - ✅ Millennium Problems Micro-Ingestion - Implementation Complete
 - docs/MILLENNIUM_PROBLEMS_MICRO_INGESTION_README.md - 🧮 Millennium Problems Micro-Ingestion System
@@ -63,6 +65,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/QUANTUM_AGI_INTEGRATION.md - Quantum Entanglement, AGI, and Advanced Algorithmic Logic Integration
 - docs/QUICKSTART_MMI_MONETIZATION.md - 🚀 Quick Start: MMI & Monetization Implementation
 - docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md - RSI, Harness Engineering, and Weight-Space Foundation
+- docs/RSI_SPEC_2026-12-06.md - RSI SPEC — Mission 4
 - docs/STEP5_BARROT_INITIATIVE.md - STEP 5 — Barrot Initiative: Data Layer Health-Check & Topology Introspection
 - docs/SYSTEM_SEPARATION.md - 🔄 System Separation Architecture
 - docs/TASK_COMPLETION_SUMMARY.md - Task Completion Summary: PR #113 Resolution & Default Branch Transition
@@ -108,6 +111,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 
 ## docs/handoffs
 
+- docs/handoffs/2026-12-07-five-mission-portfolio.md - BARROT FIVE-MISSION PORTFOLIO HANDOFF — 2026-12-07
 - docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - BARROT DIRECTIVE v3 — corrected 2026-11-30
 
 ## docs/handoffs/archive
@@ -137,10 +141,6 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/ops/FIX-CYCLE.md - Fix cycle: workflows, server, go audit
 - docs/ops/MCP-SERVER.md - MCP server: spec fetched, five tools, three real
 
-## docs/planning
-
-- docs/planning/HOSPITALITY_REVENUE_ACCEPTANCE_PLAN.md - Hospitality revenue acceptance plan (not a Sellbird campaign)
-
 ## docs/phoenix
 
 - docs/phoenix/PROGRAM.md - Phoenix program: fiction mapped to utility
@@ -152,8 +152,6 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 
 ## docs/research
 
-- docs/research/forecast_ledger_connection.md - Forecast ledger integration and evidence linkage
-- docs/research/jev-system-one.md - JEV system one research note
 - docs/research/CAC-001-CAPABILITY-MAP.md - CAC-001 — Consciousness as computation: capability map, source inventory, gap matrix
 - docs/research/CAC-001-INTEGRATION.md - CAC-001 — Integrated cognitive architecture: implementation and measurement
 - docs/research/CONSCIOUSNESS-BRIDGE.md - Consciousness as a bridge between GR and QM: TRACE-5 verdict
@@ -165,11 +163,3 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/synthesis/cross-domain-audit.md - Cross-domain audit
 - docs/synthesis/cross-domain-convergence.md - Cross-domain synthesis and convergence
 - docs/synthesis/paradigm-cycle-01.md - Paradigm cycle 01: cross-analysis, bounded
-
-## docs/handoffs
-
-- docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - Owner directive v3 (corrected): three co-equal primary missions, two priority-2 supporting programs, evidence contract, PR outcomes and open decisions.
-
-## docs/handoffs/archive
-
-- docs/handoffs/archive/BARROT_MISSION_HANDOFF_2026-11-27_RUN13.md - Archived prior Barrot mission handoff; retained for audit history.
