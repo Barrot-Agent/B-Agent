@@ -112,3 +112,19 @@ data/environment.json
 data/telegram/
 .barrot/telegram_inbox.jsonl
 .barrot/telegram_offset.txt
+
+# Append-only MMI execution ledger (runtime trace, not source)
+.barrot/mmi/
+
+# Generated math-convergence reports (evidence bundles live under data/research/)
+results/math_convergence/
+
+# Generated Hugging Face math component handoffs (snapshots live under .barrot/)
+results/hf_math_handoff/
+
+# Generated Hugging Face reverse-engineering component handoffs
+results/hf_re_handoff/
+
+# Hugging Face component cache (downloaded artifacts, not source)
+.barrot/hf_math_components/
+.barrot/hf_re_components/

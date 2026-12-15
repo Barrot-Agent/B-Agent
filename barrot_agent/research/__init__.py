@@ -47,6 +47,48 @@ from .formal_benchmarks import (
     prepare_anthropic_flt_bundle_from_archive,
     select_scientific_problem_adapter,
 )
+from .hf_math_components import (
+    BUNDLE_VERSION as HF_MATH_BUNDLE_VERSION,
+    ComponentIntegrityError,
+    ComponentSnapshot,
+    DEFAULT_COMPONENT_ROOT,
+    DEFAULT_LICENSE_ALLOWLIST,
+    HandoffError,
+    HandoffMMIError,
+    build_research_bundle,
+    handoff as hf_math_handoff,
+    load_snapshot,
+    load_snapshots,
+    rank_track_candidates,
+    render_handoff,
+    write_registry,
+)
+
+# The Hugging Face puller imports the optional ``huggingface_hub`` integration
+# dependency. Expose it lazily so base installs and offline deployments can
+# import ``barrot_agent.research`` without the integrations extra.
+_PULLER_EXPORTS = frozenset(
+    {
+        "BarrotHFMathPuller",
+        "HFMathPullerError",
+        "LicenseNotAllowed",
+        "MMIAppendFailed",
+        "ModelCandidate",
+        "PullFailed",
+        "SizeLimitExceeded",
+    }
+)
+
+
+def __getattr__(name: str):
+    if name in _PULLER_EXPORTS:
+        try:
+            from . import hf_math_puller
+        except SystemExit as exc:  # optional dependency reports SystemExit at import
+            raise ImportError(str(exc)) from exc
+
+        return getattr(hf_math_puller, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 __all__ = [
     "AdversarialReview",
@@ -94,4 +136,25 @@ __all__ = [
     "materialize_anthropic_flt_bundle",
     "prepare_anthropic_flt_bundle_from_archive",
     "select_scientific_problem_adapter",
+    "HF_MATH_BUNDLE_VERSION",
+    "ComponentIntegrityError",
+    "ComponentSnapshot",
+    "DEFAULT_COMPONENT_ROOT",
+    "DEFAULT_LICENSE_ALLOWLIST",
+    "HandoffError",
+    "HandoffMMIError",
+    "build_research_bundle",
+    "hf_math_handoff",
+    "load_snapshot",
+    "load_snapshots",
+    "rank_track_candidates",
+    "render_handoff",
+    "write_registry",
+    "BarrotHFMathPuller",
+    "HFMathPullerError",
+    "LicenseNotAllowed",
+    "MMIAppendFailed",
+    "ModelCandidate",
+    "PullFailed",
+    "SizeLimitExceeded",
 ]
