@@ -119,6 +119,8 @@ class ExperimentalDesigner:
 
         if iv is None:
             iv = self._infer_from_text(hypothesis)
+        if not dvs:
+            dvs = self._infer_dvs_from_text(hypothesis)
 
         proposal = ExperimentProposal(
             hypothesis=hypothesis,
@@ -235,10 +237,12 @@ class ExperimentalDesigner:
             return None
 
     def _infer_from_text(self, hypothesis):
+        low = hypothesis.lower()
+        # IV: "increasing/increase X from A to B"
         m = re.search(
-            r"(?:increase|decrease|vary|change)\s+(?:the\s+)?(\w+)"
-            r"\s+from\s+(\S+)\s+to\s+(\S+)",
-            hypothesis.lower(),
+            r"(?:increas(?:e|ing)|decreas(?:e|ing)|vary|var(?:y|ying)|chang(?:e|ing))"
+            r"\s+(?:the\s+)?([\w.]+)\s+from\s+(\S+)\s+to\s+(\S+)",
+            low,
         )
         if m:
             return Variable(
@@ -247,6 +251,22 @@ class ExperimentalDesigner:
                 levels=[m.group(2), m.group(3)],
             )
         return None
+
+    def _infer_dvs_from_text(self, hypothesis):
+        """DV inference: "improves / increases / reduces X" -> X is DV."""
+        low = hypothesis.lower()
+        m = re.search(
+            r"(?:improv(?:e|es|ing)|increas(?:e|es|ing)|reduc(?:e|es|ing)|"
+            r"decreas(?:e|es|ing)|rais(?:e|es|ing)|lower(?:s|ing)|"
+            r"hurt(?:s|ing)?|worsen(?:s|ing)?)"
+            r"\s+([a-z][\w \-]{2,40}?)"
+            r"(?:\s+on\s+|\s+for\s+|\s+in\s+|\s+with\s+|\s+across\s+|$|\.)",
+            low,
+        )
+        if m:
+            dv_name = m.group(1).strip().rstrip(".,;:")
+            return [Variable(name=dv_name, description=f"inferred DV: {dv_name}")]
+        return []
 
     def query_prior(self, hypothesis, domain=None):
         if self.ledger is None:

@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from barrot_agent.rsi.integration import propose_experiment
+from barrot_agent.science.experimental_design import Variable
 
 
 def main() -> int:
@@ -23,10 +24,43 @@ def main() -> int:
     ap.add_argument("--domain", default=None)
     ap.add_argument("--workspace", default=".")
     ap.add_argument("--json", action="store_true", help="Emit raw JSON")
+    ap.add_argument(
+        "--iv",
+        default=None,
+        help='JSON for IV: {"name": ..., "description": ..., "levels": [...]}',
+    )
+    ap.add_argument(
+        "--dvs",
+        default=None,
+        help='JSON for DVs: [{"name": ..., "description": ..., "unit": ...}]',
+    )
     args = ap.parse_args()
 
+    iv = None
+    if args.iv:
+        iv_data = json.loads(args.iv)
+        iv = Variable(
+            name=iv_data["name"],
+            description=iv_data.get("description", ""),
+            levels=list(iv_data.get("levels", [])),
+        )
+    dvs = None
+    if args.dvs:
+        dvs_data = json.loads(args.dvs)
+        dvs = [
+            Variable(
+                name=d["name"],
+                description=d.get("description", ""),
+                unit=d.get("unit", ""),
+            )
+            for d in dvs_data
+        ]
     result = propose_experiment(
-        args.hypothesis, domain=args.domain, workspace=args.workspace
+        args.hypothesis,
+        domain=args.domain,
+        iv=iv,
+        dvs=dvs,
+        workspace=args.workspace,
     )
 
     if args.json:
