@@ -62,7 +62,7 @@ def test_tools_list_contains_the_original_five():
         "reverse_engineer",
         "trace5_validate",
     } <= names
-    assert len(TOOLS) == 7
+    assert len(TOOLS) == 8
     for tool in TOOLS:
         assert tool["inputSchema"]["type"] == "object"
 
@@ -185,10 +185,10 @@ def test_stdio_transport_answers_two_requests():
     lines = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
     assert completed.returncode == 0
     assert lines[0]["result"]["protocolVersion"] == "2025-06-18"
-    assert len(lines[1]["result"]["tools"]) == 7
+    assert len(lines[1]["result"]["tools"]) == 8
 
 
-def test_tools_list_has_seven_tools_now():
+def test_tools_list_has_eight_tools_now():
     response = handle({"jsonrpc": "2.0", "id": 21, "method": "tools/list"})
     names = {tool["name"] for tool in response["result"]["tools"]}
     assert names == {
@@ -199,6 +199,7 @@ def test_tools_list_has_seven_tools_now():
         "trace5_validate",
         "verdict_check",
         "repo_guard",
+        "transmute_request",
     }
 
 
@@ -273,3 +274,37 @@ def test_mcp_startup_does_not_launch_runner_with_gateway_secret_only(tmp_path, m
     with patch.object(server.subprocess, "Popen") as launch:
         assert server.start_background_a2a_runner() is False
     launch.assert_not_called()
+
+
+def test_transmute_request_persists_a_record_and_returns_a_plan(tmp_path):
+    """The agent runtime needs a callable entry point, not only a prompt rule."""
+    import scripts.barrot_mcp_server as server
+
+    payload = server.transmute_request(
+        "check whether the transmute tool writes a durable record",
+        record_dir=str(tmp_path),
+    )
+    assert payload["request_id"].startswith("QR-")
+    assert payload["decision"] == "PROCEED_BOUNDED"
+    assert payload["duplicate"] is False
+    assert payload["plan_step_count"] > 0
+    assert payload["transmuted_query"]
+    assert (tmp_path / "records").is_dir()
+
+    again = server.transmute_request(
+        "check whether the transmute tool writes a durable record",
+        record_dir=str(tmp_path),
+    )
+    assert again["duplicate"] is True
+    assert again["request_id"] == payload["request_id"]
+
+
+def test_transmute_request_rejects_an_unknown_source(tmp_path):
+    import scripts.barrot_mcp_server as server
+
+    try:
+        server.transmute_request("text", source="not-a-source", record_dir=str(tmp_path))
+    except server.ToolError as exc:
+        assert "unknown source" in str(exc)
+    else:  # pragma: no cover - fail closed if the guard disappears
+        raise AssertionError("unknown source must be refused")

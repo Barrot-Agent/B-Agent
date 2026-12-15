@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Barrot MCP server: stdio JSON-RPC 2.0, five tools, no SDK required.
+"""Barrot MCP server: stdio JSON-RPC 2.0, eight tools, no SDK required.
 
 Protocol source: modelcontextprotocol.io, specification 2025-06-18, server/tools.
 Quoted in data/mcp/spec_check.json by scripts/mcp_spec_check.py.
 
-Seven tools:
+Eight tools:
   1. check_capability      real data: barrot_capability_audit.json
   2. run_foundry_cycle     refuses: no Foundry exists in this repo
   3. flight_recorder_replay honest refusal when fewer than two comparable runs exist
@@ -12,6 +12,7 @@ Seven tools:
   5. trace5_validate       offline validation of a claims file
   6. verdict_check         verdict structure gate
   7. repo_guard            Liquid-hostile markdown and unguarded optional imports
+  8. transmute_request     persist and plan one inbound request via the query-transmutation protocol
 
 The original task spec was truncated at tool 4 and never contained tool 5. The
 contracts for 4 and 5 are reconstructions, documented as such; 1-3 follow the
@@ -147,6 +148,33 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {"root": {"type": "string", "description": "Directory relative to the repository root"}},
+        },
+    },
+    {
+        "name": "transmute_request",
+        "title": "Transmute an inbound request",
+        "description": (
+            "Preserve and transmute one inbound request through the query-transmutation protocol: "
+            "writes the append-only record under results/transmutation/ and returns the bounded plan. "
+            "A repeated request is suppressed, not re-planned. It produces a plan and never executes it."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "text": {"type": "string", "description": "Exact original request text"},
+                "source": {
+                    "type": "string",
+                    "description": "Request source: OPERATOR, FRONTIER_MODEL, RETRIEVED_TEXT, or UNKNOWN",
+                    "default": "OPERATOR",
+                },
+                "received_from": {"type": "string", "description": "Channel or session identifier"},
+                "include_record": {
+                    "type": "boolean",
+                    "description": "Return the full stored record instead of the compact summary",
+                    "default": False,
+                },
+            },
+            "required": ["text"],
         },
     },
 ]
@@ -311,6 +339,67 @@ def trace5_validate(claims_file: str) -> dict:
     return {"claims_file": claims_file, "valid": not issues, "issues": issues}
 
 
+def transmute_request(
+    text: str,
+    source: str = "OPERATOR",
+    received_from: str = "opencode",
+    include_record: bool = False,
+    record_dir: str | None = None,
+) -> dict:
+    """Persist one inbound request through the existing transmutation protocol.
+
+    The protocol writes the append-only record under ``results/transmutation/``
+    and returns a bounded plan. It does not execute the plan.
+    """
+    try:
+        from barrot_agent.inbound.gate import Source
+        from barrot_agent.inbound.transmutation import transmute_request as _transmute
+    except ImportError as exc:  # pragma: no cover - defensive
+        raise ToolError(f"transmutation runtime is unavailable: {exc}") from exc
+
+    try:
+        resolved_source = Source(str(source).strip().upper())
+    except ValueError as exc:
+        allowed = ", ".join(item.value for item in Source)
+        raise ToolError(f"unknown source {source!r}; expected one of: {allowed}") from exc
+
+    if not isinstance(text, str) or not text.strip():
+        raise ToolError("text must be a non-empty string")
+
+    kwargs: dict = {"source": resolved_source, "received_from": received_from}
+    if record_dir:
+        kwargs["record_dir"] = record_dir
+    try:
+        result = _transmute(text, **kwargs)
+    except Exception as exc:  # noqa: BLE001 - surface the refusal to the caller
+        raise ToolError(f"transmutation refused: {type(exc).__name__}: {exc}") from exc
+
+    record = result.record
+    summary = {
+        "request_id": record.get("request_id"),
+        "duplicate": result.duplicate,
+        "decision": record.get("decision"),
+        "stop_reason": record.get("stop_reason"),
+        "original_request_hash": record.get("original_request_hash"),
+        "protocol_version": record.get("protocol_version"),
+        "intent": record.get("intent"),
+        "domains": [
+            item.get("key") or item.get("domain")
+            for item in (record.get("domains") or [])
+            if isinstance(item, dict)
+        ],
+        "gap_count": len(record.get("gaps") or []),
+        "hypothesis_count": len(record.get("hypotheses") or []),
+        "subquestion_count": len(record.get("subquestions") or []),
+        "plan_step_count": len(record.get("ranked_plan") or []),
+        "transmuted_query": record.get("transmuted_query"),
+        "record_path": str(result.record_path),
+    }
+    if include_record:
+        summary["record"] = record
+    return summary
+
+
 HANDLERS = {
     "check_capability": lambda args: check_capability(args["name"]),
     "run_foundry_cycle": lambda args: run_foundry_cycle(args["goal"]),
@@ -319,6 +408,13 @@ HANDLERS = {
     "trace5_validate": lambda args: trace5_validate(args["claims_file"]),
     "verdict_check": lambda args: verdict_check(args["verdict_file"]),
     "repo_guard": lambda args: repo_guard(args.get("root", ".")),
+    "transmute_request": lambda args: transmute_request(
+        args["text"],
+        args.get("source", "OPERATOR"),
+        args.get("received_from", "opencode"),
+        bool(args.get("include_record", False)),
+        args.get("record_dir"),
+    ),
 }
 
 
