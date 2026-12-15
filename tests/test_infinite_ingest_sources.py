@@ -104,7 +104,41 @@ class SourceAdapterTests(unittest.TestCase):
         self.assertIn("First institutional paper", doc.text)
         self.assertIn("Second institutional paper", doc.text)
         self.assertIn("resumptionToken=page-2", calls[1])
+        self.assertEqual(
+            parse_qs(urlsplit(calls[1]).query),
+            {"verb": ["ListRecords"], "resumptionToken": ["page-2"]},
+        )
         self.assertFalse(doc.extra["pagination_truncated"])
+
+
+    def test_oai_pmh_pagination_has_a_hard_page_cap(self):
+        calls = []
+
+        def transport(url, headers=None):
+            calls.append(url)
+            return OAI_PAGE_ONE
+
+        fetcher = SourceFetcher(http_get=transport)
+        url = "https://repository.example.edu/oai?verb=ListRecords&metadataPrefix=oai_dc"
+        doc = fetcher.fetch(IngestItem(url=url, kind="auto"))
+        self.assertEqual(len(calls), 5)
+        self.assertEqual(doc.extra["pages_fetched"], 5)
+        self.assertTrue(doc.extra["pagination_truncated"])
+        self.assertEqual(doc.extra["resumption_token"], "page-2")
+
+    def test_oai_pmh_rejects_document_type_declarations(self):
+        xml = (
+            '<!DOCTYPE OAI-PMH [<!ENTITY x "unsafe">]>'
+            '<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">'
+            "</OAI-PMH>"
+        )
+        fetcher = SourceFetcher(http_get=lambda url, headers=None: xml)
+        item = IngestItem(
+            url="https://repository.example.edu/oai?verb=ListRecords",
+            kind="auto",
+        )
+        with self.assertRaisesRegex(FetchError, "prohibited"):
+            fetcher.fetch(item)
 
     def test_oai_pmh_accepts_explicit_paper_kind_and_getrecord(self):
         xml = '''<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">

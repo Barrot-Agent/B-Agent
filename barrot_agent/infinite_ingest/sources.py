@@ -465,18 +465,13 @@ class SourceFetcher:
                 current_url = ""
             else:
                 parts = urllib.parse.urlsplit(item.url)
-                query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
-                reserved = {"verb", "identifier", "metadataprefix", "resumptiontoken"}
-                query = [(key, value) for key, value in query if key.lower() not in reserved]
-                query.extend([("verb", "ListRecords"), ("resumptionToken", next_token)])
+                # OAI-PMH requires a resumptionToken request to contain no
+                # other protocol arguments.
+                query = urllib.parse.urlencode(
+                    [("verb", "ListRecords"), ("resumptionToken", next_token)]
+                )
                 current_url = urllib.parse.urlunsplit(
-                    (
-                        parts.scheme,
-                        parts.netloc,
-                        parts.path,
-                        urllib.parse.urlencode(query),
-                        "",
-                    )
+                    (parts.scheme, parts.netloc, parts.path, query, "")
                 )
 
         if not records:
