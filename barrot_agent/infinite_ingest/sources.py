@@ -11,6 +11,7 @@ from __future__ import annotations
 import html as html_module
 import json
 import os
+import xml.etree.ElementTree as ET
 import re
 import time
 import urllib.error
@@ -33,6 +34,7 @@ DEFAULT_TIMEOUT = 25
 DEFAULT_MIN_INTERVAL = 1.5
 DEFAULT_SEARXNG_URL = "http://127.0.0.1:8888"
 MAX_HTML_CHARS = 2_000_000
+MAX_OAI_PMH_PAGES = 5
 
 
 class RateLimiter:
@@ -93,8 +95,10 @@ def infer_kind(url: str) -> str:
     path = urllib.parse.urlsplit(url).path.lower()
     if "youtube.com" in host or "youtu.be" in host:
         return "video"
-    if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host:
+    if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host or _looks_oai_pmh(url):
         return "paper"
+    if host == "protocols.io" or host.endswith(".protocols.io"):
+        return "protocol"
     if "wikipedia.org" in host:
         return "article"
     if "news.ycombinator.com" in host:
@@ -155,6 +159,10 @@ class SourceFetcher:
             )
         if kind == "video":
             return self._youtube(item, kind)
+        if kind == "protocol":
+            return self._protocols(item, kind)
+        if kind == "paper" and _looks_oai_pmh(item.url):
+            return self._oai_pmh(item, kind)
         if kind == "paper":
             return self._paper(item, kind)
         if kind == "article":
@@ -266,9 +274,13 @@ class SourceFetcher:
         if not match:
             raise FetchError(f"cannot extract PubMed id from {item.url}")
         pmid = match.group(1)
+        params = {"db": "pubmed", "id": pmid, "retmode": "xml"}
+        api_key = os.environ.get("NCBI_API_KEY")
+        if api_key:
+            params["api_key"] = api_key
         xml = self._get(
-            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-            f"?db=pubmed&id={pmid}&retmode=xml"
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?"
+            + urllib.parse.urlencode(params)
         )
         title = _tag(xml, "ArticleTitle") or item.title or pmid
         abstract = " ".join(_all_tags(xml, "AbstractText"))
@@ -278,7 +290,11 @@ class SourceFetcher:
 
     def _openalex(self, item: IngestItem, kind: str) -> Document:
         work_id = item.url.rsplit("/", 1)[-1]
-        work = json.loads(self._get(f"https://api.openalex.org/works/{work_id}"))
+        openalex_url = f"https://api.openalex.org/works/{urllib.parse.quote(work_id, safe='')}"
+        mailto = os.environ.get("OPENALEX_MAILTO", "").strip()
+        if mailto:
+            openalex_url += "?" + urllib.parse.urlencode({"mailto": mailto})
+        work = json.loads(self._get(openalex_url))
         title = work.get("title") or item.title
         index = work.get("abstract_inverted_index") or {}
         positions: list[tuple[int, str]] = []
@@ -320,6 +336,169 @@ class SourceFetcher:
             text=text,
         )
 
+    def _protocols(self, item: IngestItem, kind: str) -> Document:
+        """Fetch a public protocols.io page and extract its JSON-LD metadata."""
+        markup = self._get(item.url)
+        article = None
+        script_pattern = r"<script\b([^>]*)>(.*?)</script\s*>"
+        for match in re.finditer(
+            script_pattern, markup, re.DOTALL | re.IGNORECASE
+        ):
+            if not re.search(r"application/ld\+json", match.group(1), re.IGNORECASE):
+                continue
+            try:
+                payload = json.loads(match.group(2).strip())
+            except (json.JSONDecodeError, TypeError):
+                continue
+            article = _find_jsonld_article(payload)
+            if article:
+                break
+
+        body_text, html_title = strip_html(markup)
+        if not article:
+            if not body_text:
+                raise FetchError(f"empty protocols.io page for {item.url}")
+            return Document(url=item.url, kind=kind, title=item.title or html_title, text=body_text)
+
+        title_value = article.get("headline") or article.get("name") or item.title or html_title
+        title = normalise(_jsonld_text(title_value))
+        description = normalise(_jsonld_text(article.get("description") or ""))
+        authors = _jsonld_authors(article.get("author"))
+        parts = [part for part in (title, description, body_text) if part]
+        text = "\n\n".join(parts)
+        if not text:
+            raise FetchError(f"empty protocols.io article for {item.url}")
+        identifier = _jsonld_text(article.get("identifier") or "")
+        doi_match = re.search(r"10\.\d{4,9}/[^\s<>\"']+", identifier)
+        doi = doi_match.group(0).rstrip(".,;)") if doi_match else identifier
+        keywords = article.get("keywords") or ""
+        if isinstance(keywords, list):
+            keywords = [normalise(_jsonld_text(value)) for value in keywords if _jsonld_text(value)]
+        else:
+            keywords = normalise(_jsonld_text(keywords))
+        return Document(
+            url=item.url,
+            kind=kind,
+            title=title or item.title or html_title,
+            text=text,
+            published=str(article.get("datePublished") or article.get("dateCreated") or ""),
+            extra={"doi": doi, "authors": authors, "keywords": keywords},
+        )
+
+    def _oai_pmh(self, item: IngestItem, kind: str) -> Document:
+        """Harvest one bounded OAI-PMH response sequence as Dublin Core text."""
+        current_url = item.url
+        records: list[str] = []
+        identifiers: list[str] = []
+        pages = 0
+        next_token = ""
+        while current_url and pages < MAX_OAI_PMH_PAGES:
+            payload = self._get(current_url, {"Accept": "application/xml"})
+            if re.search(r"<!\s*(?:DOCTYPE|ENTITY)", payload, re.IGNORECASE):
+                raise FetchError("OAI-PMH response contains a prohibited document type declaration")
+            try:
+                root = ET.fromstring(payload)
+            except ET.ParseError as exc:
+                raise FetchError(f"invalid OAI-PMH XML from {current_url}: {exc}") from exc
+            if _xml_local_name(root.tag) != "oai-pmh":
+                body, title = strip_html(payload)
+                if not body:
+                    raise FetchError(f"response is not OAI-PMH XML: {current_url}")
+                return Document(url=item.url, kind=kind, title=item.title or title, text=body)
+            pages += 1
+            errors = [node for node in root.iter() if _xml_local_name(node.tag) == "error"]
+            if errors:
+                code = errors[0].attrib.get("code", "unknown")
+                message = normalise(" ".join(errors[0].itertext()))
+                raise FetchError(f"OAI-PMH error {code}: {message}")
+            for record in (node for node in root.iter() if _xml_local_name(node.tag) == "record"):
+                header = next(
+                    (node for node in record if _xml_local_name(node.tag) == "header"),
+                    None,
+                )
+                if header is not None and header.attrib.get("status") == "deleted":
+                    continue
+                metadata = next(
+                    (node for node in record if _xml_local_name(node.tag) == "metadata"),
+                    None,
+                )
+                if metadata is None:
+                    continue
+                dc = next(
+                    (
+                        node for node in metadata.iter()
+                        if _xml_local_name(node.tag) in {"dc", "oai_dc"}
+                    ),
+                    metadata,
+                )
+                fields: list[str] = []
+                for element in dc.iter():
+                    name = _xml_local_name(element.tag)
+                    value = normalise(" ".join(element.itertext()))
+                    if value and name not in {"dc", "oai_dc"}:
+                        fields.append(f"{name}: {value}")
+                if fields:
+                    records.append("\n".join(fields))
+                if header is not None:
+                    identifier = next(
+                        (
+                            normalise(" ".join(node.itertext()))
+                            for node in header
+                            if _xml_local_name(node.tag) == "identifier"
+                        ),
+                        "",
+                    )
+                    if identifier:
+                        identifiers.append(identifier)
+            token_node = next(
+                (
+                    node for node in root.iter()
+                    if _xml_local_name(node.tag) == "resumptiontoken"
+                ),
+                None,
+            )
+            next_token = (
+                normalise(" ".join(token_node.itertext()))
+                if token_node is not None else ""
+            )
+            if not next_token:
+                current_url = ""
+            else:
+                parts = urllib.parse.urlsplit(item.url)
+                query = urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+                reserved = {"verb", "identifier", "metadataprefix", "resumptiontoken"}
+                query = [(key, value) for key, value in query if key.lower() not in reserved]
+                query.extend([("verb", "ListRecords"), ("resumptionToken", next_token)])
+                current_url = urllib.parse.urlunsplit(
+                    (
+                        parts.scheme,
+                        parts.netloc,
+                        parts.path,
+                        urllib.parse.urlencode(query),
+                        "",
+                    )
+                )
+
+        if not records:
+            raise FetchError(
+                "OAI-PMH response contained no usable Dublin Core records: "
+                f"{item.url}"
+            )
+        text = "\n\n---\n\n".join(records)
+        return Document(
+            url=item.url,
+            kind=kind,
+            title=item.title or (records[0].splitlines()[0].split(": ", 1)[-1][:160]),
+            text=text,
+            extra={
+                "oai_identifiers": identifiers,
+                "records_count": len(records),
+                "pages_fetched": pages,
+                "resumption_token": next_token,
+                "pagination_truncated": bool(next_token),
+            },
+        )
+
     def _web(self, item: IngestItem, kind: str) -> Document:
         text, title = strip_html(self._get(item.url))
         if not text:
@@ -328,6 +507,54 @@ class SourceFetcher:
 
 
 # -- parsing helpers ------------------------------------------------------
+
+
+def _looks_oai_pmh(url: str) -> bool:
+    """Recognize common OAI-PMH endpoint paths or explicit OAI verbs."""
+    parsed = urllib.parse.urlsplit(url)
+    path = parsed.path.lower()
+    query = {key.lower() for key, _ in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)}
+    return "verb" in query or bool(re.search(r"(?:^|/)(?:oai|oai2|oai/request)(?:/|$)", path))
+
+
+def _xml_local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].split(":")[-1].lower()
+
+
+def _find_jsonld_article(value):
+    if isinstance(value, list):
+        for child in value:
+            found = _find_jsonld_article(child)
+            if found:
+                return found
+    elif isinstance(value, dict):
+        types = value.get("@type", [])
+        types = [types] if isinstance(types, str) else types if isinstance(types, list) else []
+        if any(
+            str(item).rsplit("/", 1)[-1].lower()
+            in {"article", "scholarlyarticle", "medicalscholarlyarticle"}
+            for item in types
+        ):
+            return value
+        graph = value.get("@graph")
+        if graph is not None:
+            return _find_jsonld_article(graph)
+    return None
+
+
+def _jsonld_text(value) -> str:
+    if isinstance(value, dict):
+        return normalise(str(value.get("name") or value.get("value") or value.get("@id") or ""))
+    if isinstance(value, list):
+        return normalise("; ".join(_jsonld_text(item) for item in value if _jsonld_text(item)))
+    return normalise(str(value or ""))
+
+
+def _jsonld_authors(value) -> list[str]:
+    if value is None:
+        return []
+    values = value if isinstance(value, list) else [value]
+    return [name for item in values if (name := _jsonld_text(item))]
 
 
 def _tag(xml: str, name: str) -> str:
