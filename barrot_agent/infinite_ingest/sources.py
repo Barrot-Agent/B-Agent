@@ -210,18 +210,25 @@ class SourceFetcher:
             raise FetchError(f"cannot extract arXiv id from {item.url}")
         arxiv_id = match.group(1)
         xml = self._get(f"https://export.arxiv.org/api/query?id_list={arxiv_id}")
-        title = _tag(xml, "title") or item.title or arxiv_id
-        summary = _tag(xml, "summary")
-        published = _tag(xml, "published")
+        # The Atom feed's top-level <title> is the query description
+        # (e.g. "arXiv Query: search_query=&id_list=..."). The paper's own
+        # title/summary/published live inside <entry>. Extract the entry
+        # block first so _tag doesn't grab the feed description.
+        entry_match = re.search(r"<entry[^>]*>(.*?)</entry>", xml, re.DOTALL)
+        entry = entry_match.group(1) if entry_match else xml
+        title = _tag(entry, "title") or item.title or arxiv_id
+        summary = _tag(entry, "summary")
+        published = _tag(entry, "published")
         if not summary:
             raise FetchError(f"empty arXiv abstract for {arxiv_id}")
+        authors = _all_tags(entry, "name")
         return Document(
             url=item.url,
             kind=kind,
             title=title,
             text=f"{title}\n\n{summary}",
             published=published,
-            extra={"arxiv_id": arxiv_id},
+            extra={"arxiv_id": arxiv_id, "authors": authors},
         )
 
     def _wikipedia(self, item: IngestItem, kind: str) -> Document:
