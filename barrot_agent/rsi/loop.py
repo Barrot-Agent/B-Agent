@@ -157,3 +157,34 @@ class RSILoop:
             "deltas": deltas,
             "verdict": verdict,
         }
+    _SEVERITY_RANK = {
+        "promoted": 5,
+        "needs_approval": 4,
+        "rejected_neutral": 2,
+        "no_proposal": 1,
+        "reverted": 0,
+    }
+
+    def run_cycle_best(self, current: dict) -> dict:
+        """Try all PROPOSALS against `current`; return highest-severity outcome.
+
+        Empirical basis: experiment 7b20bb94c08b (n=90 paired trials).
+        try_all_pick_best promotes at 84.4% vs single_first 67.8%,
+        delta +16.7pp, 95% bootstrap CI [+8.9pp, +24.4pp]. Verdict: SUPPORTED.
+        """
+        best = None
+        best_rank = -1
+        for key in PROPOSALS:
+            result = self.run_cycle(key, dict(current))
+            rank = self._SEVERITY_RANK.get(result.get("outcome", "unknown"), 0)
+            if rank > best_rank:
+                best_rank = rank
+                best = result
+        if best is None:
+            return {
+                "outcome": "no_proposal",
+                "proposal_key": None,
+                "reason": "no proposals defined",
+            }
+        return best
+
