@@ -103,6 +103,8 @@ def infer_kind(url: str) -> str:
         return "discussion"
     if "github.com" in host or "raw.githubusercontent.com" in host:
         return "code"
+    if path.endswith("/oai") or "/oai/" in path or "oai-pmh" in host:
+        return "oai"
     if path.endswith(".pdf"):
         return "paper"
     return "web"
@@ -167,6 +169,8 @@ class SourceFetcher:
             return self._github(item, kind)
         if kind == "protocol":
             return self._protocols(item, kind)
+        if kind == "oai":
+            return self._oai(item, kind)
         return self._web(item, kind)
 
     # -- adapters ---------------------------------------------------------
@@ -329,6 +333,33 @@ class SourceFetcher:
             kind=kind,
             title=item.title or f"{owner}/{repo} README",
             text=text,
+        )
+
+    def _oai(self, item: IngestItem, kind: str) -> Document:
+        """OAI-PMH endpoint; URL must already include verb= parameters."""
+        if "verb=" not in item.url:
+            raise FetchError(f"OAI-PMH URL must include verb= parameter: {item.url}")
+        xml = self._get(item.url)
+        record_match = re.search(r"<record[^>]*>(.*?)</record>", xml, re.DOTALL)
+        if not record_match:
+            raise FetchError(f"no <record> in OAI-PMH response from {item.url}")
+        record = record_match.group(1)
+        title = (_tag(record, "dc:title") or _tag(record, "title")
+                 or item.title or "OAI-PMH record")
+        creators = _all_tags(record, "dc:creator") + _all_tags(record, "creator")
+        description = _tag(record, "dc:description") or _tag(record, "description")
+        date = _tag(record, "dc:date") or _tag(record, "date")
+        identifiers = _all_tags(record, "dc:identifier") + _all_tags(record, "identifier")
+        text = title + (f"\n\n{description}" if description else "")
+        if not text.strip() or text == "OAI-PMH record":
+            raise FetchError(f"empty OAI-PMH record from {item.url}")
+        return Document(
+            url=item.url,
+            kind=kind,
+            title=title,
+            text=text,
+            published=date,
+            extra={"creators": creators, "identifiers": identifiers},
         )
 
     def _protocols(self, item: IngestItem, kind: str) -> Document:
