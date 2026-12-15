@@ -142,3 +142,20 @@ def test_ledger_logging_and_prior(tmp_path):
     )
     assert len(prior) >= 1
     assert prior[0]["hypothesis_signature"] == proposal.hypothesis_signature
+
+
+def test_propose_experiment_via_integration(tmp_path):
+    """propose_experiment logs to MMI and returns proposal + record hash."""
+    from barrot_agent.rsi.integration import propose_experiment
+
+    result = propose_experiment(
+        "Increasing batch size from 32 to 64 improves throughput",
+        workspace=tmp_path,
+    )
+    assert result["ran"] is True
+    assert result["outcome"] == "PROPOSAL_LOGGED"
+    assert result["ledger_record_hash"]
+    assert result["proposal"]["proposal_id"]
+    ledger_file = tmp_path / ".barrot" / "mmi" / "execution_ledger.jsonl"
+    assert ledger_file.exists()
+    assert "EXPERIMENT_PROPOSED" in ledger_file.read_text()

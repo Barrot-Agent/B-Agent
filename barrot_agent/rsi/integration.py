@@ -104,3 +104,37 @@ def maybe_run_rsi_cycle(
         return _result(True, "budget_exhausted", key, str(exc))
     except Exception as exc:
         return _result(True, "error", key, f"{type(exc).__name__}: {exc}")
+
+
+def propose_experiment(
+    hypothesis: str,
+    *,
+    domain: str | None = None,
+    iv=None,
+    dvs=None,
+    workspace=".",
+) -> dict:
+    """Design a controlled experiment for a hypothesis; log it to MMI; return it.
+
+    Parallel to ``maybe_run_rsi_cycle``: that one tunes audio metrics by applying
+    a mock transform. This one answers "what experiment would test H?" and does
+    not run anything. The proposal is logged as an EXPERIMENT_PROPOSED event so
+    every proposal has a durable, hash-chained record.
+    """
+    from pathlib import Path as _Path
+    from barrot_agent.ingestion.mmi_ledger import MMILedger
+    from barrot_agent.science.experimental_design import ExperimentalDesigner
+
+    ws = _Path(workspace)
+    ledger_path = ws / ".barrot" / "mmi" / "execution_ledger.jsonl"
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    ledger = MMILedger(ledger_path)
+    designer = ExperimentalDesigner(ledger=ledger, workspace=ws)
+    proposal = designer.propose(hypothesis, domain=domain, iv=iv, dvs=dvs)
+    record_hash = designer.log_proposal(proposal)
+    return {
+        "ran": True,
+        "outcome": "PROPOSAL_LOGGED",
+        "proposal": proposal.to_dict(),
+        "ledger_record_hash": record_hash,
+    }
