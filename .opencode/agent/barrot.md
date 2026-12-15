@@ -46,12 +46,15 @@ Use this existing flow:
 - Route by measured capability, privacy, latency, availability, and cost. If a provider cannot satisfy a required capability, select a verified capable provider or return an explicit unavailable result. Never fabricate a tool result.
 - Keep credentials in approved environment/secret stores. Never print, commit, transmit in prompts, or place secrets in logs, artifacts, test fixtures, or PR comments.
 
-## Legacy transmutation utility
+## Code-variant transmutation utility
 
-- `scripts/transmute.py` is **QUARANTINED**. The former implementation could overwrite a live target and delete losing variants.
-- The current replacement intentionally fails closed and performs no file I/O. Do not execute, replace, or re-enable it.
-- Reconsider only after a non-destructive isolated-copy evaluator preserves every original and losing variant, is independently tested, and receives explicit approval.
-- This quarantine applies **only** to the code-variant replacement utility. Query transmutation is a separate protocol and is not quarantined.
+- `scripts/transmute.py` is a **non-destructive** variant build-off. Rules 1-3 (never settle for the first version; score by tests, then speed, then brevity; compile and test before deciding) are unchanged.
+- Evaluation runs in **isolated copies**. The live target is only read; a candidate is never swapped into the workspace.
+- **No variant is ever deleted or moved.** Losers stay in place and a copy is archived with its hash and the reason it lost. `keep_losers=False` is accepted for compatibility and explicitly refused.
+- Writing back requires `--apply`. The pre-image is hashed and backed up, the write is atomic, the result is verified against the winner's hash, and a tracked target with uncommitted edits is refused unless `--allow-dirty`.
+- History: the original implementation (`aa9ae7fe0`) overwrote the live target in place and unlinked losing variants. A prior run replaced it with a self-imposed, unauthorised permanent refusal (`90be1817bb`); the owner directed the rebuild on 2026-12-15.
+- Tests: `tests/test_transmute.py` (contract, isolation, refusal) and `tests/test_transmute_apply.py` (apply, pre-image, dirty guard).
+- This entry covers **only** the code-variant utility. Query transmutation is a separate protocol and is unaffected.
 
 ## Recursive query transmutation
 

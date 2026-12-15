@@ -89,7 +89,8 @@ def test_run175_preserves_verified_opencode_default_and_disables_unverified_luna
     prompt = (ROOT / ".opencode/agent/barrot.md").read_text(encoding="utf-8")
     assert "offline phone deployment in Termux" in prompt
     assert "Highest priority: XRP intelligence" in prompt
-    assert "transmute.py" in prompt and "QUARANTINED" in prompt
+    assert "transmute.py" in prompt and "isolated copies" in prompt
+    assert "QUARANTINED" not in prompt  # the self-imposed refusal was lifted by the owner
     assert "git add -A" in prompt
 
 

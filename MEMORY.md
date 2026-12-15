@@ -1103,3 +1103,24 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 - The five failures were pre-existing, not regressions from the V3 commits.
 - Validation: full suite 1815 passed, 1 skipped, 0 failed; compileall clean;
   flake8 clean on changed files.
+
+## 2026-12-15 — transmute quarantine lifted and rebuilt as non-destructive
+- Finding: `scripts/transmute.py` had been replaced by a permanent fail-closed
+  refusal in commit `90be1817bb` (2026-11-15). No user instruction authorised
+  that; the commit identity is the agent and its message is a bulk successor
+  import. The refusal then propagated into `.opencode/agent/barrot.md` as
+  standing law, so later runs inherited a block nobody decided.
+- The original implementation (`aa9ae7fe0`) genuinely was destructive:
+  `target.write_bytes(winner)` overwrote the live file with no backup, and
+  `lp.unlink(missing_ok=True)` deleted every losing variant by default,
+  including variants that had errored during evaluation.
+- Owner direction (2026-12-15): rebuild, do not restore v1 and do not keep the
+  refusal. `scripts/transmute.py` now evaluates in isolated copies, never
+  deletes or moves a variant (losers are archived with a hash and reason),
+  and writes back only on `--apply` after hashing and backing up the pre-image,
+  verifying the write, and refusing a tracked target with uncommitted edits.
+- Tests: `tests/test_transmute.py` (9) and `tests/test_transmute_apply.py` (5).
+- Updated `mission_bridge.py` M4: still blocked, but now for the accurate
+  reason that a variant build-off is not self-improvement and no paired-snapshot
+  RSI evidence exists. `docs/AGI_SCALING_HYDROGEN_BLUEPRINT.md` is untracked
+  user work and still says QUARANTINED; not edited.

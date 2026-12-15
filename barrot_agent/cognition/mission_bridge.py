@@ -78,10 +78,11 @@ MISSIONS: dict[str, MissionProfile] = {
         required_inputs=("baseline metric", "target threshold", "rollback plan"),
         known_capabilities=("ambiguity_assessment", "calibration"),
         unavailable_reason=(
-            "QUARANTINED: scripts/transmute.py is the retired code-variant "
-            "replacement utility. M4 cannot execute until a non-destructive "
-            "isolated-copy evaluator preserves every original, is independently "
-            "tested, and receives explicit approval."
+            "scripts/transmute.py now performs a non-destructive variant build-off "
+            "(isolated copies, no deletion, write-back only with --apply). A build-off "
+            "is not self-improvement: M4 stays blocked until measured improvement is "
+            "shown through paired-snapshot evidence in barrot_agent/rsi/evidence.py, "
+            "independently verified, and explicitly approved before any production change."
         ),
     ),
     "M5": MissionProfile(
