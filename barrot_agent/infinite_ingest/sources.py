@@ -95,6 +95,8 @@ def infer_kind(url: str) -> str:
         return "video"
     if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host:
         return "paper"
+    if "protocols.io" in host:
+        return "protocol"
     if "wikipedia.org" in host:
         return "article"
     if "news.ycombinator.com" in host:
@@ -163,6 +165,8 @@ class SourceFetcher:
             return self._hackernews(item, kind)
         if kind == "code":
             return self._github(item, kind)
+        if kind == "protocol":
+            return self._protocols(item, kind)
         return self._web(item, kind)
 
     # -- adapters ---------------------------------------------------------
@@ -325,6 +329,49 @@ class SourceFetcher:
             kind=kind,
             title=item.title or f"{owner}/{repo} README",
             text=text,
+        )
+
+    def _protocols(self, item: IngestItem, kind: str) -> Document:
+        """Fetch a public protocols.io page via its schema.org JSON-LD Article."""
+        html = self._get(item.url)
+        article = None
+        for m in re.finditer(
+            r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>',
+            html,
+            re.DOTALL | re.IGNORECASE,
+        ):
+            try:
+                data = json.loads(m.group(1))
+            except json.JSONDecodeError:
+                continue
+            if isinstance(data, dict) and data.get("@type") == "Article":
+                article = data
+                break
+        if not article:
+            return self._web(item, kind)
+        title = normalise(article.get("headline") or item.title or "")
+        description = normalise(article.get("description") or "")
+        author = article.get("author")
+        authors = []
+        if isinstance(author, dict):
+            authors = [normalise(author.get("name") or "")]
+        elif isinstance(author, list):
+            authors = [normalise(a.get("name") or "") for a in author if isinstance(a, dict)]
+        body_text, _ = strip_html(html)
+        text = "\n\n".join(part for part in (title, description, body_text) if part)
+        if not text:
+            raise FetchError(f"empty protocol page for {item.url}")
+        return Document(
+            url=item.url,
+            kind=kind,
+            title=title,
+            text=text,
+            published=str(article.get("datePublished") or ""),
+            extra={
+                "doi": article.get("identifier") or "",
+                "authors": authors,
+                "keywords": article.get("keywords") or "",
+            },
         )
 
     def _web(self, item: IngestItem, kind: str) -> Document:
