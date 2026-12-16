@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 from pathlib import Path
 
 from barrot_agent.ingestion.mmi_ledger import MMILedger
@@ -15,7 +16,7 @@ from barrot_agent.rsi.budget import Budget, BudgetExhausted
 from barrot_agent.rsi.evaluator import evaluate
 from barrot_agent.rsi.loop import PROPOSALS, RSILoop
 
-__all__ = ["maybe_run_rsi_cycle"]
+__all__ = ["maybe_run_rsi_cycle", "run_recurring_cycle"]
 
 _REASONS = {
     "promoted": "improved and approved",
@@ -137,4 +138,165 @@ def propose_experiment(
         "outcome": "PROPOSAL_LOGGED",
         "proposal": proposal.to_dict(),
         "ledger_record_hash": record_hash,
+    }
+
+
+_SEVERITY = {
+    "promoted": 5,
+    "needs_approval": 4,
+    "rejected_neutral": 2,
+    "no_proposal": 1,
+    "reverted": 0,
+}
+
+
+def _random_baseline(seed: int) -> dict:
+    r = random.Random(seed)
+    return {
+        "rms_dbfs": r.uniform(-24, -14),
+        "peak_dbfs": r.uniform(-2.0, -1.0),
+        "phase_correlation": r.uniform(0.55, 0.95),
+        "clipping_count": r.randint(0, 5),
+        "duration_seconds": r.uniform(60, 120),
+    }
+
+
+def _selection_trial(baseline: dict, strategy: str, ledger_path: Path) -> str:
+    loop = RSILoop(baseline, Budget(), MMILedger(ledger_path), approval_granted=True)
+    current = dict(baseline)
+    if strategy == "single_first":
+        return loop.run_cycle("increase_gain", current).get("outcome", "unknown")
+    best_outcome, best_sev = "no_proposal", -1
+    for key in PROPOSALS:
+        outcome = loop.run_cycle(key, dict(current)).get("outcome", "unknown")
+        sev = _SEVERITY.get(outcome, 0)
+        if sev > best_sev:
+            best_sev, best_outcome = sev, outcome
+    return best_outcome
+
+
+def _bootstrap_delta(a, b, *, n_boot: int = 10000, seed: int = 42):
+    rng = random.Random(seed)
+    n = len(a)
+    deltas = []
+    for _ in range(n_boot):
+        idx = [rng.randint(0, n - 1) for _ in range(n)]
+        deltas.append(sum(b[i] for i in idx) / n - sum(a[i] for i in idx) / n)
+    deltas.sort()
+    return deltas[int(0.025 * n_boot)], deltas[int(0.975 * n_boot)]
+
+
+def _verdict(lo: float, hi: float) -> str:
+    if lo > 0:
+        return "SUPPORTED"
+    if hi < 0:
+        return "REJECTED"
+    return "INCONCLUSIVE"
+
+
+def run_recurring_cycle(workspace=".", n_trials: int = 30) -> dict:
+    """Run one recurring RSI cycle: measure, verdict, then next hypothesis.
+
+    Runs ``n_trials`` paired selection trials (single_first vs
+    try_all_pick_best), appends them to any existing results.json, derives the
+    verdict from the 95% bootstrap CI (SUPPORTED if ci95[0] > 0, REJECTED if
+    ci95[1] < 0, else INCONCLUSIVE), then generates the next hypothesis from
+    the accumulated history and logs its experiment proposal.
+    """
+    from barrot_agent.science.experimental_design import (
+        ExperimentalDesigner,
+        Variable,
+    )
+    from barrot_agent.science.hypothesis_generator import generate_all
+
+    if isinstance(n_trials, bool) or not isinstance(n_trials, int) or n_trials < 1:
+        raise ValueError("n_trials must be a positive integer")
+
+    root = Path(workspace)
+    exp_dir = root / ".barrot" / "experiment_rsi_selection"
+    exp_dir.mkdir(parents=True, exist_ok=True)
+    results_path = exp_dir / "results.json"
+    trials_path = exp_dir / "trials.jsonl"
+
+    prior = {}
+    if results_path.exists():
+        try:
+            prior = json.loads(results_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            prior = {}
+        if not isinstance(prior, dict):
+            prior = {}
+
+    single = list(prior.get("single_first") or [])
+    try_all = list(prior.get("try_all_pick_best") or [])
+    offset = max(len(single), len(try_all))
+    for i in range(n_trials):
+        baseline = _random_baseline(1000 + offset + i)
+        single.append(_selection_trial(baseline, "single_first", trials_path))
+        try_all.append(_selection_trial(baseline, "try_all_pick_best", trials_path))
+
+    a = [1 if o == "promoted" else 0 for o in single]
+    b = [1 if o == "promoted" else 0 for o in try_all]
+    total = len(a)
+    delta = sum(b) / total - sum(a) / total
+    lo, hi = _bootstrap_delta(a, b)
+    verdict = _verdict(lo, hi)
+
+    results_path.write_text(
+        json.dumps(
+            {
+                "n": total,
+                "single_first": single,
+                "try_all_pick_best": try_all,
+                "delta_promote": delta,
+                "ci95": [lo, hi],
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    history = {"single_first": single, "try_all_pick_best": try_all}
+    hypotheses = generate_all(trial_history=history, proposals=PROPOSALS)
+    if not hypotheses:
+        return {
+            "status": "no_hypothesis",
+            "hypothesis_source": None,
+            "hypothesis": "",
+            "verdict": verdict,
+            "delta_promote": delta,
+            "ci95": [lo, hi],
+            "n_trials": total,
+        }
+    top = hypotheses[0]
+
+    ledger = MMILedger(root / ".barrot" / "mmi" / "execution_ledger.jsonl")
+    designer = ExperimentalDesigner(ledger=ledger, workspace=root)
+    iv_data = top.suggested_iv or {}
+    iv = (
+        Variable(
+            name=str(iv_data["name"]),
+            levels=list(iv_data.get("levels", [])),
+        )
+        if isinstance(iv_data, dict) and iv_data.get("name")
+        else None
+    )
+    dvs = [
+        Variable(name=str(d.get("name", "")), unit=str(d.get("unit", "")))
+        for d in top.suggested_dvs
+        if isinstance(d, dict)
+    ]
+    proposal = designer.propose(top.hypothesis, domain="rsi", iv=iv, dvs=dvs)
+    designer.log_proposal(proposal)
+
+    return {
+        "status": "ok",
+        "hypothesis_source": top.source,
+        "hypothesis": top.hypothesis,
+        "hypothesis_signature": top.signature,
+        "proposal_id": proposal.proposal_id,
+        "verdict": verdict,
+        "delta_promote": delta,
+        "ci95": [lo, hi],
+        "n_trials": total,
     }
