@@ -17,6 +17,8 @@ def test_resolver_allows_only_python_source_and_tests():
     assert not MODULE.safe_path("scripts/deploy.py")
     assert not MODULE.safe_path("pyproject.toml")
     assert not MODULE.safe_path("../secrets.py")
+    assert not MODULE.safe_path("barrot_agent/../outside.py")
+    assert not MODULE.safe_path("barrot_agent/.hidden.py")
 
 
 def test_resolver_rejects_hidden_and_vendor_paths():
