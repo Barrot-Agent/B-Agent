@@ -233,7 +233,10 @@ def apply() -> None:
     if not isinstance(changes, list) or len(changes) > MAX_FILES:
         raise ResolverError("Validated artifact has an invalid changeset size")
     if not changes:
-        print("No validated changes; PR left unchanged.")
+        summary = str(proposal.get("summary", "")).strip()[:1000]
+        body = "## Barrot PR resolution\n\nNo source edits were justified by the automated review.\n\n" + (summary or "No additional findings were returned.") + "\n\nNo files were changed and no merge was attempted."
+        api("POST", f"/repos/{repo}/issues/{number}/comments", {"body": body})
+        print("No validated changes; PR left unchanged and review summary posted.")
         return
     seen_paths: set[str] = set()
     for item in changes:
@@ -266,7 +269,16 @@ def apply() -> None:
     refreshed = api("GET", f"/repos/{repo}/pulls/{number}")
     if refreshed.get("head", {}).get("sha") != commit["sha"]:
         raise ResolverError("Atomic repair commit was not reflected as the exact PR head")
-    print(f"Applied {len(changes)} validated file replacement(s) to PR #{number}. CI must pass on the new head before merge.")
+    summary = str(proposal.get("summary", "")).strip()[:1000]
+    body = (
+        "## Barrot PR resolution\n\n"
+        f"Applied {len(changes)} validated source repair(s) in commit {commit['sha']}. "
+        "The exact proposed changes passed the credential-free repository test suite before being pushed. "
+        "GitHub CI must pass on the new head; repository merge protections remain authoritative.\n\n"
+        + (summary or "No additional summary was returned.")
+    )
+    api("POST", f"/repos/{repo}/issues/{number}/comments", {"body": body})
+    print(f"Applied {len(changes)} validated file replacement(s) to PR #{number}.")
 
 
 if __name__ == "__main__":
