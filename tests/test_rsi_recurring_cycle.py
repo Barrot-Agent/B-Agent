@@ -138,3 +138,28 @@ def test_cycle_dispatches_to_pending(tmp_path, monkeypatch):
     r = run_recurring_cycle(workspace=str(tmp_path), n_trials=10)
     assert r.get("experiment") == "pending_hypothesis"
     assert r["hypothesis_tested"].startswith("Scaling widen_stereo")
+
+
+def test_generate_all_excludes_resolved_signatures():
+    from barrot_agent.science.hypothesis_generator import generate_all
+    from barrot_agent.rsi.loop import PROPOSALS
+    all_hyps = generate_all(proposals=PROPOSALS)
+    assert len(all_hyps) >= 2
+    first_sig = all_hyps[0].signature
+    filtered = generate_all(proposals=PROPOSALS, exclude_signatures={first_sig})
+    assert all(h.signature != first_sig for h in filtered)
+    assert filtered[0].signature == all_hyps[1].signature
+
+
+def test_resolved_signatures_helper(tmp_path):
+    import json
+    from barrot_agent.rsi.integration import resolved_signatures
+    p = tmp_path / "execution_ledger.jsonl"
+    assert resolved_signatures(p) == set()
+    p.write_text(
+        json.dumps({"event": "EXPERIMENT_PROPOSED", "payload": {"hypothesis_signature": "s1"}}) + "\n"
+        + json.dumps({"event": "EXPERIMENT_OUTCOME", "payload": {"hypothesis_signature": "s1"}}) + "\n"
+        + json.dumps({"event": "EXPERIMENT_PROPOSED", "payload": {"hypothesis_signature": "s2"}}) + "\n",
+        encoding="utf-8",
+    )
+    assert resolved_signatures(p) == {"s1"}

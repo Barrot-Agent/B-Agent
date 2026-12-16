@@ -183,13 +183,21 @@ def score_hypothesis(h: Hypothesis, prior_evidence) -> float:
     return round(0.6 * novelty + 0.4 * evidence, 3)
 
 
-def generate_all(trial_history=None, proposals=None, prior_evidence=None) -> list[Hypothesis]:
+def generate_all(
+    trial_history=None,
+    proposals=None,
+    prior_evidence=None,
+    exclude_signatures=None,
+) -> list[Hypothesis]:
     """Generate, deduplicate by signature (first wins), and rank descending."""
+    excluded = set(exclude_signatures or ())
     candidates = generate_from_failures(trial_history or [])
     candidates.extend(generate_from_mutations(proposals))
 
     unique: dict[str, Hypothesis] = {}
     for candidate in candidates:
+        if candidate.signature in excluded:
+            continue
         unique.setdefault(candidate.signature, candidate)
 
     prior = list(prior_evidence or [])

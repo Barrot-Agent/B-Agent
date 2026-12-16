@@ -231,7 +231,7 @@ def run_recurring_cycle(workspace=".", n_trials: int = 30) -> dict:
         outcome = run_pending_hypothesis(pending, n_trials=n_trials, root=root)
         history = {"single_first": prior.get("single_first") or [],
                    "try_all_pick_best": prior.get("try_all_pick_best") or []}
-        hypotheses = generate_all(trial_history=history, proposals=PROPOSALS)
+        hypotheses = generate_all(trial_history=history, proposals=PROPOSALS, exclude_signatures=resolved_signatures(ledger_path))
         top = hypotheses[0] if hypotheses else None
         if top is not None:
             ledger = MMILedger(ledger_path)
@@ -296,7 +296,7 @@ def run_recurring_cycle(workspace=".", n_trials: int = 30) -> dict:
     )
 
     history = {"single_first": single, "try_all_pick_best": try_all}
-    hypotheses = generate_all(trial_history=history, proposals=PROPOSALS)
+    hypotheses = generate_all(trial_history=history, proposals=PROPOSALS, exclude_signatures=resolved_signatures(ledger_path))
     if not hypotheses:
         return {
             "status": "no_hypothesis",
@@ -341,6 +341,28 @@ def run_recurring_cycle(workspace=".", n_trials: int = 30) -> dict:
     }
 
 
+def resolved_signatures(ledger_path) -> set[str]:
+    """Return all hypothesis signatures that have a logged EXPERIMENT_OUTCOME."""
+    from pathlib import Path as _P
+    lp = _P(ledger_path)
+    if not lp.exists():
+        return set()
+    resolved: set[str] = set()
+    for line in lp.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if e.get("event") == "EXPERIMENT_OUTCOME":
+            payload = e.get("payload") or {}
+            sig = payload.get("hypothesis_signature") or payload.get("signature")
+            if sig:
+                resolved.add(sig)
+    return resolved
+
+
 def find_pending_hypothesis(ledger_path) -> dict | None:
     """Return the most-recent EXPERIMENT_PROPOSED whose
     payload.hypothesis_signature has no matching EXPERIMENT_OUTCOME.
@@ -352,7 +374,7 @@ def find_pending_hypothesis(ledger_path) -> dict | None:
         return None
     proposed: dict[str, dict] = {}
     order: list[str] = []
-    resolved: set[str] = set()
+    resolved = resolved_signatures(lp)
     for line in lp.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -360,17 +382,13 @@ def find_pending_hypothesis(ledger_path) -> dict | None:
             e = json.loads(line)
         except json.JSONDecodeError:
             continue
-        ev = e.get("event")
-        payload = e.get("payload") or {}
-        sig = payload.get("hypothesis_signature") or payload.get("signature")
-        if not sig:
-            continue
-        if ev == "EXPERIMENT_PROPOSED":
-            if sig not in proposed:
-                order.append(sig)
-            proposed[sig] = payload
-        elif ev == "EXPERIMENT_OUTCOME":
-            resolved.add(sig)
+        if e.get("event") == "EXPERIMENT_PROPOSED":
+            payload = e.get("payload") or {}
+            sig = payload.get("hypothesis_signature") or payload.get("signature")
+            if sig:
+                if sig not in proposed:
+                    order.append(sig)
+                proposed[sig] = payload
     for sig in reversed(order):
         if sig not in resolved:
             return proposed[sig]
