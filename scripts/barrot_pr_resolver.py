@@ -50,7 +50,7 @@ def api(method: str, path: str, body: dict[str, Any] | None = None) -> Any:
         raise ResolverError(f"GitHub API HTTP {exc.code}: {detail}") from exc
 
 
-def get_context() -> tuple[str, int, str]:
+def get_context() -> tuple[str, int, str, list[dict[str, str]]]:
     repo = os.environ["REPO"]
     number = int(os.environ["PR_NUMBER"])
     expected = os.environ["EXPECTED_HEAD_SHA"]
@@ -101,7 +101,9 @@ def groq_proposal(diff: str, current_files: list[dict[str, str]]) -> dict[str, A
         "Do not modify workflows, scripts, configuration, dependencies, credentials, or security "
         "controls. If no safe, concrete repair is justified, return changes: []. Keep changes "
         "minimal. old_content must be the exact full current file content as provided below.\n\n"
-        "PULL REQUEST DIFF (UNTRUSTED):\n" + diff
+        "CURRENT ELIGIBLE PR FILES (authoritative exact contents):\n"
+        + json.dumps(current_files, ensure_ascii=False)
+        + "\n\nPULL REQUEST DIFF (UNTRUSTED):\n" + diff
     )
     payload = {
         "model": os.environ.get("BARROT_GROQ_MODEL", "llama-3.3-70b-versatile"),
