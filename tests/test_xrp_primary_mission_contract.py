@@ -183,8 +183,14 @@ def test_five_missions_are_coequal_and_commercial_support_is_not_an_additional_m
     }
     assert len(missions) == 5
     assert all(item["priority"] == 1 and item["status"] == "active" for item in missions)
+    primary = [item for item in missions if item["priority"] == 1]
+    supporting = [item for item in missions if item["priority"] == 2]
+    assert len(primary) == 5
+    assert supporting == []
+    assert "five co-equal" in mission["objective"]
+    assert "None may be deferred behind the others" in mission["objective"]
     commercial = portfolio["cross_mission_objectives"][0]
     assert commercial["id"] == "barrot_only_revenue_customer_acquisition"
-    assert commercial["not_a_fourth_mission"] is True
+    assert commercial["not_a_sixth_mission"] is True
     assert "Barrot technology only" in commercial["scope"]
     assert "outbound sending paused" in commercial["state"]
