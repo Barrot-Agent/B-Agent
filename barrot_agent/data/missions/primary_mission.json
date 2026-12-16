@@ -20,7 +20,7 @@
     ],
     "not_missions": {
       "CAC-001": "shared research substrate",
-      "commercialization": "Mission 3 workstream",
+      "commercialization": "cross-mission enabling objective supporting all five missions",
       "cross_platform_orchestration": "shared architecture"
     }
   },
