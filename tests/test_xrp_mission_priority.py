@@ -289,6 +289,9 @@ def test_ask_barrot_system_prompt_preserves_five_coequal_primary_missions() -> N
     assert "professional audio production" in prompt
     assert "long-horizon continuity and capability development" in prompt
     assert "all five missions are co-equal priority-1" in prompt
+    assert "commercialization and customer acquisition are cross-mission" in prompt
+    assert "commercialization is a mission 3 workstream" not in prompt
+    assert "customer acquisition supports all five missions" not in prompt
     assert "recursive self-improvement" in prompt
     assert "transmutation" in prompt
     assert "none may be deferred behind the others" in prompt
