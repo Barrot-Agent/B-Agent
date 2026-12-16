@@ -97,7 +97,12 @@ def get_context() -> tuple[str, int, str, list[dict[str, str]], list[dict[str, s
 
 
 def safe_path(path: str) -> bool:
-    return bool(ALLOWED.fullmatch(path)) and not any(part in path.split("/") for part in BLOCKED_PARTS)
+    parts = path.split("/")
+    return (
+        bool(ALLOWED.fullmatch(path))
+        and all(part not in {"", ".", ".."} for part in parts)
+        and not any(part in BLOCKED_PARTS or part.startswith(".") for part in parts)
+    )
 
 
 def groq_proposal(diff: str, current_files: list[dict[str, str]], feedback: list[dict[str, str]]) -> dict[str, Any]:
@@ -222,10 +227,25 @@ def apply() -> None:
         raise ResolverError("PR head changed after validation; refusing to apply stale patch")
     if pr.get("head", {}).get("repo", {}).get("full_name") != repo:
         raise ResolverError("Fork PR cannot be modified")
+    if proposal.get("head_sha") != expected:
+        raise ResolverError("Validated artifact does not match the exact PR head")
     changes = proposal.get("changes", [])
+    if not isinstance(changes, list) or len(changes) > MAX_FILES:
+        raise ResolverError("Validated artifact has an invalid changeset size")
     if not changes:
         print("No validated changes; PR left unchanged.")
         return
+    seen_paths: set[str] = set()
+    for item in changes:
+        if not isinstance(item, dict) or not safe_path(str(item.get("path", ""))):
+            raise ResolverError("Validated artifact contains a prohibited path")
+        if item["path"] in seen_paths:
+            raise ResolverError("Validated artifact contains duplicate paths")
+        seen_paths.add(item["path"])
+        if not all(isinstance(item.get(key), str) for key in ("old_content", "new_content", "reason", "sha")):
+            raise ResolverError("Validated artifact contains malformed file content")
+        if len(item["new_content"]) > MAX_FILE_CHARS:
+            raise ResolverError("Validated file content exceeds size limit")
     branch = pr["head"]["ref"]
     ref_data = api("GET", f"/repos/{repo}/git/ref/heads/{branch}")
     if ref_data.get("object", {}).get("sha") != expected:
