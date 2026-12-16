@@ -1803,6 +1803,60 @@ Governance remains blocked: PR #1663 draft, zero formal reviews, zero review thr
 - Verify step 3 expectation is wrong for this tree: the two files contain 15 test functions total, so "43 passed" is impossible. Measured 12 passed, 3 skipped (all 3 skips need BARROT_TEST_SF2).
 - Not done: no listening QC (no playback path), no LUFS measurement (`lufs_integrated_range` is recorded but not enforced).
 
+## 2026-12-01 — cursor_store restoration (five-mission scheduler)
+- What changed: added `barrot_agent/orchestration/cursor_store.py`
+  (`MissionPortfolioCursorStore`), manifest config `mission_portfolio.cursor_store`
+  in both manifest copies, registry config validation, `LearningCurriculum`
+  wiring, `AutonomousTaskStore.quarantine`, docs/CURSOR_STORE.md, and
+  tests/test_cursor_store.py. Updated the old contract assertion that required
+  `cursor_store` to be absent.
+- What works now: cursor identity remains `mission_portfolio` at
+  `.barrot/autonomous_tasks/mission_portfolio.json`; five-mission round-robin
+  continues across processes; legacy state migrates without history loss;
+  unreadable JSON is quarantined with a recovery record; integrity-only damage
+  is repaired; semantic corruption fails closed untouched.
+- Evidence: `python3 -m pytest -q -c /dev/null --rootdir=. -p no:cacheprovider
+  tests/test_cursor_store.py ...` -> 107 passed; handoff/contract subset -> 36
+  passed; flake8 clean on the new module and test file.
+- What is broken: nothing known in the changed surface. Full suite not run.
+- Next step: run the full suite on the exact commit before any merge; do not
+  merge or push without owner authorization.
+
+## 2026-12-04 — audio mix/master repair (stereo width, LUFS, limiter)
+- What changed: `mix_master.py` now widens narrow material with a mono-sum-preserving
+  quadrature side signal (target correlation 0.80, floor 0.35), keeps the low band
+  mono, normalizes LUFS in both directions through pyloudnorm, and uses a symmetric
+  look-ahead peak limiter instead of `tanh` saturation. Focused tests cover real side
+  energy, mono-sum preservation, quiet/loud LUFS, low-band mono, and limiter body.
+- What works now: `tests/test_mix_master.py` 11 passed; audio regression 56 passed,
+  4 skipped. Fresh 32-bar render: peak -1.5 dBFS, true peak -1.5 dBTP, RMS -16.443
+  dBFS, integrated -14.25 LUFS, phase correlation 0.8335, clipping 0,
+  `vocalist_ready=true`, blockers `[]`; mono fold-down loss -0.39 dB, low-band side
+  -70.54 dB.
+- What is broken: no listening test was possible; the drum kit falls back to synth
+  because `libsndfile` is unavailable in this environment. Technical QC only.
+- Next step: listening QC on the rendered WAV; run the full suite on the exact commit
+  before any merge. No push or merge performed.
+
+## 2026-12-04 — real drum-kit restore (libsndfile loader path)
+- Diagnosis: libsndfile 1.2.2 was already installed at
+  `/data/data/com.termux/files/usr/lib/libsndfile.so`. The render ran from a root
+  shell with no `PREFIX`/`LD_LIBRARY_PATH`, so `ctypes.util.find_library("sndfile")`
+  returned `None` and `soundfile` fell back to synth. No package install was needed.
+- What changed: `production_pipeline._import_soundfile()` retries with
+  `sys.prefix/lib` on `LD_LIBRARY_PATH`; `_load_drum_kit` records source, per-role
+  paths/rates, and libsndfile version; `produce` writes `drum_kit` into
+  `qc_report.json` and `arrangement.json`; added a focused kit-load test.
+- Verified: all 12 `kit.json` WAVs load at 44100 Hz, peak 0.89. Real-kit render
+  `/tmp/opencode/prod_v8_real_kit`: peak -1.5 dBFS, true peak -1.5 dBTP, RMS
+  -16.497 dBFS, -14.19 LUFS, phase 0.833, clipping 0, `vocalist_ready=true`.
+- A/B proof: real vs forced-synth drum stem sha256
+  `10761571636c9d604b1f0aaa800e55f9abfa665a38f704f07df9aebeb93d591c` vs
+  `275e09fa226835dd3fc31c78f3b04a3c92c8781981f51b61b281dc4d9b9627d7`;
+  max abs diff 0.840, waveform corr 0.102, RMS -28.32 vs -31.00 dB.
+- Tests: focused audio suite 57 passed. `production_qc.py` unchanged; thresholds
+  preserved.
+- Not done: no listening test; full repository suite not run.
 ## 2026-12-02 — Telegram two-way bridge completion
 - Read the build spec from the repair clone and implemented the missing pieces in
   the main tree. Kept the existing bridge architecture (policy gate, single-use

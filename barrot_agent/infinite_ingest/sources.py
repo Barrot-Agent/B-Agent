@@ -95,12 +95,16 @@ def infer_kind(url: str) -> str:
         return "video"
     if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host:
         return "paper"
+    if "protocols.io" in host:
+        return "protocol"
     if "wikipedia.org" in host:
         return "article"
     if "news.ycombinator.com" in host:
         return "discussion"
     if "github.com" in host or "raw.githubusercontent.com" in host:
         return "code"
+    if path.endswith("/oai") or "/oai/" in path or "oai-pmh" in host:
+        return "oai"
     if path.endswith(".pdf"):
         return "paper"
     return "web"
@@ -163,6 +167,10 @@ class SourceFetcher:
             return self._hackernews(item, kind)
         if kind == "code":
             return self._github(item, kind)
+        if kind == "protocol":
+            return self._protocols(item, kind)
+        if kind == "oai":
+            return self._oai(item, kind)
         return self._web(item, kind)
 
     # -- adapters ---------------------------------------------------------
@@ -210,18 +218,25 @@ class SourceFetcher:
             raise FetchError(f"cannot extract arXiv id from {item.url}")
         arxiv_id = match.group(1)
         xml = self._get(f"https://export.arxiv.org/api/query?id_list={arxiv_id}")
-        title = _tag(xml, "title") or item.title or arxiv_id
-        summary = _tag(xml, "summary")
-        published = _tag(xml, "published")
+        # The Atom feed's top-level <title> is the query description
+        # (e.g. "arXiv Query: search_query=&id_list=..."). The paper's own
+        # title/summary/published live inside <entry>. Extract the entry
+        # block first so _tag doesn't grab the feed description.
+        entry_match = re.search(r"<entry[^>]*>(.*?)</entry>", xml, re.DOTALL)
+        entry = entry_match.group(1) if entry_match else xml
+        title = _tag(entry, "title") or item.title or arxiv_id
+        summary = _tag(entry, "summary")
+        published = _tag(entry, "published")
         if not summary:
             raise FetchError(f"empty arXiv abstract for {arxiv_id}")
+        authors = _all_tags(entry, "name")
         return Document(
             url=item.url,
             kind=kind,
             title=title,
             text=f"{title}\n\n{summary}",
             published=published,
-            extra={"arxiv_id": arxiv_id},
+            extra={"arxiv_id": arxiv_id, "authors": authors},
         )
 
     def _wikipedia(self, item: IngestItem, kind: str) -> Document:
@@ -318,6 +333,76 @@ class SourceFetcher:
             kind=kind,
             title=item.title or f"{owner}/{repo} README",
             text=text,
+        )
+
+    def _oai(self, item: IngestItem, kind: str) -> Document:
+        """OAI-PMH endpoint; URL must already include verb= parameters."""
+        if "verb=" not in item.url:
+            raise FetchError(f"OAI-PMH URL must include verb= parameter: {item.url}")
+        xml = self._get(item.url)
+        record_match = re.search(r"<record[^>]*>(.*?)</record>", xml, re.DOTALL)
+        if not record_match:
+            raise FetchError(f"no <record> in OAI-PMH response from {item.url}")
+        record = record_match.group(1)
+        title = (_tag(record, "dc:title") or _tag(record, "title")
+                 or item.title or "OAI-PMH record")
+        creators = _all_tags(record, "dc:creator") + _all_tags(record, "creator")
+        description = _tag(record, "dc:description") or _tag(record, "description")
+        date = _tag(record, "dc:date") or _tag(record, "date")
+        identifiers = _all_tags(record, "dc:identifier") + _all_tags(record, "identifier")
+        text = title + (f"\n\n{description}" if description else "")
+        if not text.strip() or text == "OAI-PMH record":
+            raise FetchError(f"empty OAI-PMH record from {item.url}")
+        return Document(
+            url=item.url,
+            kind=kind,
+            title=title,
+            text=text,
+            published=date,
+            extra={"creators": creators, "identifiers": identifiers},
+        )
+
+    def _protocols(self, item: IngestItem, kind: str) -> Document:
+        """Fetch a public protocols.io page via its schema.org JSON-LD Article."""
+        html = self._get(item.url)
+        article = None
+        for m in re.finditer(
+            r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>',
+            html,
+            re.DOTALL | re.IGNORECASE,
+        ):
+            try:
+                data = json.loads(m.group(1))
+            except json.JSONDecodeError:
+                continue
+            if isinstance(data, dict) and data.get("@type") == "Article":
+                article = data
+                break
+        if not article:
+            return self._web(item, kind)
+        title = normalise(article.get("headline") or item.title or "")
+        description = normalise(article.get("description") or "")
+        author = article.get("author")
+        authors = []
+        if isinstance(author, dict):
+            authors = [normalise(author.get("name") or "")]
+        elif isinstance(author, list):
+            authors = [normalise(a.get("name") or "") for a in author if isinstance(a, dict)]
+        body_text, _ = strip_html(html)
+        text = "\n\n".join(part for part in (title, description, body_text) if part)
+        if not text:
+            raise FetchError(f"empty protocol page for {item.url}")
+        return Document(
+            url=item.url,
+            kind=kind,
+            title=title,
+            text=text,
+            published=str(article.get("datePublished") or ""),
+            extra={
+                "doi": article.get("identifier") or "",
+                "authors": authors,
+                "keywords": article.get("keywords") or "",
+            },
         )
 
     def _web(self, item: IngestItem, kind: str) -> Document:

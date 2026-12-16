@@ -112,3 +112,14 @@ data/environment.json
 data/telegram/
 .barrot/telegram_inbox.jsonl
 .barrot/telegram_offset.txt
+*.before_*
+*.before_*
+.barrot/autonomous_tasks/
+.barrot/vendor/
+.barrot/autonomous_tasks/
+.barrot/vendor/
+.barrot/autonomous_tasks/
+.barrot/vendor/
+
+# Generated track builds (audio/MIDI artifacts, regenerated per run)
+tracks/builds/
