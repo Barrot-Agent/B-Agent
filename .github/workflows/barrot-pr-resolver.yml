@@ -54,7 +54,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Download proposed changeset
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: barrot-pr-proposal-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
           path: .barrot-pr
@@ -100,7 +100,7 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
       - name: Download validated changeset
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: barrot-pr-validated-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
           path: .barrot-pr
