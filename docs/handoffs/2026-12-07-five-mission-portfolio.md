@@ -3,12 +3,12 @@
 ## Authority and repository checkpoint
 
 - Exactly five co-equal primary missions; Barrot V3, MMI and CAC-001 are shared foundations, not additional missions.
-- Current main at last verified inspection: `4c1cc2f0490902fe4c9ba48ba43fbfa394e5d839`.
+- Current main at this run's PR-base checkpoint: `6e01e3e7c7aa7462e5bda26ccfb4cf0d2f8eebbb` (PR #1742 base SHA; verify again before any integration).
 - Continuity integration branch: `brain/persistent-memory-retrieval-20261207`.
 - Current continuity branch head before this handoff update: `f37c60e37085b3fadb606ae8e8b31163c2e5738f`.
 - Repository permissions verified: admin, maintain, push, pull.
 - Full recursive main tree previously retrieved: 3,451 entries.
-- Open PR #1739 remains draft; exact-head CI run 47831072163 and gated-merge run 47831072208 were still in progress at the latest check. Dependency audit 47831072238 and conflict-integrity 47831072108 completed successfully. Do not infer full-suite success until run 47831072163 completes.
+- PR #1739 was subsequently merged as `3855ce51a5cfb1856d6cf5dcfbf57753583a8487`; persistent-memory retrieval is now on main. Its merge status is verified by GitHub PR metadata. Revalidate its files/tests on current main before treating the capability as fully verified.
 - Main XRP Public Market Ingestion and Cross Analysis succeeded in the prior checkpoint; Pillars Consistency Check failed on main due to Hugging Face Space BUILD_ERROR. No Space restart/deployment authorized.
 
 ## Five mission records
