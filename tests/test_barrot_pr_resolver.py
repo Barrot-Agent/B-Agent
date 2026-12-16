@@ -57,6 +57,8 @@ def test_pr_resolver_workflow_separates_untrusted_test_and_write_jobs():
     assert "contents: write" not in validate
     assert "GROQ_API_KEY" not in validate
     assert "contents: write" in apply
+    assert "issues: write" in apply
+    assert "GROQ_API_KEY" not in apply
     assert "actions/checkout" in apply
     assert "base.sha" in apply
     assert "head.sha" in apply
