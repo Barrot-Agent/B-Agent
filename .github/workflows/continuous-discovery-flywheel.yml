@@ -32,4 +32,38 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requ¥É•µ•¹ÑÌ¹ÑáÐì™¤(€€€€€€€€€Á¥À¥¹ÍÑ…±°ÁåÑ•ÍÐÁåÑ•ÍÐµ½Ø((€€€€€€´¹…µ”èY•É¥™ä‘¥É•Ñ¥Ù”±•‘•È€˜ÉÕ¸Ñ•ÍÑÌ(€€€€€€€ÉÕ¸èð(€€€€€€€€€ÁåÑ¡½¸€µ´ÁåÑ•ÍÐ€µÄÑ•ÍÑÌ½Ñ•ÍÑ}‘¥É•Ñ¥Ù•Í}…¹‘}É•Á½}•Ù…±Õ…Ñ½È¹ÁäÑ•ÍÑÌ½Ñ•ÍÑ}ÕÁÉ…‘•}™±åÝ¡••°¹ÁäÑ•ÍÑÌ½Ñ•ÍÑ}Í…¹‘‰½á}É•™¥¹•È¹Áä€´µ¹¼µ½Ø((€€€€€€´¹…µ”èá•ÕÑ”5…Ñ µI•™¥¹•M…¹‘‰½á•±åÝ¡••°(€€€€€€€•¹Øè(€€€€€€€€€5a}e1Lè€‘íì¥Ñ¡Õˆ¹•Ù•¹Ð¹¥¹ÁÕÑÌ¹µ…á}å±•Ìñð€œÈœõô(€€€€€€€€€%M=YIe}QI%1Lè€‘íì¥Ñ¡Õˆ¹•Ù•¹Ð¹¥¹ÁÕÑÌ¹‘¥Í½Ù•Éå}ÑÉ¥…±Ìñð€œÈÔœõô(€€€€€€€ÉÕ¸èð(€€€€€€€€€ÁåÑ¡½¸€´€ðð€Adœ(€€€€€€€€€¥µÁ½ÉÐ©Í½¸(€€€€€€€€€¥µÁ½ÉÐ½Ì(€€€€€€€€€™É½´‰…ÉÉ½Ñ}…•¹Ð¹Í¥•¹”¹Í…¹‘‰½á}É•™¥¹•È¥µÁ½ÉÐÉÕ¹}Í…¹‘‰½á•‘}™±åÝ¡••°((€€€€€€€€€å±•Ì€ô¥¹Ð¡½Ì¹•¹Ù¥É½¸¹•Ð ‰5a}e1Lˆ°€ˆÈˆ¤¤(€€€€€€€€€ÑÉ¥…±Ì€ô¥¹Ð¡½Ì¹•¹Ù¥É½¸¹•Ð ‰%M=YIe}QI%1Lˆ°€ˆÈÔˆ¤¤(€€€€€€€€€É•ÍÕ±Ð€ôÉÕ¹}Í…¹‘‰½á•‘}™±åÝ¡••° (€€€€€€€€€€€€€Ý½É­ÍÁ…”ôˆ¸ˆ°(€€€€€€€€€€€€€µ…á}å±•Ìõå±•Ì°(€€€€€€€€€€€€€‰…Í•}ÑÉ¥…±ÌõÑÉ¥…±Ì°(€€€€€€€€€€€€€ÁÉ½µ½Ñ”õQÉÕ”°(€€€€€€€€€€¤(€€€€€€€€€ÁÉ¥¹Ð¡©Í½¸¹‘ÕµÁÌ¡É•ÍÕ±Ð°¥¹‘•¹ÐôÈ¤¤(€€€€€€€€€…ÍÍ•ÉÐÉ•ÍÕ±Ñl‰¥Í½±…Ñ¥½¹}Ù•É¥™¥•‰t°€‰M…¹‘‰½à¥Í½±…Ñ¥½¸¡•¬™…¥±•„ˆ(€€€€€€€€€…ÍÍ•ÉÐÉ•ÍÕ±Ñl‰±•‘•É}Ù•É¥™¥•‰t°€‰¥É•Ñ¥Ù”±•‘•ÈÙ•É¥™¥…Ñ¥½¸™…¥±•„ˆ(€€€€€€€€€Ad((€€€€€€´¹…µ”èUÁ±½…Íå¹Ñ¡•Í¥é•‘¥Í½Ù•Éä…ÉÑ¥™…ÑÌ(€€€€€€€ÕÍ•Ìè…Ñ¥½¹Ì½ÕÁ±½…µ…ÉÑ¥™…ÑØÐ(€€€€€€€Ý¥Ñ è(€€€€€€€€€¹…µ”è½¹Ñ¥¹Õ½ÕÌµ‘¥Í½Ù•ÉäµÍå¹Ñ¡•Í¥Ì´‘íì¥Ñ¡Õˆ¹ÉÕ¹}¹Õµ‰•Èõô(€€€€€€€€€Á…Ñ èð(€€€€€€€€€€€€¹‰…ÉÉ½Ð½Í¥•¹”½Íå¹Ñ¡•Í¥Í}µ…¹¥™•ÍÐ¹©Í½¸(€€€€€€€€€€€€¹‰…ÉÉ½Ð½µµ¤½•á•ÕÑ¥½¹}±•‘•È¹©Í½¹°(€€€€€€€€€¥˜µ¹¼µ™¥±•Ìµ™½Õ¹èÝ…É¸((€€€€€€´¹…µ”èA•ÉÍ¥ÍÐÍå¹Ñ¡•Í¥ÌÍÑ…Ñ”Ñ¼Í¥•¹”½‘¥Í½Ù•ÉäµÍÑ…Ñ”‰É…¹ (€€€€€€€ÉÕ¸èð(€€€€€€€€€¥Ð½¹™¥œÕÍ•È¹¹…µ”€‰¥Ñ¡Õˆµ…Ñ¥½¹Ím‰½Ñtˆ(€€€€€€€€€¥Ð½¹™¥œÕÍ•È¹•µ…¥°€ˆÐÄàäàÈàÈ­¥Ñ¡Õˆµ…Ñ¥½¹Ím‰½ÑuÕÍ•ÉÌ¹¹½É•Á±ä¹¥Ñ¡Õˆ¹½´ˆ(€€€€€€€€€¥Ð¡•­½ÕÐ€µÍ¥•¹”½‘¥Í½Ù•ÉäµÍÑ…Ñ”(€€€€€€€€€¥Ð…‘€µ˜€¹‰…ÉÉ½Ð½Í¥•¹”½Íå¹Ñ¡•Í¥Í}µ…¹¥™•ÍÐ¹©Í½¸€¹‰…ÉÉ½Ð½µµ¤½•á•ÕÑ¥½¹}±•‘•È¹©Í½¹°€Èø½‘•Ø½¹Õ±°ñðÑÉÕ”(€€€€€€€€€¥˜€„¥Ð‘¥™˜€´µ…¡•€´µÅÕ¥•ÐìÑ¡•¸(€€€€€€€€€€€¥Ð½µµ¥Ð€µ´€‰¡½É”¡Í¥•¹”¤èÕÁ‘…Ñ”Í…¹‘‰½àµÙ•É¥™¥•‘¥Í½Ù•Éäµ…¹¥™•ÍÐmÍ­¥À¥tˆ(€€€€€€€€€€€¥ÐÁÕÍ €µ˜½É¥¥¸Í¥•¹”½‘¥Í½Ù•ÉäµÍÑ…Ñ”(€€€€€€€€€•±Í”(€€€€€€€€€€€•¡¼€‰9¼¹•ÜÍå¹Ñ¡•Í¥Ì¡…¹•ÌÑ¼½µµ¥Ð¸ˆ(€€€€€€€€€™¤(
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest pytest-cov
+
+      - name: Verify directive ledger & run tests
+        run: |
+          python -m pytest -q tests/test_directives_and_repo_evaluator.py tests/test_upgrade_flywheel.py tests/test_sandbox_refiner.py --no-cov
+
+      - name: Execute Math-Refined Sandboxed Flywheel
+        env:
+          MAX_CYCLES: ${{ github.event.inputs.max_cycles || '2' }}
+          DISCOVERY_TRIALS: ${{ github.event.inputs.discovery_trials || '25' }}
+        run: |
+          python -c "import json, os; from barrot_agent.science.sandbox_refiner import run_sandboxed_flywheel; res = run_sandboxed_flywheel(workspace='.', max_cycles=int(os.environ.get('MAX_CYCLES', '2')), base_trials=int(os.environ.get('DISCOVERY_TRIALS', '25')), promote=True); print(json.dumps(res, indent=2)); assert res['isolation_verified'] and res['ledger_verified']"
+
+      - name: Upload synthesized discovery artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuous-discovery-synthesis-${{ github.run_number }}
+          path: |
+            .barrot/science/synthesis_manifest.json
+            .barrot/mmi/execution_ledger.jsonl
+          if-no-files-found: warn
+
+      - name: Persist synthesis state to science/discovery-state branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git checkout -B science/discovery-state
+          git add -f .barrot/science/synthesis_manifest.json .barrot/mmi/execution_ledger.jsonl 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(science): update sandbox-verified discovery manifest [skip ci]"
+            git push -f origin science/discovery-state
+          else
+            echo "No new synthesis changes to commit."
+          fi
