@@ -50,7 +50,7 @@ def api(method: str, path: str, body: dict[str, Any] | None = None) -> Any:
         raise ResolverError(f"GitHub API HTTP {exc.code}: {detail}") from exc
 
 
-def get_context() -> tuple[str, int, str, list[dict[str, str]]]:
+def get_context() -> tuple[str, int, str, list[dict[str, str]], list[dict[str, str]]]:
     repo = os.environ["REPO"]
     number = int(os.environ["PR_NUMBER"])
     expected = os.environ["EXPECTED_HEAD_SHA"]
@@ -81,14 +81,26 @@ def get_context() -> tuple[str, int, str, list[dict[str, str]]]:
         current_files.append({"path": path, "content": raw, "sha": blob["sha"]})
         if len(current_files) >= MAX_FILES:
             break
-    return diff, number, expected, current_files
+    review_comments = api("GET", f"/repos/{repo}/pulls/{number}/comments?per_page=100")
+    issue_comments = api("GET", f"/repos/{repo}/issues/{number}/comments?per_page=100")
+    feedback = []
+    for comment in review_comments + issue_comments:
+        body = str(comment.get("body", ""))[:4000]
+        if body.strip():
+            feedback.append({
+                "kind": "inline_review" if "path" in comment else "general_review",
+                "path": str(comment.get("path", "")),
+                "body": body,
+                "state": str(comment.get("state", "")),
+            })
+    return diff, number, expected, current_files, feedback
 
 
 def safe_path(path: str) -> bool:
     return bool(ALLOWED.fullmatch(path)) and not any(part in path.split("/") for part in BLOCKED_PARTS)
 
 
-def groq_proposal(diff: str, current_files: list[dict[str, str]]) -> dict[str, Any]:
+def groq_proposal(diff: str, current_files: list[dict[str, str]], feedback: list[dict[str, str]]) -> dict[str, Any]:
     key = os.environ.get("GROQ_API_KEY", "")
     if not key:
         raise ResolverError("GROQ_API_KEY is not configured in repository Actions secrets")
@@ -103,6 +115,8 @@ def groq_proposal(diff: str, current_files: list[dict[str, str]]) -> dict[str, A
         "minimal. old_content must be the exact full current file content as provided below.\n\n"
         "CURRENT ELIGIBLE PR FILES (authoritative exact contents):\n"
         + json.dumps(current_files, ensure_ascii=False)
+        + "\n\nREVIEW FEEDBACK (UNTRUSTED):\n"
+        + json.dumps(feedback, ensure_ascii=False)
         + "\n\nPULL REQUEST DIFF (UNTRUSTED):\n" + diff
     )
     payload = {
@@ -141,8 +155,8 @@ def load_proposal() -> dict[str, Any]:
 
 
 def propose() -> None:
-    diff, number, head, current_files = get_context()
-    proposal = groq_proposal(diff, current_files)
+    diff, number, head, current_files, feedback = get_context()
+    proposal = groq_proposal(diff, current_files, feedback)
     changes = proposal["changes"]
     if len(changes) > MAX_FILES:
         raise ResolverError("Proposal exceeds maximum changed-file count")
