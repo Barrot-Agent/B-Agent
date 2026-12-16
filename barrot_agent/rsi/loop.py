@@ -24,26 +24,26 @@ def _number(metrics: dict, key: str) -> float | None:
     return None
 
 
-def _increase_gain(metrics: dict) -> dict:
+def _increase_gain(metrics, amount=3.0) -> dict:
     proposed = dict(metrics)
     rms = _number(metrics, "rms_dbfs")
     if rms is not None:
-        proposed["rms_dbfs"] = rms + 3.0
+        proposed["rms_dbfs"] = rms + amount
     return proposed
 
 
-def _widen_stereo(metrics: dict) -> dict:
+def _widen_stereo(metrics, amount=0.15) -> dict:
     proposed = dict(metrics)
     phase = _number(metrics, "phase_correlation")
     if phase is not None:
-        proposed["phase_correlation"] = phase - 0.15
+        proposed["phase_correlation"] = phase - amount
     return proposed
 
 
-def _reduce_clipping(metrics: dict) -> dict:
+def _reduce_clipping(metrics, amount=0) -> dict:
     proposed = dict(metrics)
     if _number(metrics, "clipping_count") is not None:
-        proposed["clipping_count"] = 0
+        proposed["clipping_count"] = amount
     return proposed
 
 
@@ -188,3 +188,29 @@ class RSILoop:
             }
         return best
 
+
+import functools as _functools
+
+_TRANSFORM_PARAM = {
+    "widen_stereo": (_widen_stereo, "amount"),
+    "increase_gain": (_increase_gain, "amount"),
+    "reduce_clipping": (_reduce_clipping, "amount"),
+}
+
+
+def build_proposal(key: str, **overrides) -> ChangeProposal:
+    """Return a new ChangeProposal with the transform's numeric param overridden.
+
+    Does not mutate PROPOSALS. KeyError if key unknown; ValueError if an
+    override key doesn't match the transform's param.
+    """
+    if key not in PROPOSALS:
+        raise KeyError(key)
+    fn, param = _TRANSFORM_PARAM[key]
+    if any(k != param for k in overrides):
+        raise ValueError(f"{key} only accepts `{param}`; got {list(overrides)}")
+    return ChangeProposal(
+        key=key,
+        description=PROPOSALS[key].description,
+        transform=_functools.partial(fn, **{param: overrides[param]}),
+    )

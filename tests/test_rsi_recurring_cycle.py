@@ -79,3 +79,62 @@ def test_verdict_thresholds():
     assert integration._verdict(0.01, 0.2) == "SUPPORTED"
     assert integration._verdict(-0.2, -0.01) == "REJECTED"
     assert integration._verdict(-0.01, 0.01) == "INCONCLUSIVE"
+
+
+
+def test_build_proposal_overrides_amount():
+    from barrot_agent.rsi.loop import PROPOSALS, build_proposal
+    base = {"phase_correlation": 0.9, "rms_dbfs": -20.0, "clipping_count": 3}
+    t0 = PROPOSALS["widen_stereo"].transform(base)
+    t1 = build_proposal("widen_stereo", amount=0.075).transform(base)
+    assert t0["phase_correlation"] != t1["phase_correlation"]
+    assert PROPOSALS["widen_stereo"].transform(base) == t0
+
+
+def test_find_pending_empty(tmp_path):
+    from barrot_agent.rsi.integration import find_pending_hypothesis
+    assert find_pending_hypothesis(tmp_path / "ledger.jsonl") is None
+
+
+def test_find_pending_roundtrip(tmp_path):
+    import json
+    from barrot_agent.rsi.integration import find_pending_hypothesis
+    p = tmp_path / "ledger.jsonl"
+    p.write_text(json.dumps({"event": "EXPERIMENT_PROPOSED", "payload": {
+        "hypothesis_signature": "abc123", "hypothesis": "H",
+        "iv": {"name": "widen_stereo", "levels": [0.15, 0.075]}}}) + "\n")
+    assert find_pending_hypothesis(p)["hypothesis_signature"] == "abc123"
+    with p.open("a") as f:
+        f.write(json.dumps({"event": "EXPERIMENT_OUTCOME",
+                            "payload": {"hypothesis_signature": "abc123"}}) + "\n")
+    assert find_pending_hypothesis(p) is None
+
+
+def test_run_pending_hypothesis_returns_verdict(tmp_path):
+    from barrot_agent.rsi.integration import run_pending_hypothesis
+    pending = {"hypothesis_signature": "deadbeef", "hypothesis": "H",
+               "iv": {"name": "widen_stereo", "levels": [0.15, 0.075]},
+               "proposal_id": "pid"}
+    (tmp_path / ".barrot" / "mmi").mkdir(parents=True)
+    r = run_pending_hypothesis(pending, n_trials=10, root=tmp_path)
+    assert r["verdict"] in ("SUPPORTED", "REJECTED", "INCONCLUSIVE")
+    assert r["n_trials"] == 10
+    assert len(r["ci95"]) == 2
+
+
+def test_cycle_dispatches_to_pending(tmp_path, monkeypatch):
+    import json
+    from barrot_agent.ingestion import mmi_ledger
+    monkeypatch.setattr(mmi_ledger.MMILedger, "verify", lambda self: True)
+    monkeypatch.setattr(mmi_ledger.MMILedger, "append", lambda self, *a, **kw: {})
+    from barrot_agent.rsi.integration import run_recurring_cycle
+    (tmp_path / ".barrot" / "mmi").mkdir(parents=True)
+    (tmp_path / ".barrot" / "mmi" / "execution_ledger.jsonl").write_text(
+        json.dumps({"event": "EXPERIMENT_PROPOSED", "payload": {
+            "hypothesis_signature": "sig1",
+            "hypothesis": "Scaling widen_stereo from 0.15 to 0.075 improves promote rate",
+            "iv": {"name": "widen_stereo", "levels": [0.15, 0.075]},
+            "proposal_id": "p1"}}) + "\n")
+    r = run_recurring_cycle(workspace=str(tmp_path), n_trials=10)
+    assert r.get("experiment") == "pending_hypothesis"
+    assert r["hypothesis_tested"].startswith("Scaling widen_stereo")

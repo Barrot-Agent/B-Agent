@@ -217,6 +217,45 @@ def run_recurring_cycle(workspace=".", n_trials: int = 30) -> dict:
     exp_dir.mkdir(parents=True, exist_ok=True)
     results_path = exp_dir / "results.json"
     trials_path = exp_dir / "trials.jsonl"
+    ledger_path = root / ".barrot" / "mmi" / "execution_ledger.jsonl"
+    pending = find_pending_hypothesis(ledger_path)
+    if pending is not None:
+        try:
+            prior = json.loads(results_path.read_text(encoding="utf-8")) if results_path.exists() else {}
+        except json.JSONDecodeError:
+            prior = {}
+        if not isinstance(prior, dict):
+            prior = {}
+        tested_sig = pending.get("hypothesis_signature") or pending.get("signature")
+        tested_text = pending.get("hypothesis", "")
+        outcome = run_pending_hypothesis(pending, n_trials=n_trials, root=root)
+        history = {"single_first": prior.get("single_first") or [],
+                   "try_all_pick_best": prior.get("try_all_pick_best") or []}
+        hypotheses = generate_all(trial_history=history, proposals=PROPOSALS)
+        top = hypotheses[0] if hypotheses else None
+        if top is not None:
+            ledger = MMILedger(ledger_path)
+            designer = ExperimentalDesigner(ledger=ledger, workspace=root)
+            iv_data = top.suggested_iv or {}
+            iv_var = Variable(name=str(iv_data["name"]),
+                              levels=list(iv_data.get("levels", []))) \
+                     if isinstance(iv_data, dict) and iv_data.get("name") else None
+            dvs = [Variable(name=str(d.get("name", "")), unit=str(d.get("unit", "")))
+                   for d in top.suggested_dvs if isinstance(d, dict)]
+            designer.log_proposal(designer.propose(top.hypothesis, domain="rsi",
+                                                   iv=iv_var, dvs=dvs))
+        return {
+            "status": "ok",
+            "experiment": "pending_hypothesis",
+            "hypothesis_tested": tested_text,
+            "hypothesis_signature": tested_sig,
+            "verdict": outcome["verdict"],
+            "delta_promote": outcome["delta"],
+            "ci95": outcome["ci95"],
+            "n_trials": outcome["n_trials"],
+            "hypothesis_source": top.source if top else None,
+            "hypothesis": top.hypothesis if top else "",
+        }
 
     prior = {}
     if results_path.exists():
@@ -300,3 +339,103 @@ def run_recurring_cycle(workspace=".", n_trials: int = 30) -> dict:
         "ci95": [lo, hi],
         "n_trials": total,
     }
+
+
+def find_pending_hypothesis(ledger_path) -> dict | None:
+    """Return the most-recent EXPERIMENT_PROPOSED whose
+    payload.hypothesis_signature has no matching EXPERIMENT_OUTCOME.
+    None if none pending or ledger missing.
+    """
+    from pathlib import Path as _P
+    lp = _P(ledger_path)
+    if not lp.exists():
+        return None
+    proposed: dict[str, dict] = {}
+    order: list[str] = []
+    resolved: set[str] = set()
+    for line in lp.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        ev = e.get("event")
+        payload = e.get("payload") or {}
+        sig = payload.get("hypothesis_signature") or payload.get("signature")
+        if not sig:
+            continue
+        if ev == "EXPERIMENT_PROPOSED":
+            if sig not in proposed:
+                order.append(sig)
+            proposed[sig] = payload
+        elif ev == "EXPERIMENT_OUTCOME":
+            resolved.add(sig)
+    for sig in reversed(order):
+        if sig not in resolved:
+            return proposed[sig]
+    return None
+
+
+def run_pending_hypothesis(pending: dict, n_trials: int, root) -> dict:
+    """Run the pending IV's two levels as paired trials; log EXPERIMENT_OUTCOME."""
+    from pathlib import Path as _P
+    from barrot_agent.rsi.loop import build_proposal, _TRANSFORM_PARAM, RSILoop
+    from barrot_agent.rsi.budget import Budget
+
+    root = _P(root)
+    iv = pending.get("iv") or {}
+    key = iv.get("name")
+    levels = list(iv.get("levels") or [])
+    if not key or len(levels) < 2 or key not in _TRANSFORM_PARAM:
+        raise ValueError(f"pending hypothesis has no usable IV: {iv!r}")
+
+    param = _TRANSFORM_PARAM[key][1]
+    t_a = build_proposal(key, **{param: levels[0]})
+    t_b = build_proposal(key, **{param: levels[1]})
+
+    exp_dir = root / ".barrot" / "experiment_rsi_selection"
+    exp_dir.mkdir(parents=True, exist_ok=True)
+    results_path = exp_dir / "results.json"
+    trials_path = exp_dir / "trials.jsonl"
+
+    offset = 1000
+    if results_path.exists():
+        try:
+            prior = json.loads(results_path.read_text(encoding="utf-8")) or {}
+            counts = [len(v) for v in prior.values() if isinstance(v, list)]
+            offset = max(counts) if counts else 1000
+        except json.JSONDecodeError:
+            pass
+
+    a_outcomes, b_outcomes = [], []
+    for i in range(n_trials):
+        baseline = _random_baseline(2000 + offset + i)
+        la = RSILoop(baseline, Budget(), MMILedger(trials_path),
+                     approval_granted=True, proposals_override={"pending_iv": t_a})
+        a_outcomes.append(la.run_cycle("pending_iv", dict(baseline)).get("outcome", "unknown"))
+        lb = RSILoop(baseline, Budget(), MMILedger(trials_path),
+                     approval_granted=True, proposals_override={"pending_iv": t_b})
+        b_outcomes.append(lb.run_cycle("pending_iv", dict(baseline)).get("outcome", "unknown"))
+
+    a = [1 if o == "promoted" else 0 for o in a_outcomes]
+    b = [1 if o == "promoted" else 0 for o in b_outcomes]
+    delta = sum(b) / len(b) - sum(a) / len(a)
+    lo, hi = _bootstrap_delta(a, b)
+    verdict = _verdict(lo, hi)
+
+    ledger_path = root / ".barrot" / "mmi" / "execution_ledger.jsonl"
+    MMILedger(ledger_path).append("EXPERIMENT_OUTCOME", {
+        "hypothesis_signature": pending.get("hypothesis_signature") or pending.get("signature"),
+        "proposal_id": pending.get("proposal_id"),
+        "hypothesis": pending.get("hypothesis"),
+        "verdict": verdict,
+        "delta": delta,
+        "ci95": [lo, hi],
+        "n_trials": len(a),
+        "iv": iv,
+        "delta_promote": delta,
+    })
+
+    return {"verdict": verdict, "delta": delta, "ci95": [lo, hi],
+            "n_trials": len(a), "delta_promote": delta}
