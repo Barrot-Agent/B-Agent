@@ -47,6 +47,12 @@ _PAPER_WORDS = re.compile(
     r"results?|accuracy|benchmark|model|encoder|decoder|training)\b",
     re.IGNORECASE,
 )
+_PROTOCOL_WORDS = re.compile(
+    r"\b(protocol|procedure|method|sample|specimen|reagent|solution|"
+    r"incubat\w*|centrifug\w*|concentration|dilut\w*|volume|"
+    r"temperature|microscope|measurement|replicate|control)\b",
+    re.IGNORECASE,
+)
 _PROOF_WORDS = re.compile(
     r"\b(theorem|lemma|corollary|proof|assume|suppose|therefore|hence|contradiction|"
     r"induction|q\.?e\.?d\.?|definition)\b",
@@ -108,6 +114,9 @@ class Transmuter:
         elif kind in {"problem", "problem_solution", "test_case"}:
             units = _top_scored(_sentences(record.text), _PROBLEM_WORDS, self.max_records)
             out = [(unit, "test_case", ("problem_solution",)) for unit in units]
+        elif kind == "protocol":
+            units = _top_scored(_sentences(record.text), _PROTOCOL_WORDS, self.max_records)
+            out = [(unit, "fact", ("protocol",)) for unit in units]
         elif kind == "paper":
             units = _top_scored(_sentences(record.text), _PAPER_WORDS, self.max_records)
             out = [(unit, "fact", ("paper",)) for unit in units]
