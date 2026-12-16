@@ -67,14 +67,28 @@ def get_context() -> tuple[str, int, str]:
         diff = response.read().decode("utf-8", errors="replace")
     if len(diff) > MAX_DIFF_CHARS:
         raise ResolverError("PR diff exceeds bounded review budget; no repair proposed")
-    return diff, number, expected
+    files = api("GET", f"/repos/{repo}/pulls/{number}/files?per_page=100")
+    import base64
+    current_files = []
+    for entry in files:
+        path = entry.get("filename", "")
+        if not safe_path(path) or entry.get("status") == "removed":
+            continue
+        blob = api("GET", f"/repos/{repo}/contents/{path}?ref={expected}")
+        raw = base64.b64decode(blob["content"]).decode("utf-8")
+        if len(raw) > MAX_FILE_CHARS:
+            continue
+        current_files.append({"path": path, "content": raw, "sha": blob["sha"]})
+        if len(current_files) >= MAX_FILES:
+            break
+    return diff, number, expected, current_files
 
 
 def safe_path(path: str) -> bool:
     return bool(ALLOWED.fullmatch(path)) and not any(part in path.split("/") for part in BLOCKED_PARTS)
 
 
-def groq_proposal(diff: str) -> dict[str, Any]:
+def groq_proposal(diff: str, current_files: list[dict[str, str]]) -> dict[str, Any]:
     key = os.environ.get("GROQ_API_KEY", "")
     if not key:
         raise ResolverError("GROQ_API_KEY is not configured in repository Actions secrets")
@@ -125,8 +139,8 @@ def load_proposal() -> dict[str, Any]:
 
 
 def propose() -> None:
-    diff, number, head = get_context()
-    proposal = groq_proposal(diff)
+    diff, number, head, current_files = get_context()
+    proposal = groq_proposal(diff, current_files)
     changes = proposal["changes"]
     if len(changes) > MAX_FILES:
         raise ResolverError("Proposal exceeds maximum changed-file count")
@@ -157,7 +171,9 @@ def propose() -> None:
 def validate() -> None:
     proposal = load_proposal()
     if not proposal["changes"]:
-        raise ResolverError("No changes to validate")
+        (STATE / "validated.json").write_text(json.dumps(proposal), encoding="utf-8")
+        print("No repair was justified; validation and apply stages will remain no-op.")
+        return
     import base64
     for item in proposal["changes"]:
         if not safe_path(item["path"]):
@@ -187,7 +203,8 @@ def apply() -> None:
         raise ResolverError("Fork PR cannot be modified")
     changes = proposal.get("changes", [])
     if not changes:
-        raise ResolverError("Validated changeset is empty")
+        print("No validated changes; PR left unchanged.")
+        return
     import base64
     for item in changes:
         if not safe_path(item["path"]):
