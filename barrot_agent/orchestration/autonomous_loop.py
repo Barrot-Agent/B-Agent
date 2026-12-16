@@ -200,20 +200,6 @@ class BarrotAutonomousLoop:
         max_attempts: int = 5,
         goal_verifier: Callable[[str, dict], dict] | None = None,
     ):
-        if brain is None:
-            try:
-                import sys
-                vendor = Path(self_workspace := workspace).resolve() / ".barrot" / "vendor"
-                if str(vendor) not in sys.path:
-                    sys.path.insert(0, str(vendor))
-                from brain_adapter import FreeBrain
-                brain = FreeBrain()
-                print("AutonomousLoop: using synthesized FreeBrain")
-            except Exception as exc:
-                raise ValueError(
-                    f"No brain provided and vendor brain could not be loaded: {exc}"
-                ) from exc
-
         if isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1:
             raise ValueError("max_attempts must be a positive integer")
         self.workspace = Path(workspace).resolve()
