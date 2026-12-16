@@ -163,3 +163,24 @@ def test_resolved_signatures_helper(tmp_path):
         encoding="utf-8",
     )
     assert resolved_signatures(p) == {"s1"}
+
+
+def test_run_pending_hypothesis_delta_scale_and_unsupported_iv(tmp_path):
+    from barrot_agent.rsi.integration import run_pending_hypothesis
+    (tmp_path / ".barrot" / "mmi").mkdir(parents=True)
+    r_scale = run_pending_hypothesis(
+        {"hypothesis_signature": "sig_scale", "hypothesis": "Scale test",
+         "iv": {"name": "delta_scale", "levels": [0.5, 1.0, 2.0]}, "proposal_id": "p_scale"},
+        n_trials=10,
+        root=tmp_path,
+    )
+    assert r_scale["verdict"] in ("SUPPORTED", "REJECTED", "INCONCLUSIVE")
+    assert r_scale["n_trials"] == 10
+
+    r_unsup = run_pending_hypothesis(
+        {"hypothesis_signature": "sig_unsup", "hypothesis": "Unknown IV",
+         "iv": {"name": "nonexistent_knob", "levels": [1, 2]}, "proposal_id": "p_unsup"},
+        n_trials=10,
+        root=tmp_path,
+    )
+    assert r_unsup["verdict"] == "UNSUPPORTED_IV"

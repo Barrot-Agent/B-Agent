@@ -405,12 +405,33 @@ def run_pending_hypothesis(pending: dict, n_trials: int, root) -> dict:
     iv = pending.get("iv") or {}
     key = iv.get("name")
     levels = list(iv.get("levels") or [])
-    if not key or len(levels) < 2 or key not in _TRANSFORM_PARAM:
-        raise ValueError(f"pending hypothesis has no usable IV: {iv!r}")
-
-    param = _TRANSFORM_PARAM[key][1]
-    t_a = build_proposal(key, **{param: levels[0]})
-    t_b = build_proposal(key, **{param: levels[1]})
+    if key == "delta_scale" and len(levels) >= 2:
+        base_key = next(iter(_TRANSFORM_PARAM))
+        import inspect as _inspect
+        fn, param = _TRANSFORM_PARAM[base_key]
+        sig_param = _inspect.signature(fn).parameters.get(param)
+        default_val = float(sig_param.default) if (sig_param and sig_param.default is not _inspect.Parameter.empty) else 0.15
+        t_a = build_proposal(base_key, **{param: default_val * float(levels[0])})
+        t_b = build_proposal(base_key, **{param: default_val * float(levels[-1])})
+    elif key in _TRANSFORM_PARAM and len(levels) >= 2:
+        param = _TRANSFORM_PARAM[key][1]
+        t_a = build_proposal(key, **{param: levels[0]})
+        t_b = build_proposal(key, **{param: levels[1]})
+    else:
+        ledger_path = root / ".barrot" / "mmi" / "execution_ledger.jsonl"
+        MMILedger(ledger_path).append("EXPERIMENT_OUTCOME", {
+            "hypothesis_signature": pending.get("hypothesis_signature") or pending.get("signature"),
+            "proposal_id": pending.get("proposal_id"),
+            "hypothesis": pending.get("hypothesis"),
+            "verdict": "UNSUPPORTED_IV",
+            "delta": 0.0,
+            "ci95": [0.0, 0.0],
+            "n_trials": 0,
+            "iv": iv,
+            "delta_promote": 0.0,
+        })
+        return {"verdict": "UNSUPPORTED_IV", "delta": 0.0, "ci95": [0.0, 0.0],
+                "n_trials": 0, "delta_promote": 0.0}
 
     exp_dir = root / ".barrot" / "experiment_rsi_selection"
     exp_dir.mkdir(parents=True, exist_ok=True)
