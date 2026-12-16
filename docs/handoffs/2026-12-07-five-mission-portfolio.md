@@ -330,3 +330,12 @@ Use a normal Git worktree on the existing #1742 branch to merge current main `24
 
 ### Next concrete action
 Retrieve the result of the rerun of workflow 49546234627. If the Hugging Face Space is still in BUILD_ERROR, inspect the public Space build/runtime diagnostics (read-only) and retain the failure as an external blocker; do not restart or deploy it. If RUNNING, verify the rerun's complete job and all remaining checks. Then rotate to an independently executable mission task rather than repeatedly probing the same service.
+
+
+### Retry result — 2026-12-16
+
+- Rerun attempt completed as job 153445679668 and failed again.
+- Exact log: `hf_space: stage=BUILD_ERROR`.
+- Both repository-source checks passed again; GitHub App and Databricks remain intentionally skipped.
+- This is a repeatable external Hugging Face Space build/runtime failure, not evidence of a repository-source fiction-marker failure. No source code change, deployment or restart is justified by this result.
+- Next action remains read-only inspection of the Hugging Face Space build/runtime diagnostics; if diagnostics are unavailable without additional credentials, record the external provider blocker and rotate to another mission.
