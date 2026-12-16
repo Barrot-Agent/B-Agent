@@ -132,7 +132,7 @@ python3 -m barrot_agent.hype_filter --file /tmp/yt_lNpDxKfBlf8.txt --kind video 
 
 | Source kind | Record kind | What survives |
 |---|---|---|
-| `paper`, `article`, `web` | `fact` | sentences with numbers, methods, results |
+| `paper`, `protocol`, `article`, `web` | `fact` | research, procedural, quantitative and method sentences |
 | `video`, `podcast`, `ted`, `audiobook` | `capability_note` | mechanism, numbers, failure evidence |
 | `proof` (or detected theorem vocabulary) | `reasoning_pattern` | theorem / assume / therefore / contradiction steps |
 | `code` | `reusable_function` | verbatim `def` / `class` signature lines |
@@ -228,7 +228,9 @@ availability. It is an upper bound on what the gist can expose.
 |---|---|
 | `video` | `youtube-transcript-api` (English tracks) |
 | `paper` | arXiv API, PubMed E-utilities, OpenAlex API |
+| `oai` | OAI-PMH Dublin Core repositories (`GetRecord` field extraction, bounded `ListRecords` harvest) |
 | `article` | Wikipedia action API (`explaintext`) |
+| `protocol` | protocols.io public-page JSON-LD (`Article` / `ScholarlyArticle`) |
 | `discussion` | Hacker News Algolia API |
 | `code` | GitHub README API (token-aware) or raw blob URL |
 | `web` | generic HTML-to-text |
@@ -236,6 +238,25 @@ availability. It is an upper bound on what the gist can expose.
 
 Discovery: `discover` calls the local SearXNG JSON API and queues results. Nothing
 is fetched during discovery.
+
+### Research-source details
+
+- protocols.io pages are fetched without an API token. The adapter extracts JSON-LD
+  headline, description, authors, publication date, DOI/identifier and keywords,
+  while retaining the visible page text. It accepts scalar and array `@type` values,
+  including `Article` and `ScholarlyArticle`; pages without matching JSON-LD fall
+  back to ordinary HTML text extraction.
+- OAI-PMH endpoints are recognized by common `/oai`, `/oai2`, and `/oai/request`
+  paths or an explicit `verb` query parameter. Dublin Core records are extracted
+  from `GetRecord` or `ListRecords` responses. Resumption tokens are followed for
+  at most five pages per fetch; a remaining token is exposed in `Document.extra`
+  as `resumption_token` and `pagination_truncated` so callers can schedule another
+  bounded request rather than silently claiming a complete harvest.
+- Optional rate-limit credentials use `NCBI_API_KEY` for PubMed and
+  `OPENALEX_MAILTO` for the OpenAlex polite pool. GitHub already supports
+  `GITHUB_MCP_TOKEN` or `GITHUB_TOKEN`. These values are read from the process
+  environment; secrets are not stored in source files or document metadata.
+
 
 The six requested extra MCP servers were **not** added: this phone has ~3.6 GB of
 RAM and MCP processes churn under that pressure. The adapters above are plain
