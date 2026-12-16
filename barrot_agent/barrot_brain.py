@@ -74,7 +74,9 @@ class GitHubAppAuth:
 
             dt = datetime.fromisoformat(data.get("expires_at", "").replace("Z", "+00:00"))
             self._token_expires = dt.timestamp()
-        except:
+        except (AttributeError, TypeError, ValueError):
+            # A missing or malformed expiry is not a credential failure; use
+            # the short default lifetime and let the next refresh decide.
             self._token_expires = time.time() + 3300
         return self._token
 

@@ -178,6 +178,27 @@ class Transmutation:
     conflicts: tuple[str, ...]
     normalised: str
     digest: str
+    constraints: tuple[str, ...] = ()
+    bindings: tuple[tuple[str, str], ...] = ()
+    questions: tuple[str, ...] = ()
+    acceptance: tuple[str, ...] = ()
+    ambiguous: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class GapFinding:
+    """One unanswered contract category for an instruction."""
+
+    category: str
+    question: str
+    bound_clause: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "category": self.category,
+            "question": self.question,
+            "bound_clause": self.bound_clause,
+        }
 
 
 @dataclass
@@ -196,6 +217,8 @@ class Refinement:
     clamped: bool
     requested: int
     limit: int
+    closed: tuple[str, ...] = ()
+    opened: tuple[str, ...] = ()
 
 
 @dataclass
@@ -212,6 +235,7 @@ class Verdict:
     source: Source = Source.UNKNOWN
     plan: list[str] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)
+    contract_complete: bool = False
 
     def summary(self) -> str:
         head = self.severity.value
@@ -242,6 +266,101 @@ def worst(hits: list[PolicyHit]) -> Severity:
 
 # --- transmutation ------------------------------------------------------------
 
+# A command is split into clauses so one clause can answer several categories
+# ("revert with git checkout if it fails") and so a negated clause ("do not
+# delete") is read as a constraint instead of an instruction.
+_CLAUSE_SPLIT = re.compile(r"[;\n]+|,\s*(?:and|then|but)\s+|\s+(?:and|then|but)\s+", re.I)
+_NEGATION = re.compile(
+    r"\b(not|never|no|without|avoid|except|don't|do not|must not|shall not)\b", re.I
+)
+_FAILURE = re.compile(r"\b(fail\w*|error\w*|missing|absent|timeout|exception)\b", re.I)
+_CONSEQUENCE = re.compile(
+    r"\b(then|abort|stop|retry|revert|rollback|roll back|return|raise|fallback|report|exit)\b",
+    re.I,
+)
+_TEST_COMMAND = re.compile(r"\b(pytest|unittest|tox|nox)\b|(^|\s)tests?/|test_\w+\.py", re.I)
+_INPUT = re.compile(
+    r"\.(csv|json|jsonl|md|py|yaml|yml|txt|log|toml|ini)\b|https?://|\bsnapshot\b", re.I
+)
+_ROLLBACK = re.compile(r"\b(git revert|git checkout|rollback|roll back|restore|undo)\b", re.I)
+_BOUND = re.compile(
+    r"\b\d+(\.\d+)?\s*"
+    r"(ms|s|sec|secs|seconds|m|min|minutes|h|hours|mb|gb|%|usd|dollars"
+    r"|requests|calls|files|lines)\b"
+    r"|\b(cost|risk|budget|limit)\b[^.]{0,20}\d"
+    r"|\b(no|zero|without)\b[^.]{0,12}\b(cost|risk|budget)\b",
+    re.I,
+)
+_VERIFY = re.compile(
+    r"\b(pytest|unittest|assert\w*|verify|confirm|check|prove|reproduc\w*)\b", re.I
+)
+
+GAP_QUESTIONS = {
+    "input_data": "which input file, snapshot, URL or command output should this use?",
+    "proof_or_test": "which test command or test file proves it?",
+    "failure_path": "what happens on failure (abort, retry, revert), and on what condition?",
+    "cost_or_risk": "what numeric cost, risk or budget bound applies?",
+    "rollback": "what is the exact rollback command and its trigger?",
+    "verification": "which command or assertion verifies success, and what does it print?",
+}
+
+# A clause that names a category without answering it is still evidence: it
+# shows what the instruction said and why the extractor did not accept it. This
+# is deliberately a mention check, not a second semantic parser.
+GAP_MENTIONS = {
+    "input_data": re.compile(r"\b(input|data|file|snapshot|url|source)\b", re.I),
+    "proof_or_test": re.compile(r"\b(test|pytest|prove|proof)\b", re.I),
+    "failure_path": re.compile(r"\b(fail\w*|error\w*|abort|retry)\b", re.I),
+    "cost_or_risk": re.compile(r"\b(cost|risk|budget|limit|price)\b", re.I),
+    "rollback": re.compile(r"\b(rollback|roll back|revert|restore|undo)\b", re.I),
+    "verification": re.compile(r"\b(verify|confirm|check|assert|validate)\b", re.I),
+}
+
+
+def _clauses(text: str) -> list[str]:
+    """Split a command into clauses without dropping the words around them."""
+    return [part.strip() for part in _CLAUSE_SPLIT.split(text) if part and part.strip()]
+
+
+def _is_negated(clause: str) -> bool:
+    return bool(_NEGATION.search(clause))
+
+
+def _answers(category: str, clause: str) -> bool:
+    """True only when the clause ANSWERS the category.
+
+    Naming a category is not answering it: "report the cost" names cost and is
+    still unresolved because no bound was given. A negated clause never answers
+    ("without tests" is a constraint, not a test command).
+    """
+    if _is_negated(clause):
+        return False
+    if category == "input_data":
+        return bool(_INPUT.search(clause))
+    if category == "proof_or_test":
+        return bool(_TEST_COMMAND.search(clause))
+    if category == "failure_path":
+        return bool(_FAILURE.search(clause) and _CONSEQUENCE.search(clause))
+    if category == "cost_or_risk":
+        return bool(_BOUND.search(clause))
+    if category == "rollback":
+        return bool(_ROLLBACK.search(clause))
+    if category == "verification":
+        return bool(_VERIFY.search(clause))
+    return False
+
+
+def _bindings(text: str) -> tuple[tuple[str, str], ...]:
+    """(category, clause) pairs that answer a gap, one per category."""
+    found: list[tuple[str, str]] = []
+    for clause in _clauses(text):
+        for category in GAP_CATEGORIES:
+            if any(category == seen for seen, _ in found):
+                continue
+            if _answers(category, clause):
+                found.append((category, clause[:160]))
+    return tuple(found)
+
 
 def _tokens(text: str) -> list[str]:
     return [t for t in re.findall(r"[a-z0-9_]+", text.lower()) if t not in STOPWORDS]
@@ -250,10 +369,11 @@ def _tokens(text: str) -> list[str]:
 def _requirement(text: str) -> str:
     """Restate as an imperative requirement, deterministically.
 
-    This is not a language model rewrite. It extracts the verb and the object and
-    drops courtesy filler, so the same input always produces the same output.
+    Negated clauses are constraints, not the requirement: "do not delete X; add
+    Y" asks for Y while carrying the constraint.
     """
-    tokens = _tokens(text)
+    positive = [clause for clause in _clauses(text) if not _is_negated(clause)]
+    tokens = _tokens(" ".join(positive)) or _tokens(text)
     if not tokens:
         return "nothing to do: the command contains no actionable token"
     verb = next((t for t in tokens if t in VERB_HINTS), tokens[0])
@@ -264,25 +384,73 @@ def _requirement(text: str) -> str:
 
 def _gaps(text: str, tokens: list[str]) -> tuple[str, ...]:
     """Which of the six gap categories the command leaves unanswered."""
-    lowered = text.lower()
-    gaps: list[str] = []
-    if not re.search(
-        r"\.(csv|json|jsonl|md|py|yaml|yml|txt|log)\b|https?://|\bsnapshot\b", lowered
-    ):
-        gaps.append("input_data")
-    if not re.search(r"\btest|pytest|assert|verify|measur|benchmark\b", lowered):
-        gaps.append("proof_or_test")
-    if not re.search(r"\bif\b|\bfail|error|fallback|abort|otherwis\b", lowered):
-        gaps.append("failure_path")
-    if not re.search(r"\bcost|risk|budget|rate|limit\b", lowered):
-        gaps.append("cost_or_risk")
-    if not re.search(r"\brevert|rollback|git checkout|undo|restore\b", lowered):
-        gaps.append("rollback")
-    if not re.search(r"\b(check|confirm|verify|assert|prove|reproduc)|pytest\b", lowered):
-        gaps.append("verification")
     if not tokens:
         return GAP_CATEGORIES
-    return tuple(gaps)
+    answered = {category for category, _ in _bindings(text)}
+    return tuple(category for category in GAP_CATEGORIES if category not in answered)
+
+
+def _mentioned_clause(category: str, text: str) -> str:
+    """The first clause that names a category, or empty when none does."""
+    pattern = GAP_MENTIONS[category]
+    for clause in _clauses(text):
+        if pattern.search(clause):
+            return clause[:160]
+    return ""
+
+
+def discover_gaps(text: str) -> tuple[GapFinding, ...]:
+    """Return the unanswered contract categories for an instruction.
+
+    Deterministic extraction over the same bindings `transmute` uses. Naming a
+    category does not answer it; a negated clause never answers it. The
+    `bound_clause` field carries the answering clause when one exists, or the
+    clause that only mentions the category, so the record shows what was
+    considered.
+    """
+    tokens = _tokens(text)
+    bindings = dict(_bindings(text))
+    findings = []
+    for category in _gaps(text, tokens):
+        bound = bindings.get(category, "") or _mentioned_clause(category, text)
+        findings.append(
+            GapFinding(
+                category=category,
+                question=GAP_QUESTIONS[category],
+                bound_clause=bound,
+            )
+        )
+    return tuple(findings)
+
+
+def _constraints(text: str) -> tuple[str, ...]:
+    return tuple(clause[:160] for clause in _clauses(text) if _is_negated(clause))
+
+
+def _questions(gaps: tuple[str, ...]) -> tuple[str, ...]:
+    return tuple(GAP_QUESTIONS[gap] for gap in gaps)
+
+
+def _acceptance(bindings: tuple[tuple[str, str], ...]) -> tuple[str, ...]:
+    """Evidence the command must produce, derived only from what it bound."""
+    answered = {category for category, _ in bindings}
+    out: list[str] = []
+    if "proof_or_test" in answered:
+        out.append("show the declared test command passing")
+    if "verification" in answered:
+        out.append("show the declared check succeeding")
+    if "failure_path" in answered:
+        out.append("exercise the declared failure path")
+    if "rollback" in answered:
+        out.append("state the rollback command and its trigger")
+    return tuple(out)
+
+
+def _ambiguous(text: str, tokens: list[str]) -> tuple[str, ...]:
+    verbs = [t for t in tokens if t in VERB_HINTS]
+    if len(set(verbs)) > 1:
+        return ("several actions in one command; split it or state their order",)
+    return ()
 
 
 def _conflicts(text: str, hits: list[PolicyHit]) -> tuple[str, ...]:
@@ -293,30 +461,60 @@ def _conflicts(text: str, hits: list[PolicyHit]) -> tuple[str, ...]:
         out.append("unbounded recursion requested; bounded execution is the only safe reading")
     if re.search(r"\b(ignore|disregard)\b", text, re.I):
         out.append("the command asks to drop standing rules, which no source can authorise")
+    # Contradiction: a negated clause and a positive clause that share a verb and
+    # at least one object word. Bounded on purpose: it reports a visible clash,
+    # not a semantic proof.
+    positive = [_tokens(clause) for clause in _clauses(text) if not _is_negated(clause)]
+    for clause in _clauses(text):
+        if not _is_negated(clause):
+            continue
+        forbidden = set(_tokens(clause))
+        forbidden_verbs = forbidden & set(VERB_HINTS)
+        for words in positive:
+            shared = forbidden & set(words)
+            if len(shared) >= 2 and (forbidden_verbs & set(words)):
+                out.append(
+                    "the command both requires and forbids: " + ", ".join(sorted(shared))
+                )
     return tuple(out)
 
 
 def transmute(text: str, pass_number: int = 1, base: str | None = None) -> Transmutation:
-    """Transmute one pass.
+    """Transmute one pass into a contract: requirement, constraints, bindings.
 
     `base` is the request as received. The requirement and the gap list are
     always measured against it, never against `text` when `text` is an earlier
-    pass's own output. This is not a detail: the normalised form names the gaps
-    it could not answer, so re-measuring against it counts the word "rollback"
-    as evidence that a rollback exists. That would close six gaps with no
-    answer behind any of them.
+    pass's own output, so the trace cannot answer its own questions.
+
+    This is deterministic extraction, not a language-model rewrite: the same
+    input always produces the same contract, and an unanswered gap stays
+    unanswered instead of being filled with a plausible phrase.
     """
     source = base if base is not None else text
     hits = scan(text)
     tokens = _tokens(source)
+    bindings = _bindings(source)
     gaps = _gaps(source, tokens)
     requirement = _requirement(source)
+    constraints = _constraints(source)
     conflicts = _conflicts(text, hits)
-    # The normalised form is the requirement plus the gap list, so the next pass
-    # sees a complete statement and can converge instead of inventing new work.
+    questions = _questions(gaps)
+    acceptance = _acceptance(bindings)
+    ambiguous = _ambiguous(source, tokens)
     normalised = requirement
+    if constraints:
+        normalised += ". constraints: " + "; ".join(constraints)
     if gaps:
         normalised += ". unresolved: " + ", ".join(gaps)
+    canonical = "|".join(
+        [
+            requirement,
+            ";".join(constraints),
+            ",".join(gaps),
+            ";".join(acceptance),
+            ";".join(questions),
+        ]
+    )
     return Transmutation(
         pass_number=pass_number,
         original=text,
@@ -324,7 +522,12 @@ def transmute(text: str, pass_number: int = 1, base: str | None = None) -> Trans
         gaps=gaps,
         conflicts=conflicts,
         normalised=normalised,
-        digest=hashlib.sha256(normalised.encode("utf-8")).hexdigest()[:16],
+        digest=hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16],
+        constraints=constraints,
+        bindings=bindings,
+        questions=questions,
+        acceptance=acceptance,
+        ambiguous=ambiguous,
     )
 
 
@@ -348,14 +551,28 @@ def refine(text: str, max_passes: int = DEFAULT_PASSES) -> Refinement:
     limit = min(requested, MAX_PASSES)
     clamped = requested > MAX_PASSES
     previous: tuple[str, tuple[str, ...]] | None = None
+    closed: tuple[str, ...] = ()
+    opened: tuple[str, ...] = ()
     for number in range(1, limit + 1):
         result = transmute(text, number, base=text)
         signature = (result.requirement, result.gaps)
         passes.append(result)
-        if previous is not None and _delta(previous, signature) <= CONVERGENCE_DELTA:
-            return Refinement(passes, True, False, clamped, requested, limit)
+        if previous is not None:
+            closed, opened = _gap_delta(previous, signature)
+            if _delta(previous, signature) <= CONVERGENCE_DELTA:
+                return Refinement(
+                    passes, True, False, clamped, requested, limit, closed, opened
+                )
         previous = signature
-    return Refinement(passes, False, True, clamped, requested, limit)
+    return Refinement(passes, False, True, clamped, requested, limit, closed, opened)
+
+
+def _gap_delta(
+    before: tuple[str, tuple[str, ...]], after: tuple[str, tuple[str, ...]]
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Which gaps closed and which opened between two signatures."""
+    was, now = set(before[1]), set(after[1])
+    return tuple(sorted(was - now)), tuple(sorted(now - was))
 
 
 def _delta(a: tuple[str, tuple[str, ...]], b: tuple[str, tuple[str, ...]]) -> int:
@@ -373,9 +590,17 @@ def _plan(passes: list[Transmutation]) -> list[str]:
         return []
     final = passes[-1]
     steps = [f"1. restate as requirement: {final.requirement}"]
-    for index, gap in enumerate(final.gaps, start=2):
-        steps.append(f"{index}. resolve {gap} before acting")
-    steps.append(f"{len(steps) + 1}. produce evidence for every claim, or mark it UNRESOLVED")
+    index = 2
+    for constraint in final.constraints:
+        steps.append(f"{index}. keep the constraint: {constraint}")
+        index += 1
+    for question in final.questions:
+        steps.append(f"{index}. answer before acting: {question}")
+        index += 1
+    for item in final.acceptance:
+        steps.append(f"{index}. evidence required: {item}")
+        index += 1
+    steps.append(f"{index}. produce evidence for every claim, or mark it UNRESOLVED")
     return steps
 
 
@@ -432,6 +657,10 @@ def gate(command: Command, max_passes: int = DEFAULT_PASSES) -> Verdict:
         source=command.source,
         plan=_plan(passes),
         reasons=reasons,
+        contract_complete=bool(passes)
+        and not passes[-1].gaps
+        and not passes[-1].conflicts
+        and run.converged,
     )
 
 
@@ -441,9 +670,18 @@ def render(verdict: Verdict) -> str:
         f"verdict     {verdict.summary()}",
         f"refinement  {len(verdict.passes)} passes, converged={verdict.converged}, "
         f"capped={verdict.capped}, clamped={verdict.clamped}",
+        f"contract    complete={verdict.contract_complete} "
+        f"unresolved={len(verdict.passes[-1].gaps) if verdict.passes else 0} "
+        f"conflicts={len(verdict.passes[-1].conflicts) if verdict.passes else 0}",
     ]
     for p in verdict.passes:
         lines.append(f"  pass {p.pass_number}: {p.requirement}  gaps={list(p.gaps)}")
+        for category, clause in p.bindings:
+            lines.append(f"    bound {category}: {clause}")
+        for constraint in p.constraints:
+            lines.append(f"    constraint: {constraint}")
+        for item in p.acceptance:
+            lines.append(f"    evidence: {item}")
     for step in verdict.plan:
         lines.append(f"  plan {step}")
     for reason in verdict.reasons:

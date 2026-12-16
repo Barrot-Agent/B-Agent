@@ -144,6 +144,38 @@ class BundleLifecycleStore:
         self._atomic_json(path, payload)
         return path
 
+    def record_provider_events(self, work_id: str, records: list[dict[str, Any]]) -> Path:
+        """Append sanitized ProviderClient execution summaries; never store prompts or responses."""
+        directory = self._directory(work_id)
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / "provider-executions.jsonl"
+        forbidden = {"request", "response", "request_payload", "raw_error", "api_key", "authorization"}
+        with path.open("a", encoding="utf-8") as stream:
+            for event in records:
+                if not isinstance(event, dict):
+                    raise ValueError("provider execution event must be an object")
+                if forbidden.intersection(event):
+                    raise ValueError("provider execution event contains sensitive request/response data")
+                row = {"recorded_at": datetime.now(timezone.utc).isoformat(), **event}
+                stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        return path
+
+    def load_provider_events(self, work_id: str) -> list[dict[str, Any]]:
+        """Read the append-only sanitized provider execution journal."""
+        path = self._directory(work_id) / "provider-executions.jsonl"
+        if not path.is_file():
+            return []
+        events: list[dict[str, Any]] = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                value = json.loads(line)
+                if not isinstance(value, dict):
+                    raise ValueError("provider execution journal contains a non-object record")
+                events.append(value)
+        return events
+
     def load(self, work_id: str) -> dict[str, Any] | None:
         path = self._directory(work_id) / "lifecycle.json"
         if not path.is_file():

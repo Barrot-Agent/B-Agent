@@ -937,5 +937,64 @@
       "artifact": "results/meta_re_loop.md",
       "loop_was_prose": "BARROT-12AM-MASTER.md 95 lines; 0 .py hits for TRANSFER_SUCCESS/anti_cheat_passed/AXIOM_FORGE/NOVELTY_SCORE; stages 8-10 (Plugin/Skill/Phoenix) named at line 25, never specified."
     }
+  },
+  {
+    "timestamp": "20261120_180002",
+    "target": "/root/barrot/Barrot-Agent/barrot_agent/inbound/gate.py",
+    "cwd": "/root/barrot/Barrot-Agent",
+    "runner": "auto",
+    "tests": [
+      "tests/test_inbound_gate.py",
+      "tests/test_gpt_api_inbound.py"
+    ],
+    "candidates": [
+      {
+        "name": "baseline",
+        "compile_ok": true,
+        "compile_ms": 229,
+        "lines": 451,
+        "test_ok": true,
+        "test_rate": 1.0,
+        "test_passed": 47,
+        "test_total": 47,
+        "test_wall_ms": 2860,
+        "test_jitter_ms": 1044,
+        "score": 996689.0,
+        "tail": "...............................................                          [100%]\n47 passed in 0.74s\n"
+      },
+      {
+        "name": "gate_v2.py",
+        "compile_ok": true,
+        "compile_ms": 206,
+        "lines": 603,
+        "test_ok": true,
+        "test_rate": 1.0,
+        "test_passed": 47,
+        "test_total": 47,
+        "test_wall_ms": 2867,
+        "test_jitter_ms": 61,
+        "score": 996530.0,
+        "tail": "...............................................                          [100%]\n47 passed in 0.82s\n"
+      },
+      {
+        "name": "gate_v3.py",
+        "compile_ok": true,
+        "compile_ms": 197,
+        "lines": 627,
+        "test_ok": true,
+        "test_rate": 1.0,
+        "test_passed": 47,
+        "test_total": 47,
+        "test_wall_ms": 2803,
+        "test_jitter_ms": 1095,
+        "score": 996570.0,
+        "tail": "...............................................                          [100%]\n47 passed in 0.77s\n"
+      }
+    ],
+    "winner": "gate_v3.py",
+    "applied": true,
+    "losers_deleted": [
+      "gate_v2.py"
+    ]
   }
 ]

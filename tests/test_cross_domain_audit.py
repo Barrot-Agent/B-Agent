@@ -34,3 +34,17 @@ def test_known_breaks_carry_a_reason():
     assert KNOWN_BREAKS
     for link, reason in KNOWN_BREAKS.items():
         assert reason.strip(), link
+
+
+def test_config_mirror_is_byte_equal():
+    from scripts.cross_domain_audit import check_config_mirror
+
+    assert check_config_mirror()["ok"] is True
+
+
+def test_docs_index_lists_every_doc():
+    from scripts.cross_domain_audit import check_docs_index
+
+    result = check_docs_index()
+    assert result["ok"] is True
+    assert result["unlisted"] == []

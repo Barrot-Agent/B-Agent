@@ -192,8 +192,9 @@ if os.path.exists(LOG):
                 u = e.get("url") or e.get("doi") or ""
                 if u:
                     existing_urls.add(u)
-            except:
-                pass
+            except (AttributeError, TypeError, ValueError):
+                # A malformed ledger line is skipped; the URL is not evidence.
+                continue
 
 added = 0
 with open(LOG, "a") as f:

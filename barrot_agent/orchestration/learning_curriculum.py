@@ -11,7 +11,7 @@ from .project_state import ProjectStateLedger
 
 
 class LearningCurriculum:
-    """Choose validated goals without starving any co-equal mission."""
+    """Choose validated goals without allowing supporting work to displace a primary mission."""
 
     CURSOR_TASK_ID = "mission_portfolio"
     CURSOR_SAVE_RETRIES = 3
@@ -52,7 +52,12 @@ class LearningCurriculum:
 
     def _next_portfolio_goal(self, known: str) -> str | None:
         """Advance a persistent round-robin cursor; corrupt state fails closed."""
-        missions = self.mission_registry.portfolio_missions
+        all_missions = self.mission_registry.portfolio_missions
+        known_mission_ids = {mission["mission_id"] for mission in all_missions}
+        missions = (
+            self.mission_registry.primary_missions
+            or self.mission_registry.supporting_missions
+        )
         mission_ids = [mission["mission_id"] for mission in missions]
         if not mission_ids:
             return None
@@ -92,7 +97,7 @@ class LearningCurriculum:
                 if not isinstance(item, dict):
                     raise ValueError("mission portfolio cursor history entry is malformed")
                 history_mission_id = item.get("mission_id")
-                if history_mission_id not in mission_ids:
+                if history_mission_id not in known_mission_ids:
                     raise ValueError("mission portfolio cursor history references an unknown mission")
                 expected_selection = archived_count + offset + 1
                 if type(item.get("selection")) is not int or item["selection"] != expected_selection:
@@ -105,7 +110,11 @@ class LearningCurriculum:
             elif last_selected is not None or selection_count != 0:
                 raise ValueError("mission portfolio cursor has selections without retained history")
 
-            start = (mission_ids.index(last_selected) + 1) % len(mission_ids) if last_selected else 0
+            start = (
+                (mission_ids.index(last_selected) + 1) % len(mission_ids)
+                if last_selected in mission_ids
+                else 0
+            )
             selected_goal = None
             selected_mission_id = None
             for offset in range(len(missions)):

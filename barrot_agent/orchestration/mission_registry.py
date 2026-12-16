@@ -17,13 +17,15 @@ DEFAULT_MISSION_PATH = (
     / "primary_mission.json"
 )
 
+XRP_MISSION_ID = "xrp_intelligence_prediction_engine"
+
 
 class MissionRegistryError(ValueError):
     """Raised when the primary mission manifest is missing or unsafe."""
 
 
 class MissionRegistry:
-    """Load and prioritize the repository's declared primary mission."""
+    """Load three co-equal primary missions and lower-priority supporting programs."""
 
     def __init__(self, manifest_path: str | Path | None = None) -> None:
         self.manifest_path = Path(manifest_path or DEFAULT_MISSION_PATH)
@@ -95,8 +97,10 @@ class MissionRegistry:
             .replace("+00:00", "Z")
         )
 
-        if not isinstance(payload.get("mission_id"), str) or not payload["mission_id"].strip():
-            raise MissionRegistryError("Primary mission id is required.")
+        if payload.get("mission_id") != XRP_MISSION_ID:
+            raise MissionRegistryError(
+                f"The primary mission id must be {XRP_MISSION_ID}."
+            )
 
         if not isinstance(payload.get("title"), str) or not payload["title"].strip():
             raise MissionRegistryError("Primary mission title is required.")
@@ -177,48 +181,62 @@ class MissionRegistry:
         if (
             not isinstance(portfolio, dict)
             or portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
-            or portfolio.get("scheduling_policy") != "durable_round_robin_v1"
+            or portfolio.get("scheduling_policy") != "priority_tier_round_robin_v1"
         ):
             raise MissionRegistryError(
                 "A versioned co-equal mission portfolio with durable round-robin scheduling is required."
             )
 
         missions = portfolio.get("missions")
-        expected_mission_ids = {
-            payload["mission_id"],
+        primary_mission_ids = {
+            XRP_MISSION_ID,
             "professional_audio_production",
             "long_horizon_continuity_capability_development",
+        }
+        supporting_mission_ids = {
             "recursive_self_improvement",
             "transmutation_skill_synthesis",
         }
+        expected_priority_by_id = {
+            **{mission_id: 1 for mission_id in primary_mission_ids},
+            **{mission_id: 2 for mission_id in supporting_mission_ids},
+        }
+        expected_mission_ids = set(expected_priority_by_id)
         if not isinstance(missions, list) or len(missions) != len(expected_mission_ids):
-            raise MissionRegistryError("Exactly five co-equal highest-priority missions are required.")
+            raise MissionRegistryError(
+                "Exactly three co-equal priority-1 missions and two priority-2 supporting programs are required."
+            )
 
         seen_mission_ids: set[str] = set()
         for mission in missions:
             if not isinstance(mission, dict):
-                raise MissionRegistryError("Every co-equal mission must be an object.")
+                raise MissionRegistryError("Every portfolio mission must be an object.")
             mission_id = mission.get("mission_id")
             if not isinstance(mission_id, str) or not mission_id.strip():
-                raise MissionRegistryError("Every co-equal mission needs an id.")
+                raise MissionRegistryError("Every portfolio mission needs an id.")
             if mission_id in seen_mission_ids:
-                raise MissionRegistryError("Co-equal mission ids must be unique.")
-            if type(mission.get("priority")) is not int or mission["priority"] != 1:
-                raise MissionRegistryError("Every co-equal mission must retain priority 1.")
+                raise MissionRegistryError("Portfolio mission ids must be unique.")
+            expected_priority = expected_priority_by_id.get(mission_id)
+            if expected_priority is None:
+                raise MissionRegistryError(
+                    "The priority-tiered portfolio must contain XRP, audio, long-horizon continuity, recursive self-improvement and transmutation."
+                )
+            if type(mission.get("priority")) is not int or mission["priority"] != expected_priority:
+                raise MissionRegistryError(f"Mission {mission_id} must retain priority {expected_priority}.")
             if mission.get("status") != "active":
-                raise MissionRegistryError("Every co-equal mission must remain active.")
+                raise MissionRegistryError("Every mission program must remain active.")
             if not isinstance(mission.get("title"), str) or not mission["title"].strip():
-                raise MissionRegistryError(f"Co-equal mission title is required for {mission_id}.")
+                raise MissionRegistryError(f"Mission title is required for {mission_id}.")
             if not isinstance(mission.get("objective"), str) or not mission["objective"].strip():
-                raise MissionRegistryError(f"Co-equal mission objective is required for {mission_id}.")
+                raise MissionRegistryError(f"Mission objective is required for {mission_id}.")
 
-            if mission_id == payload["mission_id"]:
+            if mission_id == XRP_MISSION_ID:
                 if mission.get("workstream_source") != "primary_mission":
                     raise MissionRegistryError("The XRP mission must reuse the primary mission workstreams.")
             else:
                 mission_workstreams = mission.get("workstreams")
                 if not isinstance(mission_workstreams, list) or not mission_workstreams:
-                    raise MissionRegistryError(f"Co-equal mission workstreams are required for {mission_id}.")
+                    raise MissionRegistryError(f"Mission workstreams are required for {mission_id}.")
                 topic_ids: set[str] = set()
                 priorities: set[int] = set()
                 for item in mission_workstreams:
@@ -254,7 +272,7 @@ class MissionRegistry:
             seen_mission_ids.add(mission_id)
 
         if seen_mission_ids != expected_mission_ids:
-            raise MissionRegistryError("The co-equal portfolio must contain XRP, audio, long-horizon continuity, "
+            raise MissionRegistryError("The priority-tiered portfolio must contain XRP, audio, long-horizon continuity, "
                 "recursive self-improvement and transmutation.")
 
         cross_objectives = portfolio.get("cross_mission_objectives")
@@ -286,11 +304,24 @@ class MissionRegistry:
 
     @property
     def portfolio_missions(self) -> list[dict[str, Any]]:
-        """The five active priority-1 missions in their round-robin order."""
-        return list(self.manifest["mission_portfolio"]["missions"])
+        """Return all five active mission programs, with priority-1 missions first."""
+        return sorted(
+            self.manifest["mission_portfolio"]["missions"],
+            key=lambda item: item["priority"],
+        )
+
+    @property
+    def primary_missions(self) -> list[dict[str, Any]]:
+        """The three active priority-1 missions eligible for automatic rotation."""
+        return [mission for mission in self.portfolio_missions if mission["priority"] == 1]
+
+    @property
+    def supporting_missions(self) -> list[dict[str, Any]]:
+        """Active priority-2 programs that cannot displace the primary missions."""
+        return [mission for mission in self.portfolio_missions if mission["priority"] > 1]
 
     def sync_project_state(self, ledger: Any) -> dict[str, Any]:
-        """Persist the five co-equal mission definitions as versioned ledger records."""
+        """Persist all mission definitions and priority tiers as versioned ledger records."""
         if not callable(getattr(ledger, "load", None)) or not callable(
             getattr(ledger, "add_record", None)
         ):
@@ -400,7 +431,7 @@ class MissionRegistry:
         }
 
     def goal_for_mission(self, mission_id: str, known_text: str = "") -> str | None:
-        """Return the next verified-topic-aware goal for one co-equal mission."""
+        """Return the next verified-topic-aware goal for one portfolio mission."""
         if self.manifest["status"] != "active":
             return None
         if mission_id == self.mission_id:
@@ -470,10 +501,26 @@ class MissionRegistry:
         )
         responsibilities = ", ".join(foundation["responsibilities"])
 
-        return f"""CO-EQUAL MISSION — HIGHEST PRIORITY
+        is_primary = mission["priority"] == 1
+        heading = (
+            "CO-EQUAL PRIMARY MISSION — HIGHEST PRIORITY"
+            if is_primary
+            else "SUPPORTING PROGRAM — PRIORITY 2"
+        )
+        priority_label = (
+            "1 (co-equal; durable round-robin among the three primary missions)"
+            if is_primary
+            else "2 (supporting; cannot displace a priority-1 mission)"
+        )
+        scheduling_rule = (
+            "The next curriculum selection rotates only among the three active priority-1 missions, including when a selected task is blocked or incomplete. Priority-2 supporting programs must not displace or starve them."
+            if is_primary
+            else "This supporting program is not selected by the automatic curriculum while any priority-1 mission remains active. It must never displace or starve any of the three primary missions."
+        )
+        return f"""{heading}
 {mission["title"]}
 MISSION_ID: {mission["mission_id"]}
-MISSION_PRIORITY: 1 (co-equal; durable round-robin)
+MISSION_PRIORITY: {priority_label}
 MISSION_TOPIC_ID: {topic_id}
 
 OBJECTIVE
@@ -495,7 +542,7 @@ GLOBAL GUARDRAILS
 MISSION ACCEPTANCE CRITERIA
 {acceptance}
 
-Work one bounded objective at a time. The next curriculum selection advances the durable round-robin cursor even if this task is blocked or incomplete. Do not starve another co-equal mission. Inspect current main, the complete repository tree, open PRs, branch ancestry, overlapping diffs, CI, dependencies and security settings before changing files. Record evidence and test results. A plan or draft is not completion. This mission does not authorize trading, deployment, secret operations, external publication, outbound outreach or bypassing repository controls.
+Work one bounded objective at a time. {scheduling_rule} Inspect current main, the complete repository tree, open PRs, branch ancestry, overlapping diffs, CI, dependencies and security settings before changing files. Record evidence and test results. A plan or draft is not completion. This mission does not authorize trading, deployment, secret operations, external publication, outbound outreach or bypassing repository controls.
 """
 
     def _render_goal(self, *, topic_id: str, goal: str) -> str:

@@ -1,6 +1,6 @@
-# BARROT DIRECTIVE v3 — 2026-11-30
+# BARROT DIRECTIVE v3 — corrected 2026-11-30
 
-Paste this whole message into the receiving model (Gemini, OpenCode, or any other). It replaces directive v2 (2026-11-29) and every earlier handoff. Where they conflict, this version wins.
+Paste this corrected message into the receiving model (Gemini, OpenCode, or any other). It supersedes the five-mission copy merged in PR #1724. The current owner's explicit three-primary-mission direction takes precedence over earlier manifests and handoffs.
 
 ---
 
@@ -29,29 +29,28 @@ Rules:
 
 ---
 
-## 1. Five equal missions (now on `main`)
+## 1. Three co-equal primary missions and two priority-2 supporting programs
 
-**Verified at `6d0def28c7093749ec4ddefc6c6a350ec198b696`:** `mission_portfolio` in `data/missions/primary_mission.json` declares exactly these five missions. `barrot_agent/data/missions/primary_mission.json` is byte-identical (`cmp` returned no difference). The owner approved this change. It landed in PR #1720 (merge `a0dff29ea95750b87a25bca1b8698f7137d849aa`).
+**Current owner direction (2026-11-30):** exactly three co-equal priority-1 missions: XRP intelligence and prediction-engine mastery; professional audio production; long-horizon continuity/capability development. None may be deferred behind another. Recursive self-improvement and transmutation are priority-2 supporting programs, not priority-1 missions.
 
-| # | Mission | `mission_id` |
+**Repository reconciliation:** PR #1720 historically merged a five-priority-1 manifest, and PR #1724 later aligned the instructions to five. The owner has now explicitly superseded that priority tier. Main at `74add0263b8e29b4a6f3db40dbf49fe9266cef93` still contains the five-mission snapshot; existing PR #1721 is the corrective three-primary-mission successor and is not yet merged.
+
+| # | Primary mission | `mission_id` |
 |---|---|---|
 | 1 | XRP intelligence and prediction-engine mastery | `xrp_intelligence_prediction_engine` |
-| 2 | Professional audio and music production | `professional_audio_production` |
+| 2 | Professional audio production | `professional_audio_production` |
 | 3 | Long-horizon continuity and capability development | `long_horizon_continuity_capability_development` |
-| 4 | Recursive self-improvement (RSI) toward AGI-level capability | `recursive_self_improvement` |
-| 5 | Transmutation: skill synthesis and domain/specialist shifting | `transmutation_skill_synthesis` |
+`AGENTS.md`, `.opencode/agent/barrot.md`, `scripts/ask_barrot.py`, both mission manifests and this directive must declare the same three co-equal priority-1 missions and two priority-2 supporting programs.
 
-`AGENTS.md` and `.opencode/agent/barrot.md` declare the same five co-equal missions. They were aligned on 2026-11-30 because they had still said three (see §5.2b).
-
-The missions are co-equal. Scheduling is round-robin in the order XRP → audio → continuity → RSI → transmutation. The registry rejects any portfolio that isn't exactly these five.
+The three primary missions are co-equal. Scheduling is round-robin in the order XRP → audio → continuity so none can starve. Recursive self-improvement and transmutation remain priority-2 support programs. The registry must require exactly three priority-1 missions and two priority-2 supporting programs.
 
 **`cursor_store` was removed (owner request).** The owner said the declared cursor path isn't accessible to him, so the `cursor_store` field is gone from `primary_mission.json`, and `tests/test_xrp_primary_mission_contract.py` line 170 asserts `"cursor_store" not in portfolio`. The runtime round-robin cursor itself still exists, persisted via `AutonomousTaskStore`, and is tested in `tests/test_mission_portfolio_cross_process.py`. Don't re-add the field.
 
-**Known stale snapshots (Observed):** `research/operations/nine_platform_operational_map_current.json` (line 869) and its run-13 archive still contain `cursor_store` and the three-mission wording. They are dated snapshots. Don't "fix" them by rewriting history. Regenerate the current map through its own script if needed.
+**Historical snapshot:** `research/operations/nine_platform_operational_map_current.json` and its run-13 archive are dated snapshots that may contain stale mission wording or `cursor_store`. Do not rewrite historical evidence. Use the current owner direction and the active corrective branch as the priority authority.
 
-**Mission files are controlled.** Any further edit to either `primary_mission.json` needs explicit owner approval, must change both copies in the same commit, and must keep the contract test passing.
+**Mission files are controlled.** The owner has explicitly authorized the three-primary-mission correction on #1721. Both root and packaged `primary_mission.json` copies must be updated in the same commit and the contract/fairness tests must pass. Future portfolio changes require explicit owner approval.
 
-**The revenue workstream is not a sixth mission.** `barrot_only_revenue_customer_acquisition` is scoped at `data/missions/primary_mission.json` line 369: "Barrot technology only; do not market music, background vocals, songwriting, TrekFlex or any separate venture." **Consequence:** US co-hosting / Airbnb lead generation is a separate venture. It does not belong inside this workstream or anywhere in the repo unless the owner explicitly changes that scope (see §7).
+**The revenue workstream is not a fourth technical mission.** `barrot_only_revenue_customer_acquisition` is an operational objective scoped to Barrot technology only; do not market music, background vocals, songwriting, TrekFlex or any separate venture unless the owner explicitly changes that scope.
 
 ---
 
@@ -74,7 +73,7 @@ The missions are co-equal. Scheduling is round-robin in the order XRP → audio 
 
 ---
 
-## 3. Mission 5: Transmutation
+## 3. Supporting program (priority 2): Transmutation
 
 **Existing base. Probe it, don't rebuild it:**
 - `barrot_agent/inbound/transmutation.py`: `Domain`, `Budget`, `HypothesisTemplate`, `CapabilityStatus`, `StopState`, `TransmutationResult`. Tested by `tests/test_inbound_transmutation.py` (24 tests).
@@ -97,11 +96,11 @@ Barrot takes on named specialist roles, for example audio producer, XRP analyst 
 - Not unauthorized self-modification of core modules.
 - Not a loop where Barrot approves its own work.
 - Not permission to claim a capability before it's tested.
-- Not a way around the five-mission structure.
+- Not a way around the three-primary-mission structure.
 
 ---
 
-## 4. Mission 4: RSI and AGI discipline
+## 4. Supporting program (priority 2): Recursive self-improvement and AGI discipline
 
 **Existing base:** `barrot_agent/rsi/evidence.py` and `docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md`. Probe these before proposing anything new.
 
@@ -137,13 +136,13 @@ Each PR was merged only after its head contained current `main` and every requir
 
 | PR | Outcome | Merge commit |
 |---|---|---|
-| #1720 five-mission portfolio | Merged | `a0dff29ea95750b87a25bca1b8698f7137d849aa` |
+| #1720 five-mission portfolio | Merged historically; its priority tier is superseded by the current owner direction | `a0dff29ea95750b87a25bca1b8698f7137d849aa` |
 | #1717 optional-deps pip-audit | Merged | `c5d24f7382a6e3de7af0b6ebfb0d5c6b17e9f4c7` |
 | #1719 dual-agent state invalidation / Telegram safeguards | Merged | `c7c5d06e1a2a30efa7e5452b6d0f34c749703d15` |
 | #1718 audio routed keys A/B | Merged | `50893bc9132d2df796f0d7ab00f746dc605ce17c` |
 | #1716 XRP event provenance | Merged | `5aa489cf4eb50a7521259595e540d558a23bc720` |
 | #1705 | Closed, superseded by #1716 | — |
-| #1715 handoff refresh (updated to five missions before merge) | Merged | `d44cc233d4960c4407ee6bb44d27b64f6854f5f0` |
+| #1715 handoff refresh (five-priority-1 snapshot) | Merged historically; snapshot is superseded by current owner direction | `d44cc233d4960c4407ee6bb44d27b64f6854f5f0` |
 | #1702 | Merged (paths superseded by #1715 kept `main`'s version) | `7c0b27213d7b84bfc0731580aa659f62ebd8f1cc` |
 | #1706 actions/cache v6.1.0 | Merged | `139fb94bf8012a0026649d52f0868777d759bb43` |
 | #1708 | Already closed (duplicate of #1706) | — |
@@ -153,11 +152,12 @@ Each PR was merged only after its head contained current `main` and every requir
 | #1711 numpy `<3` in `hf_space/requirements.txt` | Superseded by #1723 | — |
 | #1722 official-feed XRP event discovery (Fed, BoJ, ECB RSS; read-only, review-queue only) | Merged | `c9d123d5342af1af8ee7aa96a35b2e8456ece7bb` |
 | #1723 Hugging Face Space: Streamlit SDK 1.35.0 → 1.67.0, `numpy>=1.26.4,<3` | Merged (see §5.2a) | `0382823f920b5f5331e02c9c62309be388b51263` |
-| #1721 "three primary missions + two priority-2 programs" | **Held, not merged.** It contradicts the owner-approved five co-equal missions. Don't push to it or merge it without the owner's explicit decision. | — |
+| #1724 five-mission instruction alignment | Merged, but its five-priority-1 wording is superseded; its OpenCode boundary and directive material are preserved and corrected in #1721 | `74add0263b8e29b4a6f3db40dbf49fe9266cef93` |
+| #1721 three-primary-mission correction | Active corrective successor per the owner's current instruction; exact-head CI, independent review and merge gates pending | — |
 
 **§5.2a #1723 evidence (Verified locally, Python 3.11.17):** `streamlit==1.67.0` + `numpy 2.4.6` install together. `streamlit.testing.v1.AppTest` runs `hf_space/app.py` with no exceptions and the same element counts (9 markdown, 5 buttons) as the old 1.35.0 + numpy 1.26.4 setup. Streamlit has supported NumPy 2 since 1.37.0 (streamlit/streamlit#8940). **Not verified:** a live rebuild on Hugging Face.
 
-**§5.2b Why #1721 kept reappearing (Observed):** until the instruction-alignment commit described in §1, `AGENTS.md` line 23 and `.opencode/agent/barrot.md` lines 14 and 109 still said "three co-equal highest-priority missions … None may be demoted". An OpenCode Barrot session reading those files saw the five-mission manifests as a defect and kept "correcting" them. Both instruction files now declare five co-equal missions. If you're an agent that still believes the portfolio is three missions, your context is stale. Re-read `data/missions/primary_mission.json`.
+**§5.2b Priority correction (current owner direction):** #1724 merged five-mission instructions, but the owner subsequently and explicitly reaffirmed exactly three co-equal priority-1 missions. The five-priority-1 wording is superseded. #1721 is the active corrective branch. Never infer current priority from a stale main manifest or handoff; align the root and packaged manifests, AGENTS.md, OpenCode agent instructions, runtime prompt and this directive.
 
 **Pinned action SHAs were verified against upstream tags:** actions/cache v6.1.0 = `55cc8345…`, actions/setup-node v7.1.0 = `949feb2413d6458794dcd2491c4babbbce0c15c1`, databricks/setup-cli v1.27.0 = `12452ad4…`.
 
@@ -199,7 +199,7 @@ Repeatedly, "we need to build X" turned out to be something that already existed
 
 ## 7. What the owner needs now
 
-Working output, not another plan. Pick one bounded task from a mission. Suggested candidates, in priority order:
+Working output, not another plan. Pick one bounded task from one of the three co-equal primary missions. Supporting programs may help but must not starve the primary missions.
 
 ### 7.1 Audio (mission 2)
 - **Baseline:** 3/10 (`tracks/README.md`).
@@ -213,8 +213,8 @@ Working output, not another plan. Pick one bounded task from a mission. Suggeste
 - **Bounded task:** a candidate model evaluated by the existing `evaluate_chronological_walk_forward` (imported at `barrot_agent/evolution/xrp_public_ingestion.py` line 30, from `walk_forward.py`) against the existing baselines, on preserved real artifacts only.
 - **Acceptance:** out-of-sample metrics versus the baseline, the commit SHA, the exact command, and the input artifact SHA-256s. No live-trading claims.
 
-### 7.3 Continuity / RSI / Transmutation (missions 3–5)
-- One RSI cycle through `barrot_agent/rsi/evidence.py` with every element in §4, or one B-ACES skill taken from spec to tested promotion candidate per §3.1.
+### 7.3 Continuity (primary mission 3) and supporting programs (priority 2)
+- One bounded continuity task, or a bounded RSI/transmutation support task that does not defer XRP, audio or continuity.
 
 ### 7.4 US co-hosting: outside the repo
 **Observed:** `primary_mission.json` line 369 restricts revenue work to "Barrot technology only; do not market … any separate venture." Co-hosting lead generation is a separate venture. Don't add hospitality or Airbnb code to B-Agent, and don't frame it as Barrot revenue, unless the owner changes that scope in writing.
@@ -245,7 +245,7 @@ If the owner wants it as a separate project, these facts carry over:
 2. Don't claim you ran anything unless you can show the evidence.
 3. A plan is never a substitute for implementation.
 4. Existing ≠ complete. Configured ≠ connected.
-5. Don't change the owner's work, merge PRs, or edit mission files or `AGENTS.md` without authorization.
+5. The owner explicitly authorized the three-primary-mission correction on #1721. Beyond that scope, do not change mission files or `AGENTS.md` without further authorization.
 6. No parallel architecture without showing the existing code can't meet the need (§6).
 7. Preserve exact commit IDs and test heads. Quote full SHAs.
 8. Never print, commit or paste secrets. If you find one, report its location and stop.
@@ -258,15 +258,15 @@ If the owner wants it as a separate project, these facts carry over:
 1. **What I can verify**, from inspected source or command output, with labels and the SHA you inspected.
 2. **What I cannot verify** and what evidence is missing.
 3. **Conflicts found** between this directive and the repo. At minimum, address:
-   - `AGENTS.md` describing OpenCode as the runtime;
-   - the stale three-mission / `cursor_store` operational-map snapshot;
+   - `AGENTS.md` and `.opencode/agent/barrot.md` must agree on three primary missions; OpenCode is an invocation client, not a required repository runtime;
+   - the dated operational-map snapshot and `cursor_store` history; do not treat it as current priority authority;
    - `REPO_STATE.md` and the Termux-only files not being on GitHub;
-   - PR #1721 (three-mission demotion) versus the owner-approved five missions.
+   - the merged #1724 five-mission wording versus the current three-primary-mission owner instruction; #1721 is the corrective branch;
 4. **Highest-value next action**: one concrete, bounded task from §7.1–7.3.
 5. **Safety and preservation plan**:
    - a new branch from current `origin/main`;
    - no force-push;
-   - no mission-file or `AGENTS.md` edits without approval;
+   - the explicit owner authorization for #1721's three-primary-mission correction; no other mission edits without further approval;
    - keep failed outputs;
    - no `git stash` cleanup.
 6. **Evidence you will return**: exact files, commands, test names, outputs, commit SHAs, SHA-256 hashes.
@@ -281,6 +281,6 @@ Don't open with a status speech. Don't claim you've done anything you haven't do
 
 - [x] Telegram bot token: the owner decided not to rotate it. **Observed:** a regex scan of all fetched refs' history (`git log --all -p -G'[0-9]{8,10}:AA[A-Za-z0-9_-]{33}'`) found no Telegram-format token. Agents must still never commit, print or paste it.
 - [ ] Commit `REPO_STATE.md`, `readiness_evaluator.py` and the fairness/autonomous_state tests from Termux, or confirm they don't exist.
-- [ ] Decide on #1721: close it (keep five co-equal missions) or replace the five-mission portfolio.
+- [x] Owner decision: exactly three co-equal priority-1 missions; recursive self-improvement and transmutation are priority-2 supporting programs. #1721 is the corrective branch; do not close it.
 - [ ] Decide whether co-hosting is a separate project (it can't live inside Barrot's revenue scope as written).
 - [ ] Pick the first task from §7.1–7.3.

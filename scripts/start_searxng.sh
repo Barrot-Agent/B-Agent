@@ -92,7 +92,7 @@ if [ "$DAEMON" = "0" ]; then
   exec .venv/bin/python -m searx.webapp
 fi
 
-nohup .venv/bin/python -m searx.webapp >"$LOG_PATH" 2>&1 &
+nohup setsid .venv/bin/python -m searx.webapp >"$LOG_PATH" 2>&1 < /dev/null &
 pid=$!
 echo "$pid" >"$PID_PATH"
 echo "SearXNG starting (pid ${pid}) -> ${BASE_URL}  log: ${LOG_PATH}"

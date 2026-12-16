@@ -2,7 +2,15 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import pytest
 from pathlib import Path
+
+@pytest.fixture(autouse=True)
+def select_explicit_groq_test_provider(monkeypatch):
+    monkeypatch.setenv("BARROT_LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "test-key")
+
+
 
 from barrot_agent.creative import ProductionDirector
 from barrot_agent.research import (

@@ -42,8 +42,10 @@ Output JSON: {{"architecture": "...", "tradeoffs": [...], "implementation_plan":
         start = response.find('{')
         end = response.rfind('}') + 1
         design = json.loads(response[start:end])
-    except:
-        design = {"architecture": response[:500], "tradeoffs": [], "implementation_plan": [], "adaptation": ""}
+    except (AttributeError, TypeError, ValueError):
+        # The model returned prose or a truncated object. Keep the raw excerpt
+        # so the caller can inspect it instead of silently losing the response.
+        design = {"architecture": str(response)[:500], "tradeoffs": [], "implementation_plan": [], "adaptation": ""}
     
     return design
 

@@ -40,11 +40,8 @@
       "_note": "Official GitHub remote MCP. Token comes from the OpenCode service env (opencode service set env GITHUB_MCP_TOKEN)."
     },
     "docling": {
-      "command": "uvx",
+      "command": "/root/.local/bin/docling-mcp-server",
       "args": [
-        "--from",
-        "docling-mcp[local]",
-        "docling-mcp-server",
         "--transport",
         "stdio"
       ],
@@ -52,18 +49,15 @@
         "DOCLING_MCP_CONVERSION_MODE": "local",
         "UV_LINK_MODE": "copy"
       },
-      "_note": "PDF/DOCX/HTML conversion with OCR. First cold start downloads the Docling stack."
+      "_note": "Persistent install: UV_LINK_MODE=copy uv tool install 'docling-mcp[local]' -> /root/.local/bin/docling-mcp-server. Startup ~46s, 21 tools."
     },
     "searxng": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-searxng"
-      ],
+      "command": "mcp-searxng",
+      "args": [],
       "env": {
         "SEARXNG_URL": "http://127.0.0.1:8888"
       },
-      "_note": "Requires the local SearXNG instance: bash scripts/start_searxng.sh --daemon"
+      "_note": "Installed globally (npm i -g mcp-searxng@2.12.0) so startup needs no network. Requires the local SearXNG instance: bash scripts/start_searxng.sh --daemon"
     },
     "filesystem": {
       "command": "npx",

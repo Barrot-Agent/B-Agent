@@ -19,6 +19,7 @@ def test_production_schedule_is_separate_from_integration_smoke():
         ".github/workflows/xrp-public-ingestion.yml",
         "barrot_agent/evolution/research_timestamp_corrections.py",
         "barrot_agent/evolution/xrp_public_ingestion.py",
+        "research/operations/xrp_legacy_event_source_receipt_seed_20261201.json",
         "barrot_agent/evolution/event_discovery.py",
         "barrot_agent/evolution/rlusd_cross_chain_research.py",
         "barrot_agent/evolution/sec_edgar.py",
@@ -109,3 +110,29 @@ def test_raw_receipt_artifact_includes_run_summary_and_raw_only_identity_index()
     assert "artifacts/xrp_ingestion/raw_only_sources.json" in paths
     assert "artifacts/xrp_ingestion/disabled_sources.json" in paths
     assert "artifacts/xrp_ingestion/summary.json" in paths
+
+
+def test_primary_event_receipt_archive_is_restored_from_the_same_branch_predecessor_and_uploaded():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert 'gh run download "$previous_run_id" --name "xrp-public-event-receipts-${previous_run_id}"' in text
+    assert 'BARROT_PREVIOUS_EVENT_SOURCE_RECEIPTS_RUN_ID=$previous_run_id' in text
+    assert "--previous-event-source-receipts" in text
+    assert "--previous-event-source-receipts-run-id" in text
+    assert "xrp-public-event-receipts-${{ github.run_id }}" in text
+    assert "artifacts/xrp_ingestion/event_source_receipts.json" in text
+    assert "retention-days: 90" in text
+    assert "contents: write" not in text
+    assert "git push" not in text
+
+
+def test_pinned_legacy_event_receipt_seed_is_passed_to_ingestion_and_uploaded():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    seed_path = "research/operations/xrp_legacy_event_source_receipt_seed_20261201.json"
+    assert f"--legacy-event-source-receipt-seed {seed_path}" in text
+    payload = yaml.load(text, Loader=yaml.BaseLoader)
+    assert seed_path in payload["on"]["push"]["paths"]
+    upload = next(
+        step for step in payload["jobs"]["capture"]["steps"]
+        if step.get("name") == "Upload content-addressed raw-source receipts (90-day GitHub artifact; not WORM)"
+    )
+    assert seed_path in upload["with"]["path"].splitlines()

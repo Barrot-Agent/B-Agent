@@ -4,7 +4,7 @@
   "title": "XRP Intelligence and Prediction-Engine Mastery",
   "priority": 1,
   "status": "active",
-  "objective": "Make XRP intelligence and prediction-engine mastery, professional audio production, long-horizon continuity/capability development, recursive self-improvement toward AGI-level capability, and transmutation (skill synthesis and domain/specialist shifting) five co-equal highest-priority missions while preserving Barrot V3 as the shared execution, orchestration, safety, provenance, authorization and verification foundation.",
+  "objective": "Make XRP intelligence and prediction-engine mastery, professional audio production, and long-horizon continuity/capability development the three co-equal highest-priority missions. None may be deferred behind the others. Keep recursive self-improvement and transmutation as active priority-2 supporting programs that cannot displace or starve the three primary missions. Preserve Barrot V3 as the shared execution, orchestration, safety, provenance, authorization and verification foundation.",
   "foundation": {
     "id": "barrot_v3",
     "name": "Barrot V3",
@@ -79,7 +79,7 @@
   ],
   "continuation_goal": {
     "topic_id": "xrp_continuous_mission_review",
-    "goal": "Reconcile the latest XRP evidence and current repository state. Select the next highest-priority unmet XRP workstream while preserving XRP's co-equal standing with professional audio production, long-horizon continuity, recursive self-improvement and transmutation. Inspect current main and all overlapping open PRs before any change; complete one bounded implementation with tests and provenance. Do not create duplicate PRs or perform unapproved external actions."
+    "goal": "Reconcile the latest XRP evidence and current repository state. Select the next highest-priority unmet XRP workstream while preserving XRP's co-equal standing with professional audio production and long-horizon continuity/capability development. Recursive self-improvement and transmutation remain active priority-2 supporting programs and must not displace the three priority-1 missions. Inspect current main and all overlapping open PRs before any change; complete one bounded implementation with tests and provenance. Do not create duplicate PRs or perform unapproved external actions."
   },
   "acceptance_criteria": [
     "Scheduled public-data ingestion has verified successful runs and explicit failure/quality records.",
@@ -141,8 +141,8 @@
   },
   "mission_portfolio": {
     "schema_version": "barrot.mission-portfolio.v1",
-    "scheduling_policy": "durable_round_robin_v1",
-    "priority_rule": "All five missions remain active at priority 1. Every curriculum selection advances the persisted round-robin cursor, including when the previous task is blocked or incomplete, so no mission waits for another mission to finish.",
+    "scheduling_policy": "priority_tier_round_robin_v1",
+    "priority_rule": "Exactly three missions remain active at priority 1: XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development. The curriculum rotates only among these three priority-1 missions while they are active, including when a selected task is blocked or incomplete. Recursive self-improvement and transmutation remain active priority-2 supporting programs; they must not displace or starve any priority-1 mission.",
     "missions": [
       {
         "mission_id": "xrp_intelligence_prediction_engine",
@@ -228,7 +228,7 @@
           {
             "topic_id": "continuity_balanced_mission_scheduler",
             "priority": 4,
-            "goal": "Persist a fair scheduler for the five co-equal missions. Rotate mission selection across runs even when one mission is blocked; record explicit, time-bounded resource tradeoffs and never silently starve XRP, audio, continuity, recursive self-improvement or transmutation."
+            "goal": "Persist a fair scheduler for the three co-equal priority-1 missions. Rotate mission selection across runs even when one is blocked; priority-2 supporting programs must not displace or starve XRP, audio, or continuity. Record explicit, time-bounded resource tradeoffs and preserve all three equal shares."
           },
           {
             "topic_id": "continuity_recursive_learning",
@@ -251,10 +251,10 @@
           "goal": "Reload the durable mission state from a fresh process, reconcile it against current main and all open PRs, detect stale/conflicting records, and select the next bounded task using the persisted co-equal round-robin cursor. Record expected versus actual outcomes and preserve unresolved objections."
         },
         "acceptance_criteria": [
-          "A fresh process recovers all five mission priorities, current decisions, dependencies, evidence references, blockers and next actions correctly.",
+          "A fresh process recovers the three priority-1 missions and two priority-2 supporting programs, current decisions, dependencies, evidence references, blockers and next actions correctly.",
           "Durable facts, hypotheses, stale observations and unverified claims are distinguishable and carry provenance, timestamps and confidence.",
           "Contradictory or superseded records are surfaced without silent deletion or overwrite.",
-          "Task selection respects dependencies and the five co-equal mission schedule; blocked work cannot permanently starve another mission.",
+          "Task selection respects dependencies and the three co-equal priority-1 schedule; blocked work cannot permanently starve any of the three primary missions, and priority-2 supporting programs cannot displace them.",
           "Verified outcomes update reusable lessons and regression tests without bypassing review, tests, least privilege or user authorization.",
           "Operational state stays concise and points to detailed evidence; cross-host synchronization is explicitly tested before being claimed."
         ]
@@ -262,9 +262,9 @@
       {
         "mission_id": "recursive_self_improvement",
         "title": "Recursive Self-Improvement Toward AGI-Level Capability",
-        "priority": 1,
+        "priority": 2,
         "status": "active",
-        "objective": "Improve Barrot's own code, configuration, harness and evaluation through measured, reversible, independently evaluated cycles. Treat AGI-level capability as a research direction with an operational definition, not a status. Build on barrot_agent/rsi/evidence.py, barrot_agent/recursive_feedback.py and docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md; never self-approve, never patch production models in place, and never claim AGI, general intelligence or autonomous self-improvement without reproducible evidence.",
+        "objective": "Priority-2 supporting program. Improve Barrot's own code, configuration, harness and evaluation through measured, reversible, independently evaluated cycles. Treat AGI-level capability as a research direction with an operational definition, not a status. Build on barrot_agent/rsi/evidence.py, barrot_agent/recursive_feedback.py and docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md; never self-approve, never patch production models in place, and never claim AGI, general intelligence or autonomous self-improvement without reproducible evidence. This program must not displace the three priority-1 missions.",
         "workstreams": [
           {
             "topic_id": "rsi_capability_inventory",
@@ -312,9 +312,9 @@
       {
         "mission_id": "transmutation_skill_synthesis",
         "title": "Transmutation: Skill Synthesis and Domain/Specialist Shifting",
-        "priority": 1,
+        "priority": 2,
         "status": "active",
-        "objective": "Let Barrot synthesize tested skills in B-ACES format and adopt explicit, recorded specialist roles with domain-specific vocabulary, tools, sources, validation criteria, risk thresholds and evidence requirements. Extend barrot_agent/inbound/transmutation.py, barrot_agent/skills/ and the runs/B-ACES_* specifications; never create a parallel skill system or registry, self-approve a skill, or claim a capability before testing it.",
+        "objective": "Priority-2 supporting program. Let Barrot synthesize tested skills in B-ACES format and adopt explicit, recorded specialist roles with domain-specific vocabulary, tools, sources, validation criteria, risk thresholds and evidence requirements. Extend barrot_agent/inbound/transmutation.py, barrot_agent/skills/ and the runs/B-ACES_* specifications; never create a parallel skill system or registry, self-approve a skill, or claim a capability before testing it. This program must not displace the three priority-1 missions.",
         "workstreams": [
           {
             "topic_id": "transmutation_capability_inventory",
@@ -356,7 +356,7 @@
           "No skill is promoted without passing its criteria and the required human approval; failed drafts remain in append-only history.",
           "Every specialist shift is recorded with specialist, reason, evidence, validation and exit, and never widens permissions.",
           "Skill and specialist registration extends the existing transmutation module and B-ACES registry; no parallel system exists.",
-          "Transmutation does not modify core modules without authorization or bypass the five-mission structure."
+          "Transmutation does not modify core modules without authorization or bypass the three-priority-1/two-supporting-program structure."
         ]
       }
     ],
@@ -377,5 +377,5 @@
       }
     ]
   },
-  "manifest_updated_at_utc": "2026-11-30T05:01:04Z"
+  "manifest_updated_at_utc": "2026-11-30T07:04:44Z"
 }

@@ -1,4 +1,4 @@
-"""Contract tests for the five co-equal mission portfolio."""
+"""Contract tests for the priority-tiered mission portfolio."""
 
 from __future__ import annotations
 
@@ -37,22 +37,27 @@ def test_root_and_package_manifests_are_byte_identical() -> None:
     assert ROOT_MANIFEST.read_bytes() == PACKAGE_MANIFEST.read_bytes()
 
 
-def test_portfolio_declares_five_coequal_missions_in_round_robin_order() -> None:
+def test_portfolio_declares_three_coequal_primary_missions_and_two_supporting_programs() -> None:
     registry = MissionRegistry(PACKAGE_MANIFEST)
     missions = registry.portfolio_missions
     assert [item["mission_id"] for item in missions] == EXPECTED_ORDER
-    assert all(item["priority"] == 1 and item["status"] == "active" for item in missions)
+    assert [item["priority"] for item in missions] == [1, 1, 1, 2, 2]
+    assert all(item["status"] == "active" for item in missions)
+    assert [item["mission_id"] for item in registry.primary_missions] == EXPECTED_ORDER[:3]
+    assert [item["mission_id"] for item in registry.supporting_missions] == EXPECTED_ORDER[3:]
     manifest = _manifest()
-    assert "five co-equal" in manifest["objective"]
-    assert "All five missions" in manifest["mission_portfolio"]["priority_rule"]
+    assert "three co-equal" in manifest["objective"]
+    assert "None may be deferred behind the others" in manifest["objective"]
+    assert "Exactly three" in manifest["mission_portfolio"]["priority_rule"]
+    assert "priority-2 supporting" in manifest["mission_portfolio"]["priority_rule"]
 
 
-@pytest.mark.parametrize("removed", EXPECTED_ORDER[1:])
+@pytest.mark.parametrize("removed", EXPECTED_ORDER)
 def test_registry_rejects_portfolio_missing_any_mission(tmp_path: Path, removed: str) -> None:
     manifest = _manifest()
     portfolio = manifest["mission_portfolio"]
     portfolio["missions"] = [m for m in portfolio["missions"] if m["mission_id"] != removed]
-    with pytest.raises(MissionRegistryError, match="five co-equal"):
+    with pytest.raises(MissionRegistryError, match="three co-equal"):
         MissionRegistry(_write(tmp_path, manifest))
 
 
@@ -63,12 +68,29 @@ def test_registry_rejects_substituted_mission_id(tmp_path: Path) -> None:
         MissionRegistry(_write(tmp_path, manifest))
 
 
+def test_registry_rejects_redefined_primary_mission_id_even_if_portfolio_matches(tmp_path: Path) -> None:
+    manifest = _manifest()
+    manifest["mission_id"] = "unreviewed_primary_mission"
+    xrp = next(
+        item
+        for item in manifest["mission_portfolio"]["missions"]
+        if item["mission_id"] == "xrp_intelligence_prediction_engine"
+    )
+    xrp["mission_id"] = "unreviewed_primary_mission"
+
+    with pytest.raises(
+        MissionRegistryError,
+        match="primary mission id must be xrp_intelligence_prediction_engine",
+    ):
+        MissionRegistry(_write(tmp_path, manifest))
+
+
 def test_registry_rejects_sixth_mission(tmp_path: Path) -> None:
     manifest = _manifest()
     extra = copy.deepcopy(manifest["mission_portfolio"]["missions"][4])
     extra["mission_id"] = "us_cohosting_revenue"
     manifest["mission_portfolio"]["missions"].append(extra)
-    with pytest.raises(MissionRegistryError, match="five co-equal"):
+    with pytest.raises(MissionRegistryError, match="three co-equal"):
         MissionRegistry(_write(tmp_path, manifest))
 
 
@@ -93,6 +115,8 @@ def test_new_mission_goals_carry_their_guardrails(
     goal = MissionRegistry(PACKAGE_MANIFEST).goal_for_mission(mission_id)
     assert goal is not None
     assert f"MISSION_TOPIC_ID: {topic_id}" in goal
+    assert "MISSION_PRIORITY: 2" in goal
+    assert "SUPPORTING PROGRAM" in goal
     assert "Barrot V3" in goal
     for phrase in required_phrases:
         assert phrase in goal
@@ -109,3 +133,25 @@ def test_referenced_existing_paths_exist() -> None:
         "runs/B-ACES_TRANSMUTED_v1.1.md",
     ]:
         assert (ROOT / relative).exists(), relative
+
+
+def test_registry_rejects_recursive_self_improvement_substituting_for_canonical_xrp_root(tmp_path: Path) -> None:
+    """A supporting program must not redefine the canonical XRP root mission."""
+    manifest = _manifest()
+    manifest["mission_id"] = "recursive_self_improvement"
+    missions = manifest["mission_portfolio"]["missions"]
+    manifest["mission_portfolio"]["missions"] = [
+        item for item in missions
+        if item["mission_id"] != "xrp_intelligence_prediction_engine"
+    ]
+    recursive = next(
+        item for item in manifest["mission_portfolio"]["missions"]
+        if item["mission_id"] == "recursive_self_improvement"
+    )
+    recursive["workstream_source"] = "primary_mission"
+
+    with pytest.raises(
+        MissionRegistryError,
+        match="primary mission id must be xrp_intelligence_prediction_engine",
+    ):
+        MissionRegistry(_write(tmp_path, manifest))

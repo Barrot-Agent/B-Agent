@@ -52,6 +52,15 @@ def _parse_env_file(path: Path) -> dict[str, str]:
     return out
 
 
+def read_env_file(path: str | Path) -> dict[str, str]:
+    """Public dotenv reader for entry points outside this module.
+
+    Reads only; it never writes to os.environ, so a .env file cannot leak a
+    credential into every process that imports the repository.
+    """
+    return _parse_env_file(Path(path))
+
+
 def _coerce(raw: str, annotation: Any, bounds: dict[str, float]) -> Any:
     """Coerce an env-file/env-var string to the annotated type."""
     origin = get_origin(annotation)
@@ -211,6 +220,12 @@ class AppConfig(_SettingsBase):
     github_default_repo: Optional[str] = None
     gpt_api_host: str = "127.0.0.1"
     gpt_api_port: int = 8502
+
+    # GPT Actions trust boundary (see barrot_agent/gpt_api_auth.py)
+    gpt_actions_api_key: Optional[str] = None
+    gpt_api_tls_cert: Optional[str] = None
+    gpt_api_tls_key: Optional[str] = None
+    gpt_api_rate_limit: int = 60
 
     # Logging
     log_level: str = "INFO"
