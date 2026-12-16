@@ -123,3 +123,4 @@ data/telegram/
 
 # Generated track builds (audio/MIDI artifacts, regenerated per run)
 tracks/builds/
+.barrot/hf_math_components/
