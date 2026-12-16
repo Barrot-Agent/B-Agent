@@ -11,6 +11,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/ADVANCED_PROPULSION_RESEARCH.md - 🚀 Barrot Advanced Propulsion & Transportation Research
 - docs/AGI_DEVELOPMENT.md - 🚀 Barrot AGI Development & Benchmark Domination Protocol
 - docs/AGI_IMPLEMENTATION_SUMMARY.md - 🎯 AGI Development - Implementation Summary
+- docs/AGI_SCALING_HYDROGEN_BLUEPRINT.md - AGI scaling and hydrogen blueprint (bounded research plan)
 - docs/API.md - API Reference
 - docs/ARCHITECTURE.md - Architecture
 - docs/AUTONOMOUS_CONFLICT_RESOLUTION_POLICY.md - Autonomous conflict-choice policy
