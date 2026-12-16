@@ -296,3 +296,46 @@ Use a normal Git worktree on the existing #1742 branch to merge current main `24
 - #1727 and #1732 remain preserved source records; do not close until a verified successor merge proves all relevant content is present.
 - No PR merge is currently qualified. Do not rewrite histories or change user work.
 - **Next concrete action:** isolate and verify the mainline XRP receipt/event-lineage and independent source-time gaps; in parallel preserve and separately classify audio/continuity/RSI paths rather than merging broad branches.
+
+
+## RUN 11 — 2026-12-16 execution resumption
+
+### Selected task: diagnose and retry the failed public/read-only Pillars check
+
+- Repository main observed from PR #1748 base: `d5397f9e84e6e0aab4b970d5ca9d7729732af302`.
+- PR #1748 remains OPEN and non-mergeable. Its owner comment explicitly defers resolution of the conflict in `barrot_agent/orchestration/autonomous_loop.py`; 51 generated audio/MIDI artifacts (~430 MB) remain on disk by design and are not to be added to main. No changes made to this PR.
+- Failed Pillars workflow: [run 49546234627](https://github.com/Barrot-Agent/B-Agent/actions/runs/49546234627), job 152548136930.
+- Retrieved exact job log. `scripts/pillars_check.py` reported:
+  - `hf_space: stage=BUILD_ERROR` — sole failing public probe.
+  - GitHub main source marker present.
+  - GitHub main source fiction scan clean.
+  - GitHub App and Databricks probes skipped because manual workflow_dispatch opt-in was not enabled. These skips are not failures and no authentication was attempted.
+- Read `scripts/pillars_check.py`: the Hugging Face check performs a GET to the public Space runtime endpoint and requires stage `RUNNING`. It does not deploy, restart, inspect secrets, or modify the Space.
+- ACTION EXECUTED: requested GitHub's rerun-failed-jobs operation for run 49546234627. GitHub returned `success: true` for the rerun request. This confirms submission only; rerun completion and outcome remain PENDING.
+- No code change was justified: converting BUILD_ERROR into success or weakening the runtime check would hide a real external service failure. No deployment/restart authority was exercised.
+
+### Five mission state at this checkpoint
+
+1. XRP intelligence: ingestion and receipt-linkage components exist; immutable raw publisher-response preservation and forecast admission remain NOT VERIFIED.
+2. Professional audio: production pipeline and historical render/QC artifacts exist; current exact-head export reproducibility, sample rights, listening acceptance and editable DAW handoff remain NOT VERIFIED.
+3. Continuity: durable handoff and memory retrieval implementation exist; independent-host recovery remains NOT VERIFIED.
+4. RSI: reasoning/experiment infrastructure exists; held-out generalization against frozen baselines remains NOT VERIFIED.
+5. Transmutation: specialist factory/role-shift implementation exists in integration work; unfamiliar-task transfer and end-to-end promotion remain NOT VERIFIED.
+
+### Shared foundation map
+- Barrot V3: shared execution, orchestration, safety, provenance, verification and governance.
+- MMI: shared ingestion/provenance methodology.
+- CAC-001: shared cognitive architecture/substrate.
+- Exactly five co-equal missions; no additional mission record.
+
+### Next concrete action
+Retrieve the result of the rerun of workflow 49546234627. If the Hugging Face Space is still in BUILD_ERROR, inspect the public Space build/runtime diagnostics (read-only) and retain the failure as an external blocker; do not restart or deploy it. If RUNNING, verify the rerun's complete job and all remaining checks. Then rotate to an independently executable mission task rather than repeatedly probing the same service.
+
+
+### Retry result — 2026-12-16
+
+- Rerun attempt completed as job 153445679668 and failed again.
+- Exact log: `hf_space: stage=BUILD_ERROR`.
+- Both repository-source checks passed again; GitHub App and Databricks remain intentionally skipped.
+- This is a repeatable external Hugging Face Space build/runtime failure, not evidence of a repository-source fiction-marker failure. No source code change, deployment or restart is justified by this result.
+- Next action remains read-only inspection of the Hugging Face Space build/runtime diagnostics; if diagnostics are unavailable without additional credentials, record the external provider blocker and rotate to another mission.
