@@ -161,10 +161,15 @@ def propose() -> None:
     if len(changes) > MAX_FILES:
         raise ResolverError("Proposal exceeds maximum changed-file count")
     repo = os.environ["REPO"]
+    eligible_paths = {item["path"] for item in current_files}
     normalized = []
+    seen_paths: set[str] = set()
     for item in changes:
         if not isinstance(item, dict) or not safe_path(str(item.get("path", ""))):
             raise ResolverError("Model proposed a prohibited path; rejecting entire proposal")
+        if item["path"] not in eligible_paths or item["path"] in seen_paths:
+            raise ResolverError("Proposal targets a file outside the PR eligible changed-file set")
+        seen_paths.add(item["path"])
         if not all(isinstance(item.get(key), str) for key in ("old_content", "new_content", "reason")):
             raise ResolverError("Malformed file replacement")
         if len(item["new_content"]) > MAX_FILE_CHARS:
@@ -221,25 +226,26 @@ def apply() -> None:
     if not changes:
         print("No validated changes; PR left unchanged.")
         return
-    import base64
+    branch = pr["head"]["ref"]
+    ref_data = api("GET", f"/repos/{repo}/git/ref/heads/{branch}")
+    if ref_data.get("object", {}).get("sha") != expected:
+        raise ResolverError("PR branch ref no longer matches validated head")
+    parent = api("GET", f"/repos/{repo}/git/commits/{expected}")
+    tree_entries = []
     for item in changes:
         if not safe_path(item["path"]):
             raise ResolverError("Prohibited path in validated artifact")
         current = api("GET", f"/repos/{repo}/contents/{item['path']}?ref={expected}")
         if current.get("sha") != item.get("sha"):
             raise ResolverError(f"File changed after validation: {item['path']}")
-        body = {
-            "message": f"Barrot: repair PR #{number} — {item['reason'][:100]}",
-            "content": base64.b64encode(item["new_content"].encode()).decode(),
-            "sha": current["sha"],
-            "branch": pr["head"]["ref"],
-        }
-        api("PUT", f"/repos/{repo}/contents/{item['path']}", body)
-        # Contents API makes one commit per file. Stop if the PR head moved unexpectedly.
-        refreshed = api("GET", f"/repos/{repo}/pulls/{number}")
-        expected = refreshed.get("head", {}).get("sha", "")
-        if not expected:
-            raise ResolverError("Could not verify updated PR head")
+        blob = api("POST", f"/repos/{repo}/git/blobs", {"content": item["new_content"], "encoding": "utf-8"})
+        tree_entries.append({"path": item["path"], "mode": "100644", "type": "blob", "sha": blob["sha"]})
+    tree = api("POST", f"/repos/{repo}/git/trees", {"base_tree": parent["tree"]["sha"], "tree": tree_entries})
+    commit = api("POST", f"/repos/{repo}/git/commits", {"message": f"Barrot: repair pull request #{number}", "tree": tree["sha"], "parents": [expected]})
+    api("PATCH", f"/repos/{repo}/git/refs/heads/{branch}", {"sha": commit["sha"], "force": False})
+    refreshed = api("GET", f"/repos/{repo}/pulls/{number}")
+    if refreshed.get("head", {}).get("sha") != commit["sha"]:
+        raise ResolverError("Atomic repair commit was not reflected as the exact PR head")
     print(f"Applied {len(changes)} validated file replacement(s) to PR #{number}. CI must pass on the new head before merge.")
 
 
