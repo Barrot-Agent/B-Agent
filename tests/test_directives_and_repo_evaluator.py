@@ -58,3 +58,40 @@ def test_repo_discovery_evaluator_discovers_executes_and_advances(tmp_path):
     r2 = run_continuous_discovery_cycle(workspace=tmp_path, n_trials=12)
     assert r2["executed_signature"] != r1["executed_signature"]
     assert r2["experiments_resolved"] >= 2
+
+
+def test_upgrade_flywheel_runs_continuous_discovery_and_synthesis(tmp_path):
+    from barrot_agent.upgrade_flywheel import UpgradeFlywheel
+
+    (tmp_path / "barrot_agent" / "sample").mkdir(parents=True)
+    (tmp_path / "barrot_agent" / "sample" / "mod.py").write_text(
+        "def tune(rate=0.4):\n    return rate\n",
+        encoding="utf-8",
+    )
+
+    with UpgradeFlywheel(
+        platform_dir=tmp_path / ".platform",
+        workspace=tmp_path,
+        dry_run=True,
+        agent_ids=[],
+    ) as fw_dry:
+        rep_dry = fw_dry.run(max_cycles=1)
+        syn_dry = rep_dry.cycles[0].discovery_synthesis
+        assert syn_dry is not None
+        assert syn_dry["mode"] == "dry_run_scan"
+        assert syn_dry["experiments_discovered"] >= 1
+
+    with UpgradeFlywheel(
+        platform_dir=tmp_path / ".platform",
+        workspace=tmp_path,
+        dry_run=False,
+        discovery_trials=10,
+        agent_ids=[],
+    ) as fw_live:
+        rep_live = fw_live.run(max_cycles=2)
+        assert len(rep_live.cycles) == 2
+        s1 = rep_live.cycles[0].discovery_synthesis
+        s2 = rep_live.cycles[1].discovery_synthesis
+        assert s1["executed_signature"] is not None
+        assert s1["verdict"] in ("SUPPORTED", "REJECTED", "INCONCLUSIVE")
+        assert s2["executed_signature"] != s1["executed_signature"]
