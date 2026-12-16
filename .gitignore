@@ -113,13 +113,13 @@ data/telegram/
 .barrot/telegram_inbox.jsonl
 .barrot/telegram_offset.txt
 *.before_*
-*.before_*
-.barrot/autonomous_tasks/
 .barrot/vendor/
+
+# Autonomous task runtime state and cursor store. The math_task fixture pair is
+# already tracked, so these ignore rules do not untrack it.
 .barrot/autonomous_tasks/
-.barrot/vendor/
-.barrot/autonomous_tasks/
-.barrot/vendor/
+!.barrot/autonomous_tasks/math_task.py
+!.barrot/autonomous_tasks/test_math_task.py
 
 # Generated track builds (audio/MIDI artifacts, regenerated per run)
 tracks/builds/

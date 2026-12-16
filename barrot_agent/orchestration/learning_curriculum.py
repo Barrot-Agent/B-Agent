@@ -1,4 +1,4 @@
-"""Select verified learning goals across Barrot's co-equal mission portfolio."""
+"""Select verified learning goals across Barrot's five co-equal missions."""
 
 from __future__ import annotations
 
@@ -65,6 +65,8 @@ class LearningCurriculum:
     def _next_portfolio_goal(self, known: str) -> str | None:
         """Advance the configured round-robin cursor; corrupt state fails closed."""
         missions = self.mission_registry.portfolio_missions
+        if len(missions) != 5:
+            raise ValueError("mission portfolio must expose exactly five co-equal missions")
         mission_ids = [mission["mission_id"] for mission in missions]
         cursor = self.cursor_store
         if not mission_ids or cursor is None:

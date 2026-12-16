@@ -5,6 +5,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(".barrot/vendor").resolve()))
 sys.path.insert(0, str(Path(".").resolve()))
 
+import pytest
+
+# Retained audit/demo script, not a test: it executes an autonomous loop at
+# import time and needs the gitignored .barrot/vendor brain_adapter module.
+# Skip at collection so the suite neither errors nor runs the loop.
+pytest.importorskip(
+    "brain_adapter",
+    reason="demo script requires the gitignored .barrot/vendor brain_adapter",
+)
+
 from brain_adapter import FreeBrain
 from barrot_agent.orchestration.autonomous_loop import BarrotAutonomousLoop
 

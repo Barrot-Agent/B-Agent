@@ -254,6 +254,7 @@ class MissionRegistry:
             "recursive_self_improvement",
             "transmutation_skill_synthesis",
         }
+        co_equal_mission_ids = primary_mission_ids
         supporting_mission_ids: set[str] = set()
         expected_priority_by_id = {
             **{mission_id: 1 for mission_id in primary_mission_ids},
@@ -274,13 +275,16 @@ class MissionRegistry:
                 raise MissionRegistryError("Every portfolio mission needs an id.")
             if mission_id in seen_mission_ids:
                 raise MissionRegistryError("Portfolio mission ids must be unique.")
-            expected_priority = expected_priority_by_id.get(mission_id)
-            if expected_priority is None:
+            if mission_id not in co_equal_mission_ids:
                 raise MissionRegistryError(
-                    "The priority-tiered portfolio must contain XRP, audio, long-horizon continuity, recursive self-improvement and transmutation."
+                    "The five-mission portfolio must contain XRP, audio, long-horizon "
+                    "continuity, recursive self-improvement and transmutation; no sixth "
+                    "mission is permitted."
                 )
-            if type(mission.get("priority")) is not int or mission["priority"] != expected_priority:
-                raise MissionRegistryError(f"Mission {mission_id} must retain priority {expected_priority}.")
+            if type(mission.get("priority")) is not int or mission["priority"] != 1:
+                raise MissionRegistryError(
+                    f"Mission {mission_id} must retain co-equal priority 1."
+                )
             if mission.get("status") != "active":
                 raise MissionRegistryError("Every mission program must remain active.")
             if not isinstance(mission.get("title"), str) or not mission["title"].strip():
@@ -330,8 +334,10 @@ class MissionRegistry:
             seen_mission_ids.add(mission_id)
 
         if seen_mission_ids != expected_mission_ids:
-            raise MissionRegistryError("The priority-tiered portfolio must contain XRP, audio, long-horizon continuity, "
-                "recursive self-improvement and transmutation.")
+            raise MissionRegistryError(
+                "The five-mission portfolio must contain XRP, audio, long-horizon "
+                "continuity, recursive self-improvement and transmutation."
+            )
 
         cross_objectives = portfolio.get("cross_mission_objectives")
         if not isinstance(cross_objectives, list) or not any(
@@ -344,7 +350,8 @@ class MissionRegistry:
             for item in cross_objectives
         ):
             raise MissionRegistryError(
-                "Barrot-only customer acquisition must remain a cross-mission objective, not an additional mission."
+                "Barrot-only customer acquisition must remain a cross-mission objective, "
+                "not a sixth mission."
             )
 
         return payload
@@ -362,7 +369,7 @@ class MissionRegistry:
 
     @property
     def portfolio_missions(self) -> list[dict[str, Any]]:
-        """Return all five active mission programs, with priority-1 missions first."""
+        """Return all five co-equal active missions in manifest order."""
         return sorted(
             self.manifest["mission_portfolio"]["missions"],
             key=lambda item: item["priority"],
@@ -384,7 +391,7 @@ class MissionRegistry:
         return dict(self.manifest["mission_portfolio"]["cursor_store"])
 
     def sync_project_state(self, ledger: Any) -> dict[str, Any]:
-        """Persist all mission definitions and priority tiers as versioned ledger records."""
+        """Persist all five mission definitions as versioned ledger records."""
         if not callable(getattr(ledger, "load", None)) or not callable(
             getattr(ledger, "add_record", None)
         ):
@@ -407,16 +414,16 @@ class MissionRegistry:
 
         for mission in self.portfolio_missions:
             mission_id = mission["mission_id"]
-            is_primary = mission_id == self.mission_id
-            workstreams = self.workstreams if is_primary else mission["workstreams"]
+            is_xrp_root = mission_id == self.mission_id
+            workstreams = self.workstreams if is_xrp_root else mission["workstreams"]
             continuation = (
                 self.manifest["continuation_goal"]
-                if is_primary
+                if is_xrp_root
                 else mission["continuation_goal"]
             )
             acceptance = (
                 self.manifest["acceptance_criteria"]
-                if is_primary
+                if is_xrp_root
                 else mission["acceptance_criteria"]
             )
             value = {
@@ -564,12 +571,8 @@ class MissionRegistry:
         )
         responsibilities = ", ".join(foundation["responsibilities"])
 
-        is_primary = mission["priority"] == 1
-        heading = (
-            "CO-EQUAL PRIMARY MISSION — HIGHEST PRIORITY"
-            if is_primary
-            else "SUPPORTING PROGRAM — PRIORITY 2"
-        )
+        heading = "CO-EQUAL PRIMARY MISSION"
+        is_primary = mission.get("priority") == 1
         priority_label = (
             "1 (co-equal; durable round-robin among all five primary missions)"
             if is_primary

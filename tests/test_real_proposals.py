@@ -6,8 +6,9 @@ import json
 import os
 from pathlib import Path
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")
 
 from barrot_agent.creative import production_pipeline
 from barrot_agent.creative.mix_master import mix_and_master

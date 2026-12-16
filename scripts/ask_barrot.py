@@ -8,7 +8,11 @@ import time
 import requests
 from pathlib import Path
 
+from barrot_agent.inbound.gate import Source
+from barrot_agent.inbound.intake import admit
 from barrot_agent.repo_state_corroborator import RepoStateCorroborator
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
@@ -186,24 +190,21 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         "recursive_self_improvement",
         "transmutation_skill_synthesis",
     }
-    expected_priority_by_id = {
-        "xrp_intelligence_prediction_engine": 1,
-        "professional_audio_production": 1,
-        "long_horizon_continuity_capability_development": 1,
-        "recursive_self_improvement": 1,
-        "transmutation_skill_synthesis": 1,
-    }
+    priority_rule = portfolio.get("priority_rule")
     if (
         portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
         or portfolio.get("scheduling_policy") != "durable_round_robin_v1"
+        or not isinstance(priority_rule, str)
+        or "five" not in priority_rule.lower()
+        or "three co-equal" in priority_rule.lower()
         or not isinstance(missions, list)
         or len(missions) != len(expected_ids)
         or {item.get("mission_id") for item in missions if isinstance(item, dict) and isinstance(item.get("mission_id"), str)} != expected_ids
         or any(
             not isinstance(item, dict)
-            or item.get("mission_id") not in expected_priority_by_id
+            or item.get("mission_id") not in expected_ids
             or type(item.get("priority")) is not int
-            or item.get("priority") != expected_priority_by_id.get(item.get("mission_id"))
+            or item.get("priority") != 1
             or item.get("status") != "active"
             or not isinstance(item.get("title"), str)
             or not item["title"].strip()
@@ -224,9 +225,8 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         "\n\nVerified mission portfolio (five co-equal primary missions) from data/missions/primary_mission.json:"
     ]
     for item in missions:
-        role = "co-equal primary" if item["priority"] == 1 else "supporting"
         lines.append(
-            f"- {item['title']}: priority={item['priority']}; status={item['status']}; role={role}"
+            f"- {item['title']}: priority={item['priority']}; status={item['status']}; role=co-equal primary"
         )
         lines.append(f"  Mission objective: {item['objective']}")
     lines.append(
@@ -626,6 +626,22 @@ def main():
         or os.getenv("ASK_BARROT_QUESTION", "").strip()
         or DEFAULT_QUESTION
     )
+
+    admission = admit(
+        question,
+        source=Source.OPERATOR,
+        received_from="scripts/ask_barrot.py",
+        record_dir=REPO_ROOT / "results" / "transmutation",
+        repo_root=REPO_ROOT,
+        # Re-asking the same question is an explicit operator action, not an
+        # autonomous retry. The duplicate is journalled, not suppressed.
+        allow_duplicate=True,
+    )
+    if not admission.allowed:
+        print(admission.refusal())
+        raise SystemExit(2)
+    print(admission.user_visible_output)
+    print("\n--- ANSWER ---\n")
 
     memory_entries = load_recent_memory()
     system = (

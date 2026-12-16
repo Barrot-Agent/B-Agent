@@ -1,5 +1,9 @@
-import numpy as np
-from scipy.signal import butter, filtfilt
+import pytest
+
+np = pytest.importorskip("numpy")
+_signal = pytest.importorskip("scipy.signal")
+butter = _signal.butter
+filtfilt = _signal.filtfilt
 
 from barrot_agent.creative.mix_master import (
     _limiter,

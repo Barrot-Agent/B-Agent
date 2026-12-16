@@ -4,6 +4,26 @@
   "title": "XRP Intelligence and Prediction-Engine Mastery",
   "priority": 1,
   "status": "active",
+  "owner_direction": {
+    "effective_at_utc": "2026-12-06",
+    "reaffirms": "2026-12-02 five-mission direction",
+    "supersedes": "2026-11-30 three-primary/two-supporting direction",
+    "source_ref": "owner 50/50 partnership directive transmitted through the active OpenCode session",
+    "source_sha256": "0cd7e2b34967e3a4d9d2052c9dc6a48096d922e1308db8c68ccdf0e802dd0cfc",
+    "source_pr": "#1735 (source material only; not merged; closed 2026-12-04)",
+    "responsibility": "ChatGPT and Barrot share responsibility 50/50; both contribute substantive work and independently verify results.",
+    "shared_infrastructure": [
+      "Barrot V3",
+      "CCS",
+      "B-ACES",
+      "MMI"
+    ],
+    "not_missions": {
+      "CAC-001": "shared research substrate",
+      "commercialization": "Mission 3 workstream",
+      "cross_platform_orchestration": "shared architecture"
+    }
+  },
   "objective": "Make XRP intelligence and prediction-engine mastery, professional audio production, long-horizon continuity and capability development, recursive self-improvement (RSI/AGI-directed capability development), and transmutation (skill synthesis and domain/specialist shifting) the five co-equal highest-priority missions. None may be deferred behind the others. Preserve Barrot V3 as the shared execution, orchestration, safety, provenance, authorization and verification foundation. Commercialization, Barrot-only customer acquisition, platform/tool coordination, security, cost efficiency, MMI, integration and repository convergence are cross-mission enabling objectives, not additional missions. Sellbird is restricted to Barrot technology and related services; outbound sending remains paused pending explicit owner approval.",
   "foundation": {
     "id": "barrot_v3",
@@ -389,5 +409,5 @@
       }
     ]
   },
-  "manifest_updated_at_utc": "2026-11-30T05:01:04Z"
+  "manifest_updated_at_utc": "2026-12-16T00:00:00Z"
 }
