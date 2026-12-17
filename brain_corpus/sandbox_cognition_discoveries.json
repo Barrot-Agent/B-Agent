@@ -1,23 +1,38 @@
 {
   "domain": "Autonomous Cognition & Empirical Optimization",
   "subdomain": "Sandboxed Discovery Flywheel Outcomes",
-  "description": "Sandboxed scientific discovery ledger tracking 19 paired-trial experiments across agi, cognition, evolution, experiments, inference.py, ingestion, mcp_sync.py, orchestration, rendering, tools; awaiting SUPPORTED promotions (95% CI > 0).",
+  "description": "Empirically verified parameter and architecture optimizations from 44 sandboxed paired-trial experiments (2 SUPPORTED with 95% CI > 0): Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality (delta=+0.3600); Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality (delta=+0.1600)",
   "key_concepts": [
-    "evaluated_experiments=19",
-    "sandbox_isolation=verified"
+    "5e937b8380282654: Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality (delta=+0.3600, ci95=[0.16, 0.56])",
+    "5578b687face084c: Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality (delta=+0.1600, ci95=[0.04, 0.32])"
   ],
   "frameworks": [
-    "agi",
-    "cognition",
-    "evolution",
-    "experiments",
-    "inference.py",
-    "ingestion",
-    "mcp_sync.py",
-    "orchestration",
-    "rendering",
-    "tools"
+    "barrot_agent/science/sandbox_refiner.py",
+    "barrot_agent/trading/paper_sandbox.py"
   ],
-  "ingested_at": "2026-12-17T01:12:06.463033+00:00",
-  "supported_records": []
+  "ingested_at": "2026-12-17T01:15:51.211600+00:00",
+  "supported_records": [
+    {
+      "signature": "5e937b8380282654",
+      "module_path": "barrot_agent/science/sandbox_refiner.py",
+      "hypothesis": "Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality",
+      "delta": 0.36,
+      "ci95": [
+        0.16,
+        0.56
+      ],
+      "n_trials": 25
+    },
+    {
+      "signature": "5578b687face084c",
+      "module_path": "barrot_agent/trading/paper_sandbox.py",
+      "hypothesis": "Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality",
+      "delta": 0.16,
+      "ci95": [
+        0.04,
+        0.32
+      ],
+      "n_trials": 25
+    }
+  ]
 }
