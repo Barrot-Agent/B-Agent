@@ -54,6 +54,7 @@ jobs:
           DISCOVERY_TRIALS: ${{ github.event.inputs.discovery_trials || '25' }}
         run: |
           python -c "import json, os; from barrot_agent.science.sandbox_refiner import run_sandboxed_flywheel; res = run_sandboxed_flywheel(workspace='.', max_cycles=int(os.environ.get('MAX_CYCLES', '2')), base_trials=int(os.environ.get('DISCOVERY_TRIALS', '25')), promote=True); print(json.dumps(res, indent=2)); assert res['isolation_verified'] and res['ledger_verified']"
+          python scripts/emit_bundle.py
 
       - name: Upload synthesized discovery artifacts
         uses: actions/upload-artifact@v6
@@ -69,7 +70,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git checkout -B science/discovery-state
-          git add -f .barrot/science/synthesis_manifest.json .barrot/mmi/execution_ledger.jsonl 2>/dev/null || true
+          git add -f .barrot/science/synthesis_manifest.json .barrot/mmi/execution_ledger.jsonl memory-bundles/latest_bundle_manifest.json memory-bundles/outcome-relay.md BARROT_TAKEOVER_BUNDLE.md 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(science): update sandbox-verified discovery manifest [skip ci]"
             git push -f origin science/discovery-state

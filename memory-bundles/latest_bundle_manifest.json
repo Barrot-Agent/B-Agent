@@ -1,0 +1,61 @@
+{
+  "bundle_id": "barrot-bundle-20261217T015527Z",
+  "created_at": "2026-12-17T01:55:27.954151+00:00",
+  "git_head": "3f4bda3f0",
+  "archive_file": "memory-bundles/barrot-bundle-20261217T015527Z-3f4bda3f0.tar.gz",
+  "archive_sha256": "37a31b61f1ee6781bc1c4e10edf14329b6d79a6d0edbc7072fcff30a33623640",
+  "archive_bytes": 72702,
+  "files_included": 8,
+  "cognition_summary": {
+    "supported_count": 4,
+    "subsystems_corroborated": 18,
+    "winners": [
+      "Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality",
+      "Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1.5 to 2.25 improves stability and output quality",
+      "Perturbing barrot_agent/science/sandbox_refiner.py:run_sandboxed_flywheel parameter max_cycles from 2 to 3 improves stability and output quality",
+      "Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "brain_corpus/sandbox_cognition_discoveries.json",
+      "bytes": 8048,
+      "sha256": "a2b3479cbc835148473e824290e2a58d533bb2467f3f7115267b987fa2c52e84"
+    },
+    {
+      "path": ".barrot/mmi/execution_ledger.jsonl",
+      "bytes": 154226,
+      "sha256": "d87215e50ff21eebc52d5b23c25ebfa0fcf558d1ccf79903e771e9ce378ac9a7"
+    },
+    {
+      "path": ".barrot/science/synthesis_manifest.json",
+      "bytes": 9387,
+      "sha256": "7da35fbb55bff3e2477e8ce46524cf4bdcbd91e6f177f58fc07574ee520972bd"
+    },
+    {
+      "path": ".barrot/science/termux_sync_status.json",
+      "bytes": 272,
+      "sha256": "a0f4267f24a49000dba5e67105f12eb0ae2798336fa6065024ab1c956f8cc54c"
+    },
+    {
+      "path": "MEMORY.md",
+      "bytes": 84067,
+      "sha256": "e58f85ec1aa3ac4b78f0bd25b706881ec9fd0dae4d113cf44f70a31b9cae7d3f"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 17301,
+      "sha256": "ca1165f3b6ca1cd98b585d61737d6ab00866d4ba5fb90a192a1b61016a299281"
+    },
+    {
+      "path": "build_manifest.yaml",
+      "bytes": 13054,
+      "sha256": "5b1254437c678048ce56413e2d273062ae44044aa2d29cee46c0b536d7553f03"
+    },
+    {
+      "path": "barrot_agent/cognition/relativistic_perception.py",
+      "bytes": 2660,
+      "sha256": "ca39b311ef09608fe5cad63f8f96ab5a55d9dec29a3ef6320873cbdae229a239"
+    }
+  ]
+}
