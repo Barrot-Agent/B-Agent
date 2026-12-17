@@ -127,7 +127,7 @@ def live_credentials_present(env: dict[str, str] | None = None) -> list[str]:
 def evaluate(
     setup: Setup,
     balance: float = STARTING_BALANCE,
-    risk_pct: float = 1.0,
+    risk_pct: float = 1.5,
     trades_today: int = 0,
 ) -> Verdict:
     """Size the trade and return a verdict. Fail closed on anything unknown."""

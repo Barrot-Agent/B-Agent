@@ -109,7 +109,7 @@ class SandboxMathRefiner:
             return []
         return []
 
-    def refine_policy(self, base_trials: int = 25, target_moe: float = 0.08) -> SandboxPolicy:
+    def refine_policy(self, base_trials: int = 25, target_moe: float = 0.12) -> SandboxPolicy:
         models = self._discover_math_models()
         # Tighter margin of error when symbolic/theorem-proving models are registered
         effective_moe = target_moe * (0.85 if models else 1.0)
@@ -205,7 +205,7 @@ class SandboxMathRefiner:
 
 def run_sandboxed_flywheel(
     workspace: str | Path = ".",
-    max_cycles: int = 2,
+    max_cycles: int = 3,
     base_trials: int = 25,
     promote: bool = True,
 ) -> dict[str, Any]:
