@@ -1103,3 +1103,7 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 - The five failures were pre-existing, not regressions from the V3 commits.
 - Validation: full suite 1815 passed, 1 skipped, 0 failed; compileall clean;
   flake8 clean on changed files.
+
+## Sandboxed Cognition Promotions
+- [SUPPORTED `5e937b8380282654`] Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality (delta=+0.3600, ci95=[0.16, 0.56])
+- [SUPPORTED `5578b687face084c`] Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality (delta=+0.1600, ci95=[0.04, 0.32])
