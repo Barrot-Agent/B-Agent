@@ -160,11 +160,18 @@ class RepoDiscoveryEvaluator:
                         and isinstance(default_node.value, (int, float))
                         and not isinstance(default_node.value, bool)
                     ):
+                        is_int = isinstance(default_node.value, int)
                         val = float(default_node.value)
                         if val == 0.0:
                             continue
                         param = args[offset + idx].arg
-                        cand_val = round(val * 1.5, 6)
+                        if is_int:
+                            scaled = int(round(val * 1.5))
+                            if scaled == int(val):
+                                scaled += 1 if val > 0 else -1
+                            cand_val = float(scaled)
+                        else:
+                            cand_val = round(val * 1.5, 6)
                         hyp = (
                             f"Perturbing {rel_path}:{node.name} parameter {param} "
                             f"from {val:g} to {cand_val:g} improves stability and output quality"
