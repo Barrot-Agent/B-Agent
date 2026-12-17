@@ -10,7 +10,7 @@ from barrot_agent.structural_analysis.core import StructuralAnalyzer, Structural
 
 _MAX_FILES = 48
 _MAX_RECORDS = 4
-_MAX_CONTEXT_CHARS = 3200
+_MAX_CONTEXT_CHARS = 2950
 _TOKEN = re.compile(r"[a-z0-9]{3,}")
 _STOPWORDS = frozenset({
     "about", "after", "again", "also", "and", "are", "because", "been",
@@ -107,6 +107,7 @@ def build_brain_context(task: str, repo_root: Path) -> str:
     if not chunks:
         return ""
     return (
+        "EMPIRICAL GROUNDING RULE: Cite ONLY exact numbers, percentages, deltas, confidence intervals, and file paths explicitly present in this context. Do NOT extrapolate, estimate, or invent percentages or performance gains. Label any unverified hypothesis clearly as an untested projection.\n\n"
         "RELEVANT BARROT KNOWLEDGE CORPUS (retrieved by lexical relevance; "
         "repository records are context, not independently verified facts):\n"
         + "\n\n".join(chunks)

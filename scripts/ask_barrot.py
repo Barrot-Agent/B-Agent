@@ -8,6 +8,10 @@ import time
 import requests
 from pathlib import Path
 
+ROOT_DIR = str(Path(__file__).resolve().parents[1])
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from barrot_agent.repo_state_corroborator import RepoStateCorroborator
 
 GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
@@ -374,6 +378,35 @@ def load_platform_capability_map(repository_root: str | Path = ".") -> str:
     return "\n".join(lines)
 
 
+
+def load_repo_capabilities_and_discoveries():
+    """Load verified repository capability manifest and supported sandbox discoveries."""
+    sections = []
+    manifest_path = Path("brain_corpus/repo_capabilities_manifest.json")
+    if manifest_path.exists():
+        try:
+            sections.append(
+                "\n\nVerified repository capability manifest (brain_corpus/repo_capabilities_manifest.json):\n"
+                + manifest_path.read_text(encoding="utf-8")[:4000]
+            )
+        except Exception:
+            pass
+
+    disc_path = Path("brain_corpus/sandbox_cognition_discoveries.json")
+    if disc_path.exists():
+        try:
+            data = json.loads(disc_path.read_text(encoding="utf-8"))
+            records = data.get("supported_records", [])
+            if records:
+                sections.append(
+                    "\n\nVerified supported sandbox cognition discoveries (brain_corpus/sandbox_cognition_discoveries.json):\n"
+                    + json.dumps(records[-6:], indent=2)[:4000]
+                )
+        except Exception:
+            pass
+    return "".join(sections)
+
+
 def load_xrp_intelligence_status():
     """Load repository-authored mission and forecast readiness boundaries."""
     sections = []
@@ -616,13 +649,95 @@ def write_answer_artifact(answer: str, output_dir: Path | str = "results/answers
     raise FileExistsError("Could not allocate a unique Barrot answer artifact path")
 
 
+
+def load_dotenv_if_needed(env_path: str = ".env") -> None:
+    path = Path(env_path)
+    if not os.getenv("GROQ_API_KEY") and path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line.startswith("GROQ_API_KEY="):
+                os.environ["GROQ_API_KEY"] = line.split("=", 1)[1].strip().strip('"').strip("'")
+                break
+
+
+def speak_text(text: str) -> None:
+    import asyncio
+    import edge_tts
+
+    clean = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
+    clean = re.sub(r"[#*`_>|~\[\]]+", " ", clean)
+    clean = (
+        clean.replace("_", " ")
+        .replace("/", " ")
+        .replace("\u2011", "-")
+        .replace("\u2013", "-")
+        .replace("\u2014", "-")
+        .replace("\u202f", " ")
+        .replace("\u00a0", " ")
+    )
+    clean = " ".join(clean.split())
+    if not clean:
+        return
+
+    primary = os.getenv("BARROT_NEURAL_VOICE", "en-US-AndrewNeural")
+    voices = [primary] + [v for v in ("en-US-BrianNeural", "en-US-ChristopherNeural", "en-US-GuyNeural") if v != primary]
+    rate = os.getenv("BARROT_NEURAL_RATE", "+4%")
+    pitch = os.getenv("BARROT_NEURAL_PITCH", "-4Hz")
+    tmp_dir = Path(os.getenv("TMPDIR", "/data/data/com.termux/files/usr/tmp"))
+    out_mp3 = tmp_dir / "barrot_speech.mp3"
+
+    sentences = re.split(r"(?<=[.!?])\s+", clean)
+    chunks, buf = [], ""
+    for s in sentences:
+        if len(buf) + len(s) + 1 <= 300:
+            buf = f"{buf} {s}".strip()
+        else:
+            if buf:
+                chunks.append(buf)
+            buf = s
+    if buf:
+        chunks.append(buf)
+
+    async def synth_all() -> bool:
+        for voice in voices:
+            try:
+                print(f"[TTS] Synthesizing {len(chunks)} chunks with {voice}...")
+                audio_bytes = bytearray()
+                for chunk in chunks:
+                    comm = edge_tts.Communicate(chunk, voice, rate=rate, pitch=pitch, max_retries=4, retry_delay=2.0)
+                    async for msg in comm.stream():
+                        if msg["type"] == "audio":
+                            audio_bytes.extend(msg["data"])
+                if audio_bytes:
+                    out_mp3.write_bytes(bytes(audio_bytes))
+                    print(f"[TTS] Saved {len(audio_bytes)} bytes -> {out_mp3}")
+                    return True
+            except Exception as exc:
+                print(f"[TTS] {voice} failed: {exc}")
+                await asyncio.sleep(1.0)
+        return False
+
+    if asyncio.run(synth_all()):
+        subprocess.run(["play-audio", str(out_mp3)], check=False)
+        return
+
+    print("[TTS] All neural voices failed; falling back to termux-tts-speak...")
+    try:
+        subprocess.run(["termux-tts-speak", clean], check=False)
+    except FileNotFoundError:
+        print("(Audio playback unavailable)")
+
 def main():
+    load_dotenv_if_needed()
+    args = sys.argv[1:]
+    speak_mode = "--speak" in args
+    args = [a for a in args if a != "--speak"]
     key = os.getenv("GROQ_API_KEY", "")
     if not key:
         print("no GROQ_API_KEY, exiting")
         return
     question = (
-        " ".join(sys.argv[1:]).strip()
+        " ".join(args).strip()
         or os.getenv("ASK_BARROT_QUESTION", "").strip()
         or DEFAULT_QUESTION
     )
@@ -635,6 +750,7 @@ def main():
         + INFRASTRUCTURE_CONSTRAINTS
         + load_mission_portfolio_status()
         + load_platform_capability_map()
+        + load_repo_capabilities_and_discoveries()
         + format_memory_block(memory_entries)
         + load_signal_snapshot()
         + load_xrp_intelligence_status()
@@ -646,6 +762,9 @@ def main():
         + load_referenced_file_contents(question)
     )
 
+    MAX_SYSTEM_CHARS = int(os.getenv("ASK_MAX_SYSTEM_CHARS", "24000"))
+    if len(system) > MAX_SYSTEM_CHARS:
+        system = system[:MAX_SYSTEM_CHARS] + "\n\n[Context truncated to fit Groq payload budget]"
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     payload = {
         "model": DEFAULT_GROQ_MODEL,
@@ -686,6 +805,8 @@ def main():
     append_memory(question, answer)
 
     print(answer)
+    if speak_mode:
+        speak_text(answer)
 
 
 if __name__ == "__main__":
