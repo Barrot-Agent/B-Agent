@@ -1,0 +1,23 @@
+{
+  "domain": "Autonomous Cognition & Empirical Optimization",
+  "subdomain": "Sandboxed Discovery Flywheel Outcomes",
+  "description": "Sandboxed scientific discovery ledger tracking 19 paired-trial experiments across agi, cognition, evolution, experiments, inference.py, ingestion, mcp_sync.py, orchestration, rendering, tools; awaiting SUPPORTED promotions (95% CI > 0).",
+  "key_concepts": [
+    "evaluated_experiments=19",
+    "sandbox_isolation=verified"
+  ],
+  "frameworks": [
+    "agi",
+    "cognition",
+    "evolution",
+    "experiments",
+    "inference.py",
+    "ingestion",
+    "mcp_sync.py",
+    "orchestration",
+    "rendering",
+    "tools"
+  ],
+  "ingested_at": "2026-12-17T01:12:06.463033+00:00",
+  "supported_records": []
+}
