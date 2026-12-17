@@ -339,3 +339,37 @@ Retrieve the result of the rerun of workflow 49546234627. If the Hugging Face Sp
 - Both repository-source checks passed again; GitHub App and Databricks remain intentionally skipped.
 - This is a repeatable external Hugging Face Space build/runtime failure, not evidence of a repository-source fiction-marker failure. No source code change, deployment or restart is justified by this result.
 - Next action remains read-only inspection of the Hugging Face Space build/runtime diagnostics; if diagnostics are unavailable without additional credentials, record the external provider blocker and rotate to another mission.
+
+
+## RUN 12 — execution resumption checkpoint — 2026-12-17
+
+### Current repository state — VERIFIED
+- Current main: `b856b0d5055213a694e7f9bb8eeed78e574a2bad`, commit dated 2026-12-17T01:57:59Z; message: bundle archive ignore and SUPPORTED discovery sync (#1778).
+- Latest scheduled workflow inventory on this exact main head: XRP Public Market Ingestion SUCCESS (run 50050343544); Cross Analysis SUCCESS (run 50057027993); Continuous Discovery & Upgrade Flywheel SUCCESS (run 50049541942); Paid Issue Hunter SUCCESS (run 50052081548); paid issue publishing SKIPPED (run 50052242338; read-only artifact remains); Pillars Consistency Check FAILED (run 50059010511).
+- The Pillars failure is isolated to step "Run public/read-only pillars checks". Checkout, Python setup and requests installation passed. Explicit GitHub App and Databricks probes were skipped by design. The workflow's public check script probes Hugging Face Space runtime stage and two GitHub main source markers. The current job log archive could not be retrieved through the available GitHub fetch interface, so the precise current Hugging Face response/stage is NOT independently confirmed in this run. The source script requires stage == RUNNING. Do not restart/deploy the Space or weaken this check.
+- Current open PR inventory includes #1779, #1767, dependency PRs #1761/#1760/#1759/#1758, #1756, #1748, #1743, #1742, #1732, #1728 and #1727. Older handoff PR states are stale and must not be reused without fresh checks.
+
+### Selected task — Mission 4 / shared safety: paper-sandbox default-risk regression
+- PR #1779: `fix/paper-sandbox-default-risk-20261217`, head `d5864ff7ce05bc36c45d15dd458f2162fd3e842c`, base main `b856b0d5055213a694e7f9bb8eeed78e574a2bad`.
+- Diff is one line: restore `evaluate()` default `risk_pct` from 1.5 to 1.0, matching existing `MAX_RISK_PCT=1.0` hard ceiling and tests. This is a conservative fail-closed default correction; it does not authorize trading.
+- PR body cites current-main CI run 49964285602 with six failures in `tests/test_paper_sandbox.py`, all attributed to default 1.5 being rejected by the 1.0 ceiling.
+- PR-head workflow runs retrieved: CI run 50016431255 FAILED; gated merge 50016430922 FAILED; resolver 50016431149 FAILED; dependency audit 50016431168 SUCCESS; money audit 50016430928 SUCCESS; conflict integrity 50016430875 SUCCESS. No successful exact-head CI/gate evidence. No review approval recorded. Do not merge.
+- This run did not modify code or run tests. The existing PR is the appropriate repair candidate; next action is inspect exact failed CI and gated-merge job logs, verify that the one-line default restoration resolves the six test failures, and rerun required checks on the current PR head. Preserve the explicit 1.0% ceiling.
+
+### Five mission records — current evidence and next milestone
+1. XRP intelligence/prediction: current-main public ingestion and Cross Analysis workflows succeeded on 2026-12-17; predictive admission remains NOT VERIFIED. Next: validate point-in-time raw source receipts and independent timestamps, then chronological walk-forward/calibration; no directional forecast.
+2. Professional audio: #1728 remains open and old-base; no fresh exact-head audio acceptance evidence retrieved. Next: reconcile current main, reproduce full-song WAV/stems/MIDI/interchange exports, verify sample rights, then level-matched listening and user acceptance.
+3. Continuity: canonical handoff remains available, but independent-host recovery is NOT VERIFIED. Next: restart/replay/tamper and cross-process recovery tests against current main.
+4. RSI/AGI: current repository contains sandboxed experiment records; latest commit records a fourth SUPPORTED result across 118 experiments, including a paper-sandbox risk_pct perturbation. This is repository-recorded experiment evidence, not independent proof of generalized capability improvement. Next: verify experiment harness, frozen baselines, held-out tasks and regression/resource costs.
+5. Transmutation: B-ACES candidate factory remains historical/partial; latest open PR #1756 claims transmutation v2.0 but is dirty/conflicted against its old base and has no current exact-head CI evidence. Next: inspect diff overlap and preserve its source work; do not treat claimed local test counts as CI.
+
+### Shared foundation and boundaries
+- V3, MMI and CAC-001 remain shared foundations, not additional missions.
+- ChatGPT-to-GitHub connector access is verified for this run. No live authentication/data-flow evidence for Claude, Grok, Gemini, Copilot, Codex, Hugging Face API credentials, Kaggle or Databricks was established. The public Hugging Face runtime endpoint is checked by the workflow, but that is not proof of authenticated platform integration.
+- Sellbird remains Barrot-only; outbound paused. No deployment, Space restart, secret operation, external submission, paper trade or real-money action.
+
+### Execution accounting and next concrete action
+- EXECUTED: fresh main SHA, latest main workflow inventory, open PR inventory, current Pillars workflow job-step status, PR #1779 diff and exact-head workflow results retrieved.
+- VERIFIED: current main XRP ingestion/Cross Analysis succeeded; Pillars step still fails; PR #1779's dependency/money/conflict checks passed but CI and gated merge failed.
+- NOT EXECUTED: no code change, tests, commit, push or merge in this run.
+- Next action: retrieve exact logs for CI run 50016431255 and gated-merge run 50016430922; if the one-line default correction passes focused and full exact-head CI plus all required gates and independent approval, merge under branch protection. Otherwise fix only the demonstrated defect. Then rotate to Mission 2 audio integration.
