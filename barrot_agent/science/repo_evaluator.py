@@ -140,63 +140,77 @@ class RepoDiscoveryEvaluator:
                 corroboration_sources=["capability_gaps.jsonl"],
             )
 
+        parsed_modules: list[tuple[str, bool, ast.AST]] = []
         for py_path in py_files:
             rel_path = str(py_path.relative_to(self.root))
             try:
                 tree = ast.parse(py_path.read_text(encoding="utf-8", errors="replace"))
             except SyntaxError:
                 continue
-            is_exp = rel_path.startswith("experiments/")
-            for node in ast.walk(tree):
-                if not isinstance(node, ast.FunctionDef) or node.name.startswith("_"):
-                    continue
-                args, defaults = node.args.args, node.args.defaults
-                if not defaults:
-                    continue
-                offset = len(args) - len(defaults)
-                for idx, default_node in enumerate(defaults):
-                    if (
-                        isinstance(default_node, ast.Constant)
-                        and isinstance(default_node.value, (int, float))
-                        and not isinstance(default_node.value, bool)
-                    ):
-                        is_int = isinstance(default_node.value, int)
-                        val = float(default_node.value)
-                        if val == 0.0:
-                            continue
-                        param = args[offset + idx].arg
-                        if is_int:
-                            scaled = int(round(val * 1.5))
-                            if scaled == int(val):
-                                scaled += 1 if val > 0 else -1
-                            cand_val = float(scaled)
-                        else:
-                            cand_val = round(val * 1.5, 6)
-                        hyp = (
-                            f"Perturbing {rel_path}:{node.name} parameter {param} "
-                            f"from {val:g} to {cand_val:g} improves stability and output quality"
-                        )
-                        sig = _sig(hyp)
-                        if sig in resolved or sig in discovered:
-                            continue
-                        sources = [rel_path]
-                        if any(gm and gm in rel_path.replace("/", ".") for gm in gap_modules):
-                            sources.append("capability_gaps.jsonl")
-                        priority = 0.75 if is_exp else 0.65
-                        if len(sources) > 1:
-                            priority = min(0.98, priority + 0.15)
-                        discovered[sig] = DiscoveredExperiment(
-                            signature=sig,
-                            module_path=rel_path,
-                            target_name=node.name,
-                            param_name=param,
-                            baseline_value=val,
-                            candidate_value=cand_val,
-                            hypothesis=hyp,
-                            source_kind="experiment_script" if is_exp else "ast_param",
-                            priority=round(priority, 4),
-                            corroboration_sources=sources,
-                        )
+            parsed_modules.append((rel_path, rel_path.startswith("experiments/"), tree))
+
+        gen = 1
+        while len(discovered) < 25 and parsed_modules:
+            factor = 1.0 + 0.5 * gen if gen % 2 == 1 else round(1.0 / (1.0 + 0.25 * gen), 6)
+            for rel_path, is_exp, tree in parsed_modules:
+                for node in ast.walk(tree):
+                    if not isinstance(node, ast.FunctionDef) or node.name.startswith("_"):
+                        continue
+                    args, defaults = node.args.args, node.args.defaults
+                    if not defaults:
+                        continue
+                    offset = len(args) - len(defaults)
+                    for idx, default_node in enumerate(defaults):
+                        if (
+                            isinstance(default_node, ast.Constant)
+                            and isinstance(default_node.value, (int, float))
+                            and not isinstance(default_node.value, bool)
+                        ):
+                            is_int = isinstance(default_node.value, int)
+                            val = float(default_node.value)
+                            if val == 0.0:
+                                continue
+                            param = args[offset + idx].arg
+                            if is_int:
+                                scaled = int(round(val * factor))
+                                if scaled == int(val):
+                                    scaled += (gen if factor >= 1.0 else -1)
+                                if scaled <= 0 and val > 0:
+                                    scaled = max(1, int(val) + gen)
+                                cand_val = float(scaled)
+                            else:
+                                cand_val = round(val * factor, 6)
+                            if cand_val == val:
+                                continue
+                            hyp = (
+                                f"Perturbing {rel_path}:{node.name} parameter {param} "
+                                f"from {val:g} to {cand_val:g} improves stability and output quality"
+                            )
+                            sig = _sig(hyp)
+                            if sig in resolved or sig in discovered:
+                                continue
+                            sources = [rel_path]
+                            if any(gm and gm in rel_path.replace("/", ".") for gm in gap_modules):
+                                sources.append("capability_gaps.jsonl")
+                            base_p = 0.75 if is_exp else 0.65
+                            priority = max(0.35, base_p - 0.03 * (gen - 1))
+                            if len(sources) > 1:
+                                priority = min(0.98, priority + 0.15)
+                            discovered[sig] = DiscoveredExperiment(
+                                signature=sig,
+                                module_path=rel_path,
+                                target_name=node.name,
+                                param_name=param,
+                                baseline_value=val,
+                                candidate_value=cand_val,
+                                hypothesis=hyp,
+                                source_kind="experiment_script" if is_exp else "ast_param",
+                                priority=round(priority, 4),
+                                corroboration_sources=sources,
+                            )
+            gen += 1
+            if gen > 500:
+                break
 
         return sorted(discovered.values(), key=lambda e: (-e.priority, e.signature)), len(py_files)
 
