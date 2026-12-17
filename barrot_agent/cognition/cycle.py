@@ -30,6 +30,11 @@ from .ambiguity import (
 from .calibration import CalibrationModel
 from .metacognition import Finding, blocking, check_state
 from .state import Claim, ClaimKind, CognitiveState, new_state
+from barrot_agent.cognition.relativistic_perception import (
+    FrameObservation,
+    MultiSynchronousRelativisticPerceptionEngine,
+    RelativisticPerceptionState,
+)
 
 
 class ActionDenied(PermissionError):
@@ -235,3 +240,33 @@ class CognitiveCycle:
             error=round(error, 6),
             memory_sources=memory["sources"],
         )
+
+    # ------------------------------------------------- relativistic perception
+    def perceive_relativistic(
+        self,
+        observations: list[FrameObservation],
+        *,
+        subject: str = "system.perception",
+        provenance: str = "mrp:synchronize",
+        c_horizon: float = 1.0,
+        error_gain: float = 0.35,
+    ) -> tuple[Claim, RelativisticPerceptionState]:
+        """Synchronize multi-timescale observations and record the consensus claim."""
+        engine = MultiSynchronousRelativisticPerceptionEngine(
+            c_horizon=c_horizon, error_gain=error_gain
+        )
+        mrp_state = engine.synchronize(observations)
+        claim = self.observe(
+            subject=subject,
+            predicate="relativistic_consensus",
+            value=mrp_state.consensus_signal,
+            confidence=mrp_state.synchrony_index,
+            provenance=provenance,
+        )
+        self.remember(
+            f"mrp {subject} consensus {mrp_state.consensus_signal:.4f} "
+            f"synchrony {mrp_state.synchrony_index:.4f} "
+            f"error {mrp_state.prediction_error:.4f}",
+            source=f"mrp:{claim.claim_id}",
+        )
+        return claim, mrp_state
