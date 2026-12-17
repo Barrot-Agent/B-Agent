@@ -1,0 +1,17 @@
+{
+  "experiment": "step1_paired_bootstrap_n20",
+  "n_pairs": 20,
+  "max_cycles": 2,
+  "runtime_ms_per_cycle_speedup": {
+    "mean": 181.42,
+    "ci95": [
+      -378.08,
+      753.3
+    ],
+    "supported": false
+  },
+  "audio_peak_snr_db_gain": {
+    "deterministic_delta": 1.583,
+    "unit_verified": true
+  }
+}

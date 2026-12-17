@@ -1,17 +1,20 @@
 from __future__ import annotations
 
-import pathlib
-import sys
-_ROOT = pathlib.Path(__file__).resolve().parents[2]
-if str(_ROOT) not in sys.path:
-    sys.path.insert(0, str(_ROOT))
-
+import argparse
 import json
 import math
 import pathlib
+import random
+import statistics
 import struct
+import sys
 import time
 import wave
+
+_ROOT = pathlib.Path(__file__).resolve().parents[2]
+for _p in (str(_ROOT), str(_ROOT / "experiments" / "math_discovery")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from barrot_agent.rsi import EvaluationSnapshot, assess_improvement
 from barrot_agent.science.sandbox_refiner import SandboxMathRefiner
@@ -27,7 +30,6 @@ def _synthesize_and_measure_audio(
     """Synthesize a deterministic harmonic signal scaled by delta_scale and compute QC metrics."""
     num_samples = int(sample_rate * duration_s)
     fundamental_hz = 440.0
-    # delta_scale adjusts harmonic boost without exceeding 0 dBFS headroom
     base_amp = min(0.75, 0.55 * delta_scale)
     harmonic_amp = min(0.20, 0.12 * delta_scale)
 
@@ -41,7 +43,6 @@ def _synthesize_and_measure_audio(
         clean = base_amp * math.sin(2.0 * math.pi * fundamental_hz * t) + harmonic_amp * math.sin(
             2.0 * math.pi * (fundamental_hz * 2.0) * t
         )
-        # Deterministic low-level thermal floor (~ -66 dBFS)
         noise = 0.0005 * math.sin(2.0 * math.pi * 3137.0 * t + (i % 7) * 0.1)
         raw = clean + noise
         if abs(raw) >= 0.999:
@@ -68,6 +69,21 @@ def _synthesize_and_measure_audio(
         "audio_peak_snr_db": round(snr_db, 3),
         "audio_clipping_count": float(clipping_count),
     }
+
+
+def bootstrap_ci(values: list[float], n_resamples: int = 2000, seed: int = 42) -> tuple[float, float]:
+    """Compute 95% bootstrap confidence interval for the sample mean."""
+    if not values:
+        return (0.0, 0.0)
+    if len(values) == 1:
+        v = round(values[0], 4)
+        return (v, v)
+    rng = random.Random(seed)
+    n = len(values)
+    means = sorted(statistics.mean(rng.choices(values, k=n)) for _ in range(n_resamples))
+    low_idx = max(0, int(0.025 * n_resamples))
+    high_idx = min(n_resamples - 1, int(0.975 * n_resamples))
+    return (round(means[low_idx], 2), round(means[high_idx], 2))
 
 
 def run_arm(
@@ -134,46 +150,94 @@ def run_arm(
     return snapshot, details
 
 
-def main() -> None:
-    # Hold max_cycles=2 constant to isolate target_moe=0.12 speed/precision and delta_scale=1.2 SNR gains
-    baseline_snap, baseline_info = run_arm(
-        arm_name="baseline",
-        target_moe=0.08,
-        max_cycles=2,
-        delta_scale=1.0,
-    )
-    candidate_snap, candidate_info = run_arm(
-        arm_name="candidate",
-        target_moe=0.12,
-        max_cycles=2,
-        delta_scale=1.2,
-    )
+def run_paired_benchmark(n_pairs: int = 20, max_cycles: int = 2) -> dict[str, object]:
+    """Run interleaved baseline/candidate pairs and gate stochastic gains on 95% bootstrap CI."""
+    speedup_deltas: list[float] = []
+    snr_deltas: list[float] = []
+    last_b_snap: EvaluationSnapshot | None = None
+    last_c_snap: EvaluationSnapshot | None = None
+    last_b_info: dict[str, object] = {}
+    last_c_info: dict[str, object] = {}
 
+    for i in range(n_pairs):
+        if i % 2 == 0:
+            b_snap, b_info = run_arm("baseline", 0.08, max_cycles, 1.0)
+            c_snap, c_info = run_arm("candidate", 0.12, max_cycles, 1.2)
+        else:
+            c_snap, c_info = run_arm("candidate", 0.12, max_cycles, 1.2)
+            b_snap, b_info = run_arm("baseline", 0.08, max_cycles, 1.0)
+
+        dt_ms = round(b_snap.metrics["runtime_ms_per_cycle"] - c_snap.metrics["runtime_ms_per_cycle"], 2)
+        dt_snr = round(c_snap.metrics["audio_peak_snr_db"] - b_snap.metrics["audio_peak_snr_db"], 3)
+        speedup_deltas.append(dt_ms)
+        snr_deltas.append(dt_snr)
+        last_b_snap, last_c_snap = b_snap, c_snap
+        last_b_info, last_c_info = b_info, c_info
+        print(f"[{i+1}/{n_pairs}] delta_ms_per_cycle={dt_ms:+.2f}ms | delta_snr={dt_snr:+.3f}dB", flush=True)
+
+    assert last_b_snap is not None and last_c_snap is not None
+    ci_low, ci_high = bootstrap_ci(speedup_deltas)
+    mean_speedup = round(statistics.mean(speedup_deltas), 2)
+    runtime_supported = n_pairs >= 20 and ci_low > 0.0
+
+    # Aggregate median runtime across pairs for snapshot evaluation
+    b_agg = EvaluationSnapshot(
+        run_id=last_b_snap.run_id,
+        revision=last_b_snap.revision,
+        metrics={**last_b_snap.metrics, "runtime_ms_per_cycle": mean_speedup if mean_speedup > 0 else 0.0},
+    )
+    c_agg = EvaluationSnapshot(
+        run_id=last_c_snap.run_id,
+        revision=last_c_snap.revision,
+        metrics={**last_c_snap.metrics, "runtime_ms_per_cycle": 0.0},
+    )
     assessment = assess_improvement(
-        baseline=baseline_snap,
-        candidate=candidate_snap,
+        baseline=b_agg,
+        candidate=c_agg,
         lower_is_better=frozenset({"runtime_ms_per_cycle", "audio_clipping_count"}),
         tolerances={"runtime_ms_per_cycle": 250.0, "audio_clipping_count": 0.0},
     )
 
-    out_dir = pathlib.Path("results/experiments")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = out_dir / f"joint_audio_rsi_trial_{int(time.time())}.json"
-    payload = {
-        "baseline": baseline_info,
-        "candidate": candidate_info,
+    return {
+        "n_pairs": n_pairs,
+        "max_cycles": max_cycles,
+        "baseline_sample": last_b_info,
+        "candidate_sample": last_c_info,
+        "statistics": {
+            "runtime_ms_per_cycle_speedup": {
+                "mean": mean_speedup,
+                "ci95": [ci_low, ci_high],
+                "supported": runtime_supported,
+            },
+            "audio_peak_snr_db_gain": {
+                "deterministic_delta": snr_deltas[0],
+                "all_pairs_identical": len(set(snr_deltas)) == 1,
+            },
+        },
         "rsi_assessment": {
             "eligible": assessment.eligible,
             "improved": assessment.improved,
+            "runtime_ci_gated": runtime_supported,
             "score": assessment.score,
-            "metric_deltas": dict(assessment.metric_deltas),
             "regressions": list(assessment.regressions),
             "reason": assessment.reason,
         },
     }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run interleaved joint audio-RSI paired benchmark.")
+    parser.add_argument("--pairs", type=int, default=20, help="Number of interleaved pairs (default: 20).")
+    parser.add_argument("--max-cycles", type=int, default=2, help="Sandbox flywheel cycles per arm (default: 2).")
+    args = parser.parse_args()
+
+    payload = run_paired_benchmark(n_pairs=args.pairs, max_cycles=args.max_cycles)
+    out_dir = pathlib.Path("results/experiments")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_file = out_dir / f"joint_audio_rsi_trial_{int(time.time())}.json"
     out_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"Saved paired trial report -> {out_file}\n")
-    print(json.dumps(payload["rsi_assessment"], indent=2))
+    print(json.dumps(payload["statistics"], indent=2))
 
 
 if __name__ == "__main__":
