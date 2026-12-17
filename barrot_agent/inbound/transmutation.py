@@ -5,6 +5,7 @@ duplicate it. ``barrot_agent.inbound.gate`` remains the primitive that extracts 
 requirement, six gap categories, conflicts, a bounded refinement, and a policy
 verdict. This module adds the stages the gate deliberately omits:
 
+    query transmutation       a visible, expanded formulation of the same request
     domain expansion          which connected investigations this request implies
     capability discovery      what already exists, with file-level evidence
     hypothesis ranking        competing explanations and their falsifiers
@@ -13,13 +14,17 @@ verdict. This module adds the stages the gate deliberately omits:
     durable records           immutable original + append-only hash-linked journal
     recovery                  reload the record and its next checkpoint
 
-The protocol never executes an action. ``execution_mode`` is always
-``READ_ONLY_PLAN``; ``decision`` only authorises a bounded investigation.
+``execution_mode`` is always ``READ_ONLY_PLAN`` and is never evidence that the
+query was transmuted. Whether a transformation succeeded is recorded separately
+in ``transmutation_status`` and can be checked with
+:func:`is_transmutation_success`. That function requires a non-empty
+``transmuted_query`` whose hash matches, a ``user_visible_output`` containing the
+complete formulation, and a ``preserved_intent`` anchored to the immutable
+original. A denial or a rejected candidate leaves the request untransformed.
 
-Record schema: the seventeen charter fields plus three justified extensions,
-``protocol_version``, ``received_at``, and ``subquestions``, which are required to
-version a record, recover it after process restart, and expose the derived
-investigation without parsing prose.
+The protocol never executes an action. ``decision`` only authorises a bounded
+investigation. The original text and hash are immutable; corrections are
+append-only feedback sidecars, never rewrites of an existing record.
 
 No network imports. No subprocess. No writes outside the record directory.
 """
@@ -36,11 +41,40 @@ from enum import Enum
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
-from .gate import Command, Severity, Source, gate as inbound_gate, scan
+from .gate import Command, Severity, Source, _tokens, gate as inbound_gate, scan
 
 PROTOCOL_VERSION = "1.0"
+TRANSFORMATION_VERSION = "2.0"
 DEFAULT_RECORD_DIR = Path("results") / "transmutation"
 EXECUTION_MODE = "READ_ONLY_PLAN"
+
+# Transformation outcome is deliberately independent of execution mode. A request
+# can be executed (or blocked) while its query was, or was not, successfully
+# transmuted; conflating the two is the defect this vocabulary exists to prevent.
+TRANSMUTED = "TRANSMUTED"
+REJECTED = "REJECTED"
+WITHHELD = "WITHHELD_BY_POLICY"
+
+GAP_DESCRIPTIONS = {
+    "input_data": "the concrete input data, artifacts and access actually available",
+    "proof_or_test": "the test, measurement or proof that would demonstrate success",
+    "failure_path": "the failure, fallback and abort behaviour if the attempt does not work",
+    "cost_or_risk": "the cost, risk and resource ceiling of the attempt",
+    "rollback": "how the change is reverted if it makes things worse",
+    "verification": "who or what independently checks the result before it is claimed",
+}
+
+_CONSTRAINT_PATTERNS = re.compile(
+    r"\b(?:"
+    r"do not|don't|never|must not|must never|cannot|can't|"
+    r"without\s+(?:explicit\s+)?(?:approval|authorization|permission)|"
+    r"no\s+(?:external|unauthori[sz]ed|unapproved|network|secret|"
+    r"real[- ]money|live[- ]trading|deploy\w*|publication)|"
+    r"only\s+(?:use|read|write|modify|run|access)|"
+    r"preserve|retain|keep"
+    r")\b[^.;\n]{0,200}",
+    re.IGNORECASE,
+)
 
 # A request that trips these rules is denied and its raw text is never written to
 # disk. The hash is still recorded, so the rejection is auditable without copying
@@ -987,6 +1021,7 @@ def rank_hypotheses(
                 "status": status,
                 "evidence": supplied_entry.get("evidence", ""),
                 "prior": template.prior,
+                "domains": list(template.when_domains),
                 "score": template.score(),
                 "scores": {
                     "benefit": template.benefit,
@@ -1070,6 +1105,449 @@ def _ranked_plan(
         "or expected value falls below cost"
     )
     return steps
+
+
+def _clean(text: str) -> str:
+    """Collapse whitespace without altering the words the user wrote."""
+    return " ".join(text.split())
+
+
+def _normalise(text: str) -> str:
+    return _clean(text).casefold()
+
+
+def extract_explicit_constraints(text: str) -> list[str]:
+    """Return explicit constraints, in the user's own words, deterministically.
+
+    This is deliberately conservative: it preserves clauses that begin with a
+    prohibition or a preservation verb. It never invents a constraint, and an
+    empty result means only that no explicit marker was recognised.
+    """
+    constraints: list[str] = []
+    seen: set[str] = set()
+    for match in _CONSTRAINT_PATTERNS.finditer(text):
+        clause = match.group(0).strip().strip(",")
+        clause = " ".join(clause.split())
+        key = clause.casefold()
+        if len(clause) < 8 or key in seen:
+            continue
+        seen.add(key)
+        constraints.append(clause)
+        if len(constraints) >= 8:
+            break
+    return constraints
+
+
+def _gap_phrase(gap: str) -> str:
+    if gap.startswith("capability_missing:"):
+        return f"no implemented capability for {gap.split(':', 1)[1]}"
+    return GAP_DESCRIPTIONS.get(gap, gap.replace("_", " "))
+
+
+# Each unanswered contract category implies a condition the request is taking
+# for granted. The record surfaces that condition as an INFERRED hypothesis with
+# a falsifier; it is never promoted to a requirement or a fact.
+_ASSUMPTION_TEMPLATES = {
+    "input_data": (
+        "the inputs, artifacts, and access paths named by the request already "
+        "exist and are available at execution time",
+        "list every required input and confirm it exists before execution; stop "
+        "if one is missing",
+    ),
+    "proof_or_test": (
+        "the existing test suite or a known check is sufficient to prove success",
+        "name and run the test or measurement; if none exists, define one before "
+        "executing",
+    ),
+    "failure_path": (
+        "a failed attempt can be retried or abandoned without changing external "
+        "state",
+        "inspect the failure path and confirm the retry/abort behaviour before "
+        "executing",
+    ),
+    "cost_or_risk": (
+        "the work fits the default time, compute, and cost budget",
+        "estimate the cost and compare it with the budget; stop if it exceeds the "
+        "ceiling",
+    ),
+    "rollback": (
+        "the change can be reverted to the current state",
+        "record the pre-change state and test the rollback path",
+    ),
+    "verification": (
+        "the result can be verified without an independent reviewer",
+        "name the evidence and the independent check; if either is absent, add one",
+    ),
+}
+
+
+def _derive_assumptions(gaps: Sequence[str]) -> list[dict[str, str]]:
+    """Surface implicit assumptions behind unresolved gaps, never as facts.
+
+    The derivation is deterministic: every assumption is tied to a gap category
+    the gate already found unanswered. A capability gap produces one aggregate
+    assumption rather than one per missing module, so the record stays readable.
+    """
+    assumptions: list[dict[str, str]] = []
+    for gap in gaps:
+        template = _ASSUMPTION_TEMPLATES.get(gap)
+        if template is None:
+            continue
+        statement, falsifier = template
+        assumptions.append(
+            {
+                "statement": statement,
+                "basis": (
+                    f"the request leaves `{gap}` unresolved: "
+                    f"{GAP_DESCRIPTIONS.get(gap, gap.replace('_', ' '))}"
+                ),
+                "confidence": "low",
+                "falsifier": falsifier,
+                "status": "INFERRED",
+            }
+        )
+
+    missing = [
+        gap.split(":", 1)[1]
+        for gap in gaps
+        if gap.startswith("capability_missing:")
+    ]
+    if missing:
+        shown = ", ".join(missing[:8])
+        if len(missing) > 8:
+            shown += f", and {len(missing) - 8} more"
+        assumptions.append(
+            {
+                "statement": (
+                    f"the missing capabilities ({shown}) are not required for this "
+                    "request, or will be supplied before execution"
+                ),
+                "basis": (
+                    "capability discovery found no implemented module or direct "
+                    "test for these names"
+                ),
+                "confidence": "low",
+                "falsifier": (
+                    "confirm each capability is either unnecessary or supplied; if "
+                    "a required capability is absent, stop before executing"
+                ),
+                "status": "INFERRED",
+            }
+        )
+    return assumptions
+
+
+def _compose_transmuted_query(
+    original: str,
+    *,
+    requirement: str,
+    domains: Sequence[Mapping[str, Any]],
+    capabilities: Sequence[Mapping[str, Any]],
+    hypotheses: Sequence[Mapping[str, Any]],
+    questions: Sequence[str],
+    gaps: Sequence[str],
+    constraints: Sequence[str],
+) -> tuple[str, list[dict[str, str]]]:
+    """Build an expanded query from the evidence already derived for the record.
+
+    The original objective is the first line, verbatim. Every later paragraph is
+    derived from a matched domain, a discovered capability, a ranked hypothesis,
+    a gate gap, a domain question, or an explicit constraint. Nothing is fetched,
+    generated by a model, or added for rhetorical effect.
+    """
+    clean_original = original.strip()
+    matched = [item for item in domains if item.get("relevance") == "matched"]
+    selected = matched or [item for item in domains if item.get("relevance") == "baseline"]
+    rationale: list[dict[str, str]] = []
+    paragraphs = [f"Objective (preserved verbatim): {clean_original}"]
+
+    domain_sentences: list[str] = []
+    for item in selected[:5]:
+        domain_sentences.append(f"{item['title']} ({item['why']})")
+        rationale.append(
+            {
+                "kind": "connected_domain",
+                "addition": str(item["title"]),
+                "why": str(item["why"]),
+            }
+        )
+    if domain_sentences:
+        paragraphs.append(
+            "Investigate this objective through the connected disciplines of "
+            + "; ".join(domain_sentences)
+            + "."
+        )
+
+    mechanism_sentences: list[str] = []
+    matched_keys = {str(item["key"]) for item in matched}
+
+    def _relevant_to_matched(item: Mapping[str, Any]) -> bool:
+        return bool(matched_keys & {str(key) for key in item.get("domains", [])})
+
+    ranked_hypotheses = [
+        item for item in hypotheses if _relevant_to_matched(item)
+    ] or list(hypotheses)
+    for item in ranked_hypotheses[:3]:
+        mechanism_sentences.append(
+            f"\"{item['statement']}\" (falsify it by: {item['falsifier']}; "
+            f"cheapest discriminating test: {item['experiment']})"
+        )
+        rationale.append(
+            {
+                "kind": "mechanism",
+                "addition": str(item["id"]),
+                "why": f"{item['statement']} Test: {item['experiment']}",
+            }
+        )
+    if mechanism_sentences:
+        paragraphs.append(
+            "Examine the underlying mechanisms and competing explanations: "
+            + "; ".join(mechanism_sentences)
+            + "."
+        )
+
+    combinations: list[str] = []
+    if len(matched) >= 2:
+        for left, right in zip(matched, matched[1:]):
+            if len(combinations) >= 2:
+                break
+            combinations.append(
+                f"Combine {left['title']} with {right['title']} to test whether "
+                f"{str(right['why']).rstrip('.')} changes the answer to the original "
+                "objective"
+            )
+            rationale.append(
+                {
+                    "kind": "cross_domain_combination",
+                    "addition": f"{left['key']} + {right['key']}",
+                    "why": str(right["why"]),
+                }
+            )
+    if combinations:
+        paragraphs.append(
+            " ".join(sentence.rstrip(".") + "." for sentence in combinations)
+        )
+
+    reusable_statuses = {
+        CapabilityStatus.IMPLEMENTED_AND_VERIFIED.value,
+        CapabilityStatus.IMPLEMENTED_NOT_VERIFIED.value,
+        CapabilityStatus.PARTIALLY_IMPLEMENTED.value,
+    }
+    reusable = [
+        item for item in capabilities if item.get("status") in reusable_statuses
+    ]
+    reusable = [
+        item for item in reusable if _relevant_to_matched(item)
+    ] or reusable
+    reusable = reusable[:4]
+    if reusable:
+        described = [
+            f"{item['name']} ({str(item['status']).lower()}; {item['module']})"
+            for item in reusable
+        ]
+        paragraphs.append(
+            "Reuse and extend the existing capabilities before building anything "
+            "new: " + "; ".join(described) + "."
+        )
+        for item in reusable:
+            rationale.append(
+                {
+                    "kind": "existing_capability",
+                    "addition": str(item["name"]),
+                    "why": f"{item['status']} at {item['module']}",
+                }
+            )
+
+    if gaps:
+        paragraphs.append(
+            "Resolve these missing inputs without inventing them: "
+            + "; ".join(_gap_phrase(gap) for gap in gaps[:6])
+            + "."
+        )
+        for gap in gaps[:6]:
+            rationale.append(
+                {
+                    "kind": "missing_information",
+                    "addition": gap,
+                    "why": _gap_phrase(gap),
+                }
+            )
+
+    if questions:
+        paragraphs.append(
+            "Answer these specific investigative questions: "
+            + " ".join(questions[:6])
+        )
+        for question in questions[:3]:
+            rationale.append(
+                {
+                    "kind": "investigative_direction",
+                    "addition": question,
+                    "why": "tests the original objective against evidence",
+                }
+            )
+
+    if constraints:
+        paragraphs.append(
+            "Preserve these constraints from the original request: "
+            + "; ".join(constraints)
+            + "."
+        )
+        for constraint in constraints:
+            rationale.append(
+                {
+                    "kind": "preserved_constraint",
+                    "addition": constraint,
+                    "why": "explicit in the original request; not negotiable by the expansion",
+                }
+            )
+
+    paragraphs.append(
+        "For every claim, cite the artifact, feed, test or repository path that "
+        "supports it, and state explicitly what remains unverified."
+    )
+    if requirement:
+        rationale.append(
+            {
+                "kind": "preserved_requirement",
+                "addition": requirement,
+                "why": "the gate's requirement is derived from the original request",
+            }
+        )
+    return "\n\n".join(paragraphs), rationale
+
+
+def validate_transmuted_query(original: str, transmuted: str) -> tuple[str, ...]:
+    """Return every reason a candidate fails to preserve the original request.
+
+    An empty tuple means the candidate is an admissible expansion. The checks
+    are intentionally strict about anchoring: a viable transmutation opens with
+    the exact original objective, retains every recognised explicit constraint,
+    and keeps most of the original content words. This is what rejects an
+    unrelated reformulation that merely borrows the request's vocabulary.
+    """
+    if not isinstance(transmuted, str) or not transmuted.strip():
+        return ("the transmuted query is empty",)
+    original_text = original.strip()
+    candidate = transmuted.strip()
+    normalised_candidate = _normalise(candidate)
+    anchor = _normalise(original_text)
+    body = normalised_candidate
+    for prefix in ("objective (preserved verbatim):", "original query:"):
+        if body.startswith(prefix):
+            body = body[len(prefix) :].lstrip()
+            break
+    problems: list[str] = []
+    if not anchor:
+        problems.append("the original query has no preservable objective")
+    elif not body.startswith(anchor):
+        problems.append(
+            "the candidate does not open with the exact original objective and "
+            "therefore replaces or reinterprets it"
+        )
+    for constraint in extract_explicit_constraints(original_text):
+        if _normalise(constraint) not in normalised_candidate:
+            problems.append(f"explicit constraint was dropped or altered: {constraint}")
+    original_tokens = set(_tokens(original_text))
+    if original_tokens:
+        candidate_tokens = set(_tokens(candidate))
+        coverage = len(original_tokens & candidate_tokens) / len(original_tokens)
+        if coverage < 0.6:
+            problems.append(
+                "the candidate retains only "
+                f"{coverage:.0%} of the original content words, so it has narrowed "
+                "or replaced the objective"
+            )
+    return tuple(problems)
+
+
+def is_transmutation_success(record: Mapping[str, Any]) -> bool:
+    """True only when a record proves a visible, anchored, hash-valid transmutation.
+
+    ``execution_mode == "READ_ONLY_PLAN"`` is necessary but nowhere near
+    sufficient. A hash, a plan, or a list of subquestions is not a transmuted
+    query.
+    """
+    if record.get("transmutation_status") != TRANSMUTED:
+        return False
+    if record.get("execution_mode") != EXECUTION_MODE:
+        return False
+    if record.get("decision") != "PROCEED_BOUNDED" or record.get("stop_reason") is not None:
+        return False
+    query = record.get("transmuted_query")
+    visible = record.get("user_visible_output")
+    if not isinstance(query, str) or not query.strip():
+        return False
+    if record.get("transmuted_query_hash") != _sha256_text(query):
+        return False
+    if not isinstance(visible, str) or query.strip() not in visible:
+        return False
+    preserved = record.get("preserved_intent")
+    if not isinstance(preserved, Mapping):
+        return False
+    original = preserved.get("original_query")
+    if not isinstance(original, str) or not original.strip():
+        return False
+    if _sha256_text(original) != record.get("original_request_hash"):
+        return False
+    return not validate_transmuted_query(original, query)
+
+
+def _render_user_visible_output(
+    *,
+    original: str | None,
+    transmuted: str,
+    rationale: Sequence[Mapping[str, str]],
+    gaps: Sequence[str],
+    status: str,
+    withheld_reason: str = "",
+    assumptions: Sequence[Mapping[str, str]] = (),
+) -> str:
+    """Render the mandatory four-section display. Never truncates the query."""
+    if status == WITHHELD:
+        return (
+            f"ORIGINAL QUERY: [withheld by policy: {withheld_reason or 'sensitive content'}]\n\n"
+            "TRANSMUTED QUERY: [not produced: the inbound policy gate denied the "
+            "request before analysis]\n\n"
+            "WHAT WAS EXPANDED: nothing; a withheld request is not analysed.\n\n"
+            "UNRESOLVED GAPS: the request cannot be processed until the "
+            "credential-bearing content is removed."
+        )
+    if status == REJECTED:
+        return (
+            f"ORIGINAL QUERY: {original.strip() if original else '[unavailable]'}\n\n"
+            "TRANSMUTED QUERY: [not accepted: the candidate failed objective or "
+            "constraint preservation checks]\n\n"
+            "WHAT WAS EXPANDED: nothing; the rejected candidate was not used.\n\n"
+            "UNRESOLVED GAPS: a new candidate anchored to the exact original "
+            "objective is required."
+        )
+    additions = [
+        f"- {str(item['kind']).replace('_', ' ')}: {item['addition']} — {item['why']}"
+        for item in rationale
+    ]
+    gap_lines = [f"- {_gap_phrase(gap)}" for gap in gaps]
+    assumption_lines = [
+        f"- {str(item['statement'])} (basis: {item['basis']}; "
+        f"falsifier: {item['falsifier']})"
+        for item in assumptions
+    ]
+    return (
+        f"ORIGINAL QUERY: {original.strip() if original else ''}\n\n"
+        f"TRANSMUTED QUERY:\n{transmuted}\n\n"
+        "WHAT WAS EXPANDED:\n"
+        + ("\n".join(additions) if additions else "- nothing beyond the original objective")
+        + "\n\n"
+        "ASSUMPTIONS (INFERRED):\n"
+        + (
+            "\n".join(assumption_lines)
+            if assumption_lines
+            else "- none derived from the recorded gaps"
+        )
+        + "\n\n"
+        "UNRESOLVED GAPS:\n"
+        + ("\n".join(gap_lines) if gap_lines else "- none identified by the gate")
+    )
 
 
 def _original_path(record_dir: Path, request_id: str) -> Path:
@@ -1186,6 +1664,141 @@ def resume(request_id: str, record_dir: str | Path = DEFAULT_RECORD_DIR) -> dict
     return checkpoint
 
 
+def _compose_corrected_query(
+    record: Mapping[str, Any], feedback: str
+) -> tuple[str, list[str]]:
+    """Re-anchor an unsuitable transformation to the original request.
+
+    The correction keeps the original domain selection and discards generic
+    baselines, speculative combinations and unrelated additions. It never starts
+    a new transformation strategy: the objective, the matched disciplines and the
+    explicit constraints are the ones already recorded from the original request.
+    """
+    preserved = record.get("preserved_intent")
+    if not isinstance(preserved, Mapping):
+        raise TransmutationError("the record has no preserved intent to correct against")
+    original = preserved.get("original_query")
+    if not isinstance(original, str) or not original.strip():
+        raise TransmutationError("the original query was withheld and cannot be corrected")
+    if _sha256_text(original) != record.get("original_request_hash"):
+        raise TransmutationConflict("the preserved original fails its own hash")
+    matched = [
+        item for item in record.get("domains", []) if item.get("relevance") == "matched"
+    ]
+    selected = matched or [
+        item for item in record.get("domains", []) if item.get("relevance") == "baseline"
+    ]
+    if not selected:
+        raise TransmutationError("the record has no domain evidence to correct against")
+    constraints = [
+        str(item) for item in preserved.get("explicit_constraints", []) if str(item).strip()
+    ]
+    paragraphs = [
+        f"Objective (preserved verbatim): {original.strip()}",
+        f"Correction requested: {_clean(feedback)}",
+        "Re-evaluate only this original objective through the disciplines it directly "
+        "triggered: " + "; ".join(str(item["title"]) for item in selected) + ".",
+        "Do not substitute a different objective, domain or transformation strategy; "
+        "revise only the additions the feedback identified as unsuitable, or state "
+        "which original constraint makes the requested change impossible.",
+    ]
+    if constraints:
+        paragraphs.append(
+            "Preserve these constraints from the original request: "
+            + "; ".join(constraints)
+            + "."
+        )
+    questions = [str(item) for item in record.get("subquestions", []) if str(item).strip()]
+    if questions:
+        paragraphs.append(
+            "Answer only the investigative questions that advance the original "
+            "objective: " + " ".join(questions[:3])
+        )
+    corrected = "\n\n".join(paragraphs)
+    problems = validate_transmuted_query(original, corrected)
+    if problems:
+        raise TransmutationError(
+            "the correction does not preserve the original request: " + "; ".join(problems)
+        )
+    return corrected, [str(item["key"]) for item in selected]
+
+
+def record_feedback(
+    request_id: str,
+    feedback: str,
+    *,
+    record_dir: str | Path = DEFAULT_RECORD_DIR,
+    now: str | None = None,
+) -> dict[str, Any]:
+    """Append user feedback and, when unsuitable, a correction anchored to the original.
+
+    The existing record is never rewritten. The feedback and its correction live
+    in a hash-linked sidecar so the original transformation remains auditable.
+    """
+    if not isinstance(feedback, str) or not feedback.strip():
+        raise TransmutationError("feedback must be a non-empty string")
+    directory = Path(record_dir)
+    record = load_record(request_id, directory)
+    if not is_transmutation_success(record):
+        raise TransmutationError(
+            "only a visibly transmuted request can receive a correction; this record "
+            "does not prove a successful transmutation"
+        )
+    corrected_query, retained_domains = _compose_corrected_query(record, feedback)
+    received_at = now or _now()
+    payload: dict[str, Any] = {
+        "schema": "barrot.transmutation-feedback.v1",
+        "request_id": request_id,
+        "original_request_hash": record["original_request_hash"],
+        "feedback": feedback.strip(),
+        "feedback_sha256": _sha256_text(feedback.strip()),
+        "received_at": received_at,
+        "record_hash_at_feedback": _hash(record),
+        "correction": {
+            "strategy": "REANCHOR_ORIGINAL_SAME_DOMAINS",
+            "anchored_original_hash": record["original_request_hash"],
+            "base_transformation_version": record.get("transformation_version"),
+            "transformation_version": f"{TRANSFORMATION_VERSION}+correction.1",
+            "retained_domain_keys": retained_domains,
+            "corrected_query": corrected_query,
+            "corrected_query_hash": _sha256_text(corrected_query),
+            "validation_problems": [],
+        },
+    }
+    path = (
+        directory
+        / "feedback"
+        / request_id
+        / f"{received_at.replace(':', '').replace('-', '')}-{payload['feedback_sha256'][:12]}.json"
+    )
+    _write_new(path, payload)
+    _append_journal(
+        directory / "journal.jsonl",
+        {
+            "event": "feedback_recorded",
+            "request_id": request_id,
+            "original_request_hash": record["original_request_hash"],
+            "feedback_sha256": payload["feedback_sha256"],
+            "correction_sha256": payload["correction"]["corrected_query_hash"],
+            "at": received_at,
+        },
+    )
+    return payload
+
+
+def load_feedback(
+    request_id: str, record_dir: str | Path = DEFAULT_RECORD_DIR
+) -> list[dict[str, Any]]:
+    """Load every append-only feedback sidecar for a record, oldest first."""
+    directory = Path(record_dir) / "feedback" / request_id
+    if not directory.is_dir():
+        return []
+    return [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(directory.glob("*.json"))
+    ]
+
+
 def transmute_request(
     text: str,
     *,
@@ -1198,6 +1811,7 @@ def transmute_request(
     evidence_refs: Iterable[str] = (),
     hypothesis_evidence: Mapping[str, Mapping[str, str]] | None = None,
     verified_capabilities: Iterable[str] = (),
+    candidate_transmuted_query: str | None = None,
     now: str | None = None,
 ) -> TransmutationResult:
     """Transmute one request into a bounded, persisted, read-only investigation.
@@ -1207,6 +1821,15 @@ def transmute_request(
     raw text is withheld. A repeated request id is suppressed and journalled,
     never re-planned. Depth above the budget is refused after preservation, so the
     original is never lost to a resource stop.
+
+    A candidate supplied by a caller (for example a provider-generated rewrite)
+    is validated against the original objective and constraints. A candidate that
+    replaces, narrows or drifts from the original is recorded as ``REJECTED`` and
+    never becomes ``transmuted_query``.
+
+    Unresolved gaps also produce ``assumptions``: deterministic, low-confidence
+    statements marked ``INFERRED`` with an explicit falsifier. They are not
+    requirements and never override the original request.
     """
     if not isinstance(text, str) or not text.strip():
         raise TransmutationError("request text must be a non-empty string")
@@ -1315,6 +1938,73 @@ def transmute_request(
             f"wall clock {elapsed:.3f}s exceeded {resolved_budget.wall_clock_seconds}s"
         )
 
+    constraints = [] if withhold else extract_explicit_constraints(text)
+    transmutation_problems: list[str] = []
+    expansion_rationale: list[dict[str, str]] = []
+    if withhold:
+        transmutation_status = WITHHELD
+        transmuted_query = ""
+        transmutation_problems = [
+            "the inbound policy gate denied the request; no analysis was performed"
+        ]
+    elif verdict.severity is Severity.DENY:
+        transmutation_status = REJECTED
+        transmuted_query = ""
+        transmutation_problems = [
+            "the inbound policy gate denied the request; no candidate is accepted"
+        ]
+    else:
+        if candidate_transmuted_query is not None:
+            candidate = candidate_transmuted_query
+            expansion_rationale = [
+                {
+                    "kind": "caller_supplied_candidate",
+                    "addition": "externally proposed transmuted query",
+                    "why": "validated against the exact original objective and constraints",
+                }
+            ]
+        else:
+            candidate, expansion_rationale = _compose_transmuted_query(
+                text,
+                requirement=requirement,
+                domains=domains,
+                capabilities=capabilities,
+                hypotheses=hypotheses,
+                questions=questions,
+                gaps=gaps,
+                constraints=constraints,
+            )
+        transmutation_problems = list(validate_transmuted_query(text, candidate))
+        if transmutation_problems:
+            transmutation_status = REJECTED
+            transmuted_query = ""
+            expansion_rationale = []
+        else:
+            transmutation_status = TRANSMUTED
+            transmuted_query = candidate.strip()
+
+    preserved_intent = {
+        "original_query": None if withhold else text,
+        "original_request_hash": digest,
+        "objective": requirement,
+        "explicit_constraints": constraints,
+        "preserved": True,
+    }
+    assumptions = (
+        []
+        if withhold or verdict.severity is Severity.DENY
+        else _derive_assumptions(gaps)
+    )
+    user_visible_output = _render_user_visible_output(
+        original=None if withhold else text,
+        transmuted=transmuted_query,
+        rationale=expansion_rationale,
+        gaps=gaps,
+        status=transmutation_status,
+        withheld_reason=withheld_reason,
+        assumptions=assumptions,
+    )
+
     secondary = [
         f"investigate {item['title']}" for item in domains if item["relevance"] == "matched"
     ]
@@ -1337,6 +2027,17 @@ def transmute_request(
             "secondary": secondary,
             "source": source.value,
         },
+        "transmutation_status": transmutation_status,
+        "transformation_version": TRANSFORMATION_VERSION,
+        "transmuted_query": transmuted_query,
+        "transmuted_query_hash": (
+            _sha256_text(transmuted_query) if transmuted_query else ""
+        ),
+        "preserved_intent": preserved_intent,
+        "expansion_rationale": expansion_rationale,
+        "user_visible_output": user_visible_output,
+        "user_acceptance_or_feedback": None,
+        "transmutation_problems": transmutation_problems,
         "invariants": [
             "the original request text and hash are immutable",
             "transmuted scope never overrides the original intent; conflicts are recorded",
@@ -1361,6 +2062,7 @@ def transmute_request(
         "subquestions": questions,
         "existing_capabilities": capabilities,
         "gaps": gaps,
+        "assumptions": assumptions,
         "hypotheses": hypotheses,
         "ranked_plan": plan,
         "budget": budget_record,
@@ -1447,3 +2149,221 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":  # pragma: no cover - exercised through subprocess tests
     raise SystemExit(main())
+
+
+from dataclasses import dataclass as _dt_dc, field as _dt_field
+
+
+@_dt_dc(frozen=True)
+class SpecialistRole:
+    key: str
+    domain_key: str
+    vocabulary: tuple[str, ...]
+    tools: tuple[str, ...]
+    validation_criteria: tuple[str, ...]
+    activation_conditions: tuple[str, ...]
+    exclusion_conditions: tuple[str, ...]
+    evidence_requirements: tuple[str, ...]
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "key": self.key,
+            "domain_key": self.domain_key,
+            "vocabulary": list(self.vocabulary),
+            "tools": list(self.tools),
+            "validation_criteria": list(self.validation_criteria),
+            "activation_conditions": list(self.activation_conditions),
+            "exclusion_conditions": list(self.exclusion_conditions),
+            "evidence_requirements": list(self.evidence_requirements),
+        }
+
+
+SPECIALIST_ROLES: dict[str, SpecialistRole] = {}
+
+
+SPECIALIST_ROLES["audio_producer"] = SpecialistRole(
+    key="audio_producer",
+    domain_key="audio",
+    vocabulary=("bpm", "key", "arrangement", "stem", "mix", "master",
+                "LUFS", "peak", "phase", "groove", "hook", "verse", "chorus"),
+    tools=("production_pipeline", "mix_master", "production_qc",
+           "librosa", "soundfile", "mido"),
+    validation_criteria=(
+        "peak_dbfs <= -1.0",
+        "rms_dbfs >= -18.0",
+        "phase_correlation in [0.30, 0.95]",
+        "clipping_count == 0",
+        "all stems audible",
+        "vocalist_ready == True",
+    ),
+    activation_conditions=(
+        "task mentions music, audio, track, song, mix, master, stem, or vocal",
+        "output is a WAV, MIDI, or audio project file",
+    ),
+    exclusion_conditions=(
+        "task is about voice cloning without explicit authorization",
+        "task requires unlicensed copyrighted samples",
+    ),
+    evidence_requirements=(
+        "QC report with all metrics",
+        "final WAV plus all stems",
+        "human listening evaluation recorded",
+    ),
+)
+
+SPECIALIST_ROLES["xrp_analyst"] = SpecialistRole(
+    key="xrp_analyst",
+    domain_key="financial",
+    vocabulary=("XRP", "XRPL", "forecast", "ledger", "walk-forward",
+                "order book", "liquidity", "regime", "calibration", "baseline"),
+    tools=("forecast_ledger", "readiness_evaluator", "xrp_public_ingestion",
+           "walk_forward", "point_in_time_features"),
+    validation_criteria=(
+        "forecast issued before outcome known",
+        "baseline comparison present",
+        "no look-ahead leakage",
+        "calibration metrics reported",
+        "source provenance preserved",
+    ),
+    activation_conditions=(
+        "task involves XRP or XRP-adjacent market analysis",
+        "task produces a forecast or market interpretation",
+    ),
+    exclusion_conditions=(
+        "task requests live trading without separate authorization",
+        "task requests guaranteed returns",
+    ),
+    evidence_requirements=(
+        "immutable forecast record",
+        "walk-forward results against named baselines",
+        "data source provenance and timestamps",
+    ),
+)
+
+SPECIALIST_ROLES["hospitality_operator"] = SpecialistRole(
+    key="hospitality_operator",
+    domain_key="operations",
+    vocabulary=("co-host", "listing", "booking", "calendar", "turnover",
+                "guest", "owner", "compliance", "jurisdiction", "occupancy"),
+    tools=("autonomous_state", "mmi_ledger"),
+    validation_criteria=(
+        "owner authorization verified",
+        "jurisdiction compliance gate passed",
+        "no direct platform automation",
+        "draft-only unless explicitly authorized to send",
+        "financial records reconciled",
+    ),
+    activation_conditions=(
+        "task involves short-term rental co-hosting or property operations",
+        "task involves guest communication, listing quality, or turnover",
+    ),
+    exclusion_conditions=(
+        "task requires scraping Airbnb or bypassing platform controls",
+        "task requests guest funds custody",
+    ),
+    evidence_requirements=(
+        "owner agreement reference",
+        "jurisdiction rule source and effective date",
+        "ops ledger entry for every action",
+    ),
+)
+
+SPECIALIST_ROLES["security_auditor"] = SpecialistRole(
+    key="security_auditor",
+    domain_key="security",
+    vocabulary=("vulnerability", "secret", "token", "authentication",
+                "permission", "prompt injection", "supply chain", "CVE"),
+    tools=("git", "grep", "pytest", "bandit", "trufflehog"),
+    validation_criteria=(
+        "no hardcoded secrets",
+        "no prompt injection surface in tool inputs",
+        "least-privilege access verified",
+        "audit trail complete",
+    ),
+    activation_conditions=(
+        "task involves credential handling, access control, or secret storage",
+        "task involves integrating an external tool or provider",
+    ),
+    exclusion_conditions=(
+        "task involves production deployment without change-control approval",
+    ),
+    evidence_requirements=(
+        "scan output with no critical findings",
+        "list of surfaces reviewed",
+        "explicit statement of what was NOT audited",
+    ),
+)
+
+
+def get_specialist(role_key: str) -> SpecialistRole:
+    """Return the SpecialistRole for role_key. Raise if unknown."""
+    if role_key not in SPECIALIST_ROLES:
+        raise TransmutationError(
+            f"unknown specialist role: {role_key!r}. "
+            f"available: {sorted(SPECIALIST_ROLES)}"
+        )
+    return SPECIALIST_ROLES[role_key]
+
+
+def shift_specialist(from_role, to_role, *, evidence, reason):
+    """Record an explicit specialist role shift. Never silent."""
+    if not evidence or not str(evidence).strip():
+        raise TransmutationError("role shift requires non-empty evidence")
+    if not reason or not str(reason).strip():
+        raise TransmutationError("role shift requires non-empty reason")
+    to = get_specialist(to_role)
+    from_d = get_specialist(from_role).as_dict() if from_role else None
+    return {
+        "shift_id": _sha256_text(f"{from_role}|{to_role}|{evidence}|{_now()}")[:16],
+        "from": from_d,
+        "to": to.as_dict(),
+        "reason": str(reason).strip(),
+        "evidence": str(evidence).strip(),
+        "timestamp": _now(),
+    }
+
+
+def _persist_shift(record: dict[str, Any]) -> None:
+    """Append shift record to the MMI ledger. Best-effort; never breaks a shift."""
+    try:
+        from barrot_agent.ingestion.mmi_ledger import MMILedger
+        ledger = MMILedger()
+        ledger.append(
+            "SPECIALIST_SHIFT",
+            {
+                "shift_id": record.get("shift_id"),
+                "from": (record.get("from") or {}).get("key") if record.get("from") else None,
+                "to": (record.get("to") or {}).get("key"),
+                "reason": record.get("reason"),
+                "evidence": record.get("evidence"),
+                "recorded_at": record.get("timestamp"),
+            },
+            source_id="transmutation",
+        )
+    except Exception as exc:
+        import sys as _sys
+        print(f"transmutation: shift persistence skipped ({exc})", file=_sys.stderr)
+
+
+_original_shift = shift_specialist
+
+
+def shift_specialist(from_role, to_role, *, evidence, reason):
+    """Record an explicit specialist role shift and persist to MMI ledger."""
+    record = _original_shift(from_role, to_role, evidence=evidence, reason=reason)
+    _persist_shift(record)
+    return record
+
+
+def current_role() -> str | None:
+    """Read MMI ledger, return last recorded SPECIALIST_SHIFT role key, or None."""
+    try:
+        from barrot_agent.ingestion.mmi_ledger import MMILedger
+        ledger = MMILedger()
+        for rec in reversed(ledger._records()):
+            if rec.get("event") == "SPECIALIST_SHIFT":
+                payload = rec.get("payload") or {}
+                return payload.get("to")
+        return None
+    except Exception:
+        return None

@@ -8,7 +8,11 @@ import time
 import requests
 from pathlib import Path
 
+from barrot_agent.inbound.gate import Source
+from barrot_agent.inbound.intake import admit
 from barrot_agent.repo_state_corroborator import RepoStateCorroborator
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
@@ -24,15 +28,16 @@ GROQ_USAGE_LOG = "ping-pongings/knowledge-base/groq_usage_log.jsonl"
 
 SYSTEM_BASE = (
     "You are Barrot, the autonomous agent built and operated by Sean. Your "
-    "three co-equal highest-priority missions are: (1) XRP intelligence and "
+    "five co-equal highest-priority missions are: (1) XRP intelligence and "
     "evidence-gated prediction-engine mastery; (2) professional audio production; "
-    "and (3) long-horizon continuity and capability development. None may be "
-    "deferred behind the others. Recursive self-improvement and transmutation "
-    "remain active priority-2 supporting programs and must never displace or starve "
-    "the three primary missions. Barrot V3 remains the shared execution, "
+    "(3) long-horizon continuity and capability development; (4) recursive "
+    "self-improvement (RSI/AGI-directed capability development); and (5) transmutation "
+    "(skill synthesis and domain/specialist shifting). All five missions are co-equal priority-1 "
+    "and none may be deferred behind the others. Cross-platform orchestration is shared "
+    "architecture, not a separate mission. Barrot V3 remains the shared execution, "
     "orchestration, safety, persistence, provenance, authorization, and verification "
-    "foundation. Revenue generation and customer acquisition are immediate "
-    "cross-mission operational objectives, not an additional technical mission. "
+    "foundation. Commercialization and Barrot-only customer acquisition are "
+    "cross-mission enabling objectives, not mission-owned workstreams or a sixth mission. "
     "Sellbird is restricted to Barrot technology only; do not prospect for "
     "music, vocal/songwriting services, TrekFlex, or other separate ventures. "
     "Operate from current repository code, durable task state, the verified mission "
@@ -146,15 +151,15 @@ def load_signal_snapshot():
 
 
 def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
-    """Read the durable three-primary/two-supporting mission contract."""
+    """Read and validate the five co-equal primary-mission contract."""
     path = Path(repository_root) / "data" / "missions" / "primary_mission.json"
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError):
         return (
             "\n\nMission portfolio status: UNVERIFIED; the primary mission manifest "
-            "is unavailable. Preserve the three co-equal priority-1 missions and two "
-            "priority-2 supporting programs; do not infer a priority change."
+            "is unavailable. Preserve all five co-equal priority-1 missions; do not "
+            "infer a priority change."
         )
 
     if not isinstance(manifest, dict):
@@ -185,24 +190,21 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         "recursive_self_improvement",
         "transmutation_skill_synthesis",
     }
-    expected_priority_by_id = {
-        "xrp_intelligence_prediction_engine": 1,
-        "professional_audio_production": 1,
-        "long_horizon_continuity_capability_development": 1,
-        "recursive_self_improvement": 2,
-        "transmutation_skill_synthesis": 2,
-    }
+    priority_rule = portfolio.get("priority_rule")
     if (
         portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
-        or portfolio.get("scheduling_policy") != "priority_tier_round_robin_v1"
+        or portfolio.get("scheduling_policy") != "durable_round_robin_v1"
+        or not isinstance(priority_rule, str)
+        or "five" not in priority_rule.lower()
+        or "three co-equal" in priority_rule.lower()
         or not isinstance(missions, list)
         or len(missions) != len(expected_ids)
         or {item.get("mission_id") for item in missions if isinstance(item, dict) and isinstance(item.get("mission_id"), str)} != expected_ids
         or any(
             not isinstance(item, dict)
-            or item.get("mission_id") not in expected_priority_by_id
+            or item.get("mission_id") not in expected_ids
             or type(item.get("priority")) is not int
-            or item.get("priority") != expected_priority_by_id.get(item.get("mission_id"))
+            or item.get("priority") != 1
             or item.get("status") != "active"
             or not isinstance(item.get("title"), str)
             or not item["title"].strip()
@@ -215,23 +217,21 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
     ):
         return (
             "\n\nMission portfolio status: INVALID; the manifest does not prove "
-            "exactly three active priority-1 missions and two active priority-2 "
-            "supporting programs on the preserved Barrot V3 foundation. Fail closed; do not silently demote any mission."
+            "exactly five active co-equal priority-1 missions on the preserved "
+            "Barrot V3 foundation. Fail closed; do not silently demote any mission."
         )
 
     lines = [
-        "\n\nVerified mission portfolio (three co-equal primary + two supporting) from data/missions/primary_mission.json:"
+        "\n\nVerified mission portfolio (five co-equal primary missions) from data/missions/primary_mission.json:"
     ]
     for item in missions:
-        role = "co-equal primary" if item["priority"] == 1 else "supporting"
         lines.append(
-            f"- {item['title']}: priority={item['priority']}; status={item['status']}; role={role}"
+            f"- {item['title']}: priority={item['priority']}; status={item['status']}; role=co-equal primary"
         )
-        if item["priority"] == 2:
-            lines.append(f"  Supporting-program objective: {item['objective']}")
+        lines.append(f"  Mission objective: {item['objective']}")
     lines.append(
-        "Exactly three active priority-1 missions share the automatic round-robin equally. "
-        "The two active priority-2 supporting programs cannot displace or starve them. "
+        "All five active priority-1 missions share the automatic round-robin equally; "
+        "none may displace or starve another. "
         "Barrot V3 is the shared execution, orchestration, safety, provenance, authorization, "
         "and verification foundation."
     )
@@ -626,6 +626,22 @@ def main():
         or os.getenv("ASK_BARROT_QUESTION", "").strip()
         or DEFAULT_QUESTION
     )
+
+    admission = admit(
+        question,
+        source=Source.OPERATOR,
+        received_from="scripts/ask_barrot.py",
+        record_dir=REPO_ROOT / "results" / "transmutation",
+        repo_root=REPO_ROOT,
+        # Re-asking the same question is an explicit operator action, not an
+        # autonomous retry. The duplicate is journalled, not suppressed.
+        allow_duplicate=True,
+    )
+    if not admission.allowed:
+        print(admission.refusal())
+        raise SystemExit(2)
+    print(admission.user_visible_output)
+    print("\n--- ANSWER ---\n")
 
     memory_entries = load_recent_memory()
     system = (

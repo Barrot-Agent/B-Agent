@@ -227,7 +227,8 @@ availability. It is an upper bound on what the gist can expose.
 | Kind | Adapter |
 |---|---|
 | `video` | `youtube-transcript-api` (English tracks) |
-| `paper` | arXiv API, PubMed E-utilities, OpenAlex API, OAI-PMH Dublin Core repositories |
+| `paper` | arXiv API, PubMed E-utilities, OpenAlex API |
+| `oai` | OAI-PMH Dublin Core repositories (`GetRecord` field extraction, bounded `ListRecords` harvest) |
 | `article` | Wikipedia action API (`explaintext`) |
 | `protocol` | protocols.io public-page JSON-LD (`Article` / `ScholarlyArticle`) |
 | `discussion` | Hacker News Algolia API |

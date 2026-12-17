@@ -95,8 +95,10 @@ def infer_kind(url: str) -> str:
     path = urllib.parse.urlsplit(url).path.lower()
     if "youtube.com" in host or "youtu.be" in host:
         return "video"
-    if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host or _looks_oai_pmh(url):
+    if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host:
         return "paper"
+    if _looks_oai_pmh(url):
+        return "oai"
     if host == "protocols.io" or host.endswith(".protocols.io"):
         return "protocol"
     if "wikipedia.org" in host:
@@ -161,7 +163,15 @@ class SourceFetcher:
             return self._youtube(item, kind)
         if kind == "protocol":
             return self._protocols(item, kind)
-        if kind == "paper" and _looks_oai_pmh(item.url):
+        if kind == "oai" or (kind == "paper" and _looks_oai_pmh(item.url)):
+            query = urllib.parse.parse_qsl(urllib.parse.urlsplit(item.url).query)
+            verb = next((v for k, v in query if k.lower() == "verb"), "")
+            if not verb:
+                raise FetchError(
+                    f"OAI-PMH URL must include verb= parameter: {item.url}"
+                )
+            if kind == "oai" and verb.lower() == "getrecord":
+                return self._oai(item, kind)
             return self._oai_pmh(item, kind)
         if kind == "paper":
             return self._paper(item, kind)
@@ -218,18 +228,25 @@ class SourceFetcher:
             raise FetchError(f"cannot extract arXiv id from {item.url}")
         arxiv_id = match.group(1)
         xml = self._get(f"https://export.arxiv.org/api/query?id_list={arxiv_id}")
-        title = _tag(xml, "title") or item.title or arxiv_id
-        summary = _tag(xml, "summary")
-        published = _tag(xml, "published")
+        # The Atom feed's top-level <title> is the query description
+        # (e.g. "arXiv Query: search_query=&id_list=..."). The paper's own
+        # title/summary/published live inside <entry>. Extract the entry
+        # block first so _tag doesn't grab the feed description.
+        entry_match = re.search(r"<entry[^>]*>(.*?)</entry>", xml, re.DOTALL)
+        entry = entry_match.group(1) if entry_match else xml
+        title = _tag(entry, "title") or item.title or arxiv_id
+        summary = _tag(entry, "summary")
+        published = _tag(entry, "published")
         if not summary:
             raise FetchError(f"empty arXiv abstract for {arxiv_id}")
+        authors = _all_tags(entry, "name")
         return Document(
             url=item.url,
             kind=kind,
             title=title,
             text=f"{title}\n\n{summary}",
             published=published,
-            extra={"arxiv_id": arxiv_id},
+            extra={"arxiv_id": arxiv_id, "authors": authors},
         )
 
     def _wikipedia(self, item: IngestItem, kind: str) -> Document:
@@ -334,6 +351,33 @@ class SourceFetcher:
             kind=kind,
             title=item.title or f"{owner}/{repo} README",
             text=text,
+        )
+
+    def _oai(self, item: IngestItem, kind: str) -> Document:
+        """OAI-PMH endpoint; URL must already include verb= parameters."""
+        if "verb=" not in item.url:
+            raise FetchError(f"OAI-PMH URL must include verb= parameter: {item.url}")
+        xml = self._get(item.url)
+        record_match = re.search(r"<record[^>]*>(.*?)</record>", xml, re.DOTALL)
+        if not record_match:
+            raise FetchError(f"no <record> in OAI-PMH response from {item.url}")
+        record = record_match.group(1)
+        title = (_tag(record, "dc:title") or _tag(record, "title")
+                 or item.title or "OAI-PMH record")
+        creators = _all_tags(record, "dc:creator") + _all_tags(record, "creator")
+        description = _tag(record, "dc:description") or _tag(record, "description")
+        date = _tag(record, "dc:date") or _tag(record, "date")
+        identifiers = _all_tags(record, "dc:identifier") + _all_tags(record, "identifier")
+        text = title + (f"\n\n{description}" if description else "")
+        if not text.strip() or text == "OAI-PMH record":
+            raise FetchError(f"empty OAI-PMH record from {item.url}")
+        return Document(
+            url=item.url,
+            kind=kind,
+            title=title,
+            text=text,
+            published=date,
+            extra={"creators": creators, "identifiers": identifiers},
         )
 
     def _protocols(self, item: IngestItem, kind: str) -> Document:

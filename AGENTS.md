@@ -110,7 +110,7 @@ Runtime locations currently documented:
 - `barrot_agent/inbound/gate.py`
 - `barrot_agent/inbound/intake.py`
 
-Records are append-only under `results/transmutation/`; the protocol itself does not execute an action. This is distinct from the quarantined code-variant utility in `scripts/transmute.py`. Reconfirm paths against the current tree before relying on them.
+Records are append-only under `results/transmutation/`; the protocol itself does not execute an action. This is distinct from the non-destructive code-variant utility in `scripts/transmute.py`, which evaluates variants in isolated copies and never deletes or moves one. Reconfirm paths against the current tree before relying on them.
 
 ## 8. Reporting and continuity
 

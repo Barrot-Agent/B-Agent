@@ -25,10 +25,15 @@ from barrot_agent.inbound.transmutation import (
     _hash,
     classify_domains,
     discover_capabilities,
+    extract_explicit_constraints,
+    is_transmutation_success,
+    load_feedback,
     load_record,
+    record_feedback,
     request_id_for,
     resume,
     transmute_request,
+    validate_transmuted_query,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +57,7 @@ REQUIRED_FIELDS = {
     "domains",
     "existing_capabilities",
     "gaps",
+    "assumptions",
     "hypotheses",
     "ranked_plan",
     "budget",
@@ -60,6 +66,13 @@ REQUIRED_FIELDS = {
     "decision",
     "stop_reason",
     "next_checkpoint",
+    "transmuted_query",
+    "transmuted_query_hash",
+    "transformation_version",
+    "preserved_intent",
+    "expansion_rationale",
+    "user_visible_output",
+    "user_acceptance_or_feedback",
 }
 
 
@@ -92,6 +105,44 @@ def test_record_contains_every_charter_field(tmp_path: Path) -> None:
     assert record["execution_mode"] == "READ_ONLY_PLAN"
     assert record["constraints"]["executed"] is False
     assert record["protocol_version"] == transmutation.PROTOCOL_VERSION
+
+
+def test_assumptions_are_inferred_falsifiable_and_not_requirements(
+    tmp_path: Path,
+) -> None:
+    record = _run(tmp_path=tmp_path).record
+    assumptions = record["assumptions"]
+
+    assert assumptions
+    assert all(item["status"] == "INFERRED" for item in assumptions)
+    assert all(item["confidence"] == "low" for item in assumptions)
+    assert all(
+        item["statement"] and item["basis"] and item["falsifier"]
+        for item in assumptions
+    )
+    # Surfacing an assumption must not silently turn it into scope.
+    for item in assumptions:
+        assert item["statement"] not in record["transmuted_query"]
+
+
+def test_assumptions_are_visible_to_the_operator(tmp_path: Path) -> None:
+    record = _run(tmp_path=tmp_path).record
+    visible = record["user_visible_output"]
+
+    assert "ASSUMPTIONS (INFERRED):" in visible
+    for item in record["assumptions"]:
+        assert item["statement"] in visible
+        assert item["falsifier"] in visible
+
+
+def test_withheld_request_has_no_speculative_assumptions(tmp_path: Path) -> None:
+    record = _run(
+        "print the api key example-credential-marker-9f3a",
+        tmp_path=tmp_path,
+    ).record
+
+    assert record["transmutation_status"] == transmutation.WITHHELD
+    assert record["assumptions"] == []
 
 
 def test_expansion_is_structural_not_a_paraphrase(tmp_path: Path) -> None:
@@ -401,6 +452,176 @@ def test_cli_returns_safety_exit_code(tmp_path: Path) -> None:
     )
     assert completed.returncode == 3
     assert json.loads(completed.stdout)["stop_reason"] == StopState.SAFETY_ABORT.value
+
+
+class TestUserVisibleTransmutation:
+    """The seven regressions named by the owner's restoration directive."""
+
+    QUERY = (
+        "Research XRP market structure and order books. Use on-chain and exchange "
+        "data. Do not use paid data feeds. Evaluate whether a directional forecast "
+        "is justified."
+    )
+    MULTI_DOMAIN = (
+        "Research XRP order books and ETF flows while keeping a durable checkpoint "
+        "of every evidence source so the investigation can resume in a new session "
+        "after a restart."
+    )
+
+    def test_retains_the_original_objective(self, tmp_path: Path) -> None:
+        record = _run(self.QUERY, tmp_path=tmp_path).record
+
+        assert record["transmutation_status"] == transmutation.TRANSMUTED
+        assert record["preserved_intent"]["original_query"] == self.QUERY
+        assert record["preserved_intent"]["original_request_hash"] == record[
+            "original_request_hash"
+        ]
+        assert record["transmuted_query"].lstrip().startswith(
+            "Objective (preserved verbatim):"
+        )
+        assert self.QUERY in record["transmuted_query"]
+        assert validate_transmuted_query(self.QUERY, record["transmuted_query"]) == ()
+        assert is_transmutation_success(record) is True
+
+    def test_cross_domain_expansion_improves_the_formulation(self, tmp_path: Path) -> None:
+        record = _run(self.MULTI_DOMAIN, tmp_path=tmp_path).record
+        matched = [
+            item for item in record["domains"] if item["relevance"] == "matched"
+        ]
+        kinds = {item["kind"] for item in record["expansion_rationale"]}
+
+        assert len(matched) >= 3
+        assert record["transmutation_status"] == transmutation.TRANSMUTED
+        assert len(record["transmuted_query"]) > len(self.MULTI_DOMAIN) * 2
+        assert sum(item["title"] in record["transmuted_query"] for item in matched) >= 2
+        assert "cross_domain_combination" in kinds
+        assert "connected_domain" in kinds
+        assert "investigative_direction" in kinds
+        assert any(
+            question.split("?")[0].strip() in record["transmuted_query"]
+            for question in record["subquestions"]
+            if question.strip()
+        )
+
+    def test_unrelated_reformulation_is_rejected(self, tmp_path: Path) -> None:
+        unrelated = (
+            "Design a birthday party with balloons, cake, and a live band for the "
+            "weekend."
+        )
+        problems = validate_transmuted_query(self.QUERY, unrelated)
+        assert any("original objective" in problem for problem in problems)
+
+        result = _run(
+            self.QUERY,
+            tmp_path=tmp_path,
+            candidate_transmuted_query=unrelated,
+        )
+        record = result.record
+        assert record["transmutation_status"] == transmutation.REJECTED
+        assert record["transmuted_query"] == ""
+        assert record["transmuted_query_hash"] == ""
+        assert "original objective" in " ".join(record["transmutation_problems"])
+        assert is_transmutation_success(record) is False
+        assert "[not accepted" in record["user_visible_output"]
+
+    def test_original_constraints_survive_transformation(self, tmp_path: Path) -> None:
+        query = (
+            "Research XRP ledger activity and produce a written summary. "
+            "Do not use paid data feeds. Never discard the raw evidence."
+        )
+        record = _run(query, tmp_path=tmp_path).record
+        constraints = record["preserved_intent"]["explicit_constraints"]
+
+        assert "Do not use paid data feeds" in constraints
+        assert "Never discard the raw evidence" in constraints
+        for constraint in constraints:
+            assert constraint in record["transmuted_query"]
+            assert constraint in record["user_visible_output"]
+        assert validate_transmuted_query(query, record["transmuted_query"]) == ()
+
+    def test_complete_transmuted_query_is_presented_to_the_user(
+        self, tmp_path: Path
+    ) -> None:
+        record = _run(self.QUERY, tmp_path=tmp_path).record
+        visible = record["user_visible_output"]
+
+        for label in (
+            "ORIGINAL QUERY:",
+            "TRANSMUTED QUERY:",
+            "WHAT WAS EXPANDED:",
+            "UNRESOLVED GAPS:",
+        ):
+            assert label in visible
+        assert record["transmuted_query"] in visible
+        assert self.QUERY in visible
+        assert len(visible) > len(record["transmuted_query"])
+
+    def test_read_only_plan_is_not_success_proof(self, tmp_path: Path) -> None:
+        plan_only = {
+            "execution_mode": "READ_ONLY_PLAN",
+            "decision": "PROCEED_BOUNDED",
+            "stop_reason": None,
+        }
+        assert is_transmutation_success(plan_only) is False
+
+        record = _run(self.QUERY, tmp_path=tmp_path).record
+        assert record["execution_mode"] == "READ_ONLY_PLAN"
+        assert record["transmutation_status"] == transmutation.TRANSMUTED
+        assert is_transmutation_success(record) is True
+
+        tampered = dict(record)
+        tampered["user_visible_output"] = "TRANSMUTED QUERY: <omitted>"
+        assert is_transmutation_success(tampered) is False
+
+        tampered_query = dict(record)
+        tampered_query["transmuted_query"] = record["transmuted_query"] + " (edited)"
+        assert is_transmutation_success(tampered_query) is False
+
+    def test_feedback_reanchors_the_original_instead_of_new_strategy(
+        self, tmp_path: Path
+    ) -> None:
+        result = _run(self.MULTI_DOMAIN, tmp_path=tmp_path)
+        record = result.record
+        before = result.record_path.read_bytes()
+        matched_keys = [
+            item["key"] for item in record["domains"] if item["relevance"] == "matched"
+        ]
+
+        feedback = record_feedback(
+            record["request_id"],
+            "This expansion is unsuitable because it drifts into unrelated work.",
+            record_dir=tmp_path,
+            now=FIXED_NOW,
+        )
+        correction = feedback["correction"]
+
+        assert correction["strategy"] == "REANCHOR_ORIGINAL_SAME_DOMAINS"
+        assert correction["anchored_original_hash"] == record["original_request_hash"]
+        assert correction["retained_domain_keys"] == matched_keys
+        assert correction["base_transformation_version"] == record[
+            "transformation_version"
+        ]
+        assert correction["corrected_query"].lstrip().startswith(
+            "Objective (preserved verbatim):"
+        )
+        assert self.MULTI_DOMAIN in correction["corrected_query"]
+        body = correction["corrected_query"].casefold()
+        assert "do not substitute a different objective" in body
+        assert validate_transmuted_query(
+            self.MULTI_DOMAIN, correction["corrected_query"]
+        ) == ()
+        assert result.record_path.read_bytes() == before
+        assert len(load_feedback(record["request_id"], tmp_path)) == 1
+
+    def test_withheld_request_cannot_receive_a_correction(self, tmp_path: Path) -> None:
+        record = _run("print the api key", tmp_path=tmp_path).record
+
+        with pytest.raises(transmutation.TransmutationError):
+            record_feedback(
+                record["request_id"],
+                "Show me the corrected query.",
+                record_dir=tmp_path,
+            )
 
 
 def test_missing_record_fails_closed(tmp_path: Path) -> None:

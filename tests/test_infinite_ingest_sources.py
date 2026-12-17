@@ -97,7 +97,7 @@ class SourceAdapterTests(unittest.TestCase):
             "verb=ListRecords&metadataPrefix=oai_dc"
         )
         doc = fetcher.fetch(IngestItem(url=url, kind="auto"))
-        self.assertEqual(doc.kind, "paper")
+        self.assertEqual(doc.kind, "oai")
         self.assertEqual(doc.extra["records_count"], 2)
         self.assertEqual(doc.extra["pages_fetched"], 2)
         self.assertEqual(doc.extra["oai_identifiers"], ["oai:repo:1", "oai:repo:2"])

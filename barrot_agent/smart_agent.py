@@ -47,6 +47,7 @@ logger = logging.getLogger(__name__)
 
 class AgentEventType(str, Enum):
     GOAL = "goal"  # Agent received the goal
+    TRANSMUTATION = "transmutation"  # Visible, expanded formulation of the request
     THINKING = "thinking"  # Agent is reasoning / planning
     PLAN = "plan"  # Full plan produced
     ACTION = "action"  # Starting a step / tool call
@@ -1106,6 +1107,19 @@ class SmartAgent:
                 )
                 return
             request_id = admission.request_id
+
+            # The transmuted query must be visible before any planning or tool
+            # use. It is the expanded formulation of the same request, not a plan.
+            yield AgentEvent(
+                type=AgentEventType.TRANSMUTATION,
+                content=admission.user_visible_output,
+                data={
+                    "request_id": admission.request_id,
+                    "transmutation_status": admission.transmutation_status,
+                    "transmuted_query": admission.transmuted_query,
+                    "transmuted_query_hash": admission.transmuted_query_hash,
+                },
+            )
 
         # 2 — Think / plan
         for i, thinking in enumerate(_THINKING_TEMPLATES, 1):

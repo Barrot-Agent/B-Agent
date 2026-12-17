@@ -60,6 +60,25 @@ class MMILedger:
 
         return True
 
+    def has_record(
+        self,
+        source_id: str | None = None,
+        event: str | None = None,
+    ) -> bool:
+        """Return True when a matching ledger entry already exists.
+
+        The lookup is read-only. A caller can use it to make an append
+        idempotent without weakening the hash-chain verification performed by
+        :meth:`append`.
+        """
+        for record in self._records():
+            if source_id is not None and record.get("source_id") != source_id:
+                continue
+            if event is not None and record.get("event") != event:
+                continue
+            return True
+        return False
+
     def append(
         self,
         event: str,

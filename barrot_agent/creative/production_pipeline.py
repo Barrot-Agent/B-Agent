@@ -11,6 +11,7 @@ import argparse
 import importlib.util
 import json
 import math
+import os
 import sys
 import wave
 from pathlib import Path
@@ -21,6 +22,8 @@ from .midi_export import export_midi
 from .musical_dna import MusicalEvent, MusicalManifest, MusicalSection
 from .production_brief import BriefError, load_brief
 from .production_qc import analyze_wav
+from .production_qc import vocalist_ready_check
+from .mix_master import mix_and_master
 
 SR = 44100
 BEATS_PER_BAR = 4
@@ -44,6 +47,29 @@ def _engine():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def _import_soundfile():
+    """Import soundfile, adding the interpreter's lib dir on Termux if needed.
+
+    Termux ships libsndfile in ``$PREFIX/lib`` but a non-Termux login shell does
+    not put that directory on the loader path, so ``ctypes.util.find_library``
+    returns None even though the library is installed.
+    """
+    try:
+        import soundfile as sf
+        return sf
+    except OSError:
+        libdir = Path(sys.prefix) / "lib"
+        if not libdir.is_dir():
+            raise
+        current = os.environ.get("LD_LIBRARY_PATH", "")
+        entries = [entry for entry in current.split(os.pathsep) if entry]
+        if str(libdir) not in entries:
+            os.environ["LD_LIBRARY_PATH"] = os.pathsep.join(
+                [str(libdir), *entries])
+        import soundfile as sf
+        return sf
 
 
 def _energy(name: str) -> float:
@@ -137,18 +163,101 @@ def _pan(kind: str, pitch: int, engine) -> float:
     return DEFAULT_PAN[kind]
 
 
+# GM percussion note -> kit.json role. Anything absent falls back to the synth,
+# so one missing sample degrades one hit instead of the whole drum stem.
+_GM_ROLE = {
+    35: "kick", 36: "kick", 37: "rim", 38: "snare", 40: "snare",
+    39: "clap", 42: "hat_closed", 44: "hat_closed", 46: "hat_open",
+    45: "tom", 47: "tom", 48: "tom", 50: "tom", 56: "cowbell",
+    54: "maraca", 70: "maraca", 62: "conga_low", 63: "conga_mid",
+    64: "conga_hi",
+}
+
+_KIT_CACHE: dict[str, np.ndarray] | None = None
+_KIT_LOADED = False
+_KIT_SOURCE: dict[str, object] = {"status": "not_loaded"}
+
+
+def _load_drum_kit() -> dict[str, np.ndarray] | None:
+    """Load `tracks/kits/pd/kit.json` once; return None when unavailable."""
+    global _KIT_CACHE, _KIT_LOADED, _KIT_SOURCE
+    if _KIT_LOADED:
+        return _KIT_CACHE
+    _KIT_LOADED = True
+    index_path = Path(__file__).resolve().parents[2] / "tracks" / "kits" / "pd" / "kit.json"
+    try:
+        sf = _import_soundfile()
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        kit: dict[str, np.ndarray] = {}
+        sources: dict[str, str] = {}
+        rates: dict[str, int] = {}
+        for role, name in index.items():
+            sample_path = (index_path.parent / name).resolve()
+            data, rate = sf.read(str(sample_path), dtype="float32",
+                                 always_2d=True)
+            mono = data.mean(axis=1)
+            if rate != SR:
+                import librosa
+
+                mono = librosa.resample(mono, orig_sr=rate, target_sr=SR)
+            peak = float(np.max(np.abs(mono))) if mono.size else 0.0
+            if peak <= 0.0:
+                raise ValueError(f"silent sample: {name}")
+            kit[role] = (mono / peak * 0.9).astype(np.float64)
+            sources[role] = str(sample_path)
+            rates[role] = int(rate)
+    except Exception as exc:  # the kit is optional; synth remains the fallback
+        print(f"production_pipeline: drum kit unavailable ({exc}); using synth",
+              file=sys.stderr)
+        _KIT_CACHE = None
+        _KIT_SOURCE = {
+            "status": "synth_fallback",
+            "index": str(index_path),
+            "reason": str(exc),
+        }
+        return None
+    _KIT_CACHE = kit
+    _KIT_SOURCE = {
+        "status": "loaded",
+        "index": str(index_path),
+        "roles": sorted(kit),
+        "sample_count": len(kit),
+        "sample_rates": rates,
+        "sources": sources,
+        "libsndfile_version": getattr(sf, "__libsndfile_version__", "unknown"),
+    }
+    return kit
+
+
+def _drum_kit_source() -> dict:
+    """Return a copy of the last drum-kit load report."""
+    return dict(_KIT_SOURCE)
+
+
+def _gm_to_role(gm: int) -> str | None:
+    """Map a GM percussion note to a kit.json role, or None if unmapped."""
+    return _GM_ROLE.get(int(gm))
+
+
 def _render(kind: str, events: list[dict], frames: int, bpm: float, engine) -> np.ndarray:
     buffer = np.zeros((frames, 2), dtype=np.float64)
     seconds_per_beat = 60.0 / bpm
     rng = np.random.default_rng(0)
+    kit = _load_drum_kit() if kind == "drums" else None
     for event in events:
         seconds = event["duration"] * seconds_per_beat
         if kind == "drums":
-            signal = engine.synth_drum(event["pitch"], event["velocity"], seconds, rng=rng)
-            # The raw synth can peak above full scale; normalise each hit and
-            # re-apply velocity so the kit has consistent gain staging.
-            signal = signal / max(1e-9, float(np.max(np.abs(signal))))
-            signal = signal * (event["velocity"] / 127.0)
+            role = _gm_to_role(event["pitch"])
+            sample = kit.get(role) if kit else None
+            if sample is not None:
+                # Kit one-shots are already peak-normalised; full decay is kept.
+                signal = sample * (event["velocity"] / 127.0)
+            else:
+                signal = engine.synth_drum(event["pitch"], event["velocity"], seconds, rng=rng)
+                # The raw synth can peak above full scale; normalise each hit and
+                # re-apply velocity so the kit has consistent gain staging.
+                signal = signal / max(1e-9, float(np.max(np.abs(signal))))
+                signal = signal * (event["velocity"] / 127.0)
         else:
             signal = engine.synth_mel(event["pitch"], event["velocity"], seconds, SYNTH_KIND[kind])
         start = int(round(event["beat"] * seconds_per_beat * SR))
@@ -208,7 +317,8 @@ def _manifest(brief: dict, part: dict, events: list[dict], sections: list[dict])
     )
 
 
-def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
+def produce(brief_path: str | Path, output_dir: str | Path, *,
+            gain_offset_db: float = 0.0) -> dict:
     """Render one brief into a new output directory; refuse a non-empty target."""
     brief = load_brief(brief_path)
     out = Path(output_dir)
@@ -241,12 +351,23 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
         _write_wav(out / "stems" / f"{part['name']}.wav", stem)
         export_midi(_manifest(brief, part, events, sections), out / "midi" / f"{part['name']}.mid")
 
+    _stem_capture = []
+
     mix = np.zeros((frames, 2), dtype=np.float64)
     for stem in stems.values():
         mix += stem
+        _stem_capture.append(stem)
     peak = float(np.max(np.abs(mix))) if mix.size else 0.0
     if peak > 0.98:
         mix *= 0.98 / peak
+    try:
+        _mixed, _mix_rep = mix_and_master({f"s{i}": s for i, s in enumerate(_stem_capture)}, sr=44100,
+                                          gain_offset_db=gain_offset_db)
+        (out / "mix_report.json").write_text(__import__("json").dumps(_mix_rep, indent=2), encoding="utf-8")
+        mix = _mixed
+        print(f"production_pipeline: mix chain applied")
+    except Exception as _e:
+        print(f"production_pipeline: mix chain skipped ({_e})")
     _write_wav(out / "instrumental.wav", mix)
 
     ceiling = 10.0 ** (brief["targets"]["peak_dbfs_max"] / 20.0)
@@ -255,6 +376,10 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
     _write_wav(out / "final.wav", mix * gain)
 
     qc = analyze_wav(out / "final.wav")
+    _ready, _blockers = vocalist_ready_check(qc)
+    qc["vocalist_ready"] = _ready
+    qc["blockers"] = _blockers
+    qc["drum_kit"] = _drum_kit_source()
     expected = round(brief["duration_bars"] * BEATS_PER_BAR * 60.0 / bpm, 6)
     qc.update(
         expected_duration_seconds=expected,
@@ -275,6 +400,7 @@ def produce(brief_path: str | Path, output_dir: str | Path) -> dict:
         "seed": brief["seed"],
         "sections": sections,
         "parts": brief["parts"],
+        "drum_kit": _drum_kit_source(),
         "master_gain": round(gain, 6),
     }
     (out / "arrangement.json").write_text(

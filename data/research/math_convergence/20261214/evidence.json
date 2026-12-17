@@ -1,0 +1,253 @@
+{
+  "bundle_version": "math-convergence-evidence/1",
+  "concepts": [
+    {
+      "concept_id": "algebra_group",
+      "domain": "abstract_algebra",
+      "label": "group",
+      "sources": [
+        "wikipedia_group"
+      ]
+    },
+    {
+      "concept_id": "category_group_object",
+      "domain": "category_theory",
+      "label": "group object",
+      "sources": [
+        "wikipedia_group_object",
+        "nlab_group_object"
+      ]
+    },
+    {
+      "concept_id": "algebra_monoid",
+      "domain": "abstract_algebra",
+      "label": "monoid",
+      "sources": [
+        "wikipedia_monoid"
+      ]
+    },
+    {
+      "concept_id": "category_monoid_object",
+      "domain": "category_theory",
+      "label": "monoid object",
+      "sources": [
+        "wikipedia_monoid_object",
+        "nlab_monoid_object"
+      ]
+    },
+    {
+      "concept_id": "algebra_magma",
+      "domain": "abstract_algebra",
+      "label": "magma",
+      "sources": [
+        "wikipedia_magma"
+      ]
+    }
+  ],
+  "created_at": "2026-12-14T14:34:43+00:00",
+  "discovery": {
+    "note": "Search results were used for discovery only; definitions were read from the canonical pages with web_url_read.",
+    "queries": [
+      "nLab group object internal group category theory",
+      "monoid object in a monoidal category definition nLab",
+      "group object arXiv internal group definition"
+    ]
+  },
+  "mcp_failures": [
+    {
+      "error": "MCP server process exited; docling namespace withdrawn for this session",
+      "operation": "convert_document_into_docling_document",
+      "server": "docling",
+      "uri": "https://arxiv.org/pdf/math/0212065"
+    }
+  ],
+  "mcp_servers_used": [
+    "searxng"
+  ],
+  "problems": [
+    {
+      "domain": "category_theory",
+      "observations": [
+        "wikipedia_group",
+        "wikipedia_group_object",
+        "nlab_group_object"
+      ],
+      "problem_id": "group_internalization"
+    },
+    {
+      "domain": "category_theory",
+      "observations": [
+        "wikipedia_monoid",
+        "wikipedia_monoid_object",
+        "nlab_monoid_object"
+      ],
+      "problem_id": "monoid_internalization"
+    }
+  ],
+  "retrieval_transport": "searxng_mcp.web_url_read",
+  "sources": [
+    {
+      "confidence": 0.6,
+      "excerpt": "together with a [[binary operation]]\n\u2026\n; Associativity : For all\n\u2026\n; Identity element :\n\u2026\n; Inverse element :",
+      "excerpt_sha256": "91fb795c939f15961fd49acbc69e4d156b11ee209247362a9cfc32758c48c2f6",
+      "feature_quotes": {
+        "claim:associativity": "; Associativity : For all",
+        "claim:binary_operation": "together with a [[binary operation]]",
+        "claim:identity": "; Identity element :",
+        "claim:inverse": "; Inverse element :"
+      },
+      "features": [
+        "claim:binary_operation",
+        "claim:associativity",
+        "claim:identity",
+        "claim:inverse"
+      ],
+      "parsed_scope": "quoted definition fragments (verbatim), concatenated with ellipses",
+      "publisher": "Wikipedia",
+      "retrieved_at": "2026-12-14T14:34:43+00:00",
+      "source_id": "wikipedia_group",
+      "statement": "A group is a set with an associative binary operation, a two-sided identity element, and two-sided inverses.",
+      "title": "Group (mathematics)",
+      "transport": "searxng_mcp.web_url_read",
+      "uri": "https://en.wikipedia.org/w/index.php?title=Group_(mathematics)&action=raw"
+    },
+    {
+      "confidence": 0.6,
+      "excerpt": "*''m'' : ''G'' &times; ''G'' \u2192 ''G'' (thought of as the \"group multiplication\")\n\u2026\n* ''m'' is associative\n\u2026\n* ''e'' is a two-sided unit of ''m''\n\u2026\n* ''inv'' is a two-sided inverse for ''m''",
+      "excerpt_sha256": "cb50354a122fdd069af5bdeaa821ecf3a23dd09c6ca5e21289f2dfe452deb139",
+      "feature_quotes": {
+        "claim:associativity": "* ''m'' is associative",
+        "claim:binary_operation": "*''m'' : ''G'' &times; ''G'' \u2192 ''G'' (thought of as the \"group multiplication\")",
+        "claim:identity": "* ''e'' is a two-sided unit of ''m''",
+        "claim:inverse": "* ''inv'' is a two-sided inverse for ''m''"
+      },
+      "features": [
+        "claim:binary_operation",
+        "claim:associativity",
+        "claim:identity",
+        "claim:inverse"
+      ],
+      "parsed_scope": "quoted definition fragments (verbatim), concatenated with ellipses",
+      "publisher": "Wikipedia",
+      "retrieved_at": "2026-12-14T14:34:43+00:00",
+      "source_id": "wikipedia_group_object",
+      "statement": "A group object is an object with multiplication, unit, and inverse morphisms satisfying associativity, unitality, and invertibility.",
+      "title": "Group object",
+      "transport": "searxng_mcp.web_url_read",
+      "uri": "https://en.wikipedia.org/w/index.php?title=Group_object&action=raw"
+    },
+    {
+      "confidence": 0.6,
+      "excerpt": "[binary operation](/nlab/show/binary+operation)\n\u2026\n([associativity](/nlab/show/associativity))\n\u2026\n[neutral element](/nlab/show/neutral+element)\n\u2026\n[inverse elements](/nlab/show/inverse+elements)",
+      "excerpt_sha256": "5a0370b723104777934f9161d27e4446a831c91355273a73b0aea73738045461",
+      "feature_quotes": {
+        "claim:associativity": "([associativity](/nlab/show/associativity))",
+        "claim:binary_operation": "[binary operation](/nlab/show/binary+operation)",
+        "claim:identity": "[neutral element](/nlab/show/neutral+element)",
+        "claim:inverse": "[inverse elements](/nlab/show/inverse+elements)"
+      },
+      "features": [
+        "claim:binary_operation",
+        "claim:associativity",
+        "claim:identity",
+        "claim:inverse"
+      ],
+      "parsed_scope": "quoted definition fragments (verbatim), concatenated with ellipses",
+      "publisher": "nLab",
+      "retrieved_at": "2026-12-14T14:34:43+00:00",
+      "source_id": "nlab_group_object",
+      "statement": "A group object internal to a category with finite products has a binary operation, a neutral element, and inverse elements, with associativity, unitality, and invertibility diagrams.",
+      "title": "group object",
+      "transport": "searxng_mcp.web_url_read",
+      "uri": "https://ncatlab.org/nlab/show/group+object"
+    },
+    {
+      "confidence": 0.6,
+      "excerpt": "equipped with a [[binary operation]]\n\u2026\n; Associativity: For all\n\u2026\n; Identity element: There exists an element",
+      "excerpt_sha256": "8ebc81438de6c841699fa61bb6f080403b2022a9cb5b93f61f9d0ab7eb1bffef",
+      "feature_quotes": {
+        "claim:associativity": "; Associativity: For all",
+        "claim:binary_operation": "equipped with a [[binary operation]]",
+        "claim:identity": "; Identity element: There exists an element"
+      },
+      "features": [
+        "claim:binary_operation",
+        "claim:associativity",
+        "claim:identity"
+      ],
+      "parsed_scope": "quoted definition fragments (verbatim), concatenated with ellipses",
+      "publisher": "Wikipedia",
+      "retrieved_at": "2026-12-14T14:34:43+00:00",
+      "source_id": "wikipedia_monoid",
+      "statement": "A monoid is a set with an associative binary operation and a two-sided identity element.",
+      "title": "Monoid",
+      "transport": "searxng_mcp.web_url_read",
+      "uri": "https://en.wikipedia.org/w/index.php?title=Monoid&action=raw"
+    },
+    {
+      "confidence": 0.6,
+      "excerpt": "called ''multiplication'',\n\u2026\nsuch that the pentagon\n\u2026\ncalled ''unit'',",
+      "excerpt_sha256": "722258896dd0f3f59bfad0c8157c62d6e9f185e5e73dac9224c47cef379d14a2",
+      "feature_quotes": {
+        "claim:associativity": "such that the pentagon",
+        "claim:binary_operation": "called ''multiplication'',",
+        "claim:identity": "called ''unit'',"
+      },
+      "features": [
+        "claim:binary_operation",
+        "claim:associativity",
+        "claim:identity"
+      ],
+      "parsed_scope": "quoted definition fragments (verbatim), concatenated with ellipses",
+      "publisher": "Wikipedia",
+      "retrieved_at": "2026-12-14T14:34:43+00:00",
+      "source_id": "wikipedia_monoid_object",
+      "statement": "A monoid object has a multiplication and a unit satisfying the pentagon and unitor diagrams.",
+      "title": "Monoid (category theory)",
+      "transport": "searxng_mcp.web_url_read",
+      "uri": "https://en.wikipedia.org/w/index.php?title=Monoid_(category_theory)&action=raw"
+    },
+    {
+      "confidence": 0.6,
+      "excerpt": "equipped with a multiplication\n\u2026\nsatisfying the **associative law**\n\u2026\nand a unit",
+      "excerpt_sha256": "4aeff1a12b61bf64a38a58e5e98907a0d58c16cd37fdc7f6652c2c9c60b559d4",
+      "feature_quotes": {
+        "claim:associativity": "satisfying the **associative law**",
+        "claim:binary_operation": "equipped with a multiplication",
+        "claim:identity": "and a unit"
+      },
+      "features": [
+        "claim:binary_operation",
+        "claim:associativity",
+        "claim:identity"
+      ],
+      "parsed_scope": "quoted definition fragments (verbatim), concatenated with ellipses",
+      "publisher": "nLab",
+      "retrieved_at": "2026-12-14T14:34:43+00:00",
+      "source_id": "nlab_monoid_object",
+      "statement": "A monoid in a monoidal category has a multiplication and a unit satisfying the associative law and the unit laws.",
+      "title": "monoid in a monoidal category",
+      "transport": "searxng_mcp.web_url_read",
+      "uri": "https://ncatlab.org/nlab/show/monoid+in+a+monoidal+category"
+    },
+    {
+      "confidence": 0.5,
+      "excerpt": "a magma consists of a [[Set (mathematics)|set]] equipped with a single [[binary operation]]",
+      "excerpt_sha256": "c3a05e4ebb9c48d73b933e6fe29287825076cec0ba2643d0c155bca0b8c88cbf",
+      "feature_quotes": {
+        "claim:binary_operation": "a magma consists of a [[Set (mathematics)|set]] equipped with a single [[binary operation]]"
+      },
+      "features": [
+        "claim:binary_operation"
+      ],
+      "parsed_scope": "quoted definition fragments (verbatim), concatenated with ellipses",
+      "publisher": "Wikipedia",
+      "retrieved_at": "2026-12-14T14:34:43+00:00",
+      "source_id": "wikipedia_magma",
+      "statement": "A magma is a set with a single binary operation and no other imposed properties.",
+      "title": "Magma (algebra)",
+      "transport": "searxng_mcp.web_url_read",
+      "uri": "https://en.wikipedia.org/w/index.php?title=Magma_(algebra)&action=raw"
+    }
+  ]
+}

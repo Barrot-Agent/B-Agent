@@ -6,6 +6,60 @@
 
 Welcome to **Barrot-Agent** - an intelligent agent system with advanced capabilities for data ingestion, prediction, and deployment.
 
+## 🧭 Missions and Architecture
+
+Barrot runs five **co-equal priority-1 missions**. They receive fair, persistent round-robin scheduling (`scheduling_policy: durable_round_robin_v1`, persisted cursor in `.barrot/autonomous_tasks/mission_portfolio.json`); none may be deferred, displaced, or starved. There is no priority-2 tier.
+
+| # | Mission | Canonical contract |
+|---|---|---|
+| 1 | XRP intelligence and prediction-engine mastery | [`data/missions/primary_mission.json`](data/missions/primary_mission.json) |
+| 2 | Professional audio production | `mission_portfolio.missions[1]` |
+| 3 | Long-horizon continuity and capability development | `mission_portfolio.missions[2]` |
+| 4 | Recursive self-improvement (RSI) | `mission_portfolio.missions[3]` |
+| 5 | Transmutation (skill synthesis and specialist shifting) | `mission_portfolio.missions[4]` |
+
+`data/missions/primary_mission.json` and `barrot_agent/data/missions/primary_mission.json` are kept byte-identical by test contract; `barrot_agent/orchestration/mission_registry.py` validates that exactly five missions are active at priority 1.
+
+**Execution flow.** Every request follows one path; there is no second brain, duplicate queue, or parallel ingestion framework:
+
+```
+inbound request
+  → transmutation record (original preserved, SHA-256, user-visible rewritten query)
+  → intake admission decision + append-only MMI ledger entry
+  → Barrot V3 orchestrator → existing tools and specialist capabilities
+  → MMI evidence/memory ledger → verification and governance
+```
+
+**Transmutation.** `barrot_agent/inbound/transmutation.py` preserves the exact original request, expands it into a bounded ranked plan with explicit clamps, and stops only at a declared state (`SUCCESS_VALIDATED`, `SUCCESS_WITH_LIMITATIONS`, `NO_MEANINGFUL_IMPROVEMENT`, `INCONCLUSIVE`, `BLOCKED_DEPENDENCY`, `BUDGET_EXHAUSTED`, `AUTHORIZATION_REQUIRED`, `SAFETY_ABORT`, `FAILED_REPRODUCIBLY`). Records are append-only under `results/transmutation/`. The protocol produces a plan; it never executes a consequential action and never promotes a hypothesis to evidence.
+
+**Intake boundary.** `barrot_agent/inbound/intake.py` admits a request only when the record shows `PROCEED_BOUNDED`, no stop reason, an allowing gate verdict, `READ_ONLY_PLAN` execution mode, and a validated, user-visible transmuted query anchored to the original hash. Every distinct outcome (admitted, refused, duplicate) gets one idempotent, hash-linked entry in `.barrot/mmi/execution_ledger.jsonl`; a failed ledger append refuses an otherwise allowed admission.
+
+**MMI ingestion contract** (`barrot_agent/ingestion/`) is the single ingestion path: `source + provenance → parsable scope → recursive depth → normalization → independent corroboration → contradiction preservation → gap analysis → reconciliation → learning → gated acquisition → proposed upgrade → tests → gated integration`. Provenance, publisher, version, retrieval time, artifact hash, parser identity, and partial-parse status are recorded with each observation. Barrot-generated content is never its own corroboration.
+
+#### Bounded source adapters
+
+`barrot_agent/infinite_ingest/sources.py` dispatches by URL and enforces bounded fetch, timeout, and payload limits. Discovery never implies acquisition, and acquisition never implies trust.
+
+| Kind | Source | Notes |
+|---|---|---|
+| `paper` | arXiv, PubMed, OpenAlex | Atom/XML or JSON metadata; empty abstract fails closed |
+| `oai` | OAI-PMH endpoints | `GetRecord` uses `_oai` extraction, list/identify verbs use `_oai_pmh`; an explicit `kind="paper"` on an OAI URL still routes to `_oai_pmh` |
+| `protocol` | protocols.io | JSON protocol extraction |
+| `video` | YouTube | Transcript via optional `youtube-transcript-api`; raises `AdapterUnavailable` when absent rather than inventing text |
+| `code` | GitHub | Repository/README extraction |
+| `web`/`wiki`/`hn` | generic, Wikipedia, Hacker News | Bounded text extraction |
+
+**Recursive self-improvement** (`barrot_agent/rsi/`) records baselines, candidate revisions, paired evaluations, independent evaluator identity, regression and security results, rollback paths, and retained failures. Nothing self-approves or patches a production model in place, and no AGI claim is made without an operational definition and reproducible evidence.
+
+**Code-variant transmutation** is separate from query transmutation: `scripts/transmute.py` builds variants in isolated copies, never overwrites the live target without `--apply`, and never deletes or moves a losing variant.
+
+### Verification status
+
+Honest current state, so the claims above are not read as broader than the evidence:
+
+- **Verified in this repository:** the mission contracts and their byte-identity test, transmutation/intake/MMI-ledger behaviour, the five-mission scheduler and cursor, the bounded ingestion adapters, and the audited coverage gates in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+- **Not verified:** live MCP connections (see below), any XRP directional forecast (issuance is fail-closed behind `xrp_forecast_readiness_v6` and remains `NOT_SATISFIED`), user acceptance of audio output, cross-host continuity transfer, and any deployment, publication, or customer result.
+
 ## 🦜 Barrot in OpenCode
 
 Barrot is the default OpenCode agent for this repository.
@@ -349,20 +403,27 @@ B-Agent/
 ├── barrot_agent/               # 🐍 Core Python package
 │   ├── agi/                    #   AGI reasoning, quantum entanglement, algorithms
 │   ├── analysis/               #   Email, vision, signal, character analysis
-│   ├── ingestion/              #   Data harvesting and knowledge ingestion
+│   ├── evolution/              #   Forecast ledger, calibration, point-in-time features
+│   ├── inbound/                #   Transmutation protocol, gate, intake boundary
+│   ├── infinite_ingest/        #   Bounded source adapters (arXiv, OAI-PMH, protocols.io, video)
+│   ├── ingestion/              #   MMI contract, execution, hash-linked ledger
 │   ├── monetization/           #   Revenue strategies, grants, MMI compiler
-│   ├── orchestration/          #   MCP coordination, sync, service bridges
+│   ├── orchestration/          #   MCP coordination, mission registry, sync, service bridges
 │   ├── rendering/              #   3D dataset absorption and rendering
+│   ├── rsi/                    #   Measured self-improvement evidence records
 │   ├── mcp_*.py                #   MCP integration framework (10-step pipeline)
 │   ├── smart_agent.py          #   Autonomous plan-act-observe agent
 │   ├── core.py                 #   BAgent application class
 │   ├── config.py               #   Pydantic configuration
 │   └── logger.py               #   Structured logging
+├── .barrot/                    # 🗂️ Durable runtime state (MMI ledger, autonomous tasks)
 ├── apex_lattice/               # 🔬 Static code analysis framework
 │   └── analyzers/              #   Architecture, security, performance analyzers
 ├── directive_platform/         # 🎯 Directive & session management platform
 ├── data/                       # 📦 Canonical JSON datasets & data registry
 ├── examples/                   # 📖 Usage examples for all modules
+├── experiments/                # 🧪 Bounded synthetic experiments (fixtures, not external validation)
+├── results/                    # 🧾 Append-only transmutation records
 ├── scripts/                    # 🔧 Operational and utility scripts
 ├── tests/                      # ✅ Test suite
 ├── ping-pongings/              # 🏓 22-agent entanglement system state
@@ -394,7 +455,7 @@ B-Agent/
 - **🎯 Unified AGI Orchestrator** - Coordinates all capabilities for general intelligence achievement
 - **⚡ Advanced Algorithms** - Computational efficiency optimization and intelligent algorithm selection
 - **📧 Email Intelligence** - Automated email analysis and information extraction
-- **🎯 MMI (Massive Micro Ingestion)** - High-impact data identification for AGI acceleration
+- **🎯 MMI (Massive Micro Ingestion)** - Canonical ingestion contract: provenance-preserving recursive parsing, independent corroboration, preserved contradictions, and a hash-linked execution ledger
 - **🐍 Dependency Micro-Ingestion** - Comprehensive Python/PyTorch/ML ecosystem knowledge extraction with 21+ packages
 - **🧬 Longevity Research Integration** - Aging mechanism ingestion, biomarker analytics, trial tracking, and reprogramming protocol optimization
 - **💰 Advanced Monetization** - Revolutionary automation-first revenue generation protocols
