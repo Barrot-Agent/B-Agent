@@ -1107,3 +1107,4 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 ## Sandboxed Cognition Promotions
 - [SUPPORTED `5e937b8380282654`] Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality (delta=+0.3600, ci95=[0.16, 0.56])
 - [SUPPORTED `5578b687face084c`] Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality (delta=+0.1600, ci95=[0.04, 0.32])
+- [SUPPORTED `c5f5a7966c67e1db`] Perturbing barrot_agent/science/sandbox_refiner.py:run_sandboxed_flywheel parameter max_cycles from 2 to 3 improves stability and output quality (delta=+0.2400, ci95=[0.08, 0.44])
