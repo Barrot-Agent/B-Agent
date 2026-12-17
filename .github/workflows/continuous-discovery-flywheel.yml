@@ -56,7 +56,7 @@ jobs:
           python -c "import json, os; from barrot_agent.science.sandbox_refiner import run_sandboxed_flywheel; res = run_sandboxed_flywheel(workspace='.', max_cycles=int(os.environ.get('MAX_CYCLES', '2')), base_trials=int(os.environ.get('DISCOVERY_TRIALS', '25')), promote=True); print(json.dumps(res, indent=2)); assert res['isolation_verified'] and res['ledger_verified']"
 
       - name: Upload synthesized discovery artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: continuous-discovery-synthesis-${{ github.run_number }}
           path: |
