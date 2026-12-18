@@ -1,8 +1,6 @@
 name: Continuous Discovery & Upgrade Flywheel
 
 on:
-  schedule:
-    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
       max_cycles:
@@ -22,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Hydrate discovery ledger from science/discovery-state
         run: |
@@ -34,7 +32,7 @@ jobs:
           fi
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.11"
 
@@ -57,7 +55,7 @@ jobs:
           python scripts/emit_bundle.py
 
       - name: Upload synthesized discovery artifacts
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: continuous-discovery-synthesis-${{ github.run_number }}
           path: |
