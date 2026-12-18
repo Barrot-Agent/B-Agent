@@ -113,3 +113,10 @@ data/telegram/
 .barrot/telegram_inbox.jsonl
 .barrot/telegram_offset.txt
 memory-bundles/*.tar.gz
+
+# Audio QC outputs — JSON summaries committable, WAV renders never
+tracks/builds/
+results/audio_qc/*/*.wav
+sandbox/flywheel_runs/
+results/answers/
+ping-pongings/knowledge-base/groq_usage_log.jsonl

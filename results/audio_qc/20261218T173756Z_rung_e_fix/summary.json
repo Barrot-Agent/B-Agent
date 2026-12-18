@@ -1,0 +1,36 @@
+{
+  "ts": "20261218T173756Z",
+  "best_variant": "raw",
+  "n_candidates": 3,
+  "n_passed": 3,
+  "n_ledger_events": 3,
+  "candidates": [
+    {
+      "transform": "DspTransform(gain_db=1.5, stereo_width=1.05, limiter_ceiling_db=-1.0, fade_seconds=0.0)",
+      "rms_db": -14.962,
+      "peak_db": -1.0,
+      "phase": 0.8175,
+      "passed": true,
+      "reasons": [],
+      "proposal_hash": "ea4152612eb291b05d47c5642e7bc4b39725c5f9f5647d26743a3511d14d31af"
+    },
+    {
+      "transform": "DspTransform(gain_db=2.5, stereo_width=1.1, limiter_ceiling_db=-1.0, fade_seconds=0.0)",
+      "rms_db": -13.93,
+      "peak_db": -1.0,
+      "phase": 0.8017,
+      "passed": true,
+      "reasons": [],
+      "proposal_hash": "2969d0f060aa31cfbb3b21864af0e095faaeb5002040d1780bd3dd7ecdc3317b"
+    },
+    {
+      "transform": "DspTransform(gain_db=0.5, stereo_width=1.0, limiter_ceiling_db=-1.2, fade_seconds=0.0)",
+      "rms_db": -15.997,
+      "peak_db": -1.2,
+      "phase": 0.833,
+      "passed": true,
+      "reasons": [],
+      "proposal_hash": "6d93420585aa9a24e90b85b1d53ebfc14dc8294bfb4b091af4fe7fbc660f4b09"
+    }
+  ]
+}
