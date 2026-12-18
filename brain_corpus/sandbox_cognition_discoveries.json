@@ -1,7 +1,7 @@
 {
   "domain": "Autonomous Cognition & Empirical Optimization",
   "subdomain": "Cross-Corroborated Sandboxed Discovery Matrix",
-  "description": "Cross-corroborated empirical synthesis across 118 sandboxed experiments (4 SUPPORTED with 95% CI > 0). Winners: Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality (delta=+0.3600); Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1.5 to 2.25 improves stability and output quality (delta=+0.2727); Perturbing barrot_agent/science/sandbox_refiner.py:run_sandboxed_flywheel parameter max_cycles from 2 to 3 improves stability and output quality (delta=+0.2400); Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality (delta=+0.1600). Subsystem matrix: agi(0/4 supported, mean_delta=-0.0455), analysis(0/1 supported, mean_delta=+0.0400), barrot_agent(0/18 supported, mean_delta=+0.0345), cognition(0/2 supported, mean_delta=-0.0200), creative(0/1 supported, mean_delta=+0.1600), evolution(0/2 supported, mean_delta=+0.0800), experiments(0/6 supported, mean_delta=+0.0655), inbound(0/1 supported, mean_delta=+0.0800), infinite_ingest(0/3 supported, mean_delta=+0.0400), ingestion(0/8 supported, mean_delta=-0.0050), monetization(0/2 supported, mean_delta=+0.1000), orchestration(0/9 supported, mean_delta=+0.0044), refinement(0/1 supported, mean_delta=+0.1200), rendering(0/32 supported, mean_delta=+0.0223), repository(0/3 supported, mean_delta=+0.0303), science(2/12 supported, mean_delta=+0.0652), tools(0/9 supported, mean_delta=+0.0024), trading(2/4 supported, mean_delta=+0.1282).",
+  "description": "Cross-corroborated empirical synthesis across 128 sandboxed experiments (4 SUPPORTED with 95% CI > 0). Winners: Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality (delta=+0.3600); Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1.5 to 2.25 improves stability and output quality (delta=+0.2727); Perturbing barrot_agent/science/sandbox_refiner.py:run_sandboxed_flywheel parameter max_cycles from 2 to 3 improves stability and output quality (delta=+0.2400); Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality (delta=+0.1600). Subsystem matrix: agi(0/4 supported, mean_delta=-0.0455), analysis(0/1 supported, mean_delta=+0.0400), barrot_agent(0/18 supported, mean_delta=+0.0345), cognition(0/2 supported, mean_delta=-0.0200), creative(0/1 supported, mean_delta=+0.1600), evolution(0/2 supported, mean_delta=+0.0800), experiments(0/10 supported, mean_delta=+0.0665), inbound(0/1 supported, mean_delta=+0.0800), infinite_ingest(0/3 supported, mean_delta=+0.0400), ingestion(0/9 supported, mean_delta=+0.0158), monetization(0/3 supported, mean_delta=+0.0970), orchestration(0/10 supported, mean_delta=+0.0040), refinement(0/1 supported, mean_delta=+0.1200), rendering(0/35 supported, mean_delta=+0.0204), repository(0/3 supported, mean_delta=+0.0303), science(2/12 supported, mean_delta=+0.0652), tools(0/9 supported, mean_delta=+0.0024), trading(2/4 supported, mean_delta=+0.1282).",
   "key_concepts": [
     "5e937b8380282654: Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality (delta=+0.3600, ci95=[0.16, 0.56])",
     "d5ab3d85a648c403: Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1.5 to 2.25 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])",
@@ -13,12 +13,12 @@
     "subsystem:cognition total=2 supported=0 rejected=0 mean_delta=-0.0200",
     "subsystem:creative total=1 supported=0 rejected=0 mean_delta=+0.1600",
     "subsystem:evolution total=2 supported=0 rejected=0 mean_delta=+0.0800",
-    "subsystem:experiments total=6 supported=0 rejected=0 mean_delta=+0.0655",
+    "subsystem:experiments total=10 supported=0 rejected=0 mean_delta=+0.0665",
     "subsystem:inbound total=1 supported=0 rejected=0 mean_delta=+0.0800",
     "subsystem:infinite_ingest total=3 supported=0 rejected=0 mean_delta=+0.0400",
-    "subsystem:ingestion total=8 supported=0 rejected=0 mean_delta=-0.0050",
-    "subsystem:monetization total=2 supported=0 rejected=0 mean_delta=+0.1000",
-    "subsystem:orchestration total=9 supported=0 rejected=0 mean_delta=+0.0044"
+    "subsystem:ingestion total=9 supported=0 rejected=0 mean_delta=+0.0158",
+    "subsystem:monetization total=3 supported=0 rejected=0 mean_delta=+0.0970",
+    "subsystem:orchestration total=10 supported=0 rejected=0 mean_delta=+0.0040"
   ],
   "frameworks": [
     "agi",
@@ -40,7 +40,7 @@
     "tools",
     "trading"
   ],
-  "ingested_at": "2026-12-17T01:52:55.047018+00:00",
+  "ingested_at": "2026-12-18T05:08:02.394642+00:00",
   "supported_records": [
     {
       "signature": "5e937b8380282654",
@@ -135,11 +135,11 @@
       "mean_delta": 0.08
     },
     "experiments": {
-      "total": 6,
+      "total": 10,
       "supported": 0,
-      "inconclusive": 6,
+      "inconclusive": 10,
       "rejected": 0,
-      "mean_delta": 0.065455
+      "mean_delta": 0.066545
     },
     "inbound": {
       "total": 1,
@@ -156,25 +156,25 @@
       "mean_delta": 0.04
     },
     "ingestion": {
-      "total": 8,
-      "supported": 0,
-      "inconclusive": 8,
-      "rejected": 0,
-      "mean_delta": -0.005
-    },
-    "monetization": {
-      "total": 2,
-      "supported": 0,
-      "inconclusive": 2,
-      "rejected": 0,
-      "mean_delta": 0.1
-    },
-    "orchestration": {
       "total": 9,
       "supported": 0,
       "inconclusive": 9,
       "rejected": 0,
-      "mean_delta": 0.004444
+      "mean_delta": 0.015758
+    },
+    "monetization": {
+      "total": 3,
+      "supported": 0,
+      "inconclusive": 3,
+      "rejected": 0,
+      "mean_delta": 0.09697
+    },
+    "orchestration": {
+      "total": 10,
+      "supported": 0,
+      "inconclusive": 10,
+      "rejected": 0,
+      "mean_delta": 0.004
     },
     "refinement": {
       "total": 1,
@@ -184,11 +184,11 @@
       "mean_delta": 0.12
     },
     "rendering": {
-      "total": 32,
+      "total": 35,
       "supported": 0,
-      "inconclusive": 31,
+      "inconclusive": 34,
       "rejected": 1,
-      "mean_delta": 0.022273
+      "mean_delta": 0.020364
     },
     "repository": {
       "total": 3,
