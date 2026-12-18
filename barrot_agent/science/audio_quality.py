@@ -6,7 +6,10 @@ import numpy as np
 BAND_RANGES_HZ = {"sub": (0.0, 60.0), "bass": (60.0, 250.0), "mid": (250.0, 2000.0), "presence": (2000.0, 6000.0), "air": (6000.0, 24000.0)}
 
 def read_wav(path: str | pathlib.Path) -> tuple[np.ndarray, int]:
-    from scipy.io import wavfile
+    try:
+        from scipy.io import wavfile
+    except ImportError as exc:
+        raise RuntimeError("scipy is required to read WAV files") from exc
     sr, data = wavfile.read(str(path))
     arr = np.asarray(data, dtype=np.float64)
     if data.dtype == np.int16: arr /= 32768.0

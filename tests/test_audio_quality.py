@@ -1,4 +1,5 @@
 from __future__ import annotations
+import pytest
 import math, pathlib, struct, wave, numpy as np
 from barrot_agent.science.audio_quality import analyze_samples, analyze_wav, apply_transform, assess_audio_improvement, write_wav
 
@@ -39,7 +40,7 @@ def test_segment_sweep_twenty_conditions(tmp_path):
     assert res["n_conditions"] == 20 and res["passed"] is True and res["clipping_total"] == 0
 
 def test_read_wav_supports_float32(tmp_path):
-    from scipy.io import wavfile
+    wavfile = pytest.importorskip("scipy.io.wavfile")
     w = tmp_path / "f32.wav"; sr = 16000
     sig = (0.5 * np.sin(2.0 * math.pi * 440.0 * (np.arange(4000) / sr))).astype(np.float32)
     wavfile.write(str(w), sr, sig)
