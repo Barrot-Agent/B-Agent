@@ -1,6 +1,8 @@
 name: Continuous Discovery & Upgrade Flywheel
 
 on:
+  schedule:
+    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
       max_cycles:
