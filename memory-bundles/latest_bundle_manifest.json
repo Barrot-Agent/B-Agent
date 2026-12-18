@@ -1,10 +1,10 @@
 {
-  "bundle_id": "barrot-bundle-20261217T015527Z",
-  "created_at": "2026-12-17T01:55:27.954151+00:00",
-  "git_head": "3f4bda3f0",
-  "archive_file": "memory-bundles/barrot-bundle-20261217T015527Z-3f4bda3f0.tar.gz",
-  "archive_sha256": "37a31b61f1ee6781bc1c4e10edf14329b6d79a6d0edbc7072fcff30a33623640",
-  "archive_bytes": 72702,
+  "bundle_id": "barrot-bundle-20261218T050802Z",
+  "created_at": "2026-12-18T05:08:02.645621+00:00",
+  "git_head": "cf634e796",
+  "archive_file": "memory-bundles/barrot-bundle-20261218T050802Z-cf634e796.tar.gz",
+  "archive_sha256": "13da47f39b2dc4b97f84eb3c5d5133b88abc0491605c6db50badbed93416025d",
+  "archive_bytes": 74579,
   "files_included": 8,
   "cognition_summary": {
     "supported_count": 4,
@@ -19,23 +19,23 @@
   "artifacts": [
     {
       "path": "brain_corpus/sandbox_cognition_discoveries.json",
-      "bytes": 8048,
-      "sha256": "a2b3479cbc835148473e824290e2a58d533bb2467f3f7115267b987fa2c52e84"
+      "bytes": 8059,
+      "sha256": "0412046eb205bb3a10d71ea8ab11c32f5f3d26f8c59471ccae6b9437e15b2dec"
     },
     {
       "path": ".barrot/mmi/execution_ledger.jsonl",
-      "bytes": 154226,
-      "sha256": "d87215e50ff21eebc52d5b23c25ebfa0fcf558d1ccf79903e771e9ce378ac9a7"
+      "bytes": 167873,
+      "sha256": "c4f6fd69d20f7f269bcb0b4fa056d52e4fc5f757f455655ef97a1c40bfefe16c"
     },
     {
       "path": ".barrot/science/synthesis_manifest.json",
-      "bytes": 9387,
-      "sha256": "7da35fbb55bff3e2477e8ce46524cf4bdcbd91e6f177f58fc07574ee520972bd"
+      "bytes": 9471,
+      "sha256": "9bb6debefd2d9b28e64b3849a64f8bf965e0c3c707b593945faaa99db6303562"
     },
     {
       "path": ".barrot/science/termux_sync_status.json",
       "bytes": 272,
-      "sha256": "a0f4267f24a49000dba5e67105f12eb0ae2798336fa6065024ab1c956f8cc54c"
+      "sha256": "ef758b5f11be1101602683f4bec415eff2e3895920ef5f6eb9bcf0c41123ad6e"
     },
     {
       "path": "MEMORY.md",
