@@ -85,6 +85,142 @@ class GitHubAppAuth:
         return bool(self.app_id and self.private_key and self.installation_id)
 
 
+def _load_repo_awareness_block() -> str:
+    """Load compact repository capability manifest and verified discoveries."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    blocks = []
+
+    manifest_path = root / "brain_corpus" / "repo_capabilities_manifest.json"
+    if manifest_path.exists():
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            subsystems = data.get("subsystems", {})
+            lines = [f"REPO CAPABILITIES ({data.get('repository', 'B-Agent')}, modules_scanned={data.get('modules_scanned')}):"]
+            for group, items in subsystems.items():
+                lines.append(f"- {group}: " + "; ".join(items))
+            blocks.append("\n".join(lines))
+        except Exception:
+            pass
+
+    disc_path = root / "brain_corpus" / "sandbox_cognition_discoveries.json"
+    if disc_path.exists():
+        try:
+            disc = json.loads(disc_path.read_text(encoding="utf-8"))
+            entries = disc if isinstance(disc, list) else disc.get("supported_records", [])
+            if entries:
+                recent = [str(e.get("hypothesis_id") or e.get("id") or e)[:120] for e in entries[-5:]]
+                blocks.append("RECENT VERIFIED DISCOVERIES: " + ", ".join(recent))
+        except Exception:
+            pass
+
+    return "\n\n".join(blocks)
+
+
+def _load_repo_awareness_block() -> str:
+    """Load compact repository capability manifest and verified discoveries."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    blocks = []
+
+    manifest_path = root / "brain_corpus" / "repo_capabilities_manifest.json"
+    if manifest_path.exists():
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            subsystems = data.get("subsystems", {})
+            lines = [f"REPO CAPABILITIES ({data.get('repository', 'B-Agent')}, modules_scanned={data.get('modules_scanned')}):"]
+            for group, items in subsystems.items():
+                lines.append(f"- {group}: " + "; ".join(items))
+            blocks.append("\n".join(lines))
+        except Exception:
+            pass
+
+    disc_path = root / "brain_corpus" / "sandbox_cognition_discoveries.json"
+    if disc_path.exists():
+        try:
+            disc = json.loads(disc_path.read_text(encoding="utf-8"))
+            entries = disc if isinstance(disc, list) else disc.get("supported_records", [])
+            if entries:
+                recent = [str(e.get("hypothesis_id") or e.get("id") or e)[:120] for e in entries[-5:]]
+                blocks.append("RECENT VERIFIED DISCOVERIES: " + ", ".join(recent))
+        except Exception:
+            pass
+
+    return "\n\n".join(blocks)
+
+
+def _load_repo_awareness_block() -> str:
+    """Load compact repository capability manifest and verified discoveries."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    blocks = []
+
+    manifest_path = root / "brain_corpus" / "repo_capabilities_manifest.json"
+    if manifest_path.exists():
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            subsystems = data.get("subsystems", {})
+            lines = [f"REPO CAPABILITIES ({data.get('repository', 'B-Agent')}, modules_scanned={data.get('modules_scanned')}):"]
+            for group, items in subsystems.items():
+                lines.append(f"- {group}: " + "; ".join(items))
+            blocks.append("\n".join(lines))
+        except Exception:
+            pass
+
+    disc_path = root / "brain_corpus" / "sandbox_cognition_discoveries.json"
+    if disc_path.exists():
+        try:
+            disc = json.loads(disc_path.read_text(encoding="utf-8"))
+            entries = disc if isinstance(disc, list) else disc.get("supported_records", [])
+            if entries:
+                recent = [str(e.get("hypothesis_id") or e.get("id") or e)[:120] for e in entries[-5:]]
+                blocks.append("RECENT VERIFIED DISCOVERIES: " + ", ".join(recent))
+        except Exception:
+            pass
+
+    return "\n\n".join(blocks)
+
+
+def _load_repo_awareness_block() -> str:
+    """Load compact repository capability manifest and verified discoveries."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    blocks = []
+
+    manifest_path = root / "brain_corpus" / "repo_capabilities_manifest.json"
+    if manifest_path.exists():
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            subsystems = data.get("subsystems", {})
+            lines = [f"REPO CAPABILITIES ({data.get('repository', 'B-Agent')}, modules_scanned={data.get('modules_scanned')}):"]
+            for group, items in subsystems.items():
+                lines.append(f"- {group}: " + "; ".join(items))
+            blocks.append("\n".join(lines))
+        except Exception:
+            pass
+
+    disc_path = root / "brain_corpus" / "sandbox_cognition_discoveries.json"
+    if disc_path.exists():
+        try:
+            disc = json.loads(disc_path.read_text(encoding="utf-8"))
+            entries = disc if isinstance(disc, list) else disc.get("supported_records", [])
+            if entries:
+                recent = [str(e.get("hypothesis_id") or e.get("id") or e)[:120] for e in entries[-5:]]
+                blocks.append("RECENT VERIFIED DISCOVERIES: " + ", ".join(recent))
+        except Exception:
+            pass
+
+    return "\n\n".join(blocks)
+
+
 class BarrotBrain:
     """
     Drop-in brain for any Barrot module.
@@ -159,38 +295,7 @@ class BarrotBrain:
         return response
 
 
-def _load_repo_awareness_block() -> str:
-    """Load compact repository capability manifest and verified discoveries."""
-    import json
-    from pathlib import Path
 
-    root = Path(__file__).resolve().parent.parent
-    blocks = []
-
-    manifest_path = root / "brain_corpus" / "repo_capabilities_manifest.json"
-    if manifest_path.exists():
-        try:
-            data = json.loads(manifest_path.read_text(encoding="utf-8"))
-            subsystems = data.get("subsystems", {})
-            lines = [f"REPO CAPABILITIES ({data.get('repository', 'B-Agent')}, modules_scanned={data.get('modules_scanned')}):"]
-            for group, items in subsystems.items():
-                lines.append(f"- {group}: " + "; ".join(items))
-            blocks.append("\n".join(lines))
-        except Exception:
-            pass
-
-    disc_path = root / "brain_corpus" / "sandbox_cognition_discoveries.json"
-    if disc_path.exists():
-        try:
-            disc = json.loads(disc_path.read_text(encoding="utf-8"))
-            entries = disc if isinstance(disc, list) else disc.get("supported_records", [])
-            if entries:
-                recent = [str(e.get("hypothesis_id") or e.get("id") or e)[:120] for e in entries[-5:]]
-                blocks.append("RECENT VERIFIED DISCOVERIES: " + ", ".join(recent))
-        except Exception:
-            pass
-
-    return "\n\n".join(blocks)
 
     def think(self, message: str, history: list = None, system: str = None) -> str:
         base_system = system or SYSTEM_PROMPT
