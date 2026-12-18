@@ -6,14 +6,14 @@ import numpy as np
 BAND_RANGES_HZ = {"sub": (0.0, 60.0), "bass": (60.0, 250.0), "mid": (250.0, 2000.0), "presence": (2000.0, 6000.0), "air": (6000.0, 24000.0)}
 
 def read_wav(path: str | pathlib.Path) -> tuple[np.ndarray, int]:
-    with wave.open(str(path), "rb") as wf:
-        ch, sw, sr, nf = wf.getnchannels(), wf.getsampwidth(), wf.getframerate(), wf.getnframes()
-        raw = wf.readframes(nf)
-    if sw != 2:
-        raise ValueError(f"Expected 16-bit PCM, got {sw} bytes")
-    if nf == 0:
-        return np.zeros((ch, 0), dtype=np.float64), sr
-    return (np.frombuffer(raw, dtype="<i2").astype(np.float64) / 32768.0).reshape(nf, ch).T.copy(), sr
+    from scipy.io import wavfile
+    sr, data = wavfile.read(str(path))
+    arr = np.asarray(data, dtype=np.float64)
+    if data.dtype == np.int16: arr /= 32768.0
+    elif data.dtype == np.int32: arr /= 2147483648.0
+    elif data.dtype == np.uint8: arr = (arr - 128.0) / 128.0
+    arr = arr[np.newaxis, :] if arr.ndim == 1 else arr.T.copy()
+    return arr, int(sr)
 
 def write_wav(path: str | pathlib.Path, samples: np.ndarray, sr: int) -> None:
     p = pathlib.Path(path)

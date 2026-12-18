@@ -37,3 +37,11 @@ def test_segment_sweep_twenty_conditions(tmp_path):
     w = tmp_path / "song.wav"; _sine(w, amp=0.3)
     res = run_segment_sweep(w, n_segments=20, transform={"gain_db": 1.5, "limiter_ceiling_db": -1.0})
     assert res["n_conditions"] == 20 and res["passed"] is True and res["clipping_total"] == 0
+
+def test_read_wav_supports_float32(tmp_path):
+    from scipy.io import wavfile
+    w = tmp_path / "f32.wav"; sr = 16000
+    sig = (0.5 * np.sin(2.0 * math.pi * 440.0 * (np.arange(4000) / sr))).astype(np.float32)
+    wavfile.write(str(w), sr, sig)
+    m = analyze_wav(w)
+    assert m["clipping_count"] == 0 and m["sample_rate"] == sr
