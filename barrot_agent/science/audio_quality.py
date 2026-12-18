@@ -66,3 +66,25 @@ def assess_audio_improvement(before: dict[str, Any], after: dict[str, Any], min_
     if after["phase_correlation"] < min_phase_correlation: reasons.append("phase")
     if not (target_rms_band_db[0] <= after["rms_db"] <= target_rms_band_db[1]): reasons.append("rms_band")
     return {"passed": not reasons, "reasons": reasons, "deltas": {"rms_db": round(after["rms_db"] - before["rms_db"], 3), "crest_db": round(after["crest_db"] - before["crest_db"], 3), "phase_correlation": round(after["phase_correlation"] - before["phase_correlation"], 6)}}
+
+def run_segment_sweep(wav_path: str | pathlib.Path, n_segments: int = 20, transform: dict[str, Any] | None = None) -> dict[str, Any]:
+    samples, sr = read_wav(wav_path)
+    nf = samples.shape[1]
+    if nf == 0: raise ValueError("Empty WAV")
+    step = max(1, nf // n_segments)
+    deltas, phases, clips = [], [], 0
+    for i in range(n_segments):
+        seg = samples[:, i * step : (nf if i == n_segments - 1 else min(nf, (i + 1) * step))]
+        b, a = analyze_samples(seg, sr), analyze_samples(apply_transform(seg, sr, transform), sr)
+        deltas.append(round(a["rms_db"] - b["rms_db"], 3)); phases.append(a["phase_correlation"]); clips += int(a["clipping_count"])
+    rng = random.Random(42)
+    boots = sorted(statistics.mean(rng.choices(deltas, k=len(deltas))) for _ in range(1000))
+    return {"accounting": f"{n_segments} conditions x 1 measurement each = {n_segments} measurements", "n_conditions": n_segments, "passed": clips == 0 and min(phases) >= 0.5, "clipping_total": clips, "min_phase_correlation": min(phases), "rms_delta_summary": {"mean": round(statistics.mean(deltas), 3), "descriptive_p025_p975": [round(boots[25], 3), round(boots[975], 3)]}}
+
+def main() -> None:
+    ap = argparse.ArgumentParser(); ap.add_argument("--input", required=True); ap.add_argument("--sweep", action="store_true"); ap.add_argument("--n", type=int, default=20); ap.add_argument("--gain-db", type=float, default=1.5); ap.add_argument("--stereo-width", type=float, default=1.05)
+    args = ap.parse_args()
+    res = run_segment_sweep(args.input, args.n, {"gain_db": args.gain_db, "limiter_ceiling_db": -1.0, "stereo_width": args.stereo_width}) if args.sweep else analyze_wav(args.input)
+    print(json.dumps(res, indent=2))
+
+if __name__ == "__main__": main()

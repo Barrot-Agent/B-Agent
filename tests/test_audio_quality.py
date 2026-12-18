@@ -31,3 +31,9 @@ def test_limiter_gate():
     after = analyze_samples(out, sr)
     assert after["clipping_count"] == 0 and after["peak_db"] <= -0.99
     assert assess_audio_improvement(analyze_samples(orig, sr), after, target_rms_band_db=(-24.0, -1.0))["passed"] is True
+
+def test_segment_sweep_twenty_conditions(tmp_path):
+    from barrot_agent.science.audio_quality import run_segment_sweep
+    w = tmp_path / "song.wav"; _sine(w, amp=0.3)
+    res = run_segment_sweep(w, n_segments=20, transform={"gain_db": 1.5, "limiter_ceiling_db": -1.0})
+    assert res["n_conditions"] == 20 and res["passed"] is True and res["clipping_total"] == 0
