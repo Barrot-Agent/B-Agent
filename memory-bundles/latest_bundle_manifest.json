@@ -1,11 +1,11 @@
 {
-  "bundle_id": "barrot-bundle-20261218T050802Z",
-  "created_at": "2026-12-18T05:08:02.645621+00:00",
-  "git_head": "cf634e796",
-  "archive_file": "memory-bundles/barrot-bundle-20261218T050802Z-cf634e796.tar.gz",
-  "archive_sha256": "13da47f39b2dc4b97f84eb3c5d5133b88abc0491605c6db50badbed93416025d",
-  "archive_bytes": 74579,
-  "files_included": 8,
+  "bundle_id": "barrot-bundle-20261219T180644Z",
+  "created_at": "2026-12-19T18:06:44.721762+00:00",
+  "git_head": "5090926",
+  "archive_file": "memory-bundles/barrot-bundle-20261219T180644Z-5090926.tar.gz",
+  "archive_sha256": "e53db755755acc004f3c88058a1e824a8b984328ce78bba62266c47f0e3fd37e",
+  "archive_bytes": 77344,
+  "files_included": 7,
   "cognition_summary": {
     "supported_count": 4,
     "subsystems_corroborated": 18,
@@ -24,23 +24,18 @@
     },
     {
       "path": ".barrot/mmi/execution_ledger.jsonl",
-      "bytes": 167873,
-      "sha256": "c4f6fd69d20f7f269bcb0b4fa056d52e4fc5f757f455655ef97a1c40bfefe16c"
+      "bytes": 186556,
+      "sha256": "2d1d530f48a497b011036cef1465dfb48b124c5c450e6fb4fad63dc591d9178d"
     },
     {
       "path": ".barrot/science/synthesis_manifest.json",
-      "bytes": 9471,
-      "sha256": "9bb6debefd2d9b28e64b3849a64f8bf965e0c3c707b593945faaa99db6303562"
-    },
-    {
-      "path": ".barrot/science/termux_sync_status.json",
-      "bytes": 272,
-      "sha256": "ef758b5f11be1101602683f4bec415eff2e3895920ef5f6eb9bcf0c41123ad6e"
+      "bytes": 9343,
+      "sha256": "896e65636adb9722f307e6de4659d6a8802765c86a53e098a7dd1c5e9aa26a74"
     },
     {
       "path": "MEMORY.md",
-      "bytes": 84067,
-      "sha256": "e58f85ec1aa3ac4b78f0bd25b706881ec9fd0dae4d113cf44f70a31b9cae7d3f"
+      "bytes": 85274,
+      "sha256": "71d6894a9ac141ea01fb8553ea271080d568ce61436a7b7f52ad630ff82ecc52"
     },
     {
       "path": "AGENTS.md",

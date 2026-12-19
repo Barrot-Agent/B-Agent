@@ -1,9 +1,9 @@
 # 🦜 Barrot Autonomous Takeover Bundle
 
-- **Generated:** `2026-12-18T05:08:02.645621+00:00`
-- **Repository HEAD:** `cf634e796`
-- **Archive:** `memory-bundles/barrot-bundle-20261218T050802Z-cf634e796.tar.gz`
-- **Archive SHA-256:** `13da47f39b2dc4b97f84eb3c5d5133b88abc0491605c6db50badbed93416025d`
+- **Generated:** `2026-12-19T18:06:44.721762+00:00`
+- **Repository HEAD:** `5090926`
+- **Archive:** `memory-bundles/barrot-bundle-20261219T180644Z-5090926.tar.gz`
+- **Archive SHA-256:** `e53db755755acc004f3c88058a1e824a8b984328ce78bba62266c47f0e3fd37e`
 - **Verified SUPPORTED Discoveries:** `4` across `18` subsystems
 
 ## Promoted Cognition Optimizations
@@ -14,10 +14,9 @@
 
 ## Bundled Artifacts
 - `brain_corpus/sandbox_cognition_discoveries.json` (`8059` B, `0412046eb205`)
-- `.barrot/mmi/execution_ledger.jsonl` (`167873` B, `c4f6fd69d20f`)
-- `.barrot/science/synthesis_manifest.json` (`9471` B, `9bb6debefd2d`)
-- `.barrot/science/termux_sync_status.json` (`272` B, `ef758b5f11be`)
-- `MEMORY.md` (`84067` B, `e58f85ec1aa3`)
+- `.barrot/mmi/execution_ledger.jsonl` (`186556` B, `2d1d530f48a4`)
+- `.barrot/science/synthesis_manifest.json` (`9343` B, `896e65636adb`)
+- `MEMORY.md` (`85274` B, `71d6894a9ac1`)
 - `AGENTS.md` (`17301` B, `ca1165f3b6ca`)
 - `build_manifest.yaml` (`13054` B, `5b1254437c67`)
 - `barrot_agent/cognition/relativistic_perception.py` (`2660` B, `ca39b311ef09`)
