@@ -62,4 +62,14 @@ REAL_PROPOSALS: dict[str, dict] = {
         "description": "decrease mix gain by 3 dB",
         "real_callable": _offset(-3.0),
     },
+    "gain_db": {
+        "delta_db": 1.5,
+        "description": "adjust master gain_db by +1.5 dB",
+        "real_callable": _offset(1.5),
+    },
+    "cut_1_5db": {
+        "delta_db": -1.5,
+        "description": "adjust master gain_db by -1.5 dB",
+        "real_callable": _offset(-1.5),
+    },
 }

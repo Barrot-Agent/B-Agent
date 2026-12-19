@@ -21,6 +21,7 @@ __all__ = [
     "Hypothesis",
     "generate_from_failures",
     "generate_from_mutations",
+    "generate_from_audio_mutations",
     "score_hypothesis",
     "generate_all",
 ]
@@ -183,6 +184,48 @@ def score_hypothesis(h: Hypothesis, prior_evidence) -> float:
     return round(0.6 * novelty + 0.4 * evidence, 3)
 
 
+
+_AUDIO_DSP_VARIANTS = (
+    ("gain_db", 0.0, (-1.5, 1.5, 3.0)),
+    ("stereo_width", 1.0, (0.85, 1.15, 1.3)),
+    ("limiter_ceiling_db", -1.0, (-1.5, -0.75, -0.5)),
+    ("fade_seconds", 0.0, (0.25, 0.5, 1.0)),
+)
+_AUDIO_SCORE_DV = [{"name": "audio_qc_score", "unit": "score"}]
+
+
+def generate_from_audio_mutations() -> list[Hypothesis]:
+    """Generate bounded audio DSP parameter variants validated against DspTransform."""
+    from dataclasses import replace
+    from barrot_agent.science.audio_adapter import DspTransform
+
+    base = DspTransform()
+    out: list[Hypothesis] = []
+    for param, default_val, levels in _AUDIO_DSP_VARIANTS:
+        for target in levels:
+            if target == default_val:
+                continue
+            # Validate candidate against DspTransform bounds via replace()
+            replace(base, **{param: target})
+            out.append(
+                _make(
+                    hypothesis=(
+                        f"Adjusting audio DSP {param} from {_fmt(default_val)} "
+                        f"to {_fmt(target)} improves master audio QC score"
+                    ),
+                    rationale=(
+                        f"Bounded audio mastering mutation on {param} within "
+                        "DspTransform limits; evaluated via AudioQualityLedger."
+                    ),
+                    source="audio_mutation",
+                    parent=f"audio_dsp:{param}",
+                    iv={"name": param, "levels": [default_val, target]},
+                    dvs=_AUDIO_SCORE_DV,
+                )
+            )
+    return out
+
+
 def generate_all(
     trial_history=None,
     proposals=None,
@@ -193,6 +236,7 @@ def generate_all(
     excluded = set(exclude_signatures or ())
     candidates = generate_from_failures(trial_history or [])
     candidates.extend(generate_from_mutations(proposals))
+    candidates.extend(generate_from_audio_mutations())
 
     unique: dict[str, Hypothesis] = {}
     for candidate in candidates:

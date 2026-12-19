@@ -47,6 +47,52 @@ def _reduce_clipping(metrics, amount=0) -> dict:
     return proposed
 
 
+
+def _validate_dsp_param(param: str, value: float) -> None:
+    from dataclasses import replace
+    from barrot_agent.science.audio_adapter import DspTransform
+
+    replace(DspTransform(), **{param: float(value)})
+
+
+def _set_gain_db(metrics, gain_db: float = 0.0) -> dict:
+    _validate_dsp_param("gain_db", gain_db)
+    proposed = dict(metrics)
+    rms = _number(metrics, "rms_dbfs")
+    if rms is not None:
+        proposed["rms_dbfs"] = rms + float(gain_db)
+    return proposed
+
+
+def _set_stereo_width(metrics, stereo_width: float = 1.0) -> dict:
+    _validate_dsp_param("stereo_width", stereo_width)
+    proposed = dict(metrics)
+    phase = _number(metrics, "phase_correlation")
+    if phase is not None:
+        proposed["phase_correlation"] = max(-1.0, min(1.0, phase - (float(stereo_width) - 1.0)))
+    return proposed
+
+
+def _set_limiter_ceiling_db(metrics, limiter_ceiling_db: float = -1.0) -> dict:
+    _validate_dsp_param("limiter_ceiling_db", limiter_ceiling_db)
+    proposed = dict(metrics)
+    peak = _number(metrics, "peak_dbfs")
+    if peak is not None:
+        proposed["peak_dbfs"] = min(peak, float(limiter_ceiling_db))
+    if float(limiter_ceiling_db) <= -0.5 and _number(metrics, "clipping_count") is not None:
+        proposed["clipping_count"] = 0
+    return proposed
+
+
+def _set_fade_seconds(metrics, fade_seconds: float = 0.0) -> dict:
+    _validate_dsp_param("fade_seconds", fade_seconds)
+    proposed = dict(metrics)
+    dur = _number(metrics, "duration_seconds")
+    if dur is not None:
+        proposed["duration_seconds"] = max(0.0, dur)
+    return proposed
+
+
 @dataclass(frozen=True)
 class ChangeProposal:
     key: str
@@ -70,6 +116,26 @@ PROPOSALS: dict[str, ChangeProposal] = {
         key="reduce_clipping",
         description="Set clipping_count to 0 (mock transform, no file edits).",
         transform=_reduce_clipping,
+    ),
+    "gain_db": ChangeProposal(
+        key="gain_db",
+        description="Adjust master gain_db within [-6.0, 6.0] dB (bounded DSP transform).",
+        transform=_set_gain_db,
+    ),
+    "stereo_width": ChangeProposal(
+        key="stereo_width",
+        description="Adjust stereo_width within [0.0, 2.0] (bounded DSP transform).",
+        transform=_set_stereo_width,
+    ),
+    "limiter_ceiling_db": ChangeProposal(
+        key="limiter_ceiling_db",
+        description="Set limiter_ceiling_db within [-2.0, -0.5] dBFS (bounded DSP transform).",
+        transform=_set_limiter_ceiling_db,
+    ),
+    "fade_seconds": ChangeProposal(
+        key="fade_seconds",
+        description="Apply fade_seconds within [0.0, 5.0] s (bounded DSP transform).",
+        transform=_set_fade_seconds,
     ),
 }
 
@@ -195,6 +261,10 @@ _TRANSFORM_PARAM = {
     "widen_stereo": (_widen_stereo, "amount"),
     "increase_gain": (_increase_gain, "amount"),
     "reduce_clipping": (_reduce_clipping, "amount"),
+    "gain_db": (_set_gain_db, "gain_db"),
+    "stereo_width": (_set_stereo_width, "stereo_width"),
+    "limiter_ceiling_db": (_set_limiter_ceiling_db, "limiter_ceiling_db"),
+    "fade_seconds": (_set_fade_seconds, "fade_seconds"),
 }
 
 
