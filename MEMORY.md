@@ -940,6 +940,25 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   verification because `prove` was unanchored. Anchored the group; the demo
   request now reports the verification gap.
 
+## 2026-12-01 — cursor_store restored for the five-mission scheduler
+- Owner instruction for this session supersedes directive v3 §1 line 48:
+  `cursor_store` is back under `mission_portfolio` in both
+  `data/missions/primary_mission.json` and
+  `barrot_agent/data/missions/primary_mission.json`, byte-identical.
+- New `barrot_agent/orchestration/cursor_store.py` wraps the existing
+  `AutonomousTaskStore` under the same `mission_portfolio` task id. No second
+  scheduler and no second cursor ledger.
+- Cursor state now persists `cursor_position` (next index) and an `integrity`
+  SHA-256 block over retained history plus archive metadata. Legacy states are
+  normalized by filling absent fields only; explicit values are never
+  overwritten.
+- Recovery: missing -> empty; unreadable JSON -> quarantine plus a
+  `mission_portfolio.recovery` record; integrity-only damage -> quarantine and
+  repair while preserving history; semantic inconsistency -> fail closed with
+  the original file untouched.
+- Concurrency uses the existing flock plus optimistic `updated_at` check, with
+  a manifest-configured 16-attempt retry bound.
+- Evidence: 22 new cursor tests; 143 relevant mission/scheduler tests passed.
 ## 2026-12-01 — TASK_008 production pipeline
 - Location: repair clone `~/barrot/B-Agent-repair-20261125-113820`, commit `2dac54989`.
 - Modules: `barrot_agent/creative/production_brief.py` (164L, strict JSON schema, rejects unknown keys), `production_pipeline.py` (349L, orchestrator), `production_qc.py` (129L, stdlib wave + numpy, 16/24/32-bit, 4x linear true-peak estimate).

@@ -198,6 +198,23 @@ def test_pipeline_produces_every_artifact(tmp_path):
     assert "Small Brief" in (out / "README.md").read_text(encoding="utf-8")
 
 
+def test_drum_kit_manifest_loads_real_samples():
+    try:
+        production_pipeline._import_soundfile()
+    except OSError:
+        pytest.skip("libsndfile unavailable")
+    kit = production_pipeline._load_drum_kit()
+    source = production_pipeline._drum_kit_source()
+    manifest = json.loads(
+        (REPO / "tracks" / "kits" / "pd" / "kit.json").read_text(encoding="utf-8")
+    )
+    assert kit is not None
+    assert source["status"] == "loaded"
+    assert source["sample_count"] == len(manifest)
+    assert set(source["roles"]) == set(manifest)
+    assert source["libsndfile_version"]
+
+
 def test_pipeline_writes_24bit_stereo_pcm(tmp_path):
     out = tmp_path / "build"
     production_pipeline.produce(_small(tmp_path), out)
