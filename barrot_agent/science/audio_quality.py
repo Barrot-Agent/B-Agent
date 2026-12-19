@@ -68,7 +68,9 @@ def assess_audio_improvement(before: dict[str, Any], after: dict[str, Any], min_
     if after["clipping_count"] > 0: reasons.append("clipping")
     if after["phase_correlation"] < min_phase_correlation: reasons.append("phase")
     if not (target_rms_band_db[0] <= after["rms_db"] <= target_rms_band_db[1]): reasons.append("rms_band")
-    return {"passed": not reasons, "reasons": reasons, "deltas": {"rms_db": round(after["rms_db"] - before["rms_db"], 3), "crest_db": round(after["crest_db"] - before["crest_db"], 3), "phase_correlation": round(after["phase_correlation"] - before["phase_correlation"], 6)}}
+    deltas = {"rms_db": round(after["rms_db"] - before["rms_db"], 3), "crest_db": round(after["crest_db"] - before["crest_db"], 3), "phase_correlation": round(after["phase_correlation"] - before["phase_correlation"], 6)}
+    score = deltas.get("rms_db", 0) + deltas.get("crest_db", 0) * 0.5 + deltas.get("phase_correlation", 0) * 10.0
+    return {"passed": not reasons, "reasons": reasons, "deltas": deltas, "score": score}
 
 def run_segment_sweep(wav_path: str | pathlib.Path, n_segments: int = 20, transform: dict[str, Any] | None = None) -> dict[str, Any]:
     samples, sr = read_wav(wav_path)
