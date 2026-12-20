@@ -473,3 +473,43 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def produce_variant(brief_path, output_dir, *, mutations=None, gain_offset_db=0.0):
+    """Render a brief into output_dir with optional composition mutations.
+
+    mutations: dict overriding brief fields before rendering.
+    Keys allowed: bpm, key, seed, duration_bars, parts, sections.
+    Does not modify the brief file on disk.
+    """
+    import json as _json, os as _os, tempfile as _tmp
+    import json as _json
+    raw = _json.loads(Path(brief_path).read_text())
+    # strip bookkeeping keys not part of the brief schema
+    for junk in ("brief_path", "resolved_samples"):
+        raw.pop(junk, None)
+    import tempfile as _tmp2, os as _os2
+    with _tmp2.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        _json.dump(raw, f)
+        tmp_clean = f.name
+    try:
+        brief = load_brief(tmp_clean)
+    finally:
+        try: _os2.unlink(tmp_clean)
+        except OSError: pass
+    if mutations:
+        allowed = {"bpm", "key", "seed", "duration_bars", "parts", "sections"}
+        for k, v in mutations.items():
+            if k not in allowed:
+                raise ValueError(f"unsupported mutation key: {k}")
+            brief[k] = v
+    with _tmp.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        _json.dump(brief, f)
+        tmp_brief = f.name
+    try:
+        return produce(tmp_brief, output_dir, gain_offset_db=gain_offset_db)
+    finally:
+        try:
+            _os.unlink(tmp_brief)
+        except OSError:
+            pass
