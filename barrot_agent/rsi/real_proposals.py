@@ -73,3 +73,39 @@ REAL_PROPOSALS: dict[str, dict] = {
         "real_callable": _offset(-1.5),
     },
 }
+
+
+def _transpose_key(key: str, semitones: int) -> str:
+    """Transpose a key name like 'C', 'F#', 'Bb' by N semitones."""
+    names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+    flat_map = {"Db": "C#", "Eb": "D#", "Gb": "F#", "Ab": "G#", "Bb": "A#"}
+    k = flat_map.get(key, key)
+    if k not in names:
+        raise ValueError(f"unrecognized key: {key}")
+    idx = (names.index(k) + semitones) % 12
+    return names[idx]
+
+
+def _mutation(desc: str, fn):
+    return {"description": desc, "mutation_fn": fn, "delta_db": 0.0,
+            "real_callable": lambda *a, **kw: None}
+
+
+REAL_PROPOSALS.update({
+    "bpm_up_10pct": _mutation(
+        "increase tempo by 10%",
+        lambda brief: {"bpm": brief["bpm"] * 1.10},
+    ),
+    "bpm_down_10pct": _mutation(
+        "decrease tempo by 10%",
+        lambda brief: {"bpm": brief["bpm"] * 0.90},
+    ),
+    "key_up_fifth": _mutation(
+        "transpose to the dominant (+7 semitones)",
+        lambda brief: {"key": _transpose_key(brief["key"], +7)},
+    ),
+    "seed_variation": _mutation(
+        "change the RNG seed for a different melodic realization",
+        lambda brief: {"seed": brief["seed"] + 1},
+    ),
+})
