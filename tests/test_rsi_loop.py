@@ -133,5 +133,6 @@ def test_loop_does_not_import_pipeline_modules():
         "from typing import Callable",
         "from barrot_agent.rsi.budget import Budget, BudgetExhausted",
         "from barrot_agent.rsi.evaluator import evaluate",
+        "import functools as _functools",
     }
     assert set(import_lines) <= allowed, import_lines
