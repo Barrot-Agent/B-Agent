@@ -373,3 +373,51 @@ Retrieve the result of the rerun of workflow 49546234627. If the Hugging Face Sp
 - VERIFIED: current main XRP ingestion/Cross Analysis succeeded; Pillars step still fails; PR #1779's dependency/money/conflict checks passed but CI and gated merge failed.
 - NOT EXECUTED: no code change, tests, commit, push or merge in this run.
 - Next action: retrieve exact logs for CI run 50016431255 and gated-merge run 50016430922; if the one-line default correction passes focused and full exact-head CI plus all required gates and independent approval, merge under branch protection. Otherwise fix only the demonstrated defect. Then rotate to Mission 2 audio integration.
+
+
+## RUN 13 — execution resumption checkpoint — 2026-12-21
+
+### Repository state and fresh evidence — EXECUTED / VERIFIED
+- Repository metadata confirms default branch `main`, public repository, and connected GitHub permissions admin/maintain/push/pull.
+- Latest commit fetched from main: `196ee06e9342bc9ca36c0f7ee671bd96aa258d64` (2026-12-21T10:15:33Z), message: “Add extended Rung G.2 composition mutation tests”. Repository metadata reports latest push at 2026-12-21T12:30:10Z; the inspected main commit list places 196ee06 at its tip.
+- Recent commits include `d512e19e54da688a0fea4cbaa75992059341065d` (structural/sample-swap/key/tempo RSI audio mutations), `4a8f836591afd90ac4bbc86311e4a4c2480adbe4` (3+2 priority-tier mission rotation), `615858d57832ce82716239a1a9952521139b276b` (manifest/ask_barrot alignment), `302a13744449e454a660c2f243ae5cdc96344a2d` (CI collection fixes), and `196ee06e9342bc9ca36c0f7ee671bd96aa258d64` (additional audio mutation tests).
+- Important charter regression VERIFIED on current main: `data/missions/primary_mission.json` still contains the phrase “The three co-equal primary missions” in its objective and explicitly schedules exactly three priority-1 missions with RSI and transmutation at priority 2. It also declares `priority_tier_round_robin_v1`. This contradicts the authoritative five co-equal mission charter. The repository contains a corrective PR #1786, but it is not integrated.
+
+### Current-main CI failure — root cause retrieved
+- Push-associated CI run `50788407595` on the current main lineage: core `Tests` job PASSED; `Full repository test suite` FAILED; Pages validation and XRP historical replay were skipped.
+- Retrieved full failed-job log `156732189565`: 5,812 passed, 5 skipped, 21 subtests passed, 1 failed. Exact failure: `tests/test_production_pipeline.py::test_drum_kit_manifest_loads_real_samples` — `ModuleNotFoundError: No module named 'soundfile'`.
+- This is a missing test/runtime dependency in the CI install step, not a generic unexplained suite failure. PR #1786 adds `soundfile>=0.12.0` to the CI install command, which directly addresses the observed exception. No local execution or passing validation on the PR head is claimed.
+
+### PR #1786 — existing CI/mission-contract repair
+- PR #1786 is OPEN, non-draft, non-mergeable, head `142a67559f59e1c405f922075bfb2e3925691dc5`, base SHA `7a6baf6116fb3d74124e265ecd406c6211cc4a39`; no independent reviews and no PR-head workflow runs were returned.
+- Fresh compare against current main `196ee06e9342bc9ca36c0f7ee671bd96aa258d64`: DIVERGED, 38 commits ahead and 5 behind, merge base `7a6baf6116fb3d74124e265ecd406c6211cc4a39`, 19 changed paths. It contains the soundfile CI dependency fix, native ScriptBrain preference with compatibility fallback, mission manifest copy repair, OAI-PMH metadata fixes, and corrections from the 3+2 mission policy to five priority-1 missions.
+- PR diff also shows `scheduling_policy: priority_tier_round_robin_v1` in one manifest hunk despite the revised five-co-equal wording. This requires targeted review: priority-tier semantics must not reintroduce unequal mission scheduling. PR #1786 must not be merged as-is without reconciling all five mission manifests and scheduler behavior against current main.
+- The current main manifests are not consistent with the user charter. The packaged manifest copy was retrieved but its complete content was too large to reprint in this addendum; compare both copies explicitly during reconciliation.
+
+### Current open PR inventory — relevant workstreams
+- #1786: CI follow-up and five-mission manifest correction; DIVERGED 38 ahead / 5 behind; no PR-head CI or independent review.
+- #1743: five-mission enforcement, draft; preserve and reconcile with #1786 to avoid duplicate implementations.
+- #1728: professional audio/V3 integration, draft; still requires rights and listening acceptance.
+- #1756: broad portfolio/transmutation integration, draft; avoid overlapping integration without a scoped diff review.
+- #1785: scheduled-write privilege reduction/security quarantine, draft; exact-head validation and independent review outstanding.
+- #1732: continuity integration, draft.
+- #1759 and #1760: dependency updates, draft.
+- #1727: sample/WAV rights receipts, draft.
+
+### Five mission records — current run
+1. XRP intelligence: existing ingestion and source-receipt implementation; predictive admission remains NOT VERIFIED. Next milestone: validate immutable source bytes and event-time lineage, then leakage-safe walk-forward baselines. Cost: public-data/CI resources; no trading.
+2. Professional audio: new Rung G.2 structural/sample-swap/key/tempo mutation tests are committed on main; this is RSI-assisted audio research infrastructure, not proof of professional audio deliverables. Next milestone: deterministic distinct-source full-song renders, aligned stems/MIDI/project, rights receipts and level-matched listening acceptance. Cost: CI/render resources; no paid assets.
+3. Continuity: canonical handoff remains the durable record; cross-process and cross-host recovery NOT VERIFIED. Next milestone: fresh-process retrieval/replay/tamper test.
+4. RSI: RepoAnalyzer/PatchProposalRunner/ExperimentExecutor and audio mutation work exist in repository history. Generalization NOT VERIFIED; next milestone is frozen-baseline, held-out evaluation with regression/rollback evidence.
+5. Transmutation: partial B-ACES and specialist infrastructure; transfer to unfamiliar tasks NOT VERIFIED. Next milestone: reconcile existing B-ACES work and run bounded transfer fixtures.
+
+### Shared foundation and platform map
+- Barrot V3, MMI and CAC-001 remain shared foundations, not missions.
+- Only ChatGPT-session-to-GitHub access is evidenced in this run. Claude, Grok, Gemini, Copilot, Codex, Hugging Face, Kaggle and Databricks are not represented as live authenticated integrations without separate tested evidence. Prior public Hugging Face runtime probe failures remain unresolved; no deployment/restart was attempted.
+- Sellbird remains Barrot-only; outbound paused. No customer/revenue claim.
+
+### Execution accounting and next action
+- EXECUTED: current repository metadata, main commits, open PR inventory, current-main CI workflow jobs and full failed-job logs; PR #1786 diff, ancestry comparison and review inventory.
+- VERIFIED: exact full-suite failure is missing `soundfile`; core tests passed; current main mission manifest still demotes RSI/transmutation to priority 2; PR #1786 is stale/diverged and unreviewed.
+- IMPLEMENTED/TESTED/COMMITTED/PUSHED/MERGED in this run: no code changes, tests, commits, pushes or merges. This run made no unvalidated repository changes.
+- Next concrete task: reconcile PR #1786's existing 19-path work against current main without rewriting its history; preserve the soundfile dependency fix, native ScriptBrain fallback and OAI changes only after focused tests. Correct both root and packaged mission manifests plus scheduler so exactly five missions remain priority 1 and round-robin is equal (no priority-tier scheduling). Run focused manifest/scheduler/production-pipeline tests, then full CI and security gates on the exact new PR head; obtain independent review. Merge only after branch protection and all exact-head gates pass.
