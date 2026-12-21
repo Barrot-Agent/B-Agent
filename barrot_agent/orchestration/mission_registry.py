@@ -26,7 +26,7 @@ class MissionRegistryError(ValueError):
 
 
 class MissionRegistry:
-    """Load three co-equal primary missions and lower-priority supporting programs."""
+    """Load five co-equal primary missions."""
 
     def __init__(self, manifest_path: str | Path | None = None) -> None:
         self.manifest_path = Path(manifest_path or DEFAULT_MISSION_PATH)
@@ -247,24 +247,16 @@ class MissionRegistry:
             )
 
         missions = portfolio.get("missions")
-        primary_mission_ids = {
+        expected_mission_ids = {
             XRP_MISSION_ID,
             "professional_audio_production",
             "long_horizon_continuity_capability_development",
-        }
-        supporting_mission_ids = {
             "recursive_self_improvement",
             "transmutation_skill_synthesis",
         }
-        expected_priority_by_id = {
-            **{mission_id: 1 for mission_id in primary_mission_ids},
-            **{mission_id: 2 for mission_id in supporting_mission_ids},
-        }
-        expected_mission_ids = set(expected_priority_by_id)
+        expected_priority_by_id = {mission_id: 1 for mission_id in expected_mission_ids}
         if not isinstance(missions, list) or len(missions) != len(expected_mission_ids):
-            raise MissionRegistryError(
-                "Exactly three co-equal priority-1 missions and two priority-2 supporting programs are required."
-            )
+            raise MissionRegistryError("Exactly five co-equal priority-1 missions are required.")
 
         seen_mission_ids: set[str] = set()
         for mission in missions:
@@ -371,13 +363,13 @@ class MissionRegistry:
 
     @property
     def primary_missions(self) -> list[dict[str, Any]]:
-        """The three active priority-1 missions eligible for automatic rotation."""
+        """All five co-equal missions eligible for automatic rotation."""
         return [mission for mission in self.portfolio_missions if mission["priority"] == 1]
 
     @property
     def supporting_missions(self) -> list[dict[str, Any]]:
-        """Active priority-2 programs that cannot displace the primary missions."""
-        return [mission for mission in self.portfolio_missions if mission["priority"] > 1]
+        """No mission is subordinate; commercial objectives are cross-mission."""
+        return []
 
     @property
     def portfolio_cursor_config(self) -> dict[str, Any]:
