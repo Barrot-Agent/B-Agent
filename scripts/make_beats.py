@@ -280,7 +280,8 @@ MAJ_PROGS = {s["slug"]: s["key"][1] == "major" for s in TRACKS}
 
 
 # ------------------------------------------------------------- MIDI building
-def build_midi(cfg):
+def build_midi(cfg, seed: int = 0):
+    rng = np.random.default_rng(seed + int(cfg.get("bpm", 90)) * 97)
     import pretty_midi
 
     pm = pretty_midi.PrettyMIDI(initial_tempo=cfg["bpm"])
@@ -379,6 +380,21 @@ def build_midi(cfg):
             bar += 1
 
     pm.instruments.extend([drums, bass, pad_i, plk, kal, lead, zap, brass, harp_i])
+
+    # Apply bounded, seed-deterministic musical humanization across instruments
+    for inst in pm.instruments:
+        for idx, note in enumerate(inst.notes):
+            if inst.is_drum:
+                jitter = float(rng.uniform(-0.012, 0.012))
+                vel_scale = float(rng.uniform(0.84, 1.14))
+            else:
+                jitter = float(rng.uniform(-0.018, 0.018))
+                vel_scale = float(rng.uniform(0.88, 1.10))
+            new_start = max(0.0, note.start + jitter)
+            note.end = max(new_start + 0.03, note.end + jitter * 0.5)
+            note.start = new_start
+            note.velocity = int(max(24, min(127, round(note.velocity * vel_scale))))
+
     return pm, total_bars
 
 
@@ -703,10 +719,13 @@ def render_wav(
                 off = (cfg.get("offsets_ms") or {}).get(gm, 0) / 1000.0
                 for step, vel in velmap.items():
                     dur = 0.35 if gm == K else (0.5 if gm == RD else 0.28)
-                    sig = kit_drum(gm, vel)     # v2: real 808 one-shots first
+                    sig = kit_drum(gm, vel)
                     if sig is None:
                         sig = synth_drum(gm, vel, dur, rng=rng)
-                    place((L, R), sig, t_of(bar, step) + off, PAN.get(gm, 0.0))
+                    else:
+                        sig = (sig * float(rng.uniform(0.82, 1.18))).astype(np.float32)
+                    jit = float(rng.uniform(-0.008, 0.008)) if gm != K else 0.0
+                    place((L, R), sig, max(0.0, t_of(bar, step) + off + jit), PAN.get(gm, 0.0))
             sa = cfg.get("strange_accent")
             if sa and bar % sa[3] == sa[3] - 1:      # v2: strange accent, every 4th bar
                 gm_a, step_a, vel_a = sa[0], sa[1], sa[2]
@@ -972,7 +991,7 @@ def build_all(output_dir: str | Path | None = None, seed: int = 0):
     target_dir.mkdir(parents=True, exist_ok=True)
     report = []
     for index, cfg in enumerate(TRACKS):
-        pm, bars = build_midi(cfg)
+        pm, bars = build_midi(cfg, seed=seed)
         mid = target_dir / f"{cfg['slug']}.mid"
         if mid.exists():
             raise FileExistsError(f"Refusing to overwrite existing MIDI: {mid}")

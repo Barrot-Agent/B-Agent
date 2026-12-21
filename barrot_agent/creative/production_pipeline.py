@@ -137,10 +137,10 @@ def _pan(kind: str, pitch: int, engine) -> float:
     return DEFAULT_PAN[kind]
 
 
-def _render(kind: str, events: list[dict], frames: int, bpm: float, engine) -> np.ndarray:
+def _render(kind: str, events: list[dict], frames: int, bpm: float, engine, rng: np.random.Generator | None = None) -> np.ndarray:
     buffer = np.zeros((frames, 2), dtype=np.float64)
     seconds_per_beat = 60.0 / bpm
-    rng = np.random.default_rng(0)
+    rng = rng if rng is not None else np.random.default_rng(0)
     for event in events:
         seconds = event["duration"] * seconds_per_beat
         if kind == "drums":
