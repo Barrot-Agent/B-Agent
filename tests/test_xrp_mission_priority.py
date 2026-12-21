@@ -304,7 +304,7 @@ def test_ask_barrot_reads_three_priority_one_and_two_supporting_programs(tmp_pat
 
     status = load_mission_portfolio_status(tmp_path)
 
-    assert "Verified mission portfolio (three co-equal primary + two supporting)" in status
+    assert "Verified mission portfolio (five co-equal primary missions)" in status
     assert "XRP Intelligence and Prediction-Engine Mastery" in status
     assert "Professional Audio Production" in status
     assert "Long-Horizon Continuity and Capability Development" in status
@@ -315,7 +315,7 @@ def test_ask_barrot_reads_three_priority_one_and_two_supporting_programs(tmp_pat
     assert "measured, reversible, independently evaluated cycles" in status
     assert "never self-approve" in status
     assert "never patch production models in place" in status
-    assert "must not displace the three priority-1 missions" in status
+    assert "must not displace the five co-equal missions" in status
     assert "never create a parallel skill system" in status
 
 
