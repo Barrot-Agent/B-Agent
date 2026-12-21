@@ -131,6 +131,7 @@ def test_loop_does_not_import_pipeline_modules():
         "from __future__ import annotations",
         "from dataclasses import dataclass",
         "from typing import Callable",
+        "import functools as _functools",
         "from barrot_agent.rsi.budget import Budget, BudgetExhausted",
         "from barrot_agent.rsi.evaluator import evaluate",
     }

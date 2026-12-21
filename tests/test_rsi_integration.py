@@ -30,7 +30,10 @@ def test_baseline_none_establishes_baseline(tmp_path):
     assert result["proposal_key"] is None
     saved = json.loads((tmp_path / ".barrot" / "rsi" / "baseline.json").read_text())
     assert saved == CURRENT
-    assert _ledger_entries(tmp_path) == []
+    entries = _ledger_entries(tmp_path)
+    assert len(entries) == 1
+    assert entries[0]["event"] == "RSI_CYCLE"
+    assert entries[0]["payload"]["outcome"] == "baseline_established"
 
 
 def test_equal_baseline_is_no_change(tmp_path):

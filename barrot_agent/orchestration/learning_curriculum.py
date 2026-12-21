@@ -64,7 +64,9 @@ class LearningCurriculum:
 
     def _next_portfolio_goal(self, known: str) -> str | None:
         """Advance the configured round-robin cursor; corrupt state fails closed."""
-        missions = self.mission_registry.portfolio_missions
+        missions = list(self.mission_registry.primary_missions) or list(
+            self.mission_registry.portfolio_missions
+        )
         mission_ids = [mission["mission_id"] for mission in missions]
         cursor = self.cursor_store
         if not mission_ids or cursor is None:
@@ -75,7 +77,7 @@ class LearningCurriculum:
             last_selected = state.get("last_selected_mission_id")
             start = (
                 (mission_ids.index(last_selected) + 1) % len(mission_ids)
-                if last_selected
+                if last_selected in mission_ids
                 else 0
             )
             selected_goal = None

@@ -2,6 +2,7 @@
 from barrot_agent.rsi.loop import PROPOSALS, ChangeProposal
 from barrot_agent.science.hypothesis_generator import (
     generate_all,
+    generate_from_composition_mutations,
     generate_from_failures,
     generate_from_mutations,
     score_hypothesis,
@@ -54,7 +55,11 @@ def test_generate_all_deduplicates():
     )
     signatures = [h.signature for h in result]
     assert len(signatures) == len(set(signatures))
-    assert len(signatures) == 3  # 2 distinct failure labels + 1 unique mutation
+    assert sum(h.source == "failure_analysis" for h in result) == 2
+    assert sum(h.source == "mutation" for h in result) == 1
+    assert sum(h.source == "composition_mutation" for h in result) == (
+        len(generate_from_composition_mutations()))
+    assert sum(h.source == "audio_mutation" for h in result) >= 1
 
 
 def test_determinism():

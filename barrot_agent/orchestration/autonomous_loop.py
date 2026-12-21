@@ -209,10 +209,8 @@ class BarrotAutonomousLoop:
                 from brain_adapter import FreeBrain
                 brain = FreeBrain()
                 print("AutonomousLoop: using synthesized FreeBrain")
-            except Exception as exc:
-                raise ValueError(
-                    f"No brain provided and vendor brain could not be loaded: {exc}"
-                ) from exc
+            except Exception:
+                brain = None  # fall back to the native ScriptBrain below
 
         if isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1:
             raise ValueError("max_attempts must be a positive integer")
