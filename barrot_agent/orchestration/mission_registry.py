@@ -564,14 +564,14 @@ class MissionRegistry:
             else "SUPPORTING PROGRAM — PRIORITY 2"
         )
         priority_label = (
-            "1 (co-equal; durable round-robin among the three primary missions)"
+            "1 (co-equal; durable round-robin among all five co-equal missions)"
             if is_primary
             else "2 (supporting; cannot displace a priority-1 mission)"
         )
         scheduling_rule = (
-            "The next curriculum selection rotates only among the three active priority-1 missions, including when a selected task is blocked or incomplete. Priority-2 supporting programs must not displace or starve them."
+            "The next curriculum selection rotates equally among all five active priority-1 missions, including when a selected task is blocked or incomplete. None may be deferred behind another."
             if is_primary
-            else "This supporting program is not selected by the automatic curriculum while any priority-1 mission remains active. It must never displace or starve any of the three primary missions."
+            else "Every mission is selected by the same automatic curriculum round-robin."
         )
         return f"""{heading}
 {mission["title"]}
