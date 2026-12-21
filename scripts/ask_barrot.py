@@ -150,7 +150,7 @@ def load_signal_snapshot():
 
 
 def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
-    """Read the durable three-primary/two-supporting mission contract."""
+    """Read and validate the five co-equal primary mission contract."""
     path = Path(repository_root) / "data" / "missions" / "primary_mission.json"
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -193,8 +193,8 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         "xrp_intelligence_prediction_engine": 1,
         "professional_audio_production": 1,
         "long_horizon_continuity_capability_development": 1,
-        "recursive_self_improvement": 2,
-        "transmutation_skill_synthesis": 2,
+        "recursive_self_improvement": 1,
+        "transmutation_skill_synthesis": 1,
     }
     if (
         portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
@@ -227,12 +227,10 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         "\n\nVerified mission portfolio (five co-equal primary missions) from data/missions/primary_mission.json:"
     ]
     for item in missions:
-        role = "co-equal primary" if item["priority"] == 1 else "supporting"
+        role = "co-equal primary"
         lines.append(
             f"- {item['title']}: priority={item['priority']}; status={item['status']}; role={role}"
         )
-        if item["priority"] == 2:
-            lines.append(f"  Supporting-program objective: {item['objective']}")
     lines.append(
         "Exactly five active priority-1 missions share the automatic round-robin equally. "
         "All five active priority-1 missions rotate equally; none may be deferred. "
