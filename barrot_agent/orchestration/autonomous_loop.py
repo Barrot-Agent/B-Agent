@@ -200,34 +200,32 @@ class BarrotAutonomousLoop:
         max_attempts: int = 5,
         goal_verifier: Callable[[str, dict], dict] | None = None,
     ):
-        if brain is None:
-            try:
-                import sys
-                vendor = Path(self_workspace := workspace).resolve() / ".barrot" / "vendor"
-                if str(vendor) not in sys.path:
-                    sys.path.insert(0, str(vendor))
-                from brain_adapter import FreeBrain
-                brain = FreeBrain()
-                print("AutonomousLoop: using synthesized FreeBrain")
-            except Exception as exc:
-                raise ValueError(
-                    f"No brain provided and vendor brain could not be loaded: {exc}"
-                ) from exc
-
         if isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1:
             raise ValueError("max_attempts must be a positive integer")
         self.workspace = Path(workspace).resolve()
         if brain is None:
-            # Use Barrot's existing native ScriptBrain runtime by default.
-            # Import lazily to avoid loading provider configuration for callers
-            # that inject a test brain or another approved implementation.
+            # Prefer Barrot's native, provider-aware runtime. The synthesized
+            # vendor adapter is a compatibility fallback for older workspaces.
             try:
                 from scripts.barrot_agent import ScriptBrain
-            except Exception as exc:
-                raise RuntimeError(
-                    "Barrot default brain could not be loaded from scripts.barrot_agent.ScriptBrain"
-                ) from exc
-            brain = ScriptBrain(repo_root=self.workspace, enable_tools=True)
+
+                brain = ScriptBrain(repo_root=self.workspace, enable_tools=True)
+            except Exception as native_exc:
+                try:
+                    import sys
+
+                    vendor = self.workspace / ".barrot" / "vendor"
+                    if str(vendor) not in sys.path:
+                        sys.path.insert(0, str(vendor))
+                    from brain_adapter import FreeBrain
+
+                    brain = FreeBrain()
+                    print("AutonomousLoop: using synthesized FreeBrain compatibility fallback")
+                except Exception as vendor_exc:
+                    raise ValueError(
+                        "No brain provided; native ScriptBrain failed "
+                        f"({native_exc}) and vendor FreeBrain failed ({vendor_exc})"
+                    ) from vendor_exc
         self.brain = brain
         self.executor = BarrotExecutor(self.workspace)
         self.verifier = BarrotVerifier(self.executor)
