@@ -397,6 +397,10 @@ class SourceFetcher:
         current_url = item.url
         records: list[str] = []
         identifiers: list[str] = []
+        creators: list[str] = []
+        titles: list[str] = []
+        published_dates: list[str] = []
+        descriptions: list[str] = []
         pages = 0
         next_token = ""
         while current_url and pages < MAX_OAI_PMH_PAGES:
@@ -444,6 +448,16 @@ class SourceFetcher:
                     value = normalise(" ".join(element.itertext()))
                     if value and name not in {"dc", "oai_dc"}:
                         fields.append(f"{name}: {value}")
+                        if name == "creator":
+                            creators.append(value)
+                        elif name == "title":
+                            titles.append(value)
+                        elif name == "date":
+                            published_dates.append(value)
+                        elif name == "description":
+                            descriptions.append(value)
+                        elif name == "identifier":
+                            identifiers.append(value)
                 if fields:
                     records.append("\n".join(fields))
                 if header is not None:
@@ -490,9 +504,13 @@ class SourceFetcher:
         return Document(
             url=item.url,
             kind=kind,
-            title=item.title or (records[0].splitlines()[0].split(": ", 1)[-1][:160]),
+            title=item.title or (titles[0] if titles else records[0].splitlines()[0].split(": ", 1)[-1][:160]),
             text=text,
+            published=published_dates[0] if published_dates else None,
             extra={
+                "creators": creators,
+                "identifiers": identifiers,
+                "descriptions": descriptions,
                 "oai_identifiers": identifiers,
                 "records_count": len(records),
                 "pages_fetched": pages,
