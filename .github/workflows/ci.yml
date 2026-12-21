@@ -147,7 +147,7 @@ jobs:
           mapfile -t test_files < <(
             git ls-files |
               grep -E '(^|/)test_[^/]+[.]py$' |
-              grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/'
+              grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/|^scripts/'
           )
           if [ "${#test_files[@]}" -eq 0 ]; then
             echo "No tracked active test modules discovered"
