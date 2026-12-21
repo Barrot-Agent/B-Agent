@@ -95,7 +95,9 @@ def infer_kind(url: str) -> str:
     path = urllib.parse.urlsplit(url).path.lower()
     if "youtube.com" in host or "youtu.be" in host:
         return "video"
-    if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host or _looks_oai_pmh(url):
+    if _looks_oai_pmh(url):
+        return "oai"
+    if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host:
         return "paper"
     if host == "protocols.io" or host.endswith(".protocols.io"):
         return "protocol"
@@ -161,7 +163,7 @@ class SourceFetcher:
             return self._youtube(item, kind)
         if kind == "protocol":
             return self._protocols(item, kind)
-        if kind == "paper" and _looks_oai_pmh(item.url):
+        if kind == "oai":
             return self._oai_pmh(item, kind)
         if kind == "paper":
             return self._paper(item, kind)
@@ -387,6 +389,11 @@ class SourceFetcher:
 
     def _oai_pmh(self, item: IngestItem, kind: str) -> Document:
         """Harvest one bounded OAI-PMH response sequence as Dublin Core text."""
+        parsed = urllib.parse.urlsplit(item.url)
+        params = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+        verb = (params.get("verb") or [""])[0].strip()
+        if not verb:
+            raise FetchError("OAI-PMH request requires verb=.")
         current_url = item.url
         records: list[str] = []
         identifiers: list[str] = []
