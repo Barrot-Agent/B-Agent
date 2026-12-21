@@ -94,9 +94,9 @@ def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_p
         ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
         ("professional_audio_production", "audio_capability_inventory"),
         ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
+        ("recursive_self_improvement", "rsi_capability_inventory"),
+        ("transmutation_skill_synthesis", "transmutation_capability_inventory"),
         ("xrp_intelligence_prediction_engine", "xrp_source_provenance"),
-        ("professional_audio_production", "audio_capability_inventory"),
-        ("long_horizon_continuity_capability_development", "continuity_versioned_state_model"),
     ]
 
     goals = [
@@ -281,11 +281,11 @@ def test_primary_mission_resource_is_declared_as_package_data() -> None:
 def test_ask_barrot_system_prompt_preserves_three_coequal_primary_missions_and_supporting_programs() -> None:
     prompt = SYSTEM_BASE.lower()
 
-    assert "three co-equal highest-priority missions" in prompt
+    assert "five co-equal highest-priority missions" in prompt
     assert "xrp intelligence" in prompt
     assert "professional audio production" in prompt
     assert "long-horizon continuity and capability development" in prompt
-    assert "priority-2 supporting programs" in prompt
+    assert "five co-equal" in prompt
     assert "recursive self-improvement" in prompt
     assert "transmutation" in prompt
     assert "none may be deferred behind the others" in prompt
@@ -294,7 +294,7 @@ def test_ask_barrot_system_prompt_preserves_three_coequal_primary_missions_and_s
     assert "your highest-priority mission is xrp" not in prompt
 
 
-def test_ask_barrot_reads_three_priority_one_and_two_supporting_programs(tmp_path: Path) -> None:
+def test_ask_barrot_reads_five_coequal_priority_one_programs(tmp_path: Path) -> None:
     path = tmp_path / "data" / "missions"
     path.mkdir(parents=True)
     (path / "primary_mission.json").write_text(
@@ -311,7 +311,7 @@ def test_ask_barrot_reads_three_priority_one_and_two_supporting_programs(tmp_pat
     assert "Recursive Self-Improvement Toward AGI-Level Capability" in status
     assert "Transmutation: Skill Synthesis and Domain/Specialist Shifting" in status
     assert "priority=1; status=active; role=co-equal primary" in status
-    assert "priority=2; status=active; role=supporting" in status
+    assert "priority=1; status=active; role=co-equal primary" in status
     assert "measured, reversible, independently evaluated cycles" in status
     assert "never self-approve" in status
     assert "never patch production models in place" in status
