@@ -315,7 +315,7 @@ def test_ask_barrot_reads_five_coequal_priority_one_programs(tmp_path: Path) -> 
     assert "measured, reversible, independently evaluated cycles" in status
     assert "never self-approve" in status
     assert "never patch production models in place" in status
-    assert "must not displace the five co-equal missions" in status
+    assert "All five active priority-1 missions rotate equally; none may be deferred." in status
     assert "never create a parallel skill system" in status
 
 
