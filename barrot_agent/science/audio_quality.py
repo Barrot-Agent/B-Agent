@@ -140,7 +140,7 @@ def novelty_score(wav_a, wav_b) -> dict:
     dur_a = (a_samp.shape[-1] if a_samp.ndim > 1 else len(a_samp)) / a_sr
     dur_b = (b_samp.shape[-1] if b_samp.ndim > 1 else len(b_samp)) / b_sr
     dur_delta = abs(dur_a - dur_b)
-    novelty_ok = corr < 0.9 or cent_delta_pct > 5.0 or dur_delta > 1.0
+    novelty_ok = corr < 0.85 or cent_delta_pct > 5.0
     return {
         "chroma_correlation": corr,
         "centroid_a": cent_a,

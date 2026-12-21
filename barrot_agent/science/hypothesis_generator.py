@@ -237,6 +237,7 @@ def generate_all(
     candidates = generate_from_failures(trial_history or [])
     candidates.extend(generate_from_mutations(proposals))
     candidates.extend(generate_from_audio_mutations())
+    candidates.extend(generate_from_composition_mutations())
 
     unique: dict[str, Hypothesis] = {}
     for candidate in candidates:
@@ -249,3 +250,24 @@ def generate_all(
         unique.values(),
         key=lambda h: (-score_hypothesis(h, prior), h.signature),
     )
+
+def generate_from_composition_mutations() -> list[Hypothesis]:
+    """One-shot composition hypotheses from REAL_PROPOSALS entries with mutation_fn."""
+    from barrot_agent.rsi.real_proposals import REAL_PROPOSALS
+    out = []
+    for key, prop in sorted(REAL_PROPOSALS.items()):
+        if not isinstance(prop, dict) or "mutation_fn" not in prop:
+            continue
+        desc = prop.get("description", "")
+        out.append(
+            _make(
+                hypothesis=f"Composition mutation {key}: {desc}",
+                rationale="proposes a composition-level change to the brief",
+                source="composition_mutation",
+                parent=key,
+                iv={"name": key, "kind": "composition", "levels": [0, 1]},
+                dvs=_PROMOTE_RATE_DV,
+            )
+        )
+    return out
+

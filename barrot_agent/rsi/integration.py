@@ -405,6 +405,11 @@ def run_pending_hypothesis(pending: dict, n_trials: int, root) -> dict:
     iv = pending.get("iv") or {}
     key = iv.get("name")
     levels = list(iv.get("levels") or [])
+
+    from barrot_agent.rsi.real_proposals import REAL_PROPOSALS as _RP
+    if iv.get("kind") == "composition" or (key in _RP and "mutation_fn" in _RP.get(key, {})):
+        return _run_composition_hypothesis(pending, key, iv, root)
+
     if key == "delta_scale" and len(levels) >= 2:
         base_key = next(iter(_TRANSFORM_PARAM))
         import inspect as _inspect
@@ -478,3 +483,60 @@ def run_pending_hypothesis(pending: dict, n_trials: int, root) -> dict:
 
     return {"verdict": verdict, "delta": delta, "ci95": [lo, hi],
             "n_trials": len(a), "delta_promote": delta}
+
+def _run_composition_hypothesis(pending: dict, key: str, iv: dict, root) -> dict:
+    """Rung G.2: apply a composition mutation, gate on assess AND novelty."""
+    from pathlib import Path as _P
+    from barrot_agent.rsi.real_proposals import REAL_PROPOSALS, latest_brief_path
+    from barrot_agent.creative.production_pipeline import produce_variant
+    from barrot_agent.science.audio_quality import novelty_score, analyze_wav, assess_audio_improvement
+    import json as _json, time as _t, uuid as _u
+
+    root = _P(root)
+    brief = latest_brief_path(root)
+    mutation = REAL_PROPOSALS[key]["mutation_fn"](_json.loads(brief.read_text()))
+
+    stamp = _t.strftime("%Y%m%dT%H%M%S", _t.gmtime())
+    base_out = root / "tracks" / "builds" / f"composition-baseline-{stamp}-{_u.uuid4().hex[:6]}"
+    cand_out = root / "tracks" / "builds" / f"composition-{key}-{stamp}-{_u.uuid4().hex[:6]}"
+
+    produce_variant(brief, base_out)
+    produce_variant(brief, cand_out, mutations=mutation)
+
+    base_qc = analyze_wav(base_out / "final.wav")
+    cand_qc = analyze_wav(cand_out / "final.wav")
+    nov = novelty_score(base_out / "final.wav", cand_out / "final.wav")
+    imp = assess_audio_improvement(base_qc, cand_qc)
+
+    assess_ok = bool(imp.get("passed"))
+    novelty_ok = bool(nov.get("novelty_ok"))
+    passed = assess_ok and novelty_ok
+    verdict = "SUPPORTED" if passed else "REJECTED"
+    reject_reason = None if passed else ("assess_failed" if not assess_ok else "novelty_failed")
+
+    ledger_path = root / ".barrot" / "mmi" / "execution_ledger.jsonl"
+    payload = {
+        "hypothesis_signature": pending.get("hypothesis_signature") or pending.get("signature"),
+        "proposal_id": pending.get("proposal_id"),
+        "hypothesis": pending.get("hypothesis"),
+        "verdict": verdict,
+        "delta": imp.get("deltas", {}).get("rms_db", 0),
+        "ci95": [0.0, 0.0],
+        "n_trials": 1,
+        "iv": iv,
+        "delta_promote": imp.get("deltas", {}).get("rms_db", 0),
+        "novelty": nov,
+        "assess": imp,
+    }
+    if reject_reason:
+        payload["reject_reason"] = reject_reason
+    MMILedger(ledger_path).append("EXPERIMENT_OUTCOME", payload)
+
+    return {
+        "verdict": verdict,
+        "delta": imp.get("deltas", {}).get("rms_db", 0),
+        "ci95": [0.0, 0.0],
+        "n_trials": 1,
+        "delta_promote": imp.get("deltas", {}).get("rms_db", 0),
+    }
+

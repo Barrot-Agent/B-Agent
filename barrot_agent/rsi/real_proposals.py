@@ -109,3 +109,13 @@ REAL_PROPOSALS.update({
         lambda brief: {"seed": brief["seed"] + 1},
     ),
 })
+
+def latest_brief_path(root: Path) -> Path:
+    """Latest non-variant tracks/builds/*/brief_resolved.json by mtime."""
+    all_builds = list((Path(root) / "tracks" / "builds").glob("*/brief_resolved.json"))
+    base_builds = [p for p in all_builds if not p.parent.name.startswith("composition-")]
+    pool = base_builds or all_builds
+    if not pool:
+        raise FileNotFoundError("no tracks/builds/*/brief_resolved.json found")
+    return max(pool, key=lambda p: p.stat().st_mtime)
+
