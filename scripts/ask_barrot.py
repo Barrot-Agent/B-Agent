@@ -234,7 +234,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         if item["priority"] == 2:
             lines.append(f"  Supporting-program objective: {item['objective']}")
     lines.append(
-        "Exactly three active priority-1 missions share the automatic round-robin equally. "
+        "Exactly five active priority-1 missions share the automatic round-robin equally. "
         "All five active priority-1 missions rotate equally; none may be deferred. "
         "Barrot V3 is the shared execution, orchestration, safety, provenance, authorization, "
         "and verification foundation."
