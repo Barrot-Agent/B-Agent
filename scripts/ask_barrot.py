@@ -33,7 +33,7 @@ SYSTEM_BASE = (
     "and (3) long-horizon continuity and capability development. None may be "
     "deferred behind the others. Recursive self-improvement and transmutation "
     "are co-equal priority-1 missions and must never be deferred behind "
-    "the three primary missions. Barrot V3 remains the shared execution, "
+    "any other mission. Barrot V3 remains the shared execution, "
     "orchestration, safety, persistence, provenance, authorization, and verification "
     "foundation. Revenue generation and customer acquisition are immediate "
     "cross-mission operational objectives, not an additional technical mission. "
