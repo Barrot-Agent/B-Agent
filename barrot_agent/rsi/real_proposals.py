@@ -6,6 +6,7 @@ record; the RSI loop owns those steps.
 """
 from __future__ import annotations
 
+import copy
 import json
 import uuid
 from datetime import datetime, timezone
@@ -75,20 +76,87 @@ REAL_PROPOSALS: dict[str, dict] = {
 }
 
 
-def _transpose_key(key: str, semitones: int) -> str:
-    """Transpose a key name like 'C', 'F#', 'Bb' by N semitones."""
+def _transpose_note(note: str, semitones: int) -> str:
     names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
     flat_map = {"Db": "C#", "Eb": "D#", "Gb": "F#", "Ab": "G#", "Bb": "A#"}
-    k = flat_map.get(key, key)
+    k = flat_map.get(note, note)
     if k not in names:
-        raise ValueError(f"unrecognized key: {key}")
-    idx = (names.index(k) + semitones) % 12
-    return names[idx]
+        raise ValueError(f"unrecognized key: {note}")
+    return names[(names.index(k) + semitones) % 12]
+
+
+def _transpose_key(key: str, semitones: int) -> str:
+    """Transpose a key like 'C', 'F#', 'Bb', or 'F minor' by N semitones."""
+    parts = key.split()
+    if len(parts) == 1:
+        return _transpose_note(parts[0], semitones)
+    if len(parts) == 2:
+        note, mode = parts
+        return f"{_transpose_note(note, semitones)} {mode}"
+    raise ValueError(f"unrecognized key: {key}")
 
 
 def _mutation(desc: str, fn):
     return {"description": desc, "mutation_fn": fn, "delta_db": 0.0,
             "real_callable": lambda *a, **kw: None}
+
+
+_KIT_DIR = (Path(__file__).resolve().parents[2]
+            / "tracks" / "kits" / "pd")
+
+
+def _section_extend(brief: dict) -> dict:
+    sections = copy.deepcopy(brief["sections"])
+    index = 1 if len(sections) >= 3 else 0
+    sections[index]["bars"] = int(sections[index]["bars"]) + 4
+    return {
+        "sections": sections,
+        "duration_bars": sum(int(s["bars"]) for s in sections),
+    }
+
+
+def _section_swap(brief: dict) -> dict:
+    sections = copy.deepcopy(brief["sections"])
+    if len(sections) >= 3:
+        sections[1], sections[-2] = sections[-2], sections[1]
+    return {"sections": sections}
+
+
+def _duration_shift(brief: dict, delta: int) -> dict:
+    sections = copy.deepcopy(brief["sections"])
+    if delta > 0:
+        sections[-1]["bars"] = int(sections[-1]["bars"]) + delta
+    else:
+        remaining = -delta
+        for section in reversed(sections):
+            room = int(section["bars"]) - 1
+            take = min(room, remaining)
+            section["bars"] = int(section["bars"]) - take
+            remaining -= take
+            if remaining == 0:
+                break
+        if remaining:
+            raise ValueError(
+                f"cannot remove {-delta} bars without emptying a section")
+    return {
+        "sections": sections,
+        "duration_bars": sum(int(s["bars"]) for s in sections),
+    }
+
+
+def _swap_part_sample(brief: dict, kind: str, filename: str) -> dict:
+    parts = copy.deepcopy(brief["parts"])
+    target = str(_KIT_DIR / filename)
+    for part in parts:
+        if part.get("kind") == kind or part.get("name") == kind:
+            part["sample"] = target
+    return {"parts": parts}
+
+
+def _bpm_scale(factor: float):
+    def mutate(brief: dict) -> dict:
+        return {"bpm": brief["bpm"] * factor}
+    return mutate
 
 
 REAL_PROPOSALS.update({
@@ -107,6 +175,74 @@ REAL_PROPOSALS.update({
     "seed_variation": _mutation(
         "change the RNG seed for a different melodic realization",
         lambda brief: {"seed": brief["seed"] + 1},
+    ),
+    "section_extend": _mutation(
+        "extend the first body section by +4 bars",
+        _section_extend,
+    ),
+    "section_swap": _mutation(
+        "swap the first and last body sections",
+        _section_swap,
+    ),
+    "duration_plus_8": _mutation(
+        "extend total arrangement duration by +8 bars",
+        lambda brief: _duration_shift(brief, +8),
+    ),
+    "duration_minus_8": _mutation(
+        "shorten total arrangement duration by -8 bars",
+        lambda brief: _duration_shift(brief, -8),
+    ),
+    "drums_to_conga": _mutation(
+        "swap the drums sample to conga_hi_808.wav",
+        lambda brief: _swap_part_sample(brief, "drums", "conga_hi_808.wav"),
+    ),
+    "bass_to_logdrum": _mutation(
+        "swap the bass sample to logdrum_G.wav",
+        lambda brief: _swap_part_sample(brief, "bass", "logdrum_G.wav"),
+    ),
+    "keys_to_steelpan": _mutation(
+        "swap the keys sample to steelpan_C5.wav",
+        lambda brief: _swap_part_sample(brief, "keys", "steelpan_C5.wav"),
+    ),
+    "lead_to_harp": _mutation(
+        "swap the lead sample to harp_F4.wav",
+        lambda brief: _swap_part_sample(brief, "lead", "harp_F4.wav"),
+    ),
+    "fx_to_maraca": _mutation(
+        "swap the fx sample to maraca_808.wav",
+        lambda brief: _swap_part_sample(brief, "fx", "maraca_808.wav"),
+    ),
+    "key_up_second": _mutation(
+        "transpose key up a major second (+2 semitones)",
+        lambda brief: {"key": _transpose_key(brief["key"], +2)},
+    ),
+    "key_down_fifth": _mutation(
+        "transpose key down a perfect fifth (-7 semitones)",
+        lambda brief: {"key": _transpose_key(brief["key"], -7)},
+    ),
+    "bpm_plus_5pct": _mutation(
+        "increase tempo by 5%",
+        _bpm_scale(1.05),
+    ),
+    "bpm_minus_5pct": _mutation(
+        "decrease tempo by 5%",
+        _bpm_scale(0.95),
+    ),
+    "bpm_plus_20pct": _mutation(
+        "increase tempo by 20%",
+        _bpm_scale(1.20),
+    ),
+    "bpm_minus_20pct": _mutation(
+        "decrease tempo by 20%",
+        _bpm_scale(0.80),
+    ),
+    "bpm_plus_1pct": _mutation(
+        "increase tempo by 1%",
+        _bpm_scale(1.01),
+    ),
+    "bpm_minus_1pct": _mutation(
+        "decrease tempo by 1%",
+        _bpm_scale(0.99),
     ),
 })
 

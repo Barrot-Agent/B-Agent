@@ -147,10 +147,16 @@ def test_loop_reverts_when_real_render_regresses(tmp_path, monkeypatch):
 
 
 def test_real_proposals_registry_shape():
-    assert set(REAL_PROPOSALS) == {"boost_3db", "boost_1_5db", "cut_3db"}
+    required_audio = {"boost_3db", "boost_1_5db", "cut_3db"}
+    assert required_audio <= set(REAL_PROPOSALS)
     deltas = [REAL_PROPOSALS[key]["delta_db"]
               for key in ("boost_3db", "boost_1_5db", "cut_3db")]
     assert deltas == [3.0, 1.5, -3.0]
+    mutations = {
+        key for key, entry in REAL_PROPOSALS.items()
+        if isinstance(entry, dict) and "mutation_fn" in entry
+    }
+    assert len(mutations) >= 20
     for entry in REAL_PROPOSALS.values():
         assert entry["description"]
         assert callable(entry["real_callable"])
