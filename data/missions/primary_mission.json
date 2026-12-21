@@ -154,7 +154,7 @@
       "migration": "autonomous_task_store_v1",
       "max_save_retries": 16
     },
-    "priority_rule": "Exactly three missions remain active at priority 1: XRP intelligence/prediction, professional audio production, and long-horizon continuity/capability development. The curriculum rotates only among these three priority-1 missions while they are active. Recursive self-improvement and transmutation remain active priority-2 supporting programs; they must not displace or starve any priority-1 mission.",
+    "priority_rule": "Exactly five missions remain active at priority 1: XRP intelligence/prediction, professional audio production, long-horizon continuity/capability development, recursive self-improvement, and transmutation. The curriculum rotates across all five co-equal missions. Barrot-only commercial objectives remain cross-mission objectives, not additional missions.",
     "missions": [
       {
         "mission_id": "xrp_intelligence_prediction_engine",
@@ -274,7 +274,7 @@
       {
         "mission_id": "recursive_self_improvement",
         "title": "Recursive Self-Improvement Toward AGI-Level Capability",
-        "priority": 2,
+        "priority": 1,
         "status": "active",
         "objective": "Improve Barrot's own code, configuration, harness and evaluation through measured, reversible, independently evaluated cycles. Treat AGI-level capability as a research direction with an operational definition, not a status. Build on barrot_agent/rsi/evidence.py, barrot_agent/recursive_feedback.py and docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md; never self-approve, never patch production models in place, and never claim AGI, general intelligence or autonomous self-improvement without reproducible evidence.",
         "workstreams": [
@@ -324,7 +324,7 @@
       {
         "mission_id": "transmutation_skill_synthesis",
         "title": "Transmutation: Skill Synthesis and Domain/Specialist Shifting",
-        "priority": 2,
+        "priority": 1,
         "status": "active",
         "objective": "Let Barrot synthesize tested skills in B-ACES format and adopt explicit, recorded specialist roles with domain-specific vocabulary, tools, sources, validation criteria, risk thresholds and evidence requirements. Extend barrot_agent/inbound/transmutation.py, barrot_agent/skills/ and the runs/B-ACES_* specifications; never create a parallel skill system or registry, self-approve a skill, or claim a capability before testing it.",
         "workstreams": [
