@@ -166,7 +166,7 @@ def test_five_missions_are_coequal_and_commercial_support_is_not_an_additional_m
         )
     )
     portfolio = mission["mission_portfolio"]
-    assert portfolio["scheduling_policy"] == "durable_round_robin_v1"
+    assert portfolio["scheduling_policy"] == "priority_tier_round_robin_v1"
     cursor_store = portfolio["cursor_store"]
     assert cursor_store["schema_version"] == "barrot.cursor-store.v1"
     assert cursor_store["backend"] == "AutonomousTaskStore"
