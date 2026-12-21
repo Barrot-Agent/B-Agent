@@ -49,5 +49,5 @@ def test_oai_missing_verb_raises():
 def test_oai_missing_record_raises(monkeypatch):
     f = SourceFetcher()
     monkeypatch.setattr(f, "_get", lambda url, **kw: "<OAI-PMH><error>bad</error></OAI-PMH>")
-    with pytest.raises(FetchError, match="no <record>"):
+    with pytest.raises(FetchError, match="OAI-PMH error"):
         f.fetch(IngestItem(url="https://repo.edu/oai?verb=GetRecord&identifier=x", kind="auto"))
