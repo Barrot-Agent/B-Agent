@@ -37,19 +37,19 @@ def test_root_and_package_manifests_are_byte_identical() -> None:
     assert ROOT_MANIFEST.read_bytes() == PACKAGE_MANIFEST.read_bytes()
 
 
-def test_portfolio_declares_three_coequal_primary_missions_and_two_supporting_programs() -> None:
+def test_portfolio_declares_five_coequal_primary_missions() -> None:
     registry = MissionRegistry(PACKAGE_MANIFEST)
     missions = registry.portfolio_missions
     assert [item["mission_id"] for item in missions] == EXPECTED_ORDER
-    assert [item["priority"] for item in missions] == [1, 1, 1, 2, 2]
+    assert [item["priority"] for item in missions] == [1, 1, 1, 1, 1]
     assert all(item["status"] == "active" for item in missions)
-    assert [item["mission_id"] for item in registry.primary_missions] == EXPECTED_ORDER[:3]
-    assert [item["mission_id"] for item in registry.supporting_missions] == EXPECTED_ORDER[3:]
+    assert [item["mission_id"] for item in registry.primary_missions] == EXPECTED_ORDER
+    assert registry.supporting_missions == []
     manifest = _manifest()
-    assert "three co-equal" in manifest["objective"]
+    assert "five co-equal" in manifest["objective"]
     assert "None may be deferred behind the others" in manifest["objective"]
-    assert "Exactly three" in manifest["mission_portfolio"]["priority_rule"]
-    assert "priority-2 supporting" in manifest["mission_portfolio"]["priority_rule"]
+    assert "Exactly five" in manifest["mission_portfolio"]["priority_rule"]
+    assert "priority-1" in manifest["mission_portfolio"]["priority_rule"]
 
 
 @pytest.mark.parametrize("removed", EXPECTED_ORDER)
