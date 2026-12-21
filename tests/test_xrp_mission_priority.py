@@ -278,7 +278,7 @@ def test_primary_mission_resource_is_declared_as_package_data() -> None:
     assert '"research/navier_stokes_research_bundle.json"' in pyproject
 
 
-def test_ask_barrot_system_prompt_preserves_three_coequal_primary_missions_and_supporting_programs() -> None:
+def test_ask_barrot_system_prompt_preserves_five_coequal_primary_missions() -> None:
     prompt = SYSTEM_BASE.lower()
 
     assert "five co-equal highest-priority missions" in prompt
@@ -310,8 +310,7 @@ def test_ask_barrot_reads_five_coequal_priority_one_programs(tmp_path: Path) -> 
     assert "Long-Horizon Continuity and Capability Development" in status
     assert "Recursive Self-Improvement Toward AGI-Level Capability" in status
     assert "Transmutation: Skill Synthesis and Domain/Specialist Shifting" in status
-    assert "priority=1; status=active; role=co-equal primary" in status
-    assert "priority=1; status=active; role=co-equal primary" in status
+    assert status.count("priority=1; status=active; role=co-equal primary") == 5
     assert "measured, reversible, independently evaluated cycles" in status
     assert "never self-approve" in status
     assert "never patch production models in place" in status
