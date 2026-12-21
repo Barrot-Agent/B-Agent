@@ -96,7 +96,7 @@ def infer_kind(url: str) -> str:
     if "youtube.com" in host or "youtu.be" in host:
         return "video"
     if _looks_oai_pmh(url):
-        return "oai"
+        return "paper"
     if "arxiv.org" in host or "pubmed" in host or "openalex.org" in host:
         return "paper"
     if host == "protocols.io" or host.endswith(".protocols.io"):
@@ -163,8 +163,8 @@ class SourceFetcher:
             return self._youtube(item, kind)
         if kind == "protocol":
             return self._protocols(item, kind)
-        if kind == "oai":
-            return self._oai_pmh(item, kind)
+        if kind == "oai" or (kind == "paper" and _looks_oai_pmh(item.url)):
+            return self._oai_pmh(item, "paper")
         if kind == "paper":
             return self._paper(item, kind)
         if kind == "article":
