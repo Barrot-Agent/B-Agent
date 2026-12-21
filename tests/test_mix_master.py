@@ -1,5 +1,5 @@
-import numpy as np
-from scipy.signal import butter, filtfilt
+import numpy as np  # noqa
+from scipy.signal import butter, filtfilt  # noqa
 
 from barrot_agent.creative.mix_master import (
     _limiter,

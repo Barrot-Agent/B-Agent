@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-import numpy as np
+import numpy as np  # noqa
 import pytest
 
 from barrot_agent.creative import production_pipeline

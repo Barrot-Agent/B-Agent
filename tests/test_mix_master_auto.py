@@ -1,4 +1,4 @@
-import numpy as np
+import numpy as np  # noqa
 from barrot_agent.creative.mix_master import mix_and_master
 
 def test_mix_and_master_no_nans():
