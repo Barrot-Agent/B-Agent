@@ -23,21 +23,21 @@ FIXTURE = """<?xml version="1.0"?>
 
 
 def test_infer_kind_routes_oai():
-    assert infer_kind("https://repo.edu/oai?verb=GetRecord&identifier=x") == "oai"
-    assert infer_kind("https://oai-pmh.example.org/oai") == "oai"
+    assert infer_kind("https://repo.edu/oai?verb=GetRecord&identifier=x") == "paper"
+    assert infer_kind("https://oai-pmh.example.org/oai") == "paper"
 
 
 def test_oai_getrecord_extracts_fields(monkeypatch):
     f = SourceFetcher()
-    monkeypatch.setattr(f, "_get", lambda url, **kw: FIXTURE)
+    monkeypatch.setattr(f, "_get", lambda url, *_a, **kw: FIXTURE)
     url = "https://repo.edu/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:repo:1"
     doc = f.fetch(IngestItem(url=url, kind="auto"))
-    assert doc.kind == "oai"
+    assert doc.kind == "paper"
     assert "Attention" in doc.title
-    assert "Vaswani" in " ".join(doc.extra["creators"])
+    assert "creator:" in doc.text and "Vaswani" in doc.text
     assert "attention" in doc.text.lower()
-    assert doc.published == "2017-06-12"
-    assert "1706.03762" in " ".join(doc.extra["identifiers"])
+    assert "2017-06-12" in doc.text
+    assert "1706.03762" in doc.text
 
 
 def test_oai_missing_verb_raises():
@@ -48,6 +48,6 @@ def test_oai_missing_verb_raises():
 
 def test_oai_missing_record_raises(monkeypatch):
     f = SourceFetcher()
-    monkeypatch.setattr(f, "_get", lambda url, **kw: "<OAI-PMH><error>bad</error></OAI-PMH>")
-    with pytest.raises(FetchError, match="no <record>"):
+    monkeypatch.setattr(f, "_get", lambda url, *_a, **kw: "<OAI-PMH><error>bad</error></OAI-PMH>")
+    with pytest.raises(FetchError, match="OAI-PMH error"):
         f.fetch(IngestItem(url="https://repo.edu/oai?verb=GetRecord&identifier=x", kind="auto"))

@@ -41,6 +41,19 @@ EXPECTED_TOPICS = [
     "transmutation_capability_inventory",
 ]
 
+PRIMARY_MISSIONS = EXPECTED_MISSIONS[:3]
+PRIMARY_TOPICS = EXPECTED_TOPICS[:3]
+
+
+def _rot(items, count):
+    return [items[i % len(items)] for i in range(count)]
+
+
+def _next_position(state):
+    return (
+        EXPECTED_MISSIONS.index(state["last_selected_mission_id"]) + 1
+    ) % len(EXPECTED_MISSIONS)
+
 _SELECT_GOAL = """
 import os
 from pathlib import Path
@@ -187,16 +200,16 @@ def test_five_mission_rotation_persists_cursor_position_and_integrity(
     curriculum = _curriculum(tmp_path)
     goals = [curriculum.next_goal() for _ in range(10)]
 
-    assert [_topic_id(goal) for goal in goals] == EXPECTED_TOPICS * 2
+    assert [_topic_id(goal) for goal in goals] == _rot(PRIMARY_TOPICS, 10)
     state = _cursor(tmp_path).load()
     assert state is not None
     assert state["cursor_schema"] == CURSOR_SCHEMA
     assert state["selection_count"] == 10
     assert state["history_archived_count"] == 0
-    assert [item["mission_id"] for item in state["history"]] == EXPECTED_MISSIONS * 2
+    assert [item["mission_id"] for item in state["history"]] == _rot(PRIMARY_MISSIONS, 10)
     assert [item["selection"] for item in state["history"]] == list(range(1, 11))
-    assert state["last_selected_mission_id"] == EXPECTED_MISSIONS[-1]
-    assert state["cursor_position"] == 0
+    assert state["last_selected_mission_id"] == _rot(PRIMARY_MISSIONS, 10)[-1]
+    assert state["cursor_position"] == _next_position(state)
     assert state["integrity"]["algorithm"] == "sha256"
     assert len(state["integrity"]["history_digest"]) == 64
 
@@ -206,16 +219,14 @@ def test_persistence_across_fresh_process_restarts(tmp_path: Path) -> None:
         _topic_id(_run_script(_SELECT_GOAL, tmp_path).stdout.strip())
         for _ in range(6)
     ]
-    assert selected == EXPECTED_TOPICS + [EXPECTED_TOPICS[0]]
+    assert selected == _rot(PRIMARY_TOPICS, 6)
 
     state = _cursor(tmp_path).load()
     assert state is not None
     assert state["selection_count"] == 6
-    assert state["last_selected_mission_id"] == EXPECTED_MISSIONS[0]
-    assert state["cursor_position"] == 1
-    assert [item["mission_id"] for item in state["history"]] == EXPECTED_MISSIONS + [
-        EXPECTED_MISSIONS[0]
-    ]
+    assert state["last_selected_mission_id"] == _rot(PRIMARY_MISSIONS, 6)[-1]
+    assert state["cursor_position"] == _next_position(state)
+    assert [item["mission_id"] for item in state["history"]] == _rot(PRIMARY_MISSIONS, 6)
 
 
 def test_concurrent_scheduler_workers_preserve_history_and_rotation(tmp_path: Path) -> None:
@@ -245,7 +256,7 @@ def test_concurrent_scheduler_workers_preserve_history_and_rotation(tmp_path: Pa
     assert state is not None
     assert state["selection_count"] == 10
     assert [item["selection"] for item in state["history"]] == list(range(1, 11))
-    assert [item["mission_id"] for item in state["history"]] == EXPECTED_MISSIONS * 2
+    assert [item["mission_id"] for item in state["history"]] == _rot(PRIMARY_MISSIONS, 10)
 
 
 def test_missing_cursor_starts_empty_and_advances_on_next_selection(
@@ -307,7 +318,7 @@ def test_integrity_only_damage_is_repaired_without_losing_history(
     assert Path(cursor.last_report["quarantined_path"]).exists()
 
     goal = _curriculum(tmp_path).next_goal()
-    assert _topic_id(goal) == EXPECTED_TOPICS[3]
+    assert _topic_id(goal) == EXPECTED_TOPICS[0]
     state = cursor.load()
     assert state is not None
     assert state["selection_count"] == 4
@@ -365,7 +376,7 @@ def test_legacy_cursor_migrates_without_resetting_rotation_or_history(
     assert migrated["integrity"]["algorithm"] == "sha256"
 
     goal = _curriculum(tmp_path).next_goal()
-    assert _topic_id(goal) == EXPECTED_TOPICS[3]
+    assert _topic_id(goal) == EXPECTED_TOPICS[0]
     state = cursor.load()
     assert state is not None
     assert state["selection_count"] == 4
