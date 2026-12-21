@@ -387,6 +387,8 @@ class SourceFetcher:
 
     def _oai_pmh(self, item: IngestItem, kind: str) -> Document:
         """Harvest one bounded OAI-PMH response sequence as Dublin Core text."""
+        if "verb=" not in item.url:
+            raise FetchError(f"OAI-PMH URL must include verb= parameter: {item.url}")
         current_url = item.url
         records: list[str] = []
         identifiers: list[str] = []

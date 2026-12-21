@@ -1,0 +1,50 @@
+[
+  {
+    "id": "Mathlib.Algebra.Group.Defs",
+    "domain": "Algebra",
+    "signature": "class Group (G : Type u) extends DivInvMonoid G, InvolutiveInv G",
+    "deps": ["Mathlib.Logic.Basic"]
+  },
+  {
+    "id": "Mathlib.Topology.Basic",
+    "domain": "Topology",
+    "signature": "class TopologicalSpace (alpha : Type u)",
+    "deps": ["Mathlib.Logic.Basic"]
+  },
+  {
+    "id": "Mathlib.Algebra.Group.Basic",
+    "domain": "Algebra",
+    "signature": "theorem mul_assoc (a b c : G) : a * b * c = a * (b * c)",
+    "deps": ["Mathlib.Algebra.Group.Defs"]
+  },
+  {
+    "id": "Mathlib.Topology.ContinuousOn",
+    "domain": "Topology",
+    "signature": "def ContinuousOn (f : alpha -> beta) (s : Set alpha) : Prop",
+    "deps": ["Mathlib.Topology.Basic"]
+  },
+  {
+    "id": "Mathlib.Algebra.Ring.Defs",
+    "domain": "Algebra",
+    "signature": "class Ring (R : Type u) extends AddCommGroup R, Monoid R",
+    "deps": ["Mathlib.Algebra.Group.Defs"]
+  },
+  {
+    "id": "Mathlib.Topology.Algebra.Group",
+    "domain": "Topology",
+    "signature": "class TopologicalGroup (G : Type u) extends Group G, TopologicalSpace G",
+    "deps": ["Mathlib.Algebra.Group.Defs", "Mathlib.Topology.Basic"]
+  },
+  {
+    "id": "Mathlib.Algebra.Field.Defs",
+    "domain": "Algebra",
+    "signature": "class Field (K : Type u) extends CommRing K, Inv K",
+    "deps": ["Mathlib.Algebra.Ring.Defs"]
+  },
+  {
+    "id": "Mathlib.Topology.Algebra.Ring",
+    "domain": "Topology",
+    "signature": "class TopologicalRing (R : Type u) extends Ring R, TopologicalSpace R",
+    "deps": ["Mathlib.Algebra.Ring.Defs", "Mathlib.Topology.Basic"]
+  }
+]

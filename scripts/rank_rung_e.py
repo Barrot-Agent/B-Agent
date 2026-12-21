@@ -49,3 +49,43 @@ for i, c in enumerate(ranked):
     "ranked": ranked,
 }, indent=2, default=str))
 print(f"\nranking: {work}/ranking.json")
+
+# F.1: log audio winner to main MMI ledger
+if ranked:
+    import hashlib as _h
+    from barrot_agent.ingestion.mmi_ledger import MMILedger
+
+    def _deltas_of(c):
+        return (c.get("improvement") or {}).get("deltas") or {}
+
+    best = max(ranked, key=lambda c: _deltas_of(c).get("rms_db", 0))
+    sig = _h.sha256(f"audio_dsp:{best['wav']}".encode()).hexdigest()[:16]
+    mmi = MMILedger(Path(".barrot/mmi/execution_ledger.jsonl"))
+    mmi.append(
+        "EXPERIMENT_PROPOSED",
+        {
+            "hypothesis_signature": sig,
+            "hypothesis": f"Audio DSP: {best['wav']} improves master quality",
+            "iv": {"name": "audio_dsp", "levels": ["baseline", best["wav"]]},
+            "domain": "audio",
+            "source": "rung_e_phase1",
+        },
+        source_id="rank_rung_e",
+    )
+    verdict = (
+        "SUPPORTED"
+        if _deltas_of(best).get("rms_db", 0) > 0
+        and (best.get("improvement") or {}).get("passed")
+        else "INCONCLUSIVE"
+    )
+    mmi.append(
+        "EXPERIMENT_OUTCOME",
+        {
+            "hypothesis_signature": sig,
+            "verdict": verdict,
+            "delta": _deltas_of(best).get("rms_db", 0),
+            "n_trials": len(ranked),
+        },
+        source_id="rank_rung_e",
+    )
+    print(f"F.1 logged winner={best['wav']} sig={sig} verdict={verdict} ledger_verify={mmi.verify()}")

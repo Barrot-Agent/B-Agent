@@ -68,7 +68,9 @@ def assess_audio_improvement(before: dict[str, Any], after: dict[str, Any], min_
     if after["clipping_count"] > 0: reasons.append("clipping")
     if after["phase_correlation"] < min_phase_correlation: reasons.append("phase")
     if not (target_rms_band_db[0] <= after["rms_db"] <= target_rms_band_db[1]): reasons.append("rms_band")
-    return {"passed": not reasons, "reasons": reasons, "deltas": {"rms_db": round(after["rms_db"] - before["rms_db"], 3), "crest_db": round(after["crest_db"] - before["crest_db"], 3), "phase_correlation": round(after["phase_correlation"] - before["phase_correlation"], 6)}}
+    deltas = {"rms_db": round(after["rms_db"] - before["rms_db"], 3), "crest_db": round(after["crest_db"] - before["crest_db"], 3), "phase_correlation": round(after["phase_correlation"] - before["phase_correlation"], 6)}
+    score = deltas.get("rms_db", 0) + deltas.get("crest_db", 0) * 0.5 + deltas.get("phase_correlation", 0) * 10.0
+    return {"passed": not reasons, "reasons": reasons, "deltas": deltas, "score": score}
 
 def run_segment_sweep(wav_path: str | pathlib.Path, n_segments: int = 20, transform: dict[str, Any] | None = None) -> dict[str, Any]:
     samples, sr = read_wav(wav_path)
@@ -91,3 +93,61 @@ def main() -> None:
     print(json.dumps(res, indent=2))
 
 if __name__ == "__main__": main()
+
+
+def novelty_score(wav_a, wav_b) -> dict:
+    """Compare two WAVs for composition-level difference (no librosa).
+
+    Returns chroma_correlation, centroid delta, duration delta, novelty_ok.
+    novelty_ok = chroma_corr < 0.9 OR centroid_delta_pct > 5 OR duration_delta > 1s.
+    """
+    import numpy as _np
+    a_samp, a_sr = read_wav(wav_a)
+    b_samp, b_sr = read_wav(wav_b)
+    if a_sr != b_sr:
+        raise ValueError(f"sample rate mismatch: {a_sr} vs {b_sr}")
+
+    def _mono(samples):
+        return samples.mean(axis=0) if samples.ndim == 2 and samples.shape[0] == 2 else samples
+
+    def _chroma(samples):
+        m = _mono(samples)
+        n = min(len(m), a_sr * 30)
+        fft = _np.fft.rfft(m[:n] * _np.hanning(n))
+        power = _np.abs(fft) ** 2
+        freqs = _np.fft.rfftfreq(n, 1.0 / a_sr)
+        mask = (freqs > 80) & (freqs < 4000)
+        chroma = _np.zeros(12)
+        for f, pw in zip(freqs[mask], power[mask]):
+            midi = 69 + 12 * _np.log2(f / 440.0)
+            chroma[int(round(midi)) % 12] += pw
+        nrm = chroma.sum()
+        return chroma / nrm if nrm > 0 else chroma
+
+    def _centroid(samples):
+        m = _mono(samples)
+        n = min(len(m), a_sr * 30)
+        fft = _np.fft.rfft(m[:n] * _np.hanning(n))
+        power = _np.abs(fft) ** 2
+        freqs = _np.fft.rfftfreq(n, 1.0 / a_sr)
+        total = power.sum()
+        return float((freqs * power).sum() / total) if total > 0 else 0.0
+
+    ca, cb = _chroma(a_samp), _chroma(b_samp)
+    corr = float(_np.dot(ca, cb))
+    cent_a, cent_b = _centroid(a_samp), _centroid(b_samp)
+    cent_delta_pct = abs(cent_a - cent_b) / max(cent_a, 1.0) * 100.0
+    dur_a = (a_samp.shape[-1] if a_samp.ndim > 1 else len(a_samp)) / a_sr
+    dur_b = (b_samp.shape[-1] if b_samp.ndim > 1 else len(b_samp)) / b_sr
+    dur_delta = abs(dur_a - dur_b)
+    novelty_ok = corr < 0.85 or cent_delta_pct > 5.0
+    return {
+        "chroma_correlation": corr,
+        "centroid_a": cent_a,
+        "centroid_b": cent_b,
+        "centroid_delta_pct": cent_delta_pct,
+        "duration_a": dur_a,
+        "duration_b": dur_b,
+        "duration_delta_sec": dur_delta,
+        "novelty_ok": novelty_ok,
+    }

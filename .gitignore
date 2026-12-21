@@ -120,3 +120,10 @@ results/audio_qc/*/*.wav
 sandbox/flywheel_runs/
 results/answers/
 ping-pongings/knowledge-base/groq_usage_log.jsonl
+
+# session-branch entries
+*.before_*
+.barrot/autonomous_tasks/
+.barrot/vendor/
+.barrot/hf_math_components/
+# Generated track builds (audio/MIDI artifacts, regenerated per run)
