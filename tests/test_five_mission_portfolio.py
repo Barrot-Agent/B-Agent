@@ -49,7 +49,7 @@ def test_portfolio_declares_five_coequal_primary_missions() -> None:
     assert "five co-equal" in manifest["objective"]
     assert "None may be deferred behind the others" in manifest["objective"]
     assert "Exactly five" in manifest["mission_portfolio"]["priority_rule"]
-    assert "priority-1" in manifest["mission_portfolio"]["priority_rule"]
+    assert "priority 1" in manifest["mission_portfolio"]["priority_rule"]
 
 
 @pytest.mark.parametrize("removed", EXPECTED_ORDER)
@@ -115,8 +115,8 @@ def test_new_mission_goals_carry_their_guardrails(
     goal = MissionRegistry(PACKAGE_MANIFEST).goal_for_mission(mission_id)
     assert goal is not None
     assert f"MISSION_TOPIC_ID: {topic_id}" in goal
-    assert "MISSION_PRIORITY: 2" in goal
-    assert "SUPPORTING PROGRAM" in goal
+    assert "MISSION_PRIORITY: 1" in goal
+    assert "CO-EQUAL PRIMARY MISSION" in goal
     assert "Barrot V3" in goal
     for phrase in required_phrases:
         assert phrase in goal
