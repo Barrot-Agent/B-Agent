@@ -404,7 +404,7 @@ class SourceFetcher:
         pages = 0
         next_token = ""
         while current_url and pages < MAX_OAI_PMH_PAGES:
-            payload = self._get(current_url, {"Accept": "application/xml"})
+            payload = self._get(current_url, headers={"Accept": "application/xml"})
             if re.search(r"<!\s*(?:DOCTYPE|ENTITY)", payload, re.IGNORECASE):
                 raise FetchError("OAI-PMH response contains a prohibited document type declaration")
             try:
