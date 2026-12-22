@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import numpy as np
+np = pytest.importorskip("numpy")
 import pytest
 
 from barrot_agent.creative import musical_dna, production_brief, production_pipeline, production_qc
