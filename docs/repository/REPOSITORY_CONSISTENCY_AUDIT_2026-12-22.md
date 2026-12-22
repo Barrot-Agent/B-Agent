@@ -62,6 +62,10 @@ pip-audit reports Pillow 13.0.0 / CVE-2026-137940. The advisory indicates versio
 
 The two misclassified historical artifacts were preserved rather than rewritten or deleted because their contents and paths are referenced by historical evidence.
 
+### Repository-state manifest freshness
+
+The tracked .barrot/repo_state_manifest.json was generated on 2026-09-16, records an older Git head, and contains 13,251 workspace paths. It is a historical workspace snapshot, not a verified manifest of the current 3,366-blob GitHub tree. The supplied archive has no .git metadata, so regenerating an authoritative local-workspace manifest from it would fabricate Git state. Do not treat the September manifest as current; regenerate it from the actual repository checkout before relying on it for current corroboration.
+
 ## Open pull-request reconciliation
 
 - Closed #1732 because its head commit is an ancestor of #1728; its work is already contained in that successor.
