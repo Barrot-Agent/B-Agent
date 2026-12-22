@@ -1,4 +1,4 @@
-import numpy as np
+import numpy as np  # noqa
 from barrot_agent.science.audio_quality import write_wav, musicality_score
 
 
