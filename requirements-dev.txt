@@ -28,4 +28,3 @@ pre-commit>=4.7.0
 
 # Type stubs
 types-requests>=2.33.0.20261030
-docutils>=0.23.1  # CVE-2026-144963, CVE-2026-144966
