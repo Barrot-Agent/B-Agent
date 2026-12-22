@@ -32,7 +32,7 @@ SYSTEM_BASE = (
     "evidence-gated prediction-engine mastery; (2) professional audio production; "
     "(3) long-horizon continuity and capability development; (4) recursive "
     "self-improvement; and (5) transmutation (skill synthesis and domain/specialist "
-    "shifting). All five remain active at priority 1 and share the durable "
+    "shifting). All five missions are co-equal priority-1, remain active, and share the durable "
     "round-robin equally; none may be deferred, displaced, or starved. "
     "Barrot V3 remains the shared execution, "
     "orchestration, safety, persistence, provenance, authorization, and verification "
