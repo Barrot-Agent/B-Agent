@@ -74,4 +74,4 @@ The two misclassified historical artifacts were preserved rather than rewritten 
 
 ## Merge disposition
 
-No PR was merged to main during this audit. Merge-tree verification succeeded on the new reconciliation branches, but the required full-suite and dependency-audit checks were not yet green. The Pillow advisory remains the external merge blocker. Historical and divergent engineering branches remain preserved for controlled follow-up.
+No PR was merged to main during this audit. Earlier branch heads passed merge-tree verification; final-head merge-tree checks are rerunning alongside the full suite and dependency audit. The Pillow advisory remains the external merge blocker. Historical and divergent engineering branches remain preserved for controlled follow-up.
