@@ -1,0 +1,37 @@
+Black Coffee Afro House — 122 BPM — A minor
+v2 — rendered from tracks/kits/pd (real 808 one-shots + signature samples). 28 bars (55.1s). Swing 0%.
+Section map: intro x8 | groove x8 | main x8 | outro x4
+
+== INTRO (8 bars) ==
+   64: |---x-----x------|
+   70: |xxxxxxxxxxxxxxxx|
+
+== GROOVE (8 bars) ==
+   36: |x---x---x---x---|
+   39: |--------x-------|
+   46: |--x---x---x---x-|
+   64: |---x--x--x---x--|
+   70: |xxxxxxxxxxxxxxxx|
+  bas: |R---------------|
+  tml: |---T--T---T--T--|  (80Hz-cut, ducked vs kick)
+
+== MAIN (8 bars) ==
+   36: |x---x---x---x---|
+   39: |--------x-------|
+   46: |--x---x---x---x-|
+   56: |--------------x-|
+   62: |-----x-----x----|
+   64: |---x--x--x--xx--|
+   70: |xxxxxxxxxxxxxxxx|
+  bas: |R---------------|
+  tml: |---T--T---TT-T--|  (80Hz-cut, ducked vs kick)
+
+== OUTRO (4 bars) ==
+   36: |x-------x-------|
+   64: |---x-----x------|
+   70: |xxxxxxxxxxxxxxxx|
+
+== V2 PATCHES ==
+  v2 bass: static root-only sub (sustained, weight not rhythm)
+  v2 intro: shaker velocity ramp + rising noise swell into the drop
+  v2 bed: filtered noise + root-pitched drone (subtle, full length)

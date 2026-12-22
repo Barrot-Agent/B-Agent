@@ -25,7 +25,7 @@ class MissionRegistryError(ValueError):
 
 
 class MissionRegistry:
-    """Load three co-equal primary missions and lower-priority supporting programs."""
+    """Load exactly five co-equal priority-1 missions with no supporting tier."""
 
     def __init__(self, manifest_path: str | Path | None = None) -> None:
         self.manifest_path = Path(manifest_path or DEFAULT_MISSION_PATH)
@@ -188,23 +188,19 @@ class MissionRegistry:
             )
 
         missions = portfolio.get("missions")
-        primary_mission_ids = {
+        co_equal_mission_ids = {
             XRP_MISSION_ID,
             "professional_audio_production",
             "long_horizon_continuity_capability_development",
-        }
-        supporting_mission_ids = {
             "recursive_self_improvement",
             "transmutation_skill_synthesis",
         }
-        expected_priority_by_id = {
-            **{mission_id: 1 for mission_id in primary_mission_ids},
-            **{mission_id: 2 for mission_id in supporting_mission_ids},
-        }
-        expected_mission_ids = set(expected_priority_by_id)
+        expected_mission_ids = set(co_equal_mission_ids)
         if not isinstance(missions, list) or len(missions) != len(expected_mission_ids):
             raise MissionRegistryError(
-                "Exactly three co-equal priority-1 missions and two priority-2 supporting programs are required."
+                "Exactly five co-equal priority-1 missions are required: XRP, audio, "
+                "long-horizon continuity, recursive self-improvement and transmutation; "
+                "no priority-2 supporting tier may exist."
             )
 
         seen_mission_ids: set[str] = set()
@@ -216,13 +212,16 @@ class MissionRegistry:
                 raise MissionRegistryError("Every portfolio mission needs an id.")
             if mission_id in seen_mission_ids:
                 raise MissionRegistryError("Portfolio mission ids must be unique.")
-            expected_priority = expected_priority_by_id.get(mission_id)
-            if expected_priority is None:
+            if mission_id not in co_equal_mission_ids:
                 raise MissionRegistryError(
-                    "The priority-tiered portfolio must contain XRP, audio, long-horizon continuity, recursive self-improvement and transmutation."
+                    "The five-mission portfolio must contain XRP, audio, long-horizon "
+                    "continuity, recursive self-improvement and transmutation; no sixth "
+                    "mission is permitted."
                 )
-            if type(mission.get("priority")) is not int or mission["priority"] != expected_priority:
-                raise MissionRegistryError(f"Mission {mission_id} must retain priority {expected_priority}.")
+            if type(mission.get("priority")) is not int or mission["priority"] != 1:
+                raise MissionRegistryError(
+                    f"Mission {mission_id} must retain co-equal priority 1."
+                )
             if mission.get("status") != "active":
                 raise MissionRegistryError("Every mission program must remain active.")
             if not isinstance(mission.get("title"), str) or not mission["title"].strip():
@@ -272,21 +271,24 @@ class MissionRegistry:
             seen_mission_ids.add(mission_id)
 
         if seen_mission_ids != expected_mission_ids:
-            raise MissionRegistryError("The priority-tiered portfolio must contain XRP, audio, long-horizon continuity, "
-                "recursive self-improvement and transmutation.")
+            raise MissionRegistryError(
+                "The five-mission portfolio must contain XRP, audio, long-horizon "
+                "continuity, recursive self-improvement and transmutation."
+            )
 
         cross_objectives = portfolio.get("cross_mission_objectives")
         if not isinstance(cross_objectives, list) or not any(
             isinstance(item, dict)
             and item.get("id") == "barrot_only_revenue_customer_acquisition"
-            and item.get("not_a_fourth_mission") is True
+            and item.get("not_a_sixth_mission") is True
             and isinstance(item.get("scope"), str)
             and "Barrot technology only" in item["scope"]
             and isinstance(item.get("state"), str)
             for item in cross_objectives
         ):
             raise MissionRegistryError(
-                "Barrot-only customer acquisition must remain a cross-mission objective, not an additional mission."
+                "Barrot-only customer acquisition must remain a cross-mission objective, "
+                "not a sixth mission."
             )
 
         return payload
@@ -304,7 +306,7 @@ class MissionRegistry:
 
     @property
     def portfolio_missions(self) -> list[dict[str, Any]]:
-        """Return all five active mission programs, with priority-1 missions first."""
+        """Return all five co-equal active missions in manifest order."""
         return sorted(
             self.manifest["mission_portfolio"]["missions"],
             key=lambda item: item["priority"],
@@ -312,16 +314,16 @@ class MissionRegistry:
 
     @property
     def primary_missions(self) -> list[dict[str, Any]]:
-        """The three active priority-1 missions eligible for automatic rotation."""
+        """The five co-equal priority-1 missions eligible for automatic rotation."""
         return [mission for mission in self.portfolio_missions if mission["priority"] == 1]
 
     @property
     def supporting_missions(self) -> list[dict[str, Any]]:
-        """Active priority-2 programs that cannot displace the primary missions."""
-        return [mission for mission in self.portfolio_missions if mission["priority"] > 1]
+        """Compatibility accessor. The five-mission contract has no supporting tier."""
+        return []
 
     def sync_project_state(self, ledger: Any) -> dict[str, Any]:
-        """Persist all mission definitions and priority tiers as versioned ledger records."""
+        """Persist all five mission definitions as versioned ledger records."""
         if not callable(getattr(ledger, "load", None)) or not callable(
             getattr(ledger, "add_record", None)
         ):
@@ -344,16 +346,16 @@ class MissionRegistry:
 
         for mission in self.portfolio_missions:
             mission_id = mission["mission_id"]
-            is_primary = mission_id == self.mission_id
-            workstreams = self.workstreams if is_primary else mission["workstreams"]
+            is_xrp_root = mission_id == self.mission_id
+            workstreams = self.workstreams if is_xrp_root else mission["workstreams"]
             continuation = (
                 self.manifest["continuation_goal"]
-                if is_primary
+                if is_xrp_root
                 else mission["continuation_goal"]
             )
             acceptance = (
                 self.manifest["acceptance_criteria"]
-                if is_primary
+                if is_xrp_root
                 else mission["acceptance_criteria"]
             )
             value = {
@@ -501,21 +503,14 @@ class MissionRegistry:
         )
         responsibilities = ", ".join(foundation["responsibilities"])
 
-        is_primary = mission["priority"] == 1
-        heading = (
-            "CO-EQUAL PRIMARY MISSION — HIGHEST PRIORITY"
-            if is_primary
-            else "SUPPORTING PROGRAM — PRIORITY 2"
-        )
+        heading = "CO-EQUAL PRIORITY-1 MISSION"
         priority_label = (
-            "1 (co-equal; durable round-robin among the three primary missions)"
-            if is_primary
-            else "2 (supporting; cannot displace a priority-1 mission)"
+            "1 (co-equal; durable round-robin among all five priority-1 missions)"
         )
         scheduling_rule = (
-            "The next curriculum selection rotates only among the three active priority-1 missions, including when a selected task is blocked or incomplete. Priority-2 supporting programs must not displace or starve them."
-            if is_primary
-            else "This supporting program is not selected by the automatic curriculum while any priority-1 mission remains active. It must never displace or starve any of the three primary missions."
+            "The next curriculum selection rotates among all five active priority-1 "
+            "missions, including when a selected task is blocked or incomplete. None may "
+            "displace or starve another."
         )
         return f"""{heading}
 {mission["title"]}
@@ -533,7 +528,7 @@ SHARED BARROT V3 FOUNDATION
 {foundation["name"]}: {responsibilities}.
 {invariants}
 
-CROSS-MISSION COMMERCIAL OBJECTIVE — NOT A FOURTH MISSION
+CROSS-MISSION COMMERCIAL OBJECTIVE — NOT A SIXTH MISSION
 {commercial}
 
 GLOBAL GUARDRAILS

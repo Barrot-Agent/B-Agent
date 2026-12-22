@@ -1,0 +1,67 @@
+EXECUTE A COMPLETE SCIENTIFIC DISCOVERY ENGINE UPGRADE IN THIS REPOSITORY.
+
+Do not produce another audit or proposal. Implement the corrections.
+
+TARGET:
+barrot_agent/research/scientific_discovery.py
+
+EXISTING CLASSES:
+CrossPollinationEngine
+ConvergenceScenarioEngine
+ScientificDiscoveryController
+
+PRIORITY 1 — SCIENTIFIC CLAIM INTEGRITY
+Inspect and upgrade:
+- ScientificDiscoveryController._acceptance_decision()
+- ScientificDiscoveryController._materialize_claims()
+- ScientificDiscoveryController._transition()
+- ConvergenceScenarioEngine._hypothesis_status()
+
+Prevent unverified assertions from becoming accepted claims. Missing evidence must remain inconclusive, not falsified. Preserve contradictions. Require traceable evidence and valid state transitions.
+
+PRIORITY 2 — EVIDENCE INDEPENDENCE
+Inspect:
+- _assign_observation_independence()
+- _pair_independence()
+- _analyze_pair()
+- _build_contradiction()
+- _generate_hypotheses()
+- _required_tests_for_domain()
+
+Prevent duplicated, derivative, correlated, or same-origin evidence from being counted as independent corroboration.
+
+PRIORITY 3 — CROSS-DOMAIN VALIDATION
+Upgrade CrossPollinationEngine.synthesize() and _validate_transfer().
+Require mathematical correspondence, explicit assumptions, preconditions, limitations, and independent validation. Reject unsupported transfers.
+
+PRIORITY 4 — EXECUTION AND PERSISTENCE
+Upgrade the existing research execution, resume, persistence, and stopping mechanisms. Preserve valid completed work. Do not allow stopping or resumption to bypass mandatory validation.
+
+PRIORITY 5 — BARROT OMEGA INTEGRATION
+Preserve the distinction between measured observations, model predictions, inferred mechanisms, and independently verified conclusions.
+
+For audio research:
+- Beating alone must never prove physical coupling.
+- Independent tones, bowing modulation, room resonances, and amplifier nonlinearities remain competing explanations.
+- Spectral bandwidth Q and ring-down Q remain distinct.
+- Synthetic validation must never become real-recording validation.
+- SUPPORTED requires traceable measurements, uncertainty, required controls, and independent verification.
+
+IMPLEMENTATION RULES:
+- Preserve existing architecture and dependencies.
+- Work on an isolated candidate branch.
+- Inspect existing tests and establish a baseline.
+- Implement corrections directly.
+- Add regression tests for every correction.
+- Run relevant tests and broader regression tests.
+- Do not weaken or delete existing tests.
+- Do not modify protected production branches.
+- Do not bypass reviews or merge gates.
+- Do not stop after writing documentation.
+
+COMPLETION:
+Report exact changed files, defects corrected, commands executed, actual test results, failures, remaining blockers, branch name, commit SHA, and push status.
+
+Report DESIGNED, IMPLEMENTED, TESTED, VERIFIED, COMMITTED, PUSHED, and MERGED separately.
+
+Begin execution immediately. If blocked, identify the exact blocker and continue all safe independent work.

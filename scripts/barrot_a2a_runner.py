@@ -18,6 +18,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -25,6 +26,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from barrot_agent.inbound.gate import Source
+from barrot_agent.inbound.intake import admit
 
 LOG = logging.getLogger("barrot_a2a_runner")
 MAX_STDOUT = 32_000
@@ -211,6 +219,37 @@ Execution requirements:
 """
 
 
+def _inbound_request_text(task: dict[str, Any]) -> str:
+    """Choose the operator-meaningful request from an A2A task.
+
+    A validated transmutation packet carries the immutable original request;
+    use it instead of the wrapper prompt. Otherwise the task instructions are
+    the request, with the title as a bounded fallback.
+    """
+    context = task.get("context") if isinstance(task.get("context"), dict) else {}
+    packet = context.get("transmutation")
+    if isinstance(packet, dict):
+        original = packet.get("original_request")
+        if isinstance(original, str) and original.strip():
+            return original
+    for key in ("instructions", "prompt", "task", "description", "title"):
+        value = task.get(key)
+        if isinstance(value, str) and value.strip():
+            return value
+    return json.dumps(task, ensure_ascii=False, sort_keys=True, default=str)
+
+
+def _admission_evidence(admission) -> dict[str, Any]:
+    """A bounded admission summary suitable for the completion payload."""
+    return {
+        "request_id": admission.request_id,
+        "outcome": admission.outcome,
+        "record_path": admission.record_path,
+        "transmuted_query_hash": admission.transmuted_query_hash,
+        "mmi_recorded": admission.mmi_recorded,
+    }
+
+
 def execute_task(
     task: dict[str, Any],
     workdir: Path,
@@ -220,6 +259,36 @@ def execute_task(
 ) -> tuple[dict[str, Any], bool, str | None]:
     task_id = str(task.get("task_id") or "unknown")
     context = task.get("context") if isinstance(task.get("context"), dict) else {}
+
+    admission = admit(
+        _inbound_request_text(task),
+        source=Source.UNKNOWN,
+        received_from=f"a2a:{task_id}",
+        record_dir=REPO_ROOT / "results" / "transmutation",
+        repo_root=REPO_ROOT,
+        # The queue owns durable resume and retry; a repeated task must reach
+        # the execution path rather than be refused as duplicate planning.
+        allow_duplicate=True,
+    )
+    admission_evidence = _admission_evidence(admission)
+    if not admission.allowed:
+        return (
+            {
+                "runtime": "existing-opencode-shared-service",
+                "task_id": task_id,
+                "worker_id": f"{socket.gethostname()}:{os.getpid()}",
+                "started_at": utc_now(),
+                "finished_at": utc_now(),
+                "workdir": str(workdir),
+                "agent": agent,
+                "error": "transmutation_refused",
+                "inbound_admission": admission_evidence,
+                "refusal": admission.refusal(),
+            },
+            False,
+            "transmutation_refused",
+        )
+
     packet = context.get("transmutation")
     budget = packet.get("budget", {}) if isinstance(packet, dict) else {}
     packet_timeout = budget.get("max_execution_seconds")
@@ -253,6 +322,7 @@ def execute_task(
             "finished_at": utc_now(),
             "workdir": str(workdir),
             "agent": agent,
+            "inbound_admission": admission_evidence,
             "command": command[:-1] + ["[task prompt omitted from evidence]"],
             "exit_code": completed.returncode,
             "stdout": bounded_text(completed.stdout, MAX_STDOUT),
@@ -273,6 +343,7 @@ def execute_task(
             "finished_at": utc_now(),
             "workdir": str(workdir),
             "agent": agent,
+            "inbound_admission": admission_evidence,
             "exit_code": None,
             "timed_out": True,
             "timeout_seconds": timeout_seconds,
@@ -287,6 +358,7 @@ def execute_task(
         result = {
             "runtime": "existing-opencode-shared-service",
             "task_id": task_id,
+            "inbound_admission": admission_evidence,
             "started_at": started,
             "finished_at": utc_now(),
             "error": "opencode_cli_not_found",

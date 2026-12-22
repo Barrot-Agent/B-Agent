@@ -128,3 +128,6 @@ results/hf_re_handoff/
 # Hugging Face component cache (downloaded artifacts, not source)
 .barrot/hf_math_components/
 .barrot/hf_re_components/
+
+# Generated audio build artifacts (large binaries; keep out of git)
+tracks/builds/**/*.wav

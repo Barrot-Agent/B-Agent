@@ -1,4 +1,4 @@
-"""Select verified learning goals across Barrot's co-equal mission portfolio."""
+"""Select verified learning goals across Barrot's five co-equal missions."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from .project_state import ProjectStateLedger
 
 
 class LearningCurriculum:
-    """Choose validated goals without allowing supporting work to displace a primary mission."""
+    """Choose validated goals with a fair persistent round-robin across all five missions."""
 
     CURSOR_TASK_ID = "mission_portfolio"
     CURSOR_SAVE_RETRIES = 3
@@ -54,10 +54,9 @@ class LearningCurriculum:
         """Advance a persistent round-robin cursor; corrupt state fails closed."""
         all_missions = self.mission_registry.portfolio_missions
         known_mission_ids = {mission["mission_id"] for mission in all_missions}
-        missions = (
-            self.mission_registry.primary_missions
-            or self.mission_registry.supporting_missions
-        )
+        missions = self.mission_registry.primary_missions
+        if len(missions) != 5:
+            raise ValueError("mission portfolio must expose exactly five co-equal missions")
         mission_ids = [mission["mission_id"] for mission in missions]
         if not mission_ids:
             return None

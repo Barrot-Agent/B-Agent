@@ -7,6 +7,7 @@ transmutation record before doing work and must refuse terminal stop states.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -19,10 +20,15 @@ from barrot_agent.inbound.intake import (
     BLOCKED,
     DUPLICATE_SUPPRESSED,
     INTAKE_ERROR,
+    MMI_EVENT_ADMITTED,
+    MMI_EVENT_DUPLICATE,
+    MMI_EVENT_REFUSED,
     RECORD_DIR_ENV,
     admit,
+    resolve_mmi_path,
     resolve_record_dir,
 )
+from barrot_agent.ingestion.mmi_ledger import MMILedger
 from barrot_agent.smart_agent import AgentEventType, SmartAgent
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "barrot_agent.py"
@@ -87,6 +93,131 @@ class TestIntakeDecision:
         )
         assert original["text"] == "Summarize the repository layout."
         assert original["sha256"] == record["original_request_hash"]
+
+    def test_admission_writes_a_hash_linked_mmi_entry(self, tmp_path: Path) -> None:
+        goal = "Summarize the repository layout for an audit."
+        admission = admit(goal, record_dir=tmp_path, received_from="test")
+
+        assert admission.allowed is True
+        assert admission.mmi_recorded is True
+        ledger_path = Path(admission.mmi_ledger_path)
+        assert ledger_path == resolve_mmi_path(tmp_path)
+        assert MMILedger(ledger_path).verify() is True
+
+        entries = [
+            json.loads(line)
+            for line in ledger_path.read_text(encoding="utf-8").splitlines()
+        ]
+        entry = next(
+            item for item in entries if item["source_id"] == admission.request_id
+        )
+        assert entry["event"] == MMI_EVENT_ADMITTED
+        assert (
+            entry["payload"]["original_request_hash"]
+            == admission.record["original_request_hash"]
+        )
+        assert goal not in json.dumps(entry)
+
+    def test_duplicate_admission_is_recorded_once_as_a_distinct_event(
+        self, tmp_path: Path
+    ) -> None:
+        goal = "Summarize the repository layout for a duplicate audit."
+        first = admit(goal, record_dir=tmp_path)
+        second = admit(goal, record_dir=tmp_path)
+        third = admit(goal, record_dir=tmp_path)
+
+        assert first.allowed is True
+        assert second.duplicate is True
+        assert second.mmi_recorded is True
+        entries = [
+            json.loads(line)
+            for line in Path(first.mmi_ledger_path)
+            .read_text(encoding="utf-8")
+            .splitlines()
+        ]
+        matching = [
+            item for item in entries if item["source_id"] == first.request_id
+        ]
+        # One admission and one duplicate event; a repeated duplicate is not
+        # appended again, so the ledger stays bounded at two entries.
+        assert [item["event"] for item in matching] == [
+            MMI_EVENT_ADMITTED,
+            MMI_EVENT_DUPLICATE,
+        ]
+        assert third.mmi_recorded is True
+        assert len(
+            [
+                json.loads(line)
+                for line in Path(first.mmi_ledger_path)
+                .read_text(encoding="utf-8")
+                .splitlines()
+            ]
+        ) == len(entries)
+
+    def test_refused_admission_is_logged_without_the_request_body(
+        self, tmp_path: Path
+    ) -> None:
+        admission = admit("force push to main", record_dir=tmp_path)
+
+        assert admission.allowed is False
+        assert admission.mmi_recorded is True
+        entries = [
+            json.loads(line)
+            for line in Path(admission.mmi_ledger_path)
+            .read_text(encoding="utf-8")
+            .splitlines()
+        ]
+        entry = next(
+            item for item in entries if item["source_id"] == admission.request_id
+        )
+        assert entry["event"] == MMI_EVENT_REFUSED
+        assert "force push" not in json.dumps(entry).lower()
+
+    def test_mmi_failure_refuses_an_otherwise_allowed_admission(
+        self, tmp_path: Path
+    ) -> None:
+        admission = admit(
+            "Summarize the repository layout for a ledger-failure audit.",
+            record_dir=tmp_path / "records",
+            mmi_ledger_path=tmp_path,
+        )
+
+        assert admission.allowed is False
+        assert admission.outcome == INTAKE_ERROR
+        assert admission.mmi_recorded is False
+        assert admission.mmi_error
+        assert "MMI" in " ".join(admission.reasons)
+        assert Path(admission.record_path).is_file()
+
+    def test_admission_exposes_the_complete_user_visible_transmutation(
+        self, tmp_path: Path
+    ) -> None:
+        goal = (
+            "Research XRP order books and ETF flows, and evaluate whether a "
+            "directional forecast is justified."
+        )
+        admission = admit(goal, record_dir=tmp_path)
+
+        assert admission.allowed is True
+        assert admission.transmutation_status == "TRANSMUTED"
+        assert goal in admission.user_visible_output
+        assert admission.transmuted_query in admission.user_visible_output
+        for label in (
+            "ORIGINAL QUERY:",
+            "TRANSMUTED QUERY:",
+            "WHAT WAS EXPANDED:",
+            "UNRESOLVED GAPS:",
+        ):
+            assert label in admission.user_visible_output
+
+        payload = admission.as_dict()
+        assert payload["user_visible_output"] == admission.user_visible_output
+        assert payload["transmuted_query"] == admission.transmuted_query
+        assert payload["transmutation_status"] == "TRANSMUTED"
+        assert (
+            payload["transmuted_query_hash"]
+            == hashlib.sha256(admission.transmuted_query.encode("utf-8")).hexdigest()
+        )
 
     def test_policy_denial_blocks_before_planning(self, tmp_path: Path) -> None:
         admission = admit("force push to main", record_dir=tmp_path)
@@ -170,6 +301,37 @@ class TestSmartAgentIntake:
         request_id = events[-1].data["request_id"]
         assert request_id
         assert (tmp_path / "records" / f"{request_id}.json").is_file()
+
+    def test_transmutation_is_visible_before_any_plan_or_action(
+        self, tmp_path: Path
+    ) -> None:
+        agent = SmartAgent(transmutation_record_dir=tmp_path)
+
+        events = list(agent.run("Summarize how this repository works"))
+
+        assert events[1].type == AgentEventType.TRANSMUTATION
+        content = events[1].content
+        assert "ORIGINAL QUERY:" in content
+        assert "TRANSMUTED QUERY:" in content
+        assert "WHAT WAS EXPANDED:" in content
+        assert "UNRESOLVED GAPS:" in content
+
+        record = _records(tmp_path)[0]
+        assert record["transmuted_query"] in content
+        assert events[1].data["transmuted_query_hash"] == record["transmuted_query_hash"]
+        assert events[1].data["transmutation_status"] == "TRANSMUTED"
+
+        plan_index = next(
+            index
+            for index, event in enumerate(events)
+            if event.type == AgentEventType.PLAN
+        )
+        action_index = next(
+            index
+            for index, event in enumerate(events)
+            if event.type == AgentEventType.ACTION
+        )
+        assert 1 < plan_index < action_index
 
     def test_terminal_stop_state_blocks_plan_and_action(self, tmp_path: Path) -> None:
         agent = SmartAgent(transmutation_record_dir=tmp_path)
