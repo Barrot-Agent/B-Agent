@@ -101,7 +101,6 @@ def test_portfolio_round_robin_cursor_persists_across_curriculum_instances(tmp_p
         ("recursive_self_improvement", "rsi_capability_inventory"),
         ("transmutation_skill_synthesis", "transmutation_capability_inventory"),
     ] * 2
-    ]
 
     goals = [
         LearningCurriculum(learning_store=store).next_goal()
@@ -292,7 +291,7 @@ def test_ask_barrot_system_prompt_preserves_five_coequal_primary_missions() -> N
     assert "all five missions are co-equal priority-1" in prompt
     assert "recursive self-improvement" in prompt
     assert "transmutation" in prompt
-    assert "none may be deferred behind the others" in prompt
+    assert "none may be deferred, displaced, or starved" in prompt
     assert "barrot v3 remains the shared" in prompt
     assert "sellbird is restricted to barrot technology only" in prompt
     assert "your highest-priority mission is xrp" not in prompt
