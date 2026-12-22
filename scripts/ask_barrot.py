@@ -232,8 +232,7 @@ def load_mission_portfolio_status(repository_root: str | Path = ".") -> str:
         lines.append(
             f"- {item['title']}: priority={item['priority']}; status={item['status']}; role={role}"
         )
-        if item["priority"] == 2:
-            lines.append(f"  Supporting-program objective: {item['objective']}")
+        lines.append(f"  Mission objective: {item['objective']}")
     lines.append(
         "All five active priority-1 missions share the automatic round-robin equally. "
         "None may be deferred, displaced, or starved. "
