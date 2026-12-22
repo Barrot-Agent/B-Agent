@@ -116,7 +116,7 @@ def test_hrm_ternary_copies_are_byte_identical():
 
 
 def test_grant_generator_import_is_quiet_and_renders_narrative(capsys):
-    module = importlib.import_module("barrot_agent.monetization.grant_generator")
+    module = importlib.reload(importlib.import_module("barrot_agent.monetization.grant_generator"))
     assert capsys.readouterr().out == ""
     rendered = module.render_grant_narrative()
     assert "BARROT-Ω GRANT NARRATIVE" in rendered
