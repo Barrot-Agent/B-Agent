@@ -12,4 +12,4 @@ pandas>=2.3.3
 scikit-learn>=1.7.2
 requests>=2.31.0
 PyYAML>=6.0.4
-Pillow>=9.0.0
+pillow>=13.1.0
