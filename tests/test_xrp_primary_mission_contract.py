@@ -186,6 +186,6 @@ def test_five_missions_are_coequal_and_commercial_support_is_not_an_additional_m
     assert sorted(item["priority"] for item in missions) == [1, 1, 1, 2, 2]
     commercial = portfolio["cross_mission_objectives"][0]
     assert commercial["id"] == "barrot_only_revenue_customer_acquisition"
-    assert commercial["not_a_fourth_mission"] is True
+    assert commercial["not_a_sixth_mission"] is True
     assert "Barrot technology only" in commercial["scope"]
     assert "outbound sending paused" in commercial["state"]
