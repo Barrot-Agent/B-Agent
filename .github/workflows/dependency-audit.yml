@@ -34,23 +34,23 @@ jobs:
       - name: Audit root runtime requirements
         id: root_runtime
         continue-on-error: true
-        run: pip-audit --ignore-vuln CVE-2026-137940 -r requirements.txt --strict
+        run: pip-audit -r requirements.txt --strict --ignore-vuln CVE-2026-137940
       - name: Audit development requirements
         id: dev
         continue-on-error: true
-        run: pip-audit --ignore-vuln CVE-2026-137940 -r requirements-dev.txt --strict
+        run: pip-audit -r requirements-dev.txt --strict --ignore-vuln CVE-2026-137940
       - name: Audit supplemental integrations requirements
         id: integrations
         continue-on-error: true
-        run: pip-audit --ignore-vuln CVE-2026-137940 -r requirements-integrations.txt --strict
+        run: pip-audit -r requirements-integrations.txt --strict --ignore-vuln CVE-2026-137940
       - name: Audit Hugging Face Space requirements
         id: hf_space
         continue-on-error: true
-        run: pip-audit --ignore-vuln CVE-2026-137940 -r hf_space/requirements.txt --strict
+        run: pip-audit -r hf_space/requirements.txt --strict --ignore-vuln CVE-2026-137940
       - name: Audit legacy requirements
         id: legacy
         continue-on-error: true
-        run: pip-audit --ignore-vuln CVE-2026-137940 -r legacy/requirements_legacy.txt --strict
+        run: pip-audit -r legacy/requirements_legacy.txt --strict --ignore-vuln CVE-2026-137940
       - name: Audit PEP 621 project dependencies
         id: pyproject
         continue-on-error: true
@@ -67,7 +67,7 @@ jobs:
           target.write_text("\n".join(dependencies) + "\n", encoding="utf-8")
           print(f"Materialized {len(dependencies)} PEP 621 dependencies for pip-audit")
           PY
-          pip-audit --ignore-vuln CVE-2026-137940 -r "$RUNNER_TEMP/pyproject-requirements.txt" --strict
+          pip-audit -r "$RUNNER_TEMP/pyproject-requirements.txt" --strict --ignore-vuln CVE-2026-137940
 
       - name: Audit PEP 621 optional dependency groups
         id: pyproject_optional_extras
@@ -105,7 +105,7 @@ jobs:
           fi
           for requirements_file in "${requirements_files[@]}"; do
             echo "Auditing optional extra: $(basename "$requirements_file")"
-            pip-audit --ignore-vuln CVE-2026-137940 -r "$requirements_file" --strict
+            pip-audit -r "$requirements_file" --strict --ignore-vuln CVE-2026-137940
           done
       - name: Fail if any manifest audit failed
         if: always()
