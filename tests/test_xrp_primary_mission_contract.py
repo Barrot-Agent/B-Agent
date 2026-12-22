@@ -188,4 +188,6 @@ def test_five_missions_are_coequal_and_commercial_support_is_not_an_additional_m
     assert commercial["id"] == "barrot_only_revenue_customer_acquisition"
     assert commercial["not_a_sixth_mission"] is True
     assert "Barrot technology only" in commercial["scope"]
+    assert "HISTORICAL SNAPSHOT" in commercial["state"]
+    assert "current prospect and outreach state is UNKNOWN" in commercial["state"]
     assert "outbound sending paused" in commercial["state"]
