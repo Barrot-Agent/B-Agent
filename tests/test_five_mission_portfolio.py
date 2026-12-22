@@ -48,7 +48,7 @@ def test_portfolio_declares_five_coequal_primary_missions() -> None:
     manifest = _manifest()
     assert "five co-equal" in manifest["objective"]
     assert "None may be deferred behind the others" in manifest["objective"]
-    assert "Exactly five" in manifest["mission_portfolio"]["priority_rule"]
+    assert "All five missions remain active at priority 1" in manifest["mission_portfolio"]["priority_rule"]
     assert "all five" in manifest["mission_portfolio"]["priority_rule"]
 
 
