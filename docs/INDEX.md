@@ -62,7 +62,6 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/PR_113_RESOLUTION_COMPLETE.md - PR #113 Merge Conflict Resolution - COMPLETE
 - docs/PR_DEEP_READ.md - (no heading)
 - docs/PR_TRIAGE_REPORT.md - PR Triage Report
-- docs/repository/REPOSITORY_CONSISTENCY_AUDIT_2026-12-22.md - Repository Consistency Audit — 2026-12-22
 - docs/QUANTUM_AGI_INTEGRATION.md - Quantum Entanglement, AGI, and Advanced Algorithmic Logic Integration
 - docs/QUICKSTART_MMI_MONETIZATION.md - 🚀 Quick Start: MMI & Monetization Implementation
 - docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md - RSI, Harness Engineering, and Weight-Space Foundation
@@ -80,6 +79,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/blockchain-infrastructure-cost-analysis.md - Chameleon Chain - Blockchain Infrastructure Cost Analysis & Optimization
 - docs/bundle_engineering_loop.md - Barrot Bundle Engineering Loop
 - docs/character_capabilities.md - Character Capabilities System
+- docs/cross_domain_design.md - Cross-Domain Synthesis Pipeline — Design Spec
 - docs/email.md - Email Processing & Analysis
 - docs/handoff_patch_20261129.md - Handoff Patch — 2026-11-29
 - docs/ingestion.md - Ingestion & Pipeline Documentation
