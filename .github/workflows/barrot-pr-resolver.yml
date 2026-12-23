@@ -19,13 +19,28 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+    outputs:
+      proposed: ${{ steps.propose_check.outputs.proposed }}
     steps:
+      - name: Check whether GROQ_API_KEY is configured
+        id: propose_check
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [[ -n "${GROQ_API_KEY:-}" ]]; then
+            echo "proposed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GROQ_API_KEY is not configured in repository Actions secrets; skipping optional PR repair proposal."
+            echo "proposed=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Checkout trusted base revision only
+        if: steps.propose_check.outputs.proposed == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
       - name: Generate bounded repair proposal
+        if: steps.propose_check.outputs.proposed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -34,6 +49,7 @@ jobs:
           EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python scripts/barrot_pr_resolver.py propose
       - name: Upload proposed changeset
+        if: steps.propose_check.outputs.proposed == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: barrot-pr-proposal-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
@@ -43,6 +59,7 @@ jobs:
 
   validate-repair:
     needs: propose-repair
+    if: needs.propose-repair.outputs.proposed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
