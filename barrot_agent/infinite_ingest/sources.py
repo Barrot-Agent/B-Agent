@@ -161,8 +161,8 @@ class SourceFetcher:
             return self._youtube(item, kind)
         if kind == "protocol":
             return self._protocols(item, kind)
-        if kind == "paper" and _looks_oai_pmh(item.url):
-            return self._oai_pmh(item, kind)
+        if kind == "oai" or (kind == "paper" and _looks_oai_pmh(item.url)):
+            return self._oai_pmh(item, "paper")
         if kind == "paper":
             return self._paper(item, kind)
         if kind == "article":
@@ -387,15 +387,23 @@ class SourceFetcher:
 
     def _oai_pmh(self, item: IngestItem, kind: str) -> Document:
         """Harvest one bounded OAI-PMH response sequence as Dublin Core text."""
-        if "verb=" not in item.url:
-            raise FetchError(f"OAI-PMH URL must include verb= parameter: {item.url}")
+        parsed = urllib.parse.urlsplit(item.url)
+        params = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+        verb = (params.get("verb") or [""])[0].strip()
+        if not verb:
+            raise FetchError("OAI-PMH request requires verb=.")
         current_url = item.url
         records: list[str] = []
         identifiers: list[str] = []
+        dc_identifiers: list[str] = []
+        creators: list[str] = []
+        titles: list[str] = []
+        published_dates: list[str] = []
+        descriptions: list[str] = []
         pages = 0
         next_token = ""
         while current_url and pages < MAX_OAI_PMH_PAGES:
-            payload = self._get(current_url, {"Accept": "application/xml"})
+            payload = self._get(current_url, headers={"Accept": "application/xml"})
             if re.search(r"<!\s*(?:DOCTYPE|ENTITY)", payload, re.IGNORECASE):
                 raise FetchError("OAI-PMH response contains a prohibited document type declaration")
             try:
@@ -439,6 +447,16 @@ class SourceFetcher:
                     value = normalise(" ".join(element.itertext()))
                     if value and name not in {"dc", "oai_dc"}:
                         fields.append(f"{name}: {value}")
+                        if name == "creator":
+                            creators.append(value)
+                        elif name == "title":
+                            titles.append(value)
+                        elif name == "date":
+                            published_dates.append(value)
+                        elif name == "description":
+                            descriptions.append(value)
+                        elif name == "identifier":
+                            dc_identifiers.append(value)
                 if fields:
                     records.append("\n".join(fields))
                 if header is not None:
@@ -485,9 +503,13 @@ class SourceFetcher:
         return Document(
             url=item.url,
             kind=kind,
-            title=item.title or (records[0].splitlines()[0].split(": ", 1)[-1][:160]),
+            title=item.title or (titles[0] if titles else records[0].splitlines()[0].split(": ", 1)[-1][:160]),
             text=text,
+            published=published_dates[0] if published_dates else "",
             extra={
+                "creators": creators,
+                "identifiers": dc_identifiers,
+                "descriptions": descriptions,
                 "oai_identifiers": identifiers,
                 "records_count": len(records),
                 "pages_fetched": pages,

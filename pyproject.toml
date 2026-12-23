@@ -9,13 +9,6 @@ description = "B-Agent: Barrot Agent with IBM Granite 4.0-3B Vision"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
 dependencies = [
-    "torch>=2.6.0",
-    "transformers>=4.48.0",
-    "streamlit>=1.41.0",
-    "accelerate>=1.2.0",
-    "bitsandbytes>=0.45.0",
-    "safetensors>=0.5.0",
-    "pillow>=11.0.0",
     "requests>=2.32.0",
     "numpy>=2.1.0",
     "PyJWT>=2.10.0",
@@ -29,13 +22,30 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Heavy local model / vision stack (not required by core CLI, tests, or CI).
+# Install with:  pip install -e ".[ml]"
+ml = [
+    "torch>=2.6.0",
+    "transformers>=4.48.0",
+    "accelerate>=1.2.0",
+    "bitsandbytes>=0.45.0",
+    "safetensors>=0.5.0",
+    "pillow>=11.0.0",
+]
+
+# Interactive Streamlit demo entrypoint (app.py).
+# Install with:  pip install -e ".[app]"
+app = [
+    "streamlit>=1.41.0",
+]
+
 # Heavy/optional integrations used by barrot_agent.orchestration (deploy,
 # inference_node), barrot_agent.analysis and barrot_agent.tools.kaggle_*.
 # Install with:  pip install -e ".[integrations]"
 integrations = [
     "databricks-sdk>=0.40.0",
     "flask>=3.1.0",
-    "huggingface_hub>=0.23.0,<2.8",
+    "huggingface_hub>=0.23.0,<2.9",
     "kaggle>=1.5.12,<1.8",
     "pandas>=2.2.0",
     "scikit-learn>=1.5.0",
