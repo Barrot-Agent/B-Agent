@@ -209,7 +209,7 @@ jobs:
           python -m coverage report --include='barrot_agent/orchestration/*' --fail-under=69
           python -m coverage report --include='barrot_agent/evolution/*' --fail-under=82
           # Professional audio is a co-equal mission; protect its full creative package and key production paths.
-          python -m coverage report --include='barrot_agent/creative/*' --fail-under=88
+          python -m coverage report --include='barrot_agent/creative/*' --fail-under=90
           python -m coverage report --include='barrot_agent/creative/audio_adapter.py' --fail-under=70
           python -m coverage report --include='barrot_agent/creative/audio_bundle.py' --fail-under=75
           python -m coverage report --include='barrot_agent/creative/audio_render.py' --fail-under=80
