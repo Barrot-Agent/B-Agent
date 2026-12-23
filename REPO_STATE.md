@@ -1,7 +1,16 @@
 # Barrot — Repository State
 
-**Last updated:** 2026-11-27
-**Branch:** `repair/dual-agent-state-invalidation`
+> **Reconciled 2026-12-23:** This inventory reflects a Nov 27–28, 2026 audit on
+> `repair/dual-agent-state-invalidation`. On `main`, PR #1788 (`d27c2ca`) reconciled
+> the runtime and `primary_mission.json` with the five co-equal missions policy in
+> `AGENTS.md`, and PR #1797 (`5a25884`) regenerated `docs/INDEX.md` to clear the
+> `docs/cross_domain_design.md` CI failure. PR #1785 (quarantining
+> `barrot-pr-automerge.yml` and removing `contents: write` from
+> `continuous-discovery-flywheel.yml`) has passing tests and is awaiting ready-for-review
+> and owner merge. See `docs/WORKFLOW_AUDIT_2026-12-23.md` for workflow status.
+
+**Last updated:** 2026-11-27 (reconciliation note added 2026-12-23)
+**Branch:** `repair/dual-agent-state-invalidation` (historical baseline)
 **Purpose:** A one-page inventory of what exists, what works, what waits.
 Written so that a future operator does not have to re-discover this by grep.
 
