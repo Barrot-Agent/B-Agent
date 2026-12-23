@@ -79,6 +79,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/blockchain-infrastructure-cost-analysis.md - Chameleon Chain - Blockchain Infrastructure Cost Analysis & Optimization
 - docs/bundle_engineering_loop.md - Barrot Bundle Engineering Loop
 - docs/character_capabilities.md - Character Capabilities System
+- docs/cross_domain_design.md - Cross-Domain Synthesis Pipeline — Design Spec
 - docs/email.md - Email Processing & Analysis
 - docs/handoff_patch_20261129.md - Handoff Patch — 2026-11-29
 - docs/ingestion.md - Ingestion & Pipeline Documentation
