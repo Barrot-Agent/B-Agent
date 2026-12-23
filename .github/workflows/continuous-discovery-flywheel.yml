@@ -15,7 +15,7 @@ on:
         default: "25"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   discovery-flywheel:
@@ -23,17 +23,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-          fetch-depth: 0
 
-      - name: Hydrate prior discovery state read-only
+      - name: Hydrate discovery ledger from science/discovery-state
         run: |
-          mkdir -p .barrot/science .barrot/mmi
           if git ls-remote --exit-code --heads origin science/discovery-state >/dev/null 2>&1; then
-            git fetch --no-tags origin science/discovery-state
-            git show FETCH_HEAD:.barrot/mmi/execution_ledger.jsonl > .barrot/mmi/execution_ledger.jsonl 2>/dev/null || true
-            git show FETCH_HEAD:.barrot/science/synthesis_manifest.json > .barrot/science/synthesis_manifest.json 2>/dev/null || true
+            git fetch origin science/discovery-state
+            mkdir -p .barrot/science .barrot/mmi
+            git show origin/science/discovery-state:.barrot/mmi/execution_ledger.jsonl > .barrot/mmi/execution_ledger.jsonl 2>/dev/null || true
+            git show origin/science/discovery-state:.barrot/science/synthesis_manifest.json > .barrot/science/synthesis_manifest.json 2>/dev/null || true
           fi
 
       - name: Set up Python 3.11
@@ -47,11 +44,11 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install pytest pytest-cov
 
-      - name: Verify directive ledger and run tests
+      - name: Verify directive ledger & run tests
         run: |
           python -m pytest -q tests/test_directives_and_repo_evaluator.py tests/test_upgrade_flywheel.py tests/test_sandbox_refiner.py --no-cov
 
-      - name: Execute isolated discovery flywheel
+      - name: Execute Math-Refined Sandboxed Flywheel
         env:
           MAX_CYCLES: ${{ github.event.inputs.max_cycles || '2' }}
           DISCOVERY_TRIALS: ${{ github.event.inputs.discovery_trials || '25' }}
@@ -59,14 +56,24 @@ jobs:
           python -c "import json, os; from barrot_agent.science.sandbox_refiner import run_sandboxed_flywheel; res = run_sandboxed_flywheel(workspace='.', max_cycles=int(os.environ.get('MAX_CYCLES', '2')), base_trials=int(os.environ.get('DISCOVERY_TRIALS', '25')), promote=True); print(json.dumps(res, indent=2)); assert res['isolation_verified'] and res['ledger_verified']"
           python scripts/emit_bundle.py
 
-      - name: Upload versioned discovery artifacts
+      - name: Upload synthesized discovery artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: continuous-discovery-synthesis-${{ github.run_number }}
           path: |
             .barrot/science/synthesis_manifest.json
             .barrot/mmi/execution_ledger.jsonl
-            memory-bundles/latest_bundle_manifest.json
-            BARROT_TAKEOVER_BUNDLE.md
           if-no-files-found: warn
-          retention-days: 90
+
+      - name: Persist synthesis state to science/discovery-state branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git checkout -B science/discovery-state
+          git add -f .barrot/science/synthesis_manifest.json .barrot/mmi/execution_ledger.jsonl memory-bundles/latest_bundle_manifest.json memory-bundles/outcome-relay.md BARROT_TAKEOVER_BUNDLE.md 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(science): update sandbox-verified discovery manifest [skip ci]"
+            git push -f origin science/discovery-state
+          else
+            echo "No new synthesis changes to commit."
+          fi
