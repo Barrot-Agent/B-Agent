@@ -40,7 +40,7 @@ def test_pr_resolver_workflow_uses_safe_pull_request_event_and_pinned_actions():
     assert "persist-credentials: false" in lowered
     assert "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" in lowered
     assert "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" in lowered
-    assert "actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0" in lowered
+    assert "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333" in lowered
     assert "contents: write" in lowered
     assert "groq_api_key" in lowered
     assert "fork" not in lowered or "head.repo.full_name == github.repository" in lowered
