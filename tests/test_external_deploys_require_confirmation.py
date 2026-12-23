@@ -23,8 +23,8 @@ def test_external_deploy_workflows_are_manual_and_fail_closed() -> None:
             assert "github.ref == 'refs/heads/main'" in workflow
             assert "workspace/get-status" in workflow
             assert "--overwrite" not in workflow
-            assert "Setup Databricks CLI v1.28.0" in workflow
-            assert "databricks/setup-cli@e1dad86b08f6ea07707aea128ec4bfa76af8db55" in workflow
+            assert "Setup Databricks CLI v1.32.0" in workflow
+            assert "databricks/setup-cli@d6159e42bf2213e1392ee66089e8cb402dd61764" in workflow
             assert "kaggle datasets submit" not in workflow
             assert "contents: read" in workflow
         else:

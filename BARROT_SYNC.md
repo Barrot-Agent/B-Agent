@@ -557,7 +557,7 @@
   scripts/deploy_huggingface -> barrot_agent/orchestration/ (+ CLI delegate);
   barrot_agent/tools/trial_tracker -> barrot_agent/monetization/.
 - NOT shimmed (evidence): core/hrm_ternary vs hf_space/hrm_ternary — hf_space is a
-  standalone Space, app.py imports bare 'hrm_ternary'; grant_generator x2 — 5-line
+  standalone Space, app.py imports bare 'hrm_ternary'; grant_generator now uses one canonical import-safe implementation plus a compatibility shim.
   print script, top-level side effects, shim would print on import. Both hash-locked.
 - Proof: tests/test_duplicate_shims.py 20/20. Full suite 1047 passed, 1 skipped
   (was 1027 + 20 new). CLI checks preserved for all 3 script shims.
