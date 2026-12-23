@@ -151,3 +151,101 @@ def novelty_score(wav_a, wav_b) -> dict:
         "duration_delta_sec": dur_delta,
         "novelty_ok": novelty_ok,
     }
+
+
+def musicality_score(wav_a, wav_b) -> dict:
+    """Per-axis musicality comparison (pure NumPy, no librosa)."""
+    import numpy as _np
+    a_samp, a_sr = read_wav(wav_a)
+    b_samp, b_sr = read_wav(wav_b)
+    if a_sr != b_sr:
+        raise ValueError(f"sample rate mismatch: {a_sr} vs {b_sr}")
+
+    def _mono(samples):
+        return samples.mean(axis=0) if samples.ndim == 2 and samples.shape[0] == 2 else samples
+
+    a_m = _mono(a_samp)
+    b_m = _mono(b_samp)
+
+    def _onset_env(m, sr):
+        win = int(sr * 0.05)
+        n = len(m) // win
+        if n < 2:
+            return _np.array([0.0])
+        rms = _np.array([_np.sqrt(_np.mean(m[i * win:(i + 1) * win] ** 2)) for i in range(n)])
+        return _np.abs(_np.diff(rms))
+
+    a_o, b_o = _onset_env(a_m, a_sr), _onset_env(b_m, b_sr)
+    n = min(len(a_o), len(b_o))
+    if n > 0:
+        a_o, b_o = a_o[:n], b_o[:n]
+        denom = _np.linalg.norm(a_o) * _np.linalg.norm(b_o)
+        rhythm_sim = float(_np.dot(a_o, b_o) / denom) if denom > 0 else 0.0
+    else:
+        rhythm_sim = 0.0
+
+    def _chroma(m, sr):
+        n = min(len(m), sr * 30)
+        if n < 512:
+            return _np.zeros(12)
+        fft = _np.fft.rfft(m[:n] * _np.hanning(n))
+        power = _np.abs(fft) ** 2
+        freqs = _np.fft.rfftfreq(n, 1.0 / sr)
+        mask = (freqs > 80) & (freqs < 4000)
+        chroma = _np.zeros(12)
+        for f, pw in zip(freqs[mask], power[mask]):
+            midi = 69 + 12 * _np.log2(f / 440.0)
+            chroma[int(round(midi)) % 12] += pw
+        nrm = chroma.sum()
+        return chroma / nrm if nrm > 0 else chroma
+
+    ca, cb = _chroma(a_m, a_sr), _chroma(b_m, b_sr)
+    harmony_sim = float(_np.dot(ca, cb))
+
+    def _timbre_vec(m, sr, seg_n=10):
+        seg_len = len(m) // seg_n
+        if seg_len < 512:
+            return _np.array([0.0] * (2 * seg_n))
+        cents, rolls = [], []
+        for i in range(seg_n):
+            seg = m[i * seg_len:(i + 1) * seg_len]
+            fft = _np.fft.rfft(seg * _np.hanning(len(seg)))
+            power = _np.abs(fft) ** 2
+            freqs = _np.fft.rfftfreq(len(seg), 1.0 / sr)
+            total = power.sum()
+            if total <= 0:
+                cents.append(0.0); rolls.append(0.0); continue
+            cents.append(float((freqs * power).sum() / total))
+            cum = _np.cumsum(power)
+            idx = _np.searchsorted(cum, 0.85 * total)
+            rolls.append(float(freqs[min(idx, len(freqs) - 1)]))
+        return _np.array(cents + rolls)
+
+    ta, tb = _timbre_vec(a_m, a_sr), _timbre_vec(b_m, b_sr)
+    if len(ta) == len(tb) and ta.std() > 0 and tb.std() > 0:
+        corr = _np.corrcoef(ta, tb)[0, 1]
+        timbre_sim = float(max(0.0, corr))
+    else:
+        timbre_sim = 1.0 if _np.allclose(ta, tb) else 0.0
+
+    def _rms_env(m, seg_n=10):
+        seg_len = max(1, len(m) // seg_n)
+        out = []
+        for i in range(seg_n):
+            seg = m[i * seg_len:(i + 1) * seg_len]
+            out.append(float(_np.sqrt(_np.mean(seg ** 2))) if len(seg) else 0.0)
+        arr = _np.array(out)
+        return arr / (arr.max() + 1e-12)
+
+    ra, rb = _rms_env(a_m), _rms_env(b_m)
+    denom = _np.linalg.norm(ra) * _np.linalg.norm(rb)
+    structure_sim = float(_np.dot(ra, rb) / denom) if denom > 0 else 0.0
+
+    musicality = (rhythm_sim + harmony_sim + timbre_sim + structure_sim) / 4.0
+    return {
+        "rhythm_similarity": round(rhythm_sim, 4),
+        "harmony_similarity": round(harmony_sim, 4),
+        "timbre_similarity": round(timbre_sim, 4),
+        "structure_similarity": round(structure_sim, 4),
+        "musicality_score": round(musicality, 4),
+    }

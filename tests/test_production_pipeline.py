@@ -201,8 +201,8 @@ def test_pipeline_produces_every_artifact(tmp_path):
 def test_drum_kit_manifest_loads_real_samples():
     try:
         production_pipeline._import_soundfile()
-    except OSError:
-        pytest.skip("libsndfile unavailable")
+    except (OSError, ImportError):
+        pytest.skip("libsndfile or soundfile unavailable")
     kit = production_pipeline._load_drum_kit()
     source = production_pipeline._drum_kit_source()
     manifest = json.loads(
