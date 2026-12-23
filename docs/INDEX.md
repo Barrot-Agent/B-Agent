@@ -74,6 +74,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/UNIFIED_AGI_IMPLEMENTATION.md - 🚀 Unified AGI System Implementation
 - docs/VIDEO_EXTRACTION_2026-11-15.md - Video Extraction — 2026-11-15
 - docs/WEBSITE_FEATURES_TODO.md - Website Terminal and Query Box Features
+- docs/WORKFLOW_AUDIT_2026-12-23.md - GitHub Actions Workflow Audit (2026-12-23)
 - docs/agi.md - AGI Architecture & Implementation
 - docs/barrot-status.md - Barrot status
 - docs/blockchain-infrastructure-cost-analysis.md - Chameleon Chain - Blockchain Infrastructure Cost Analysis & Optimization
@@ -92,6 +93,17 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 ## docs/architecture
 
 - docs/architecture/PROJECT_STATE_LEDGER.md - Long-horizon project state ledger
+
+## docs/archive
+
+- docs/archive/2026-11-18.md - CHECKPOINT_2026-11-18.md
+- docs/archive/BARROT_MISSION_HANDOFF_CURRENT.md - RUN 21 — AUTHORITATIVE FIVE-MISSION RECONCILIATION — 2026-12-13T18:00Z
+- docs/archive/BARROT_MISSION_HANDOFF_LATEST.md - RUN 34 — Current operational snapshot (2026-11-30 02:58 UTC)
+- docs/archive/BARROT_MUSIC_PRODUCTION_UPGRADE.md - BARROT MUSIC PRODUCTION UPGRADE
+- docs/archive/IBM_BOB_BARROT_AUDIT.md - (no heading)
+- docs/archive/RE_FEED_REQUEST.md - RE FEED REQUEST — what to feed me to make me elite
+- docs/archive/SESSION_NOTES_2026-11-19.md - Session note — 2026-11-19 — local fix-SHA hunt for a Chrome/V8 patch diff
+- docs/archive/TELEGRAM_TWO_WAY_BRIDGE_BUILD.md - BARROT TELEGRAM TWO-WAY BRIDGE — IMPLEMENTATION
 
 ## docs/cognition
 
