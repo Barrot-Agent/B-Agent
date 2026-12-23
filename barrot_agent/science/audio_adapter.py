@@ -188,3 +188,50 @@ def propose_dsp_candidates(
             )
         )
     return results
+
+
+class BriefGeneratorAdapter:
+    """GeneratorAdapter for composition-level generation via produce_variant.
+
+    Unlike LocalWavAdapter (DSP on fixed WAV), renders a NEW track from a
+    brief plus a composition mutation key from REAL_PROPOSALS.
+    """
+
+    def __init__(self, root: Path | str = "."):
+        self.root = Path(root)
+
+    def render_from_brief(self, brief_path, out_dir, mutation_key=None):
+        """Render a new track from brief + optional composition mutation.
+
+        Returns path to the rendered final.wav.
+        """
+        import json as _json
+        from barrot_agent.creative.production_pipeline import produce_variant
+        from barrot_agent.rsi.real_proposals import REAL_PROPOSALS
+
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        if mutation_key is not None:
+            if mutation_key not in REAL_PROPOSALS:
+                raise KeyError(f"unknown mutation_key: {mutation_key}")
+            prop = REAL_PROPOSALS[mutation_key]
+            if "mutation_fn" not in prop:
+                raise ValueError(f"{mutation_key} is not a composition mutation")
+            brief_data = _json.loads(Path(brief_path).read_text())
+            mutations = prop["mutation_fn"](brief_data)
+        else:
+            mutations = None
+
+        produce_variant(brief_path, out_dir, mutations=mutations)
+        return out_dir / "final.wav"
+
+    def render_candidate(self, base_wav, transform, out_wav):
+        """GeneratorAdapter protocol — routes via transform.mutation_key."""
+        mutation_key = getattr(transform, "mutation_key", None)
+        if mutation_key is None:
+            raise ValueError("BriefGeneratorAdapter requires transform.mutation_key")
+        brief_path = Path(base_wav).parent / "brief_resolved.json"
+        if not brief_path.exists():
+            raise FileNotFoundError(f"no brief_resolved.json beside {base_wav}")
+        return self.render_from_brief(brief_path, Path(out_wav).parent, mutation_key=mutation_key)
