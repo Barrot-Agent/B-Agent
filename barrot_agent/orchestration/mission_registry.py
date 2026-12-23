@@ -26,7 +26,7 @@ class MissionRegistryError(ValueError):
 
 
 class MissionRegistry:
-    """Load three co-equal primary missions and lower-priority supporting programs."""
+    """Load exactly five co-equal primary missions."""
 
     def __init__(self, manifest_path: str | Path | None = None) -> None:
         self.manifest_path = Path(manifest_path or DEFAULT_MISSION_PATH)
@@ -182,7 +182,7 @@ class MissionRegistry:
         if (
             not isinstance(portfolio, dict)
             or portfolio.get("schema_version") != "barrot.mission-portfolio.v1"
-            or portfolio.get("scheduling_policy") != "priority_tier_round_robin_v1"
+            or portfolio.get("scheduling_policy") != "durable_round_robin_v1"
         ):
             raise MissionRegistryError(
                 "A versioned co-equal mission portfolio with durable round-robin scheduling is required."
@@ -251,19 +251,14 @@ class MissionRegistry:
             XRP_MISSION_ID,
             "professional_audio_production",
             "long_horizon_continuity_capability_development",
-        }
-        supporting_mission_ids = {
             "recursive_self_improvement",
             "transmutation_skill_synthesis",
         }
-        expected_priority_by_id = {
-            **{mission_id: 1 for mission_id in primary_mission_ids},
-            **{mission_id: 2 for mission_id in supporting_mission_ids},
-        }
+        expected_priority_by_id = {mission_id: 1 for mission_id in primary_mission_ids}
         expected_mission_ids = set(expected_priority_by_id)
         if not isinstance(missions, list) or len(missions) != len(expected_mission_ids):
             raise MissionRegistryError(
-                "Exactly three co-equal priority-1 missions and two priority-2 supporting programs are required."
+                "Exactly five co-equal priority-1 missions are required."
             )
 
         seen_mission_ids: set[str] = set()
@@ -338,7 +333,7 @@ class MissionRegistry:
         if not isinstance(cross_objectives, list) or not any(
             isinstance(item, dict)
             and item.get("id") == "barrot_only_revenue_customer_acquisition"
-            and item.get("not_a_fourth_mission") is True
+            and item.get("not_a_sixth_mission") is True
             and isinstance(item.get("scope"), str)
             and "Barrot technology only" in item["scope"]
             and isinstance(item.get("state"), str)
@@ -371,12 +366,12 @@ class MissionRegistry:
 
     @property
     def primary_missions(self) -> list[dict[str, Any]]:
-        """The three active priority-1 missions eligible for automatic rotation."""
+        """The five co-equal priority-1 missions eligible for automatic rotation."""
         return [mission for mission in self.portfolio_missions if mission["priority"] == 1]
 
     @property
     def supporting_missions(self) -> list[dict[str, Any]]:
-        """Active priority-2 programs that cannot displace the primary missions."""
+        """No lower-priority programs are part of the five-mission portfolio."""
         return [mission for mission in self.portfolio_missions if mission["priority"] > 1]
 
     @property
@@ -569,17 +564,17 @@ class MissionRegistry:
         heading = (
             "CO-EQUAL PRIMARY MISSION — HIGHEST PRIORITY"
             if is_primary
-            else "SUPPORTING PROGRAM — PRIORITY 2"
+            else "CO-EQUAL PRIMARY MISSION — HIGHEST PRIORITY"
         )
         priority_label = (
-            "1 (co-equal; durable round-robin among the three primary missions)"
+            "1 (co-equal; durable round-robin among all five primary missions)"
             if is_primary
-            else "2 (supporting; cannot displace a priority-1 mission)"
+            else "1 (co-equal; durable round-robin among all five primary missions)"
         )
         scheduling_rule = (
-            "The next curriculum selection rotates only among the three active priority-1 missions, including when a selected task is blocked or incomplete. Priority-2 supporting programs must not displace or starve them."
+            "The next curriculum selection rotates fairly among all five active priority-1 missions, including when a selected task is blocked or incomplete. None may be deferred, displaced, or starved."
             if is_primary
-            else "This supporting program is not selected by the automatic curriculum while any priority-1 mission remains active. It must never displace or starve any of the three primary missions."
+            else "Every mission is a co-equal priority-1 mission and participates in the same durable round-robin schedule."
         )
         return f"""{heading}
 {mission["title"]}
@@ -597,7 +592,7 @@ SHARED BARROT V3 FOUNDATION
 {foundation["name"]}: {responsibilities}.
 {invariants}
 
-CROSS-MISSION COMMERCIAL OBJECTIVE — NOT A FOURTH MISSION
+CROSS-MISSION COMMERCIAL OBJECTIVE — NOT A SIXTH MISSION
 {commercial}
 
 GLOBAL GUARDRAILS
