@@ -166,7 +166,7 @@ def test_five_missions_are_coequal_and_commercial_support_is_not_an_additional_m
         )
     )
     portfolio = mission["mission_portfolio"]
-    assert portfolio["scheduling_policy"] == "priority_tier_round_robin_v1"
+    assert portfolio["scheduling_policy"] == "durable_round_robin_v1"
     cursor_store = portfolio["cursor_store"]
     assert cursor_store["schema_version"] == "barrot.cursor-store.v1"
     assert cursor_store["backend"] == "AutonomousTaskStore"
@@ -183,9 +183,11 @@ def test_five_missions_are_coequal_and_commercial_support_is_not_an_additional_m
     }
     assert len(missions) == 5
     assert all(item["status"] == "active" for item in missions)
-    assert sorted(item["priority"] for item in missions) == [1, 1, 1, 2, 2]
+    assert sorted(item["priority"] for item in missions) == [1, 1, 1, 1, 1]
     commercial = portfolio["cross_mission_objectives"][0]
     assert commercial["id"] == "barrot_only_revenue_customer_acquisition"
-    assert commercial["not_a_fourth_mission"] is True
+    assert commercial["not_a_sixth_mission"] is True
     assert "Barrot technology only" in commercial["scope"]
+    assert "HISTORICAL SNAPSHOT" in commercial["state"]
+    assert "current prospect and outreach state is UNKNOWN" in commercial["state"]
     assert "outbound sending paused" in commercial["state"]

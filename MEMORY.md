@@ -217,7 +217,7 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   scripts/deploy_huggingface -> barrot_agent/orchestration (CLI delegate);
   barrot_agent/tools/trial_tracker -> barrot_agent/monetization.
 - NOT shimmed: core/hrm_ternary vs hf_space/hrm_ternary (standalone Space,
-  app.py imports bare hrm_ternary); grant_generator x2 (prints on import).
+  app.py imports bare hrm_ternary); grant_generator now has one canonical import-safe implementation plus a tools compatibility shim.
   Both hash-locked in tests/test_duplicate_shims.py.
 - Cost: +5 sys.path.insert guards (26 pre-existing -> 31 total). Die with
   `pip install -e .`.
