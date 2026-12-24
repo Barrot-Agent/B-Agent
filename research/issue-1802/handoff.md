@@ -19,8 +19,8 @@ Owner viewpoint incorporated (2026-12-24): the outcome is framed as a **compound
 | IMPLEMENTED | `barrot_agent/analysis/math_hypothesis_formalizer.py`, `scripts/rsi_math_discovery.py`, `scripts/math_discovery_demo.py`, `barrot_agent/creative/production_brief.py`, tests updated; `research/issue-1802/*` added including `compound_capability_cycle.md`, `cycle1_mmi_corroboration_demo.py`, `cycle1_mmi_demo_results.json` | Implemented on branch; no merge; compounding viewpoint reflected in deliverables + gap ledger GAP-08/09 |
 | TESTED | Focused 35 passed (`test_production_pipeline.py::test_brief_rejects_invalid_sample_root_note`, `test_creative_coverage_edges.py::test_brief_handles_null_samples_and_malformed_files`, `test_math_hypothesis_formalizer.py`, `test_rsi_math_discovery.py`, `test_math_discovery_demo.py`, `test_math_pattern_miner.py`). Relevant batch 249 passed. Cycle 1 MMI demo ran successfully on temp ledger only. Full suite started in background; see final section for outcome. | Focused/relevant pass; full suite result recorded below when complete |
 | VERIFIED | `research/issue-1802/experiment_results.json`: baseline exec 1/6, NameError 5, corrupted accepts 1; candidate exec 6/6, NameError 0, corrupted accepts 0; `assess_improvement` eligible=true, improved=true, score=2.3333, regressions=[] | Verified for fixture corpora by same-agent metric check; **not** independent verification or formal proof |
-| COMMITTED | Pending at time this file was first written; commit follows | Not yet committed when written; updated after commit |
-| PUSHED | Pending | Not yet pushed when written |
+| COMMITTED | `8bb96ca73e9b9e0e8840200b88a97237c8836298` on branch `research/issue-1802-video-rsi` (23 files: 8 code/test files + 15 research artifact files); this handoff status update is a follow-up docs-only commit | Committed; no data files staged |
+| PUSHED | `origin/research/issue-1802-video-rsi`; PR https://github.com/Barrot-Agent/B-Agent/pull/1803 | Pushed; PR open, awaiting exact-head CI and independent review; not merged |
 | MERGED | Not performed | Requires exact-head CI, branch protection, independent approval; not requested/authorized yet |
 
 ## What was inspected
@@ -47,7 +47,7 @@ Owner viewpoint incorporated (2026-12-24): the outcome is framed as a **compound
 
 ## Next action
 
-Run exact-head CI/full suite on the pushed branch, inspect complete diff/secret scan, obtain independent review, and only then consider merge. Next research experiments in priority order:
+PR #1803 is open. Run exact-head CI/full suite on the pushed branch, inspect complete diff/secret scan, obtain independent review, and only then consider merge. Next research experiments in priority order:
 1. `GAP-03`/`GAP-08` (Cycle 1B): wire one read-only math-discovery adapter into existing MMILedger, add a nontriviality/concrete-behavior filter, and evaluate candidates on a held-out task with a separate evaluator session; preserve `NO_MEANINGFUL_IMPROVEMENT` if none survive.
 2. `GAP-05`/`GAP-09` (Cycle 1C): extend the MMI/independence demo to isolated `CrossCorroborationEngine` claim corroboration and draft a B-ACES skill candidate from the validated formalizer fix; do not promote without independent review/approval.
 3. `GAP-07`: isolate tests that mutate production data files so full runs leave the worktree clean.
