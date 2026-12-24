@@ -32,6 +32,44 @@ def test_resolver_limits_are_bounded():
     assert MODULE.MAX_FILE_CHARS == 30000
 
 
+def test_resolver_batches_large_file_sets_without_exceeding_limits():
+    files = [
+        {"path": f"barrot_agent/module_{i}.py", "content": "x" * 100,
+         "patch": "p" * 9000, "sha": str(i), "status": "modified"}
+        for i in range(12)
+    ]
+    batches, oversized = MODULE.build_batches(files)
+    assert not oversized
+    assert len(batches) == 3
+    assert [len(batch["files"]) for batch in batches] == [5, 5, 2]
+    assert all(len(batch["diff"]) <= MODULE.MAX_DIFF_CHARS for batch in batches)
+
+
+def test_resolver_isolates_a_single_oversized_patch_and_continues():
+    files = [
+        {"path": "barrot_agent/too_large.py", "content": "x",
+         "patch": "p" * (MODULE.MAX_DIFF_CHARS + 1)},
+        {"path": "barrot_agent/valid.py", "content": "ok",
+         "patch": "@@ -1 +1 @@\\n-ok\\n+fine"},
+    ]
+    batches, oversized = MODULE.build_batches(files)
+    assert oversized == ["barrot_agent/too_large.py"]
+    assert len(batches) == 1
+    assert [item["path"] for item in batches[0]["files"]] == ["barrot_agent/valid.py"]
+
+
+def test_resolver_batches_by_character_budget():
+    files = [
+        {"path": f"barrot_agent/chunk_{i}.py", "content": "x",
+         "patch": "p" * 24000}
+        for i in range(3)
+    ]
+    batches, oversized = MODULE.build_batches(files)
+    assert not oversized
+    assert len(batches) == 3
+    assert all(len(batch["diff"]) <= MODULE.MAX_DIFF_CHARS for batch in batches)
+
+
 def test_pr_resolver_workflow_uses_safe_pull_request_event_and_pinned_actions():
     workflow = (ROOT / ".github" / "workflows" / "barrot-pr-resolver.yml").read_text()
     lowered = workflow.lower()
