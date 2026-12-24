@@ -107,7 +107,7 @@ def get_context() -> tuple[list[dict[str, Any]], int, str, list[dict[str, str]]]
                 "body": body,
                 "state": str(comment.get("state", "")),
             })
-    return batches, number, expected, feedback
+    return batches, number, expected, feedback, oversized
 
 
 def build_batches(files: list[dict[str, str]]) -> tuple[list[dict[str, Any]], list[str]]:
@@ -134,7 +134,8 @@ def build_batches(files: list[dict[str, str]]) -> tuple[list[dict[str, Any]], li
         review_text = patch if patch else (
             f"Patch unavailable for {path}; inspect the exact current file content."
         )
-        cost = len(review_text) + len(path) + 16
+        # Budget the combined prompt payload: patch plus authoritative file content.
+        cost = len(content) + len(review_text) + len(path) + 16
         if len(content) > MAX_FILE_CHARS or cost > MAX_DIFF_CHARS:
             oversized.append(path)
             continue
@@ -213,7 +214,7 @@ def load_proposal() -> dict[str, Any]:
 
 
 def propose() -> None:
-    batches, number, head, feedback = get_context()
+    batches, number, head, feedback, oversized_paths = get_context()
     normalized: list[dict[str, Any]] = []
     eligible_paths: set[str] = set()
     reviewed_paths: list[str] = []
@@ -252,7 +253,8 @@ def propose() -> None:
     STATE.mkdir(exist_ok=True)
     summary = (
         f"Reviewed {len(reviewed_paths)} eligible changed Python files in "
-        f"{len(batches)} bounded batch(es). "
+        f"{len(batches)} bounded batch(es); skipped {len(oversized_paths)} file(s) "
+        "that individually exceeded the review budget. "
     )
     (STATE / "proposal.json").write_text(
         json.dumps({
@@ -260,6 +262,7 @@ def propose() -> None:
             "pr_number": number,
             "eligible_paths": sorted(eligible_paths),
             "reviewed_paths": reviewed_paths,
+            "skipped_oversized_paths": oversized_paths,
             "summary": summary + " " + str(
                 "No concrete source repair was justified." if not normalized
                 else f"Proposed {len(normalized)} minimal source repair(s)."
