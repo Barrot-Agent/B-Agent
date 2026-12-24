@@ -50,7 +50,7 @@ def api(method: str, path: str, body: dict[str, Any] | None = None) -> Any:
         raise ResolverError(f"GitHub API HTTP {exc.code}: {detail}") from exc
 
 
-def get_context() -> tuple[list[dict[str, Any]], int, str, list[dict[str, str]]]:
+def get_context() -> tuple[list[dict[str, Any]], int, str, list[dict[str, str]], list[str]]:
     """Fetch eligible changed files and partition them into bounded review batches."""
     repo = os.environ["REPO"]
     number = int(os.environ["PR_NUMBER"])
@@ -94,7 +94,7 @@ def get_context() -> tuple[list[dict[str, Any]], int, str, list[dict[str, str]]]
             break
         page += 1
 
-    batches, _oversized = build_batches(changed_files)
+    batches, oversized = build_batches(changed_files)
     review_comments = api("GET", f"/repos/{repo}/pulls/{number}/comments?per_page=100")
     issue_comments = api("GET", f"/repos/{repo}/issues/{number}/comments?per_page=100")
     feedback = []
