@@ -50,7 +50,8 @@ def api(method: str, path: str, body: dict[str, Any] | None = None) -> Any:
         raise ResolverError(f"GitHub API HTTP {exc.code}: {detail}") from exc
 
 
-def get_context() -> tuple[str, int, str, list[dict[str, str]], list[dict[str, str]]]:
+def get_context() -> tuple[list[dict[str, Any]], int, str, list[dict[str, str]], list[str]]:
+    """Fetch eligible changed files and partition them into bounded review batches."""
     repo = os.environ["REPO"]
     number = int(os.environ["PR_NUMBER"])
     expected = os.environ["EXPECTED_HEAD_SHA"]
@@ -59,31 +60,41 @@ def get_context() -> tuple[str, int, str, list[dict[str, str]], list[dict[str, s
         raise ResolverError("PR is closed or its head SHA changed; refusing stale repair")
     if pr.get("head", {}).get("repo", {}).get("full_name") != repo:
         raise ResolverError("Fork pull requests are report-only; no write is attempted")
-    diff_request = urllib.request.Request(
-        pr["diff_url"],
-        headers={"Accept": "application/vnd.github.v3.diff", "Authorization": "Bearer " + os.environ["GH_TOKEN"]},
-    )
-    with urllib.request.urlopen(diff_request, timeout=30) as response:
-        diff = response.read().decode("utf-8", errors="replace")
-    if len(diff) > MAX_DIFF_CHARS:
-        raise ResolverError("PR diff exceeds bounded review budget; no repair proposed")
-    files = api("GET", f"/repos/{repo}/pulls/{number}/files?per_page=100")
+
     import base64
-    current_files = []
-    for entry in files:
-        path = entry.get("filename", "")
-        status = entry.get("status", "")
-        if not safe_path(path) or status == "removed":
-            continue
-        if path.startswith("tests/") and status != "added":
-            continue
-        blob = api("GET", f"/repos/{repo}/contents/{path}?ref={expected}")
-        raw = base64.b64decode(blob["content"]).decode("utf-8")
-        if len(raw) > MAX_FILE_CHARS:
-            continue
-        current_files.append({"path": path, "content": raw, "sha": blob["sha"], "status": status})
-        if len(current_files) >= MAX_FILES:
+    changed_files: list[dict[str, str]] = []
+    page = 1
+    while True:
+        entries = api(
+            "GET",
+            f"/repos/{repo}/pulls/{number}/files?per_page=100&page={page}",
+        )
+        if not entries:
             break
+        for entry in entries:
+            path = entry.get("filename", "")
+            status = entry.get("status", "")
+            if not safe_path(path) or status == "removed":
+                continue
+            if path.startswith("tests/") and status != "added":
+                continue
+            blob = api("GET", f"/repos/{repo}/contents/{path}?ref={expected}")
+            raw = base64.b64decode(blob["content"]).decode("utf-8")
+            if len(raw) > MAX_FILE_CHARS:
+                continue
+            patch = str(entry.get("patch", ""))
+            changed_files.append({
+                "path": path,
+                "content": raw,
+                "sha": blob["sha"],
+                "status": status,
+                "patch": patch,
+            })
+        if len(entries) < 100:
+            break
+        page += 1
+
+    batches, oversized = build_batches(changed_files)
     review_comments = api("GET", f"/repos/{repo}/pulls/{number}/comments?per_page=100")
     issue_comments = api("GET", f"/repos/{repo}/issues/{number}/comments?per_page=100")
     feedback = []
@@ -96,8 +107,47 @@ def get_context() -> tuple[str, int, str, list[dict[str, str]], list[dict[str, s
                 "body": body,
                 "state": str(comment.get("state", "")),
             })
-    return diff, number, expected, current_files, feedback
+    return batches, number, expected, feedback, oversized
 
+
+def build_batches(files: list[dict[str, str]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Partition eligible files without exceeding either review budget."""
+    batches: list[dict[str, Any]] = []
+    oversized: list[str] = []
+    current: list[dict[str, str]] = []
+    current_diff: list[str] = []
+    current_chars = 0
+
+    def flush() -> None:
+        nonlocal current, current_diff, current_chars
+        if current:
+            batches.append({
+                "files": current,
+                "diff": "\n\n".join(current_diff),
+            })
+        current, current_diff, current_chars = [], [], 0
+
+    for item in files:
+        path = item["path"]
+        content = item["content"]
+        patch = item.get("patch", "")
+        review_text = patch if patch else (
+            f"Patch unavailable for {path}; inspect the exact current file content."
+        )
+        # Budget the combined prompt payload: patch plus authoritative file content.
+        cost = len(content) + len(review_text) + len(path) + 16
+        if len(content) > MAX_FILE_CHARS or cost > MAX_DIFF_CHARS:
+            oversized.append(path)
+            continue
+        if current and (
+            len(current) >= MAX_FILES or current_chars + cost > MAX_DIFF_CHARS
+        ):
+            flush()
+        current.append(item)
+        current_diff.append(f"FILE: {path}\n{review_text}")
+        current_chars += cost
+    flush()
+    return batches, oversized
 
 def safe_path(path: str) -> bool:
     parts = path.split("/")
@@ -164,39 +214,67 @@ def load_proposal() -> dict[str, Any]:
 
 
 def propose() -> None:
-    diff, number, head, current_files, feedback = get_context()
-    proposal = groq_proposal(diff, current_files, feedback)
-    changes = proposal["changes"]
-    if len(changes) > MAX_FILES:
-        raise ResolverError("Proposal exceeds maximum changed-file count")
-    repo = os.environ["REPO"]
-    eligible_paths = {item["path"] for item in current_files}
-    normalized = []
+    batches, number, head, feedback, oversized_paths = get_context()
+    normalized: list[dict[str, Any]] = []
+    eligible_paths: set[str] = set()
+    reviewed_paths: list[str] = []
     seen_paths: set[str] = set()
-    for item in changes:
-        if not isinstance(item, dict) or not safe_path(str(item.get("path", ""))):
-            raise ResolverError("Model proposed a prohibited path; rejecting entire proposal")
-        if item["path"] not in eligible_paths or item["path"] in seen_paths:
-            raise ResolverError("Proposal targets a file outside the PR eligible changed-file set")
-        seen_paths.add(item["path"])
-        if not all(isinstance(item.get(key), str) for key in ("old_content", "new_content", "reason")):
-            raise ResolverError("Malformed file replacement")
-        if len(item["new_content"]) > MAX_FILE_CHARS:
-            raise ResolverError("Proposed file exceeds size limit")
-        current = api("GET", f"/repos/{repo}/contents/{item['path']}?ref={head}")
-        import base64
-        actual = base64.b64decode(current["content"]).decode("utf-8")
-        if actual != item["old_content"]:
-            raise ResolverError(f"Model's old_content does not match PR head: {item['path']}")
-        normalized.append({**item, "sha": current["sha"]})
+
+    for index, batch in enumerate(batches, start=1):
+        current_files = batch["files"]
+        eligible_paths.update(item["path"] for item in current_files)
+        reviewed_paths.extend(item["path"] for item in current_files)
+        proposal = groq_proposal(batch["diff"], current_files, feedback)
+        changes = proposal["changes"]
+        if not isinstance(changes, list):
+            raise ResolverError("Model response changes must be a list")
+        for item in changes:
+            if not isinstance(item, dict) or not safe_path(str(item.get("path", ""))):
+                raise ResolverError("Model proposed a prohibited path; rejecting entire proposal")
+            if item["path"] not in {entry["path"] for entry in current_files}:
+                raise ResolverError("Proposal targets a file outside its review batch")
+            if item["path"] in seen_paths:
+                raise ResolverError("Multiple batches proposed changes to the same file")
+            seen_paths.add(item["path"])
+            if not all(isinstance(item.get(key), str) for key in ("old_content", "new_content", "reason")):
+                raise ResolverError("Malformed file replacement")
+            if len(item["new_content"]) > MAX_FILE_CHARS:
+                raise ResolverError("Proposed file exceeds size limit")
+            if len(normalized) >= MAX_FILES:
+                raise ResolverError("Consolidated proposal exceeds the maximum of eight changed files")
+            repo = os.environ["REPO"]
+            current = api("GET", f"/repos/{repo}/contents/{item['path']}?ref={head}")
+            import base64
+            actual = base64.b64decode(current["content"]).decode("utf-8")
+            if actual != item["old_content"]:
+                raise ResolverError(f"Model's old_content does not match PR head: {item['path']}")
+            normalized.append({**item, "sha": current["sha"]})
+
     STATE.mkdir(exist_ok=True)
+    summary = (
+        f"Reviewed {len(reviewed_paths)} eligible changed Python files in "
+        f"{len(batches)} bounded batch(es); skipped {len(oversized_paths)} file(s) "
+        "that individually exceeded the review budget. "
+    )
     (STATE / "proposal.json").write_text(
-        json.dumps({"head_sha": head, "pr_number": number, "eligible_paths": sorted(eligible_paths), "summary": str(proposal.get("summary", ""))[:1000], "changes": normalized}),
+        json.dumps({
+            "head_sha": head,
+            "pr_number": number,
+            "eligible_paths": sorted(eligible_paths),
+            "reviewed_paths": reviewed_paths,
+            "skipped_oversized_paths": oversized_paths,
+            "summary": summary + " " + str(
+                "No concrete source repair was justified." if not normalized
+                else f"Proposed {len(normalized)} minimal source repair(s)."
+            ),
+            "changes": normalized,
+        }),
         encoding="utf-8",
     )
     if not normalized:
-        print("No concrete repair proposed; no PR mutation performed.")
-
+        print(f"No concrete repair proposed after reviewing {len(reviewed_paths)} eligible files.")
+    else:
+        print(f"Reviewed {len(reviewed_paths)} eligible files in {len(batches)} batches; proposed {len(normalized)} repair(s).")
 
 def validate() -> None:
     proposal = load_proposal()
