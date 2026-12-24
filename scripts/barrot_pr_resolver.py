@@ -123,7 +123,7 @@ def build_batches(files: list[dict[str, str]]) -> tuple[list[dict[str, Any]], li
         if current:
             batches.append({
                 "files": current,
-                "diff": "\\n\\n".join(current_diff),
+                "diff": "\n\n".join(current_diff),
             })
         current, current_diff, current_chars = [], [], 0
 
@@ -144,7 +144,7 @@ def build_batches(files: list[dict[str, str]]) -> tuple[list[dict[str, Any]], li
         ):
             flush()
         current.append(item)
-        current_diff.append(f"FILE: {path}\\n{review_text}")
+        current_diff.append(f"FILE: {path}\n{review_text}")
         current_chars += cost
     flush()
     return batches, oversized
