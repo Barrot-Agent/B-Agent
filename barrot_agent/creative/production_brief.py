@@ -176,7 +176,9 @@ def load_brief(path: str | Path, *, root: str | Path | None = None) -> dict:
             if kind == "drums":
                 raise BriefError(f"{where}.sample_root_note: drum samples are one-shots and cannot be transposed")
             if part["sample"] is None:
-                part.pop("sample_root_note", None)
+                raise BriefError(
+                    f"{where}.sample_root_note: requires a sample path"
+                )
         samples[name] = _resolve_part_sample(
             part["sample"], repo, f"{where}.sample", kind
         )

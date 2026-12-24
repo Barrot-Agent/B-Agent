@@ -28,14 +28,57 @@ def test_math_discovery_logs_to_ledger(tmp_path) -> None:
         str(SAMPLE_PATH),
     )
 
-    assert result["outcome"] == "PROMOTED"
+    assert result["outcome"] == "ANALOGY_CANDIDATE"
     assert ledger.verify()
     events = _events(ledger)
     assert len(events) == 1
     assert events[0]["source_id"] == "rsi_math"
-    assert events[0]["payload"]["outcome"] == "PROMOTED"
+    assert events[0]["payload"]["outcome"] == "ANALOGY_CANDIDATE"
     assert events[0]["payload"]["hypothesis"]["status"] == "unverified"
+    verification = events[0]["payload"]["verification"]
+    assert verification["assertion_passed"] is True
+    assert verification["formal_proof"] is False
+    assert verification["independent_verification"] is False
     assert len(events[0]["record_hash"]) == 64
+
+
+def test_qualified_ids_are_verified_not_name_error(tmp_path) -> None:
+    corpus = tmp_path / "qualified.json"
+    corpus.write_text(
+        json.dumps([
+            {
+                "id": "Mathlib.Alpha",
+                "domain": "Algebra",
+                "signature": "def f (x : Type u) -> Type v",
+                "deps": ["Mathlib.Common"],
+            },
+            {
+                "id": "Mathlib.Beta",
+                "domain": "Topology",
+                "signature": "def g (y : Type u) -> Type v",
+                "deps": ["Mathlib.Common"],
+            },
+            {
+                "id": "Mathlib.Common",
+                "domain": "Common",
+                "signature": "def c",
+                "deps": [],
+            },
+        ]),
+        encoding="utf-8",
+    )
+    ledger = MMILedger(tmp_path / "execution_ledger.jsonl")
+
+    result = run_math_discovery(
+        ledger,
+        Budget(max_tokens=1000, max_seconds=10.0),
+        str(corpus),
+    )
+
+    assert result["outcome"] == "ANALOGY_CANDIDATE"
+    assert result["verification"]["assertion_passed"] is True
+    assert result["verification"]["error"] is None
+    assert ledger.verify()
 
 
 def test_budget_exhaustion(tmp_path, monkeypatch) -> None:

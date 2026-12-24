@@ -58,19 +58,32 @@ def run_math_discovery(ledger: MMILedger, budget: Budget, corpus_path: str) -> d
 
     try:
         exec(hypothesis["python_assertion"], {}, dict(by_id))  # noqa: S102 - generated assertion
-        outcome = "PROMOTED"
-    except Exception:  # noqa: BLE001 - failed assertion is a REJECTED candidate
+        assertion_passed = True
+        outcome = "ANALOGY_CANDIDATE"
+        error = None
+    except Exception as exc:  # noqa: BLE001 - failed assertion is a REJECTED candidate
+        assertion_passed = False
         outcome = "REJECTED"
+        error = f"{type(exc).__name__}: {exc}"
 
+    verification = {
+        "assertion_passed": assertion_passed,
+        "formal_proof": False,
+        "independent_verification": False,
+        "scope": "shared_structure_consistency",
+        "error": error,
+    }
     record = _append(ledger, {
         "candidate_link": link,
         "hypothesis": hypothesis,
+        "verification": verification,
         "outcome": outcome,
     })
     return {
         "outcome": outcome,
         "candidate_link": link,
         "hypothesis": hypothesis,
+        "verification": verification,
         "ledger_record": record,
     }
 
@@ -111,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Corpus: {args.corpus}")
     print(f"Outcome: {outcome}")
     print(f"Ledger hash: {record.get('record_hash', 'none')}")
-    return 0 if outcome in {"PROMOTED", "NO_MATCH"} else 1
+    return 0 if outcome in {"ANALOGY_CANDIDATE", "NO_MATCH"} else 1
 
 
 if __name__ == "__main__":

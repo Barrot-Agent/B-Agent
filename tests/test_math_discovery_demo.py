@@ -20,3 +20,4 @@ def test_pipeline_verification() -> None:
     namespace = {node.node_id: node for node in result["nodes"]}
     exec(assertion, {}, namespace)
     assert result["verified"] is True
+    assert result["formal_proof"] is False

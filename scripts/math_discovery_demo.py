@@ -35,16 +35,17 @@ def run_demo(nodes: list[MathNode] | None = None) -> dict:
     hypothesis = HypothesisFormalizer().formalize(
         link, by_id[link["source_a"]], by_id[link["source_b"]]
     )
-    verified = True
+    assertion_passed = True
     try:
         exec(hypothesis["python_assertion"], {}, dict(by_id))  # noqa: S102 - generated demo assertion
     except Exception:  # noqa: BLE001 - demo reports failure instead of crashing
-        verified = False
+        assertion_passed = False
     return {
         "nodes": nodes,
         "links": links,
         "hypothesis": hypothesis,
-        "verified": verified,
+        "verified": assertion_passed,
+        "formal_proof": False,
     }
 
 
@@ -56,7 +57,11 @@ def main() -> int:
 
     print("Found structural match!")
     print(result["hypothesis"]["lean_skeleton"])
-    print("Verification PASSED" if result["verified"] else "Verification FAILED")
+    print(
+        "Structural consistency PASSED (not a formal proof)"
+        if result["verified"]
+        else "Structural consistency FAILED"
+    )
     return 0 if result["verified"] else 1
 
 

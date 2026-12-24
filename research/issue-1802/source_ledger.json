@@ -1,0 +1,224 @@
+{
+  "generated_at": "2026-12-24T00:34:02.184401+00:00",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=PoBEzmx1O_4",
+    "title": "AI Is Now Building Itself... What Happens To YOU, Year By Year",
+    "channel": "AI Revolution (@airevolutionx)",
+    "published": "2026-12-23",
+    "duration_seconds": 2857,
+    "essay_note": "Video description calls the AI 2027/2040 scenes forecast scenarios; claims treated as claims, not facts.",
+    "metadata_artifact": {
+      "local_path": "/tmp/opencode/yt_metadata.json",
+      "sha256": "e46b7e81d0047b4c527366ce81daab554ffeeb24e992c7a1865019e9e76e2879",
+      "retrieved_at_utc": "2026-12-24T00:26:40.413821+00:00",
+      "method": "yt-dlp --skip-download --dump-json"
+    },
+    "transcript_artifacts": [
+      {
+        "local_path": "/tmp/opencode/ytvid.en.vtt",
+        "sha256": "82c7fdc491ccb8c5801bafee72aac8086d2728b3b83b330350b84e0ff8b552ce",
+        "retrieved_at_utc": "2026-12-24T00:11:20.065821+00:00",
+        "method": "yt-dlp automatic captions"
+      },
+      {
+        "local_path": "/tmp/opencode/transcript.txt",
+        "sha256": "a531d0b557036dc9510256eb8f00ffdb2a9382bc43094a7b01bab7d2c8c4f280",
+        "retrieved_at_utc": "2026-12-24T00:11:46.721822+00:00",
+        "method": "parsed timestamped cues from ytvid.en.vtt"
+      }
+    ],
+    "notes": [
+      "Transcript is machine-generated automatic captions; proper names are often garbled (e.g., Kokotajlo/METR).",
+      "Raw transcript and source HTML are kept in /tmp/opencode and are not committed; hashes are recorded here."
+    ]
+  },
+  "primary_sources": [
+    {
+      "source_key": "futura_hinton_risk",
+      "url": "https://futura-sciences.com/en/10-is-not-unreasonable-an-ai-pioneer-warns-of-extinction-risk_39612",
+      "local_artifact_html": "/tmp/opencode/sources/futura.html",
+      "html_sha256": "b93f2721cb78382207fda7d98b417e26dd579aac7561057207308c0e580c56a1",
+      "local_artifact_text": "/tmp/opencode/sources/futura.txt",
+      "text_sha256": "599d3729439f7a31e437e9349eb4da77b30093a6f405ead52567d79aaf89cc98",
+      "retrieved_at_utc": "2026-12-24T00:12:45.629822+00:00",
+      "http_status_rechecked_at": "2026-12-24T00:34:02.184401+00:00",
+      "http_status_rechecked": 200
+    },
+    {
+      "source_key": "aifutures_q35",
+      "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+      "local_artifact_html": "/tmp/opencode/sources/aifutures_q35.html",
+      "html_sha256": "71cddcc5620bbc2301c47ea0ce6d4236ec7619170165d3728ce7a0d9b667fed0",
+      "local_artifact_text": "/tmp/opencode/sources/aifutures_q35.txt",
+      "text_sha256": "0788e07b35df93c51c8ab0d515b545ed10e32c25eca97dc13721087cec4a313e",
+      "retrieved_at_utc": "2026-12-24T00:13:06.017822+00:00",
+      "http_status_rechecked_at": "2026-12-24T00:34:02.184401+00:00",
+      "http_status_rechecked": 200
+    },
+    {
+      "source_key": "fortune_suleyman",
+      "url": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/",
+      "local_artifact_html": "/tmp/opencode/sources/fortune_suleyman.html",
+      "html_sha256": "7470f7b18cf83439bb95723af61df6c9ad3dfdc917cd28972ae77911c3c65e21",
+      "local_artifact_text": "/tmp/opencode/sources/fortune_suleyman.txt",
+      "text_sha256": "d262869dcd5c1ae1cd88043ed618529f5b917f139c2d4570f13486f230eabb82",
+      "retrieved_at_utc": "2026-12-24T00:12:51.905822+00:00",
+      "http_status_rechecked_at": "2026-12-24T00:34:02.184401+00:00",
+      "http_status_rechecked": 200
+    },
+    {
+      "source_key": "amodei_loving_grace",
+      "url": "https://www.darioamodei.com/essay/machines-of-loving-grace",
+      "local_artifact_html": "/tmp/opencode/sources/amodei_loving_grace.html",
+      "html_sha256": "672f9e1712c32e62eaf91d195354c2f010b5cbd2d4ea7d271efc619abddc5174",
+      "local_artifact_text": "/tmp/opencode/sources/amodei_loving_grace.txt",
+      "text_sha256": "d27a6fbb37ec8417251086041301ac0dee9f288f7a9af78ea176afde5cf6d496",
+      "retrieved_at_utc": "2026-12-24T00:12:26.233822+00:00",
+      "http_status_rechecked_at": "2026-12-24T00:34:02.184401+00:00",
+      "http_status_rechecked": 200
+    },
+    {
+      "source_key": "openai_oversight_study",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "local_artifact_html": "/tmp/opencode/sources/openai_oversight.html",
+      "html_sha256": "16b1b52a04c755f1192f910f8b25aa776eea1729424a48c02148371bb63c6879",
+      "local_artifact_text": "/tmp/opencode/sources/openai_oversight.txt",
+      "text_sha256": "140b8ea2f3780ad08b27f139daa241e46a8b6f1bde1b0788dc8937316c420a72",
+      "retrieved_at_utc": "2026-12-24T00:12:52.917822+00:00",
+      "http_status_rechecked_at": "2026-12-24T00:34:02.184401+00:00",
+      "http_status_rechecked": 200
+    },
+    {
+      "source_key": "ai2027",
+      "url": "https://ai-2027.com/",
+      "local_artifact_html": "/tmp/opencode/sources/ai2027.html",
+      "html_sha256": "20d06d25f19da77119d94798702455590d9650c68fefe4d1331361b222c4b0da",
+      "local_artifact_text": "/tmp/opencode/sources/ai2027.txt",
+      "text_sha256": "7b8e88ce3c70228667dcb272a325d3b872466b45614a74cf99fa578e06c44ea5",
+      "retrieved_at_utc": "2026-12-24T00:12:59.877821+00:00",
+      "http_status_rechecked_at": "2026-12-24T00:34:02.184401+00:00",
+      "http_status_rechecked": 200
+    },
+    {
+      "source_key": "ai2040",
+      "url": "https://ai-2040.com/",
+      "local_artifact_html": "/tmp/opencode/sources/ai2040.html",
+      "html_sha256": "e66a119f0818cb8c44613b3e997419eca76319e9bf8371788d7d4f8ef4154be9",
+      "local_artifact_text": "/tmp/opencode/sources/ai2040.txt",
+      "text_sha256": "1cd3e705a5c0f483421d7dca9f622412f6a032331233054d7d2c7a7cfa801343",
+      "retrieved_at_utc": "2026-12-24T00:12:32.733822+00:00",
+      "http_status_rechecked_at": "2026-12-24T00:34:02.184401+00:00",
+      "http_status_rechecked": 200
+    }
+  ],
+  "bibliography_raw_response_hashes": [
+    {
+      "file": "bib_raw/arxiv_ai_biomedical_longevity.raw",
+      "sha256": "6f1d5b70e4006dbfb8785e6ab2793ab1c50f12abe575bcc3f5c19e6b251ff13f"
+    },
+    {
+      "file": "bib_raw/arxiv_ai_capability_evaluation.raw",
+      "sha256": "462a46f527e2e8634a4a27b166f46b9defd913b28744f9513b91f8a74d0e4e8c"
+    },
+    {
+      "file": "bib_raw/arxiv_ai_economic_labor_impact.raw",
+      "sha256": "62eb44be227f9a99973454a67baaaa41cf1a92cef3584b2d43e0c6eaf3b8fc85"
+    },
+    {
+      "file": "bib_raw/arxiv_ai_existential_risk.raw",
+      "sha256": "1bdd0e45b83070e5a181694f295496e728ac27ba2fbafa4e6f685f648cca4e2e"
+    },
+    {
+      "file": "bib_raw/arxiv_ai_safety_oversight.raw",
+      "sha256": "6c3f7c368e8ea12f442333ef96a0eba06e99e81789bd3b2a389ce9c381656b08"
+    },
+    {
+      "file": "bib_raw/arxiv_ai_scientific_discovery.raw",
+      "sha256": "3cfc717d76d67605e2f8640876d1b48be6f592ff753b14f42e2143e1cbecd7f5"
+    },
+    {
+      "file": "bib_raw/arxiv_ai_timelines_forecasting.raw",
+      "sha256": "b331a7ece36ddaeb3dd8f4cb0d0737ee61829b8fcef383b52e8dc4946ab405b1"
+    },
+    {
+      "file": "bib_raw/arxiv_automated_theorem_proving.raw",
+      "sha256": "346798c1f289f1a419d9840c2c49358a7bac5a56298da188b98050831ed18e94"
+    },
+    {
+      "file": "bib_raw/arxiv_evidence_provenance_corroboration.raw",
+      "sha256": "4faad49a68a5233f2064e94e2da0c843c968b6210fa2a4481de6f69cf0a1fa2c"
+    },
+    {
+      "file": "bib_raw/arxiv_formal_verification_lean.raw",
+      "sha256": "d28a8f6e9056a261912665b25fbc678d0ab3d269450ff87ab994ab595937b03d"
+    },
+    {
+      "file": "bib_raw/arxiv_recursive_self_improvement.raw",
+      "sha256": "1c2b3c29435647bbd35afdcd567ecc6b296493cabfbb0c4a954c573ef4442e0b"
+    },
+    {
+      "file": "bib_raw/arxiv_skill_synthesis_agents.raw",
+      "sha256": "285ef05546bd423f49851b3325971f41a98c7010317eaecb4d41896b7cd3a404"
+    },
+    {
+      "file": "bib_raw/openalex_ai_biomedical_longevity.raw",
+      "sha256": "fad0dd5a47cf8bc8352d495694e7888c0d28d4633560822302d94c647012ba0e"
+    },
+    {
+      "file": "bib_raw/openalex_ai_capability_evaluation.raw",
+      "sha256": "2a02c78269441e7fe5d9ba0269458580e9cc23078ab084f2823cb2a9090ca1ac"
+    },
+    {
+      "file": "bib_raw/openalex_ai_economic_labor_impact.raw",
+      "sha256": "0ac6e0210280e52eee69eacdde22fe8fc7f00ed9859b3721123ca88de21df191"
+    },
+    {
+      "file": "bib_raw/openalex_ai_existential_risk.raw",
+      "sha256": "613279b9e1f260e50517cfd3b386267401a2ab57a5170f2f3b815394ac952877"
+    },
+    {
+      "file": "bib_raw/openalex_ai_safety_oversight.raw",
+      "sha256": "09ead3fa5778bd148588c63161a7d66095e2d96d47879eec1820b35a5ce79d1a"
+    },
+    {
+      "file": "bib_raw/openalex_ai_scientific_discovery.raw",
+      "sha256": "252178abdf1e15dbdf9ee2bfbb7c693c3f072a408f6924b0b21cf3312b01f55e"
+    },
+    {
+      "file": "bib_raw/openalex_ai_timelines_forecasting.raw",
+      "sha256": "53521c4ecb42b51da7f3261bf3b08470607bfa122e76c9f2eeae1ee02c3f39ae"
+    },
+    {
+      "file": "bib_raw/openalex_automated_theorem_proving.raw",
+      "sha256": "fdc2b218a85b2e6b56d086badb660d0bbdc337a9eba5ba44340353a3093b4abc"
+    },
+    {
+      "file": "bib_raw/openalex_evidence_provenance_corroboration.raw",
+      "sha256": "d25a144549d41990716a0880966350f3ac9382b6095ac7d64d4d0c07a1505ba6"
+    },
+    {
+      "file": "bib_raw/openalex_formal_verification_lean.raw",
+      "sha256": "1a6e83274b07364b19f38581fa60b6c78e67d4a990b7b70967a41526795b15e8"
+    },
+    {
+      "file": "bib_raw/openalex_recursive_self_improvement.raw",
+      "sha256": "6d80911865f4474da0fcbba9048a07a57ea2324ce05613e8b109b7f6cd492fd7"
+    },
+    {
+      "file": "bib_raw/openalex_skill_synthesis_agents.raw",
+      "sha256": "f9811787761b9bb4f278b5d259ff628322eb8d6e46822355e6f079db8526b512"
+    }
+  ],
+  "retrieval_gaps": [
+    {
+      "source": "https://www.youtube.com/watch?v=5Hb9GhlDNN8",
+      "status": "retrieval_blocked_http_429_rate_limit",
+      "impact": "Kokotajlo interview quotes remain unverified against primary video."
+    },
+    {
+      "source": "METR report, California lawsuit, 2023 researcher survey, PLOS ONE brain-copying survey, AI as Normal Technology essay, Gradual Disempowerment, and several executive quotes",
+      "status": "not_retrieved_in_this_run",
+      "impact": "Recorded as secondary/unverified claims in claim ledger; no fabricated URLs or findings."
+    }
+  ]
+}

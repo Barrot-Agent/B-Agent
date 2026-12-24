@@ -1,0 +1,28 @@
+{
+  "demo": "cycle1_mmi_ingest_and_source_independence",
+  "modules_used": [
+    "barrot_agent/ingestion/mmi_ledger.py",
+    "barrot_agent/ingestion/mmi_contract.py",
+    "barrot_agent/evolution/source_independence.py"
+  ],
+  "production_data_mutated": false,
+  "sources_ingested": 5,
+  "ledger_verified": true,
+  "tampered_ledger_rejected": true,
+  "independence_groups": [
+    "merged:9808e6153733bc562ad7cfb7e3a42b35cffd2bbabe5105777ee964dada2cec2b",
+    "openai"
+  ],
+  "independent_group_count": 2,
+  "expected_independent_group_count": 2,
+  "self_corroboration_errors": [
+    "ev-self: self-generated evidence cannot corroborate itself"
+  ],
+  "valid_independent_errors": [],
+  "interpretation": "AI Futures Project domains (aifutures.org, ai-2027.com, ai-2040.com) and a same-domain duplicate collapse to one group; OpenAI is a second group. Source metadata ingest does not establish truth or validate the claims themselves.",
+  "limitations": [
+    "Demonstration on metadata records, not full claim corroboration via CrossCorroborationEngine.",
+    "CrossCorroborationEngine was not instantiated because its default EvidenceStore writes to production data/evolution/evidence_store.json.",
+    "Independent agent review is not performed by this single-agent demo."
+  ]
+}

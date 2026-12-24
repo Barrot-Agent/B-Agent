@@ -169,6 +169,7 @@ def test_brief_handles_null_samples_and_malformed_files(tmp_path):
     data = _brief_data()
     for part in data["parts"]:
         part["sample"] = None
+        part.pop("sample_root_note", None)
     loaded = production_brief.load_brief(_write_brief(tmp_path, data), root=tmp_path)
     assert all(value is None for value in loaded["resolved_samples"].values())
     with pytest.raises(production_brief.BriefError, match="does not exist"):

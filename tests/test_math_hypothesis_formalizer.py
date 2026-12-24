@@ -2,7 +2,10 @@
 
 from dataclasses import dataclass
 
+import pytest
+
 from barrot_agent.analysis.math_hypothesis_formalizer import HypothesisFormalizer
+from barrot_agent.analysis.math_pattern_miner import MathNode
 
 
 @dataclass
@@ -54,5 +57,36 @@ def test_python_assertion_format() -> None:
     assertion = _formalize()["python_assertion"]
 
     assert assertion.startswith("assert ")
-    assert "Group.type_signature" in assertion
-    assert "Ring.type_signature" in assertion
+    assert "locals()['Group'].type_signature" in assertion
+    assert "locals()['Ring'].type_signature" in assertion
+
+
+def test_assertion_checks_shared_structure_for_qualified_ids() -> None:
+    link = {
+        "source_a": "Mathlib.Algebra.Group.Defs",
+        "source_b": "Mathlib.Topology.Basic",
+        "shared_structure": "deps:Mathlib.Logic.Basic|tokens:Type,->",
+        "wl_hash": "deadbeef",
+    }
+    node_a = MathNode(
+        "Mathlib.Algebra.Group.Defs",
+        "Algebra",
+        "def f (x : Type u) -> Type v",
+        ["Mathlib.Logic.Basic"],
+    )
+    node_b = MathNode(
+        "Mathlib.Topology.Basic",
+        "Topology",
+        "def g (y : Type u) -> Type v",
+        ["Mathlib.Logic.Basic"],
+    )
+    hypothesis = HypothesisFormalizer().formalize(link, node_a, node_b)
+    namespace = {node_a.node_id: node_a, node_b.node_id: node_b}
+
+    exec(hypothesis["python_assertion"], {}, namespace)
+
+    # The assertion must fail when the recorded shared structure is absent,
+    # proving it is not a tautology.
+    node_b.dependencies = []
+    with pytest.raises(AssertionError):
+        exec(hypothesis["python_assertion"], {}, namespace)
