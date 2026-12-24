@@ -1,0 +1,37 @@
+{
+  "demo": "cycle1_mmi_ingest_and_source_independence",
+  "modules_used": [
+    "barrot_agent/ingestion/mmi_ledger.py",
+    "barrot_agent/ingestion/mmi_contract.py",
+    "barrot_agent/evolution/source_independence.py"
+  ],
+  "production_data_mutated": false,
+  "sources_ingested": 5,
+  "ledger_verified": true,
+  "tampered_ledger_rejected": true,
+  "declared_lineage_groups": [
+    "merged:9808e6153733bc562ad7cfb7e3a42b35cffd2bbabe5105777ee964dada2cec2b",
+    "openai"
+  ],
+  "declared_lineage_group_count": 2,
+  "expected_declared_lineage_group_count": 2,
+  "url_publisher_only_groups": [
+    "publisher:aifutures.org",
+    "unique-lineage-1",
+    "unique-lineage-2",
+    "unique-lineage-3"
+  ],
+  "url_publisher_only_group_count": 4,
+  "expected_url_publisher_only_group_count": 4,
+  "self_corroboration_errors": [
+    "ev-self: self-generated evidence cannot corroborate itself"
+  ],
+  "valid_independent_errors": [],
+  "interpretation": "With per-record unique declared lineage, URL/publisher grouping alone yields 4 groups: the identical-URL/same-publisher aifutures_q35 duplicate collapses into one publisher group, while ai2027, ai2040 and openai remain separate (ai-2027.com/ai-2040.com are not auto-aliased to aifutures.org). With declared shared lineage 'ai-futures-project' for the three AI Futures Project domains and 'openai' for OpenAI, records collapse to 2 groups (including the duplicate with a conflicting declared lineage, via URL publisher identity). This demonstrates declared-lineage collapse plus URL-publisher collapse; source metadata ingest does not establish truth or validate the claims themselves.",
+  "limitations": [
+    "Demonstration on metadata records, not full claim corroboration via CrossCorroborationEngine.",
+    "CrossCorroborationEngine was not instantiated because its default EvidenceStore writes to production data/evolution/evidence_store.json.",
+    "Cross-domain AI Futures Project lineage is declared in this demo, not inferred automatically by canonical_publisher_group.",
+    "Independent agent review is not performed by this single-agent demo."
+  ]
+}
