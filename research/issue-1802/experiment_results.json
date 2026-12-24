@@ -1,6 +1,7 @@
 {
   "experiment": "math_discovery_verification_non_vacuity",
   "baseline_commit": "df887f2d5075cb93fa34a2163f2eb00ca20113ac",
+  "candidate_revision_note": "candidate_revision is the uncommitted working tree at experiment time; the tested candidate code is recorded on branch research/issue-1802-video-rsi and its exact commit SHA is in handoff.md/PR #1803.",
   "corpora": [
     "data/math_corpus_sample.json",
     "data/math_corpus_real_sample.json",

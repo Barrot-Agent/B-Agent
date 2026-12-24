@@ -90,3 +90,53 @@ def test_assertion_checks_shared_structure_for_qualified_ids() -> None:
     node_b.dependencies = []
     with pytest.raises(AssertionError):
         exec(hypothesis["python_assertion"], {}, namespace)
+
+
+def test_unicode_arrow_token_is_executable() -> None:
+    link = {
+        "source_a": "Alpha",
+        "source_b": "Beta",
+        "shared_structure": "deps:Common|tokens:->,Type",
+        "wl_hash": "deadbeef",
+    }
+    node_a = MathNode("Alpha", "Algebra", "def f (x : Type u) → Type v", ["Common"])
+    node_b = MathNode("Beta", "Topology", "def g (y : Type u) → Type v", ["Common"])
+    hypothesis = HypothesisFormalizer().formalize(link, node_a, node_b)
+    namespace = {node_a.node_id: node_a, node_b.node_id: node_b}
+
+    exec(hypothesis["python_assertion"], {}, namespace)
+
+
+def test_word_token_respects_word_boundaries() -> None:
+    link = {
+        "source_a": "Alpha",
+        "source_b": "Beta",
+        "shared_structure": "deps:Common|tokens:Type",
+        "wl_hash": "deadbeef",
+    }
+    node_a = MathNode("Alpha", "Algebra", "Prototype TypeScript", ["Common"])
+    node_b = MathNode("Beta", "Topology", "def g (y : Type u)", ["Common"])
+    hypothesis = HypothesisFormalizer().formalize(link, node_a, node_b)
+    namespace = {node_a.node_id: node_a, node_b.node_id: node_b}
+
+    # "Type" is only a substring of "TypeScript" in node_a, which the miner
+    # would not count as the structural token Type.
+    with pytest.raises(AssertionError):
+        exec(hypothesis["python_assertion"], {}, namespace)
+
+
+def test_shared_token_removal_fails_assertion() -> None:
+    link = {
+        "source_a": "Alpha",
+        "source_b": "Beta",
+        "shared_structure": "deps:Common|tokens:->,Type",
+        "wl_hash": "deadbeef",
+    }
+    node_a = MathNode("Alpha", "Algebra", "def f (x : Type u) -> Type v", ["Common"])
+    node_b = MathNode("Beta", "Topology", "def g (y : Type u) -> Type v", ["Common"])
+    hypothesis = HypothesisFormalizer().formalize(link, node_a, node_b)
+    namespace = {node_a.node_id: node_a, node_b.node_id: node_b}
+
+    node_b.type_signature = ""
+    with pytest.raises(AssertionError):
+        exec(hypothesis["python_assertion"], {}, namespace)

@@ -28,7 +28,13 @@ def run_demo(nodes: list[MathNode] | None = None) -> dict:
     nodes = build_nodes() if nodes is None else nodes
     links = mine_patterns(nodes)
     if not links:
-        return {"nodes": nodes, "links": [], "hypothesis": None, "verified": False}
+        return {
+            "nodes": nodes,
+            "links": [],
+            "hypothesis": None,
+            "verified": False,
+            "formal_proof": False,
+        }
 
     link = links[0]
     by_id = {node.node_id: node for node in nodes}

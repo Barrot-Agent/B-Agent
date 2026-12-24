@@ -167,6 +167,11 @@ def main() -> int:
     output = {
         "experiment": "math_discovery_verification_non_vacuity",
         "baseline_commit": BASE_SHA,
+        "candidate_revision_note": (
+            "candidate_revision is the uncommitted working tree at experiment time; "
+            "the tested candidate code is recorded on branch research/issue-1802-video-rsi "
+            "and its exact commit SHA is in handoff.md/PR #1803."
+        ),
         "corpora": list(CORPORA),
         "corpus_results": corpus_results,
         "totals": totals,

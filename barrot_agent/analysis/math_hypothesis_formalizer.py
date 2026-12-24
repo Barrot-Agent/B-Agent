@@ -42,6 +42,22 @@ def _parse_shared_structure(shared: object) -> tuple[list[str], list[str]]:
     return shared_deps, shared_tokens
 
 
+def _token_clause(token: str, node_ref: str) -> str:
+    """Build one token check matching ``math_pattern_miner._structural_tokens``.
+
+    The miner records ``"->"`` for both ASCII and Unicode arrows and matches
+    ``Prop``/``Type`` on word boundaries. The generated assertion must use the
+    same semantics or it would reject valid mined links or accept substrings.
+    """
+    signature = f"{node_ref}.type_signature"
+    if token == "->":
+        return f"('->' in {signature} or '→' in {signature})"
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", token):
+        pattern = rf"\b{re.escape(token)}\b"
+        return f"__import__('re').search({pattern!r}, {signature}) is not None"
+    return f"{token!r} in {signature}"
+
+
 def _build_assertion(
     node_a_ref: str,
     node_b_ref: str,
@@ -57,11 +73,14 @@ def _build_assertion(
         )
     for token in shared_tokens:
         clauses.append(
-            f"assert {token!r} in {node_a_ref}.type_signature and "
-            f"{token!r} in {node_b_ref}.type_signature"
+            f"assert {_token_clause(token, node_a_ref)} and "
+            f"{_token_clause(token, node_b_ref)}"
         )
     if not clauses:
-        # Legacy/opaque share token: fall back to an exact signature check.
+        # Legacy/opaque share token (e.g. a wl_hash-only link): there is no
+        # recorded dependency/token structure to check, so fall back to exact
+        # signature equality. This is a compatibility path, not shared-
+        # structure evidence; current miner output always carries structure.
         clauses.append(
             f"assert {node_a_ref}.type_signature == {node_b_ref}.type_signature"
         )

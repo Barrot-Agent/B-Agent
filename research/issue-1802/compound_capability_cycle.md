@@ -88,14 +88,21 @@ paired frozen-baseline measurements may justify promotion.
 
 `cycle1_mmi_corroboration_demo.py` ingested 5 source metadata records into a
 temporary `MMILedger`, verified the hash chain, rejected a tampered copy, and
-collapsed AI Futures Project domains (`aifutures.org`, `ai-2027.com`,
-`ai-2040.com`) plus a same-domain duplicate into one group, with OpenAI as the
-second group. `MMIEvidence` rejected self-generated corroboration. Results:
-`cycle1_mmi_demo_results.json`.
+showed two grouping regimes: (a) with declared shared lineage
+`ai-futures-project` on `aifutures.org`/`ai-2027.com`/`ai-2040.com` (plus an
+identical-URL/same-publisher `aifutures_q35` duplicate with a conflicting
+declared lineage, collapsed via URL publisher identity), records reduce to 2
+groups (AI Futures Project + OpenAI); (b) with per-record unique declared
+lineage, URL/publisher grouping alone yields 4 groups, because
+`canonical_publisher_group` does not auto-alias `ai-2027.com`/`ai-2040.com`
+to `aifutures.org`. `MMIEvidence` rejected self-generated corroboration.
+Results: `cycle1_mmi_demo_results.json`.
 
 Limitations: metadata-level only; `CrossCorroborationEngine` was not run because
-its default store writes production `data/evolution/evidence_store.json`; no
-independent agent review yet.
+its default store writes production `data/evolution/evidence_store.json`; the
+cross-domain AI Futures lineage is declared in the demo, not inferred; a
+same-runtime/model read-only subagent review of the branch/artifacts was
+performed, which is not human or external independent approval.
 
 ### Experiment 1B — structural discovery → nontrivial optimization candidate
 

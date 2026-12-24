@@ -7,7 +7,7 @@ All claims are treated as claims, not established facts. Forecasts/scenarios are
 | File | Deliverable |
 |---|---|
 | `claim_ledger.json` | A. 39 timestamped video claims with speaker/source links, status/confidence labels, and notes |
-| `bibliography.json` | B. 12-area OpenAlex/arXiv metadata bibliography (35 discovery records) plus 8 fetched primary sources; provenance and limitations |
+| `bibliography.json` | B. 12-area OpenAlex/arXiv metadata bibliography (35 discovery records) plus 8 cited primary sources (7 fetched HTTP 200, 1 blocked HTTP 429); provenance and limitations |
 | `source_ledger.json` | Provenance hashes/retrieval times for video metadata, transcript artifacts, primary sources, and raw bibliography responses |
 | `capability_map.md` | C. Repository capability map: implemented/tested/prototype/pending and exact module/test evidence |
 | `integrated_loop_design.md` | D. MMI → discovery → experiment → corroboration → RSI → verification → transmutation → learning loop with authority separation |

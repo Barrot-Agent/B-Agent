@@ -12,6 +12,15 @@ def test_pipeline_finds_match() -> None:
     assert "magma_def" not in {link["source_a"], link["source_b"]}
 
 
+def test_empty_result_keeps_consistent_shape() -> None:
+    result = run_demo([])
+
+    assert result["links"] == []
+    assert result["hypothesis"] is None
+    assert result["verified"] is False
+    assert result["formal_proof"] is False
+
+
 def test_pipeline_verification() -> None:
     result = run_demo()
 
