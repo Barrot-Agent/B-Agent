@@ -1,0 +1,235 @@
+{
+  "queries": [
+    "feedback loop stability",
+    "contagion network",
+    "threshold transition"
+  ],
+  "n_claims": 16,
+  "n_pairs": 22,
+  "n_proposals": 4,
+  "top_pairs": [
+    {
+      "a": {
+        "subject": "FEEDBACK LOOPS, STAB",
+        "predicate": "involves_feedback",
+        "object": "LOOPS, STABILITY AND MULTISTATIONARITY IN DYNAMICAL SYSTEMS.",
+        "domain": "mathematics",
+        "mechanism": "feedback_loop",
+        "source_id": "10.1142/s0218339095000381",
+        "signature": "9cc836b05f73a3bf"
+      },
+      "b": {
+        "subject": "Analysis of the Feed",
+        "predicate": "involves_feedback",
+        "object": "-Loop Stability in the RF System of the U-70 Synchrotron.",
+        "domain": "physics and astronomy",
+        "mechanism": "feedback_loop",
+        "source_id": "10.1023/a:1020447013486",
+        "signature": "7adea4c44c3c00a5"
+      },
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "same_mechanism": true,
+      "mechanism": "feedback_loop"
+    },
+    {
+      "a": {
+        "subject": "Feedback loop stabil",
+        "predicate": "involves_feedback",
+        "object": "loop stability analysis.",
+        "domain": "engineering",
+        "mechanism": "feedback_loop",
+        "source_id": "https://openalex.org/W2492223682",
+        "signature": "481189a2c7be7463"
+      },
+      "b": {
+        "subject": "Analysis of the Feed",
+        "predicate": "involves_feedback",
+        "object": "-Loop Stability in the RF System of the U-70 Synchrotron.",
+        "domain": "physics and astronomy",
+        "mechanism": "feedback_loop",
+        "source_id": "10.1023/a:1020447013486",
+        "signature": "7adea4c44c3c00a5"
+      },
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "same_mechanism": true,
+      "mechanism": "feedback_loop"
+    },
+    {
+      "a": {
+        "subject": "Digital interface design and power: Friction,",
+        "predicate": "involves_threshold",
+        "object": ", transition.",
+        "domain": "computer science",
+        "mechanism": "threshold_transition",
+        "source_id": "10.1177/0263775818767426",
+        "signature": "f3c6cd1e90c506ed"
+      },
+      "b": {
+        "subject": "Investigation of thr",
+        "predicate": "involves_threshold",
+        "object": "transition in semiconductor lasers.",
+        "domain": "engineering",
+        "mechanism": "threshold_transition",
+        "source_id": "10.1109/2944.605698",
+        "signature": "dafce48ec4819f0a"
+      },
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "same_mechanism": true,
+      "mechanism": "threshold_transition"
+    },
+    {
+      "a": {
+        "subject": "Digital interface design and power: Friction,",
+        "predicate": "involves_threshold",
+        "object": ", transition.",
+        "domain": "computer science",
+        "mechanism": "threshold_transition",
+        "source_id": "10.1177/0263775818767426",
+        "signature": "f3c6cd1e90c506ed"
+      },
+      "b": {
+        "subject": "An analytical model based on Fokker-Planck equation resolution is proposed for e",
+        "predicate": "involves_threshold",
+        "object": "behaviors.",
+        "domain": "engineering",
+        "mechanism": "threshold_transition",
+        "source_id": "10.1109/2944.605698",
+        "signature": "909f597abef9ba8e"
+      },
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "same_mechanism": true,
+      "mechanism": "threshold_transition"
+    },
+    {
+      "a": {
+        "subject": "Digital interface design and power: Friction,",
+        "predicate": "involves_threshold",
+        "object": ", transition.",
+        "domain": "computer science",
+        "mechanism": "threshold_transition",
+        "source_id": "10.1177/0263775818767426",
+        "signature": "f3c6cd1e90c506ed"
+      },
+      "b": {
+        "subject": "Comparison with a th",
+        "predicate": "involves_threshold",
+        "object": "adapted rate equation model shows identical asymptotic behavior (Schawlow-Townes",
+        "domain": "engineering",
+        "mechanism": "threshold_transition",
+        "source_id": "10.1109/2944.605698",
+        "signature": "b6bb1d2467606507"
+      },
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "same_mechanism": true,
+      "mechanism": "threshold_transition"
+    }
+  ],
+  "proposals": [
+    {
+      "hypothesis_signature": "b08ef787b0bab1a3",
+      "hypothesis": "feedback_loop in mathematics (FEEDBACK LOOPS, STAB involves_feedback LOOPS, STABILITY AND MULTISTATIONARITY IN DYNAMICAL SYSTEMS.) maps to physics and astronomy (Analysis of the Feed involves_feedback -Loop Stability in the RF System of the U-70 Synchrotron.)",
+      "iv": {
+        "name": "cross_domain",
+        "levels": [
+          "mathematics",
+          "physics and astronomy"
+        ]
+      },
+      "domain": "science",
+      "source": "barrett_infinite_ingest",
+      "mechanism": "feedback_loop",
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "provenance": [
+        "10.1142/s0218339095000381",
+        "10.1023/a:1020447013486"
+      ],
+      "falsification_test": "If feedback_loop transports, Analysis of the Feed should involves_feedback -Loop Stability in the RF System of the U-70 Synchrotron. in physics and astronomy; falsified if sandbox shows no effect.",
+      "status": "proposed",
+      "proposal_hash": "859eeae9fb6588cb2d3b3860a5676ee155ee6ac76f7a7b1bcc72c622bb4d9903"
+    },
+    {
+      "hypothesis_signature": "bdd2e4100395fef5",
+      "hypothesis": "feedback_loop in engineering (Feedback loop stabil involves_feedback loop stability analysis.) maps to physics and astronomy (Analysis of the Feed involves_feedback -Loop Stability in the RF System of the U-70 Synchrotron.)",
+      "iv": {
+        "name": "cross_domain",
+        "levels": [
+          "engineering",
+          "physics and astronomy"
+        ]
+      },
+      "domain": "science",
+      "source": "barrett_infinite_ingest",
+      "mechanism": "feedback_loop",
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "provenance": [
+        "https://openalex.org/W2492223682",
+        "10.1023/a:1020447013486"
+      ],
+      "falsification_test": "If feedback_loop transports, Analysis of the Feed should involves_feedback -Loop Stability in the RF System of the U-70 Synchrotron. in physics and astronomy; falsified if sandbox shows no effect.",
+      "status": "proposed",
+      "proposal_hash": "1e0ef23ade80aef7dc3eb963dcef74d107d9cbe510b42e8e7f59dbac2b06fef7"
+    },
+    {
+      "hypothesis_signature": "a8ece31351cdef6c",
+      "hypothesis": "threshold_transition in computer science (Digital interface design and power: Friction, involves_threshold , transition.) maps to engineering (Investigation of thr involves_threshold transition in semiconductor lasers.)",
+      "iv": {
+        "name": "cross_domain",
+        "levels": [
+          "computer science",
+          "engineering"
+        ]
+      },
+      "domain": "science",
+      "source": "barrett_infinite_ingest",
+      "mechanism": "threshold_transition",
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "provenance": [
+        "10.1177/0263775818767426",
+        "10.1109/2944.605698"
+      ],
+      "falsification_test": "If threshold_transition transports, Investigation of thr should involves_threshold transition in semiconductor lasers. in engineering; falsified if sandbox shows no effect.",
+      "status": "proposed",
+      "proposal_hash": "c45663a6b980370afe1277908ec455065a7481f6cd9095b2273547945ea4a181"
+    },
+    {
+      "hypothesis_signature": "61d72ac6d3acc484",
+      "hypothesis": "threshold_transition in engineering (Investigation of thr involves_threshold transition in semiconductor lasers.) maps to physics and astronomy (Latent Threshold Tra involves_threshold Transition Principle (LTTP).)",
+      "iv": {
+        "name": "cross_domain",
+        "levels": [
+          "engineering",
+          "physics and astronomy"
+        ]
+      },
+      "domain": "science",
+      "source": "barrett_infinite_ingest",
+      "mechanism": "threshold_transition",
+      "isi": 0.3125,
+      "mas": 0.75,
+      "semantic_distance": 0.5,
+      "provenance": [
+        "10.1109/2944.605698",
+        "10.5281/zenodo.23279902"
+      ],
+      "falsification_test": "If threshold_transition transports, Latent Threshold Tra should involves_threshold Transition Principle (LTTP). in physics and astronomy; falsified if sandbox shows no effect.",
+      "status": "proposed",
+      "proposal_hash": "1d2a8883104d318893c83037ba4e6166ffac21ed90720fa59542cdb7ddf6caee"
+    }
+  ]
+}
