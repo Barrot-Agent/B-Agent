@@ -1,0 +1,241 @@
+{
+  "synthesis": {
+    "ci95": [
+      0.0,
+      0.545455
+    ],
+    "corroboration_score": 0.4,
+    "cross_corroborated_topics": [
+      "cognition",
+      "evolution",
+      "mcp_sync.py",
+      "orchestration",
+      "rendering",
+      "science",
+      "upgrade_flywheel.py"
+    ],
+    "delta": 0.272727,
+    "executed_hypothesis": "Perturbing barrot_agent/rendering/asset_loader.py:preload parameter target_lod from 1 to 3 improves stability and output quality",
+    "executed_signature": "c3af6f2c6a144827",
+    "experiments_discovered": 105,
+    "experiments_resolved": 196,
+    "manifest_path": ".barrot/science/synthesis_manifest.json",
+    "modules_scanned": 346,
+    "next_queued_signature": "c891cb6e27e995c8",
+    "timestamp": "2026-12-26T18:06:51.319527+00:00",
+    "verdict": "INCONCLUSIVE",
+    "workspace": "/home/runner/work/B-Agent/B-Agent/sandbox/flywheel_runs/20261226T180645Z"
+  },
+  "top_candidates": [
+    {
+      "baseline_value": 3.0,
+      "candidate_value": 2.0,
+      "corroboration_sources": [
+        "barrot_agent/upgrade_flywheel.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/upgrade_flywheel.py:run parameter max_cycles from 3 to 2 improves stability and output quality",
+      "module_path": "barrot_agent/upgrade_flywheel.py",
+      "param_name": "max_cycles",
+      "priority": 0.62,
+      "signature": "c891cb6e27e995c8",
+      "source_kind": "ast_param",
+      "target_name": "run"
+    },
+    {
+      "baseline_value": 64.0,
+      "candidate_value": 42.666688,
+      "corroboration_sources": [
+        "barrot_agent/rendering/dataset_cache.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/rendering/dataset_cache.py:configure parameter cpu_memory_gb from 64 to 42.6667 improves stability and output quality",
+      "module_path": "barrot_agent/rendering/dataset_cache.py",
+      "param_name": "cpu_memory_gb",
+      "priority": 0.62,
+      "signature": "ca27777cf0e7d5ef",
+      "source_kind": "ast_param",
+      "target_name": "configure"
+    },
+    {
+      "baseline_value": 20.0,
+      "candidate_value": 13.0,
+      "corroboration_sources": [
+        "barrot_agent/cognition/repo_scan.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/cognition/repo_scan.py:patterns parameter limit from 20 to 13 improves stability and output quality",
+      "module_path": "barrot_agent/cognition/repo_scan.py",
+      "param_name": "limit",
+      "priority": 0.62,
+      "signature": "cd6340b2501b3db7",
+      "source_kind": "ast_param",
+      "target_name": "patterns"
+    },
+    {
+      "baseline_value": 2.0,
+      "candidate_value": 1.0,
+      "corroboration_sources": [
+        "barrot_agent/rendering/world_mapping.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/rendering/world_mapping.py:load_region parameter lod from 2 to 1 improves stability and output quality",
+      "module_path": "barrot_agent/rendering/world_mapping.py",
+      "param_name": "lod",
+      "priority": 0.62,
+      "signature": "ce854b1fffd46455",
+      "source_kind": "ast_param",
+      "target_name": "load_region"
+    },
+    {
+      "baseline_value": 30.0,
+      "candidate_value": 20.0,
+      "corroboration_sources": [
+        "barrot_agent/science/repo_evaluator.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/science/repo_evaluator.py:run_cycle parameter n_trials from 30 to 20 improves stability and output quality",
+      "module_path": "barrot_agent/science/repo_evaluator.py",
+      "param_name": "n_trials",
+      "priority": 0.62,
+      "signature": "ceee7cb5e0d30a79",
+      "source_kind": "ast_param",
+      "target_name": "run_cycle"
+    },
+    {
+      "baseline_value": 5.0,
+      "candidate_value": 3.0,
+      "corroboration_sources": [
+        "barrot_agent/science/barrett_ingest.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/science/barrett_ingest.py:ingest_query parameter per_page from 5 to 3 improves stability and output quality",
+      "module_path": "barrot_agent/science/barrett_ingest.py",
+      "param_name": "per_page",
+      "priority": 0.62,
+      "signature": "d0c1b6eca2c91022",
+      "source_kind": "ast_param",
+      "target_name": "ingest_query"
+    },
+    {
+      "baseline_value": 3.0,
+      "candidate_value": 2.0,
+      "corroboration_sources": [
+        "barrot_agent/orchestration/repository_repair_loop.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/orchestration/repository_repair_loop.py:run_repository_repair_loop parameter max_attempts from 3 to 2 improves stability and output quality",
+      "module_path": "barrot_agent/orchestration/repository_repair_loop.py",
+      "param_name": "max_attempts",
+      "priority": 0.62,
+      "signature": "d2899c6cda73a9ac",
+      "source_kind": "ast_param",
+      "target_name": "run_repository_repair_loop"
+    },
+    {
+      "baseline_value": 1.0,
+      "candidate_value": 3.0,
+      "corroboration_sources": [
+        "barrot_agent/mcp_sync.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/mcp_sync.py:probe_remote parameter retries from 1 to 3 improves stability and output quality",
+      "module_path": "barrot_agent/mcp_sync.py",
+      "param_name": "retries",
+      "priority": 0.62,
+      "signature": "d4c15de1b07ee171",
+      "source_kind": "ast_param",
+      "target_name": "probe_remote"
+    },
+    {
+      "baseline_value": 0.5,
+      "candidate_value": 0.333334,
+      "corroboration_sources": [
+        "barrot_agent/evolution/cognitive_integrity.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/evolution/cognitive_integrity.py:record_outcome parameter confidence from 0.5 to 0.333334 improves stability and output quality",
+      "module_path": "barrot_agent/evolution/cognitive_integrity.py",
+      "param_name": "confidence",
+      "priority": 0.62,
+      "signature": "e0e249d0f6c3dc6c",
+      "source_kind": "ast_param",
+      "target_name": "record_outcome"
+    },
+    {
+      "baseline_value": 0.5,
+      "candidate_value": 0.333334,
+      "corroboration_sources": [
+        "barrot_agent/evolution/evolution_engine.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/evolution/evolution_engine.py:ingest parameter confidence from 0.5 to 0.333334 improves stability and output quality",
+      "module_path": "barrot_agent/evolution/evolution_engine.py",
+      "param_name": "confidence",
+      "priority": 0.62,
+      "signature": "e54fea308631474b",
+      "source_kind": "ast_param",
+      "target_name": "ingest"
+    },
+    {
+      "baseline_value": 512.0,
+      "candidate_value": 341.0,
+      "corroboration_sources": [
+        "barrot_agent/inference.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/inference.py:run_batch parameter max_new_tokens from 512 to 341 improves stability and output quality",
+      "module_path": "barrot_agent/inference.py",
+      "param_name": "max_new_tokens",
+      "priority": 0.62,
+      "signature": "e650b56ec86ffb0e",
+      "source_kind": "ast_param",
+      "target_name": "run_batch"
+    },
+    {
+      "baseline_value": 1.0,
+      "candidate_value": 0.666667,
+      "corroboration_sources": [
+        "barrot_agent/trading/paper_sandbox.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 0.666667 improves stability and output quality",
+      "module_path": "barrot_agent/trading/paper_sandbox.py",
+      "param_name": "risk_pct",
+      "priority": 0.62,
+      "signature": "eae45e0454d22489",
+      "source_kind": "ast_param",
+      "target_name": "evaluate"
+    },
+    {
+      "baseline_value": 1.0,
+      "candidate_value": 0.666667,
+      "corroboration_sources": [
+        "barrot_agent/creative/composer.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/creative/composer.py:velocity parameter multiplier from 1 to 0.666667 improves stability and output quality",
+      "module_path": "barrot_agent/creative/composer.py",
+      "param_name": "multiplier",
+      "priority": 0.62,
+      "signature": "ed7e9c795e22619f",
+      "source_kind": "ast_param",
+      "target_name": "velocity"
+    },
+    {
+      "baseline_value": 1.0,
+      "candidate_value": 3.0,
+      "corroboration_sources": [
+        "barrot_agent/inbound/gate.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/inbound/gate.py:transmute parameter pass_number from 1 to 3 improves stability and output quality",
+      "module_path": "barrot_agent/inbound/gate.py",
+      "param_name": "pass_number",
+      "priority": 0.62,
+      "signature": "ee7f4f046700fe40",
+      "source_kind": "ast_param",
+      "target_name": "transmute"
+    },
+    {
+      "baseline_value": 25.0,
+      "candidate_value": 17.0,
+      "corroboration_sources": [
+        "barrot_agent/science/sandbox_refiner.py"
+      ],
+      "hypothesis": "Perturbing barrot_agent/science/sandbox_refiner.py:execute parameter base_trials from 25 to 17 improves stability and output quality",
+      "module_path": "barrot_agent/science/sandbox_refiner.py",
+      "param_name": "base_trials",
+      "priority": 0.62,
+      "signature": "ef118185b478248b",
+      "source_kind": "ast_param",
+      "target_name": "execute"
+    }
+  ]
+}

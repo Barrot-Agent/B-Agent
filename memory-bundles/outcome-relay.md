@@ -975,3 +975,4 @@
 - `2026-12-18T04:33:06.501130+00:00` | HEAD `9df025abe` | `barrot-bundle-20261218T043306Z-9df025abe.tar.gz` (sha256=`6cea9bb47883`, files=8, supported=4)
 - `2026-12-18T04:37:46.033145+00:00` | HEAD `9df025abe` | `barrot-bundle-20261218T043746Z-9df025abe.tar.gz` (sha256=`38348f2e74cb`, files=8, supported=4)
 - `2026-12-18T05:08:02.645621+00:00` | HEAD `cf634e796` | `barrot-bundle-20261218T050802Z-cf634e796.tar.gz` (sha256=`13da47f39b2d`, files=8, supported=4)
+- `2026-12-26T18:06:51.426301+00:00` | HEAD `0bdb04c` | `barrot-bundle-20261226T180651Z-0bdb04c.tar.gz` (sha256=`05016db70704`, files=7, supported=4)
