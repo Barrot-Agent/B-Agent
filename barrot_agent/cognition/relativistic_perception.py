@@ -35,11 +35,15 @@ class MultiSynchronousRelativisticPerceptionEngine:
         self.c_horizon = max(c_horizon, 1e-6)
         self.error_gain = error_gain
 
-    def lorentz_dilation(self, latency_seconds: float, scale_seconds: float) -> float:
-        beta = min(0.99, abs(latency_seconds) / (max(scale_seconds, 1e-6) * self.c_horizon + 1e-6))
+    def lorentz_dilation(
+        self, latency_seconds: float, scale_seconds: float, max_beta: float = 0.99
+    ) -> float:
+        beta = min(max_beta, abs(latency_seconds) / (max(scale_seconds, 1e-6) * self.c_horizon + 1e-6))
         return 1.0 / math.sqrt(max(1e-6, 1.0 - beta * beta))
 
-    def synchronize(self, observations: Sequence[FrameObservation]) -> RelativisticPerceptionState:
+    def synchronize(
+        self, observations: Sequence[FrameObservation], synchrony_scale: float = 1.0
+    ) -> RelativisticPerceptionState:
         if not observations:
             return RelativisticPerceptionState(0.0, 0.0, 1.0, {})
 
@@ -61,7 +65,7 @@ class MultiSynchronousRelativisticPerceptionEngine:
         consensus = weighted_sum / total_w
         mean_err = error_sum / total_w
         variance = sum(weights[o.frame_id] * (o.signal - consensus) ** 2 for o in observations) / total_w
-        synchrony = 1.0 / (1.0 + math.sqrt(max(0.0, variance)))
+        synchrony = 1.0 / (1.0 + synchrony_scale * math.sqrt(max(0.0, variance)))
 
         return RelativisticPerceptionState(
             consensus_signal=round(consensus, 6),
