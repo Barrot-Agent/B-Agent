@@ -1,0 +1,63 @@
+name: Kaggle Worker
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: "python module to run"
+        required: true
+      args:
+        description: "arguments string (passed to module)"
+        required: false
+        default: ""
+      pip:
+        description: "comma-separated pip packages to install first"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  push-and-wait:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - run: pip install -q kaggle
+      - name: Render kernel
+        env:
+          MODULE: ${{ inputs.module }}
+          ARGS: ${{ inputs.args }}
+          PIP: ${{ inputs.pip }}
+        run: |
+          python scripts/render_kaggle_worker.py \
+            --username "${{ secrets.KAGGLE_USERNAME }}" \
+            --module "$MODULE" --args "$ARGS" --pip "$PIP"
+      - name: Push kernel
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: kaggle kernels push -p kaggle/worker/build
+      - name: Wait for completion
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          for i in $(seq 1 60); do
+            s=$(kaggle kernels status "$KAGGLE_USERNAME/barrot-worker" 2>&1 || true)
+            echo "$s"
+            echo "$s" | grep -qi "complete" && break
+            echo "$s" | grep -qi "error" && exit 1
+            sleep 30
+          done
+      - name: Fetch output
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p results/remote/latest
+          kaggle kernels output "$KAGGLE_USERNAME/barrot-worker" -p results/remote/latest || true
+          ls -laR results/remote/latest | head -60
+          for f in results/remote/latest/job_done.json results/remote/latest/code/results/*/*.json; do
+            [ -f "$f" ] && echo "=== $f ===" && head -c 3000 "$f" && echo
+          done || true

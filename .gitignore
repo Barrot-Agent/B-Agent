@@ -129,3 +129,6 @@ ping-pongings/knowledge-base/groq_usage_log.jsonl
 # Generated track builds (audio/MIDI artifacts, regenerated per run)
 memory-bundles/*.tar.gz
 memory-bundles/*.tar.gz
+
+kaggle/worker/build/
+results/remote/
