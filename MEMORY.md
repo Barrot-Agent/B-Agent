@@ -1128,3 +1128,6 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 - [SUPPORTED `5578b687face084c`] Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality (delta=+0.1600, ci95=[0.04, 0.32])
 - [SUPPORTED `c5f5a7966c67e1db`] Perturbing barrot_agent/science/sandbox_refiner.py:run_sandboxed_flywheel parameter max_cycles from 2 to 3 improves stability and output quality (delta=+0.2400, ci95=[0.08, 0.44])
 - [SUPPORTED `d5ab3d85a648c403`] Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1.5 to 2.25 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
+- [SUPPORTED `eec3168739695d8e`] Perturbing barrot_agent/analysis/math_pattern_miner.py:wl_hash parameter depth from 2 to 3 improves stability and output quality (delta=+0.3636, ci95=[0.090909, 0.636364])
+- [SUPPORTED `5a9c143f4312da0c`] Perturbing barrot_agent/science/sandbox_refiner.py:execute parameter max_cycles from 2 to 1 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
+- [SUPPORTED `6e84f0daaec8f5c8`] Perturbing barrot_agent/rendering/point_cloud_system.py:load parameter max_points from 1e+06 to 666667 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.636364])
