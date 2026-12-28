@@ -65,6 +65,19 @@ jobs:
             .barrot/mmi/execution_ledger.jsonl
           if-no-files-found: warn
 
+      - name: Publish rolling cognition bundle release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BUNDLE_FILE=$(python -c "import json; print(json.load(open('memory-bundles/latest_bundle_manifest.json'))['archive_file'])")
+          if [ -f "$BUNDLE_FILE" ]; then
+            gh release create latest-cognition-bundle "$BUNDLE_FILE" memory-bundles/latest_bundle_manifest.json \
+              --title "Latest Sandboxed Cognition Bundle" \
+              --notes "Automated SHA-256 verified takeover bundle from Continuous Discovery Flywheel run #${{ github.run_number }}." \
+              --clobber || \
+            gh release upload latest-cognition-bundle "$BUNDLE_FILE" memory-bundles/latest_bundle_manifest.json --clobber
+          fi
+
       - name: Persist synthesis state to science/discovery-state branch
         run: |
           git config user.name "github-actions[bot]"
