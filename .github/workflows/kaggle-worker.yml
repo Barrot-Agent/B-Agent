@@ -36,12 +36,12 @@ jobs:
       - name: Push kernel
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
         run: kaggle kernels push -p kaggle/worker/build
       - name: Wait for completion
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
         run: |
           for i in $(seq 1 60); do
             s=$(kaggle kernels status "$KAGGLE_USERNAME/barrot-worker" 2>&1 || true)
@@ -53,7 +53,7 @@ jobs:
       - name: Fetch output
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
-          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
         run: |
           mkdir -p results/remote/latest
           kaggle kernels output "$KAGGLE_USERNAME/barrot-worker" -p results/remote/latest || true
