@@ -281,6 +281,59 @@ def test_external_side_effects_are_bound_to_exact_approved_main_commit() -> None
         assert "persist-credentials: false" in content, name
 
     ops = _read("barrot-ops.yml")
-    assert "expected_source_sha" in ops
-    assert "confirm_databricks_workspace_create" in ops
-    assert "confirm_kaggle_dataset_download" in ops
+    assert "expected_main_sha" in ops
+    assert "EXPECTED_MAIN_SHA" in ops
+    assert "ref: ${{ inputs.expected_main_sha }}" in ops
+    assert "git rev-parse HEAD" in ops
+    assert "git ls-remote origin refs/heads/main" in ops
+    assert "dbc-82d64fee-1c2e.cloud.databricks.com" in ops
+
+    approval = _read("barrot-approve-pr.yml")
+    assert "github.ref == 'refs/heads/main'" in approval
+
+
+def test_dependency_audit_covers_all_declared_manifests_and_runtime_imports() -> None:
+    workflow = _read("dependency-audit.yml")
+    for manifest in (
+        "requirements.txt",
+        "requirements-dev.txt",
+        "requirements-integrations.txt",
+        "pyproject.toml",
+        "hf_space/requirements.txt",
+        "legacy/requirements_legacy.txt",
+    ):
+        assert manifest in workflow
+    for manifest in (
+        "requirements.txt",
+        "requirements-dev.txt",
+        "requirements-integrations.txt",
+        "hf_space/requirements.txt",
+        "legacy/requirements_legacy.txt",
+    ):
+        assert f"pip-audit -r {manifest} --strict" in workflow
+    assert 'Path("pyproject.toml")' in workflow
+
+    requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    for dependency in ("numpy", "PyJWT", "cryptography", "websockets"):
+        assert dependency in requirements
+        assert dependency in pyproject
+
+
+def test_a2a_worker_deployment_uploads_only_its_required_authentication_secret() -> None:
+    content = _read("deploy-a2a-worker.yml")
+    assert "workflow_dispatch:" in content
+    assert "push:" not in content
+    assert "confirm_secret_rotation" in content
+    assert "inputs.confirm == 'YES'" in content
+    assert "inputs.confirm_secret_rotation == 'YES'" in content
+    assert "expected_main_sha" in content
+    assert "EXPECTED_MAIN_SHA" in content
+    assert "git rev-parse origin/main" in content
+    assert "persist-credentials: false" in content
+    assert "github.ref == 'refs/heads/main'" in content
+    assert "contents: read" in content
+    assert "contents: write" not in content
+    assert "GROQ_API_KEY" not in content
+    assert "secrets: |\\n            BRAIN_SHARED_SECRET\\n" in content
+    assert "BRAIN_SHARED_SECRET: ${{ secrets.BRAIN_SHARED_SECRET }}" in content
