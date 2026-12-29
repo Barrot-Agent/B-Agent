@@ -18,7 +18,7 @@ def _number(value: Any) -> float | None:
     return result if math.isfinite(result) else None
 
 
-def identify_sequences(data: Sequence[Any]) -> list[dict[str, Any]]:
+def identify_sequences(data: Sequence[Any], reasoning_depth: int = 2) -> list[dict[str, Any]]:
     """Find maximal monotonic runs in a sequence of finite numeric scalars."""
     values = [_number(item) for item in data]
     results: list[dict[str, Any]] = []
@@ -49,7 +49,7 @@ def identify_sequences(data: Sequence[Any]) -> list[dict[str, Any]]:
     return results
 
 
-def identify_correlations(data: Sequence[Any]) -> list[dict[str, Any]]:
+def identify_correlations(data: Sequence[Any], reasoning_depth: int = 3) -> list[dict[str, Any]]:
     """Compute Pearson correlations for numeric columns in mapping rows."""
     columns: dict[str, dict[int, float]] = {}
     for row_index, row in enumerate(data):
@@ -87,7 +87,7 @@ def identify_correlations(data: Sequence[Any]) -> list[dict[str, Any]]:
     return results
 
 
-def identify_anomalies(data: Sequence[Any]) -> list[dict[str, Any]]:
+def identify_anomalies(data: Sequence[Any], reasoning_depth: int = 2) -> list[dict[str, Any]]:
     """Flag Tukey 1.5-IQR outliers in scalar data or numeric mapping columns."""
     columns: dict[str, list[tuple[int, float]]] = {}
     for index, row in enumerate(data):
@@ -134,7 +134,7 @@ def identify_anomalies(data: Sequence[Any]) -> list[dict[str, Any]]:
     return results
 
 
-def pattern_report(data: Sequence[Any]) -> dict[str, Any]:
+def pattern_report(data: Sequence[Any], reasoning_depth: int = 2) -> dict[str, Any]:
     """Return observable patterns and explicit limits; never fabricate confidence."""
     if isinstance(data, (str, bytes)) or not isinstance(data, Sequence):
         raise TypeError("data must be a non-string sequence")

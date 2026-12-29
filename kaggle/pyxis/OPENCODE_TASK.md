@@ -46,7 +46,7 @@ Budget-aware policy that:
 - Handle empty/missing fields gracefully
 
 ## Success criterion
-`python3 kaggle/pyxis/test_local.py kaggle/pyxis/main.py 10` shows W >= 5
+`python3 kaggle/pyxis/benchmark_local.py kaggle/pyxis/main.py 10` shows W >= 5
 against `knapsack` (i.e. win or draw more than half of 10 seeds).
 
 ## Report back

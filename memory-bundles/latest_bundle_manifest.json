@@ -1,46 +1,47 @@
 {
-  "bundle_id": "barrot-bundle-20261218T050802Z",
-  "created_at": "2026-12-18T05:08:02.645621+00:00",
-  "git_head": "cf634e796",
-  "archive_file": "memory-bundles/barrot-bundle-20261218T050802Z-cf634e796.tar.gz",
-  "archive_sha256": "13da47f39b2dc4b97f84eb3c5d5133b88abc0491605c6db50badbed93416025d",
-  "archive_bytes": 74579,
+  "bundle_id": "barrot-bundle-20261228T191016Z",
+  "created_at": "2026-12-28T19:10:16.501590+00:00",
+  "git_head": "627bbc2ba",
+  "archive_file": "memory-bundles/barrot-bundle-20261228T191016Z-627bbc2ba.tar.gz",
+  "archive_sha256": "c9d0caa327df79723b9ec3be7daffa49134ec2d61b59580fb7f786fe05afaa4e",
+  "archive_bytes": 89207,
   "files_included": 8,
   "cognition_summary": {
-    "supported_count": 4,
-    "subsystems_corroborated": 18,
+    "supported_count": 7,
+    "subsystems_corroborated": 19,
     "winners": [
+      "Perturbing barrot_agent/analysis/math_pattern_miner.py:wl_hash parameter depth from 2 to 3 improves stability and output quality",
       "Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality",
       "Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1.5 to 2.25 improves stability and output quality",
-      "Perturbing barrot_agent/science/sandbox_refiner.py:run_sandboxed_flywheel parameter max_cycles from 2 to 3 improves stability and output quality",
-      "Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality"
+      "Perturbing barrot_agent/science/sandbox_refiner.py:execute parameter max_cycles from 2 to 1 improves stability and output quality",
+      "Perturbing barrot_agent/rendering/point_cloud_system.py:load parameter max_points from 1e+06 to 666667 improves stability and output quality"
     ]
   },
   "artifacts": [
     {
       "path": "brain_corpus/sandbox_cognition_discoveries.json",
-      "bytes": 8059,
-      "sha256": "0412046eb205bb3a10d71ea8ab11c32f5f3d26f8c59471ccae6b9437e15b2dec"
+      "bytes": 10427,
+      "sha256": "f9c781606787bbd6b847850630a6a6d5881d1244e1ea54233d40ebab3cadf847"
     },
     {
       "path": ".barrot/mmi/execution_ledger.jsonl",
-      "bytes": 167873,
-      "sha256": "c4f6fd69d20f7f269bcb0b4fa056d52e4fc5f757f455655ef97a1c40bfefe16c"
+      "bytes": 278267,
+      "sha256": "5eb9015a0a59916eb8477c1b1a9e9516e5da1b21581ed69ad2e77f361fe8cc34"
     },
     {
       "path": ".barrot/science/synthesis_manifest.json",
-      "bytes": 9471,
-      "sha256": "9bb6debefd2d9b28e64b3849a64f8bf965e0c3c707b593945faaa99db6303562"
+      "bytes": 9476,
+      "sha256": "a60273d597f36b53ae0b0891afb670cb9c05484961806f4e650e17d6e5ef0fec"
     },
     {
       "path": ".barrot/science/termux_sync_status.json",
-      "bytes": 272,
-      "sha256": "ef758b5f11be1101602683f4bec415eff2e3895920ef5f6eb9bcf0c41123ad6e"
+      "bytes": 278,
+      "sha256": "51bca77cb444cb175ae289c7d4d24447cab90d75e1e7ab255b715d435ef9b264"
     },
     {
       "path": "MEMORY.md",
-      "bytes": 84067,
-      "sha256": "e58f85ec1aa3ac4b78f0bd25b706881ec9fd0dae4d113cf44f70a31b9cae7d3f"
+      "bytes": 85961,
+      "sha256": "a6de93a79c261345956ac72d0ab30dda39be2b650977490de99339a14626a6f1"
     },
     {
       "path": "AGENTS.md",

@@ -49,5 +49,7 @@ Path(".barrot/science/termux_sync_status.json").write_text(
 )
 print(json.dumps(summary))
 PY
+python3 scripts/run_max_cognition_chain.py
+python3 scripts/cross_corroborate_frontier.py
 python3 scripts/promote_supported_cognition.py
 python3 scripts/emit_bundle.py

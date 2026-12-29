@@ -1,23 +1,24 @@
 # 🦜 Barrot Autonomous Takeover Bundle
 
-- **Generated:** `2026-12-18T05:08:02.645621+00:00`
-- **Repository HEAD:** `cf634e796`
-- **Archive:** `memory-bundles/barrot-bundle-20261218T050802Z-cf634e796.tar.gz`
-- **Archive SHA-256:** `13da47f39b2dc4b97f84eb3c5d5133b88abc0491605c6db50badbed93416025d`
-- **Verified SUPPORTED Discoveries:** `4` across `18` subsystems
+- **Generated:** `2026-12-28T19:10:16.501590+00:00`
+- **Repository HEAD:** `627bbc2ba`
+- **Archive:** `memory-bundles/barrot-bundle-20261228T191016Z-627bbc2ba.tar.gz`
+- **Archive SHA-256:** `c9d0caa327df79723b9ec3be7daffa49134ec2d61b59580fb7f786fe05afaa4e`
+- **Verified SUPPORTED Discoveries:** `7` across `19` subsystems
 
 ## Promoted Cognition Optimizations
+- Perturbing barrot_agent/analysis/math_pattern_miner.py:wl_hash parameter depth from 2 to 3 improves stability and output quality
 - Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality
 - Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1.5 to 2.25 improves stability and output quality
-- Perturbing barrot_agent/science/sandbox_refiner.py:run_sandboxed_flywheel parameter max_cycles from 2 to 3 improves stability and output quality
-- Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality
+- Perturbing barrot_agent/science/sandbox_refiner.py:execute parameter max_cycles from 2 to 1 improves stability and output quality
+- Perturbing barrot_agent/rendering/point_cloud_system.py:load parameter max_points from 1e+06 to 666667 improves stability and output quality
 
 ## Bundled Artifacts
-- `brain_corpus/sandbox_cognition_discoveries.json` (`8059` B, `0412046eb205`)
-- `.barrot/mmi/execution_ledger.jsonl` (`167873` B, `c4f6fd69d20f`)
-- `.barrot/science/synthesis_manifest.json` (`9471` B, `9bb6debefd2d`)
-- `.barrot/science/termux_sync_status.json` (`272` B, `ef758b5f11be`)
-- `MEMORY.md` (`84067` B, `e58f85ec1aa3`)
+- `brain_corpus/sandbox_cognition_discoveries.json` (`10427` B, `f9c781606787`)
+- `.barrot/mmi/execution_ledger.jsonl` (`278267` B, `5eb9015a0a59`)
+- `.barrot/science/synthesis_manifest.json` (`9476` B, `a60273d597f3`)
+- `.barrot/science/termux_sync_status.json` (`278` B, `51bca77cb444`)
+- `MEMORY.md` (`85961` B, `a6de93a79c26`)
 - `AGENTS.md` (`17301` B, `ca1165f3b6ca`)
 - `build_manifest.yaml` (`13054` B, `5b1254437c67`)
 - `barrot_agent/cognition/relativistic_perception.py` (`2660` B, `ca39b311ef09`)

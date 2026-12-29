@@ -1,6 +1,6 @@
 # Barrot — Repository State
 
-> **Current reconciliation — 2026-12-27; main HEAD `0bdb04cb8630d37b2383535cb920f7a25bd528c7`.**
+> **Current reconciliation — 2026-12-28; main HEAD `7e0ca8975f8ea016a6225b187b75e7fd1dc20d24`.**
 >
 > This current section supersedes the historical inventory below wherever it conflicts. The remainder was last substantively audited on 2026-11-27 and is not a current-main inventory.
 >
@@ -8,28 +8,28 @@
 >
 > **Verified current-main evidence**
 >
-> - Latest commit visible in main history: `0bdb04cb8630d37b2383535cb920f7a25bd528c7` (2026-12-25).
-> - Exact-head push workflows retrieved: CI #8851 (run 51813814452) PASSED; Dependency Audit #6292 (51813814450) PASSED; Barrot Auto PR #629 (51813814460) PASSED. These three workflow results do not prove all mission acceptance criteria or scheduled workflows.
-> - New `barrot_agent/science/barrett_ingest.py`: OpenAlex retrieval, claim extraction, mechanism classification, cross-domain scoring and MMI proposal registration. Commit dry-run reported 16 claims, 22 pairs and 4 proposals; it explicitly identified two weak proposals caused by fragment subjects. Treat as initial implementation, not validated scientific discovery or generalizable transfer.
-> - Open PR listing retrieved 2026-12-27: #1787 (large draft/non-mergeable research, evidence-ledger and transmutation work) and #1727 (audio sample rendering and rights receipts). Preserve; do not merge wholesale.
-> - PR #1785 merged 2026-12-23, then commit `52cc39911e3b4cfc281d8f1258210574c96aebd9` reverted it. Current main again contains `.github/workflows/barrot-pr-automerge.yml` with `contents: write` and `pull-requests: write`, and `.github/workflows/continuous-discovery-flywheel.yml` with `contents: write` and `git push -f`. This conflicts with the owner's no-force-push and governed-merge requirements. Effective branch protection was not inspected; do not claim it was bypassed.
+> - Latest commit visible in main history: `7e0ca8975f8ea016a6225b187b75e7fd1dc20d24` (2026-12-27, feat(qc-receipt): WAV quality receipt with hash-chained ledger).
+> - Prior visible main evidence at `0bdb04cb8630d37b2383535cb920f7a25bd528c7` (2026-12-25, Barrett infinite ingest).
+> - New `barrot_agent/science/barrett_ingest.py`: OpenAlex retrieval, claim extraction, mechanism classification, cross-domain scoring and MMI proposal registration. Treat as initial implementation, not validated scientific discovery or generalizable transfer.
+> - Open PR listing as of 2026-12-28: #1787 (large draft/non-mergeable research, evidence-ledger and transmutation work) and #1727 (audio sample rendering and rights receipts; explicitly superseded source). Preserve; do not merge wholesale. #1806 (prior docs reconcile) is closed in favor of this clean recreation.
+> - PR #1785 merged 2026-12-23, then commit `52cc39911e3b4cfc281d8f1258210574c96aebd9` reverted it. Current main again contains scheduled workflows with write-capable behavior. Effective branch protection was not inspected; do not claim it was bypassed.
 > - `docs/WORKFLOW_AUDIT_2026-12-23.md` is stale where it describes PR #1785 as pending/awaiting merge. Re-audit workflow counts before relying on them.
 >
 > **Five-mission status and next milestones**
 >
 > 1. **XRP intelligence:** components and scheduled ingestion exist; no current forecast calibration or shadow-evaluation acceptance was established in this run. Next: inspect latest ingestion receipts, source independence and chronological evaluation artifacts. Cost: repository/data inspection; no external spend.
-> 2. **Professional audio:** production/QC implementation exists; #1727 remains open for brief-declared WAV samples and rights receipts. No complete owner-accepted deliverable verified. Next: inspect #1727 against current engine, rights provenance, aligned exports and listening acceptance. Cost: render/analysis compute.
-> 3. **Continuity:** current operating contract exists; repository inventory is stale. Next: reconcile state documentation and prove fresh-process recovery using existing tests. Cost: test compute.
+> 2. **Professional audio:** production/QC implementation exists; #1727 remains open as superseded source for brief-declared WAV samples and rights receipts. No complete owner-accepted deliverable verified. Next: inspect against current engine, rights provenance, aligned exports and listening acceptance. Cost: render/analysis compute.
+> 3. **Continuity:** current operating contract exists; repository inventory is being reconciled by this document. Next: prove fresh-process recovery using existing tests. Cost: test compute.
 > 4. **RSI / AGI:** bounded experiment/verification infrastructure exists; no independent held-out generalization result verified. Next: frozen baseline plus adversarial evaluation. Cost: test compute.
 > 5. **Transmutation:** `barrett_ingest.py` is implemented and committed; its first dry run disclosed weak fragment claims. Next: claim-completeness checks, source-level deduplication and unfamiliar-domain transfer tests. Cost: public OpenAlex retrieval and local test compute.
 >
 > **Shared foundation map:** V3 = execution/orchestration/safety/provenance/verification/governance; MMI = shared ingestion/provenance method; CAC-001 = shared cognitive architecture. No sixth mission.
 >
-> **Platform map:** `AGENTS.md` states GitHub, Docling and SearXNG declarations do not prove live connectivity; Barrot's own GitHub MCP authentication is unverified; Docling and local SearXNG are not documented as launched/tested. External inference providers are not declared in `opencode.json`. The connected GitHub app used for this run is separate from Barrot's OpenCode credentials.
+> **Platform map:** `AGENTS.md` states GitHub, Docling and SearXNG declarations do not prove live connectivity; Barrot's own GitHub MCP authentication is unverified; Docling and local SearXNG are not documented as launched/tested. External inference providers are not declared in `opencode.json`.
 >
 > **Next executable task:** isolate a security correction on a branch: quarantine scheduled auto-merge; make scheduled discovery read-only/artifact-backed; eliminate force-push persistence; retain regression tests. Inspect effective rules and exact-head checks before merge. No direct main edits or shared-history rewrites.
 >
-> **Completed investigation ledger:** five-mission contract present in current `AGENTS.md`; #1785 merged then reverted; current scheduled workflows retain write-capable behavior; open PRs #1787/#1727; three push workflows passed on latest visible main commit. Repeat only after repository state changes.
+> **Completed investigation ledger:** five-mission contract present in current `AGENTS.md`; #1785 merged then reverted; current scheduled workflows retain write-capable behavior; open PRs #1787/#1727; this PR is a clean recreation of the #1806 docs reconcile against current main.
 >
 > ---
 >
@@ -64,7 +64,7 @@ If you are about to build something, read this first.
 | `barrot_agent/evolution/forecast_ledger.py` | 1,449 | 115 | SQLite-backed. Ed25519 evaluator attestations. Requires OOS readiness certificate before issuance. No production caller yet. |
 | `barrot_agent/evolution/confidence_calibration.py` | 94 | 2 | JSON-backed. Wired into `corroboration.py`. |
 | `barrot_agent/evolution/readiness_evaluator.py` | 648 | 13 | Signs walk-forward results into `register_readiness_report` input. Production signing key explicitly deferred. |
-| `barrot_agent/orchestration/autonomous_state.py` | ~150 | (orchestration tests) | `AutonomousTaskStore` — atomic writes via `os.replace`, `fcntl` locking, schema versioning, 5MB cap, path-escape prevention. Callers: `autonomous_loop.py`, `learning_curriculum.py`. |
+| `barrot_agent/orchestration/autonomous_state.py` | \~150 | (orchestration tests) | `AutonomousTaskStore` — atomic writes via `os.replace`, `fcntl` locking, schema versioning, 5MB cap, path-escape prevention. Callers: `autonomous_loop.py`, `learning_curriculum.py`. |
 
 **Do not rebuild any of these.** If you think one is broken, run its tests first.
 
@@ -105,7 +105,7 @@ The readiness pipeline (`readiness_evaluator` → `register_readiness_report` �
 
 ## 5. Requires a decision (not a task)
 
-- **Production evaluator keypair.** Where does it live? Options: file under `~/.barrot-secrets/` with `chmod 600`; hardware keystore via Termux:API; or defer until the evaluator is invoked in production.
+- **Production evaluator keypair.** Where does it live? Options: file under `\~/.barrot-secrets/` with `chmod 600`; hardware keystore via Termux:API; or defer until the evaluator is invoked in production.
 - **XRP candidate model design.** Three shapes: (A) hand-coded rule combiner — buildable now; (B) small trained classifier — requires labeled historical data that does not exist; (C) LLM predictor — not recommended for a statistically-certified pipeline. The choice cannot be made honestly until data availability is settled.
 - **Router scope.** Building a provider router before there are ≥2 providers worth choosing between is plumbing without purpose.
 
@@ -114,7 +114,7 @@ The readiness pipeline (`readiness_evaluator` → `register_readiness_report` �
 ## 6. Explicitly deferred
 
 - **The V3 transmutation bundle** (three missions, open intelligence ecosystem, commercialization addendum). This is the full backlog. Do not attempt any part of it until §1 is complete and §4's missing pieces are resolved or explicitly declined.
-- **Merge of the `repair/dual-agent-state-invalidation` branch.** The branch is ~17 commits ahead of `origin/main`. It contains verified work. It is not urgent to merge.
+- **Merge of the `repair/dual-agent-state-invalidation` branch.** The branch is \~17 commits ahead of `origin/main`. It contains verified work. It is not urgent to merge.
 - **Any live trading.** No production call to `record_forecast` should trigger real execution. The XRP pipeline records forecasts; it does not trade.
 
 ---
@@ -140,7 +140,7 @@ If any claim above is stale, update this file. Do not update it speculatively �
 Written after a targeted inspection of roughly 1% of the repository (1,704 files, 241 package modules, 1,605 tests). It covers the modules we probed and nothing more.
 
 Specifically not covered:
-- The other ~30 files in `barrot_agent/evolution/` — exist, not audited
+- The other \~30 files in `barrot_agent/evolution/` — exist, not audited
 - `barrot_agent/analysis/`, `agi/`, `creative/`, `rendering/`, `research/`, `refinement/`, `trading/`, `weight_space/`, `infinite_ingest/` — exist, not audited
 - `barrot_agent/inbound/transmutation.py` — registers `autonomous_state` and `durable_state`; content not fully read
 - The CI workflow changes on this branch — nine workflow files touched; scope not verified
@@ -170,7 +170,7 @@ When you believe something is missing, run the grep before writing the spec.
 - **TASK_003 complete:** `readiness_evaluator.py` (648 lines, 13 tests). Signs walk-forward results into `register_readiness_report` input. Production keypair deferred.
 - **TASK_004 complete:** `tests/test_autonomous_state.py` (6 tests). Proves `AutonomousTaskStore` survives a fresh process. Priority 2 of `primary_mission.json` (`continuity_cross_run_recovery`) is now **demonstrated**, not inferred.
 - **TASK_005 not built — correctly.** Precondition found `MissionRegistry` and `LearningCurriculum` already implement `durable_round_robin_v1` scheduling with blocked-mission skipping. Building a second scheduler would have duplicated working code.
-- **Decision 2026-11-27:** Production Ed25519 evaluator keypair = **one key reused across all attestations**, stored at `~/.barrot-secrets/evaluator_ed25519.key` with `chmod 600`. Rotate only on compromise. Not yet created — key generation is deferred until something calls `produce_signed_readiness_report` in production.
+- **Decision 2026-11-27:** Production Ed25519 evaluator keypair = **one key reused across all attestations**, stored at `\~/.barrot-secrets/evaluator_ed25519.key` with `chmod 600`. Rotate only on compromise. Not yet created — key generation is deferred until something calls `produce_signed_readiness_report` in production.
 - **Jev / System One research note** added at `docs/research/jev-system-one.md`.
 
 **Open gaps proven this session:**
@@ -203,7 +203,7 @@ full orchestrator: it collects market data, populates
 `cross_run_receipt_chain.json`), writes a drift report, and emits a
 snapshot. A single invocation with `--coinbase-backfill-days 7
 --receipt-chain-continuity-status BOOTSTRAP` completed in 28.8 seconds
-and produced ~20MB of output.
+and produced \~20MB of output.
 
 The three "missing middle stages" from §4 (candidate model, shadow
 window runner, receipt collector) do not exist as *separate named

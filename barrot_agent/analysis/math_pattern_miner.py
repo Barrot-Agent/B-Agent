@@ -38,7 +38,7 @@ def _initial_hashes(all_nodes: dict[str, MathNode]) -> dict[str, str]:
     return {nid: _sha(node.type_signature) for nid, node in all_nodes.items()}
 
 
-def wl_hash(node: MathNode, all_nodes: dict[str, MathNode], depth: int = 2) -> str:
+def wl_hash(node: MathNode, all_nodes: dict[str, MathNode], depth: int = 3) -> str:
     """Return a SHA-256 Weisfeiler-Lehman fingerprint for ``node``.
 
     Each round hashes the node's current hash concatenated with the sorted
