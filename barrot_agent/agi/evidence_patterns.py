@@ -49,7 +49,7 @@ def identify_sequences(data: Sequence[Any], reasoning_depth: int = 2) -> list[di
     return results
 
 
-def identify_correlations(data: Sequence[Any], reasoning_depth: int = 2) -> list[dict[str, Any]]:
+def identify_correlations(data: Sequence[Any], reasoning_depth: int = 3) -> list[dict[str, Any]]:
     """Compute Pearson correlations for numeric columns in mapping rows."""
     columns: dict[str, dict[int, float]] = {}
     for row_index, row in enumerate(data):

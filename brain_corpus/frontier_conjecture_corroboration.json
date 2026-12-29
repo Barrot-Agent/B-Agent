@@ -1,0 +1,37 @@
+{
+  "domain": "Mathematical Conjectures, Physics & Live Tech Signals",
+  "subdomain": "Cross-Corroborated Open Frontiers (Riemann, Navier-Stokes, ArXiv)",
+  "description": "Cross-corroborated 1 live arXiv research signals against local conjecture and physics datasets (MILLENNIUM_PROBLEMS_STATUS.md, data/research/riemann_hypothesis_harvest.json, data/research/consciousness_gr_qm.json, brain_corpus/sandbox_cognition_discoveries.json). Top overlap: arXiv fetch offline fallback",
+  "key_concepts": [
+    "arXiv fetch offline fallback (overlap=0.4706, terms=arxiv,breakthrough,millennium,navier,reasoning)"
+  ],
+  "frameworks": [
+    "MILLENNIUM_PROBLEMS_STATUS.md",
+    "data/research/riemann_hypothesis_harvest.json",
+    "data/research/consciousness_gr_qm.json",
+    "brain_corpus/sandbox_cognition_discoveries.json",
+    "arXiv:math.NT",
+    "arXiv:math.AP",
+    "arXiv:cs.AI"
+  ],
+  "ingested_at": "2026-12-29T04:00:16.195139+00:00",
+  "live_signals": [
+    {
+      "title": "arXiv fetch offline fallback",
+      "summary": "nonnumeric port: 'cs.AI) AND (Riemann OR \"Navier-Stokes\" OR \"Millennium\" OR \"breakthrough\" OR \"reasoning\")&sortBy=submittedDate&sortOrder=descending&max_results=12'",
+      "published": "",
+      "url": "",
+      "corroborated_terms": [
+        "arxiv",
+        "breakthrough",
+        "millennium",
+        "navier",
+        "reasoning",
+        "results",
+        "riemann",
+        "stokes"
+      ],
+      "corroboration_strength": 0.4706
+    }
+  ]
+}
