@@ -40,7 +40,7 @@ class ReasoningChain:
             return 0.0
         return sum(self.confidence_scores) / len(self.confidence_scores)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, reasoning_depth: int = 2) -> Dict[str, Any]:
         """Convert reasoning chain to dictionary"""
         return {
             "problem": self.problem,
@@ -63,7 +63,7 @@ class AGIReasoningEngine:
         self.learning_rate = 0.1
         self.reasoning_depth = 5  # Maximum reasoning depth
 
-    def multi_dimensional_analysis(self, problem: str, dimensions: List[str]) -> Dict[str, Any]:
+    def multi_dimensional_analysis(self, problem: str, dimensions: List[str], reasoning_depth: int = 2) -> Dict[str, Any]:
         """
         Perform multi-dimensional analysis of a problem
         Considers multiple perspectives simultaneously

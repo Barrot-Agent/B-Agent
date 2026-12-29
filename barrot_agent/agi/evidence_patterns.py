@@ -87,7 +87,7 @@ def identify_correlations(data: Sequence[Any], reasoning_depth: int = 2) -> list
     return results
 
 
-def identify_anomalies(data: Sequence[Any]) -> list[dict[str, Any]]:
+def identify_anomalies(data: Sequence[Any], reasoning_depth: int = 2) -> list[dict[str, Any]]:
     """Flag Tukey 1.5-IQR outliers in scalar data or numeric mapping columns."""
     columns: dict[str, list[tuple[int, float]]] = {}
     for index, row in enumerate(data):
@@ -134,7 +134,7 @@ def identify_anomalies(data: Sequence[Any]) -> list[dict[str, Any]]:
     return results
 
 
-def pattern_report(data: Sequence[Any]) -> dict[str, Any]:
+def pattern_report(data: Sequence[Any], reasoning_depth: int = 2) -> dict[str, Any]:
     """Return observable patterns and explicit limits; never fabricate confidence."""
     if isinstance(data, (str, bytes)) or not isinstance(data, Sequence):
         raise TypeError("data must be a non-string sequence")

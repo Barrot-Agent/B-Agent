@@ -20,7 +20,7 @@ class QuantumState:
         self.collapsed = False
         self.timestamp = datetime.now(timezone.utc).isoformat()
 
-    def entangle(self, other_state: "QuantumState"):
+    def entangle(self, other_state: "QuantumState", calibration_gain: float = 1.0):
         """Create entanglement between two quantum states"""
         if other_state not in self.entangled_states:
             self.entangled_states.append(other_state)
@@ -134,7 +134,7 @@ def create_entangled_decision_space(
     return quantum_coordinator.create_quantum_state(decision_id, options)
 
 
-def quantum_optimize(problem: str, solution_space: List[Dict[str, Any]]) -> Dict[str, Any]:
+def quantum_optimize(problem: str, solution_space: List[Dict[str, Any]], calibration_gain: float = 1.0) -> Dict[str, Any]:
     """
     Use quantum entanglement principles to optimize problem solving
     """

@@ -31,7 +31,7 @@ class AlgorithmicOptimizer:
             "optimizations_applied": 0,
         }
 
-    def optimize_execution(self, algorithm_name: str) -> Callable:
+    def optimize_execution(self, algorithm_name: str, calibration_gain: float = 1.0) -> Callable:
         """
         Decorator to optimize algorithm execution
         Applies memoization, lazy evaluation, and performance tracking
@@ -83,7 +83,7 @@ class AlgorithmicOptimizer:
 
     def adaptive_complexity_analysis(
         self, algorithm: Callable, input_sizes: List[int]
-    ) -> Dict[str, Any]:
+    , reasoning_depth: int = 2) -> Dict[str, Any]:
         """
         Analyze algorithm complexity by testing with different input sizes
         """
