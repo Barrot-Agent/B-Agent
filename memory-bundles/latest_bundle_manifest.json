@@ -1,10 +1,10 @@
 {
-  "bundle_id": "barrot-bundle-20261228T191016Z",
-  "created_at": "2026-12-28T19:10:16.501590+00:00",
-  "git_head": "627bbc2ba",
-  "archive_file": "memory-bundles/barrot-bundle-20261228T191016Z-627bbc2ba.tar.gz",
-  "archive_sha256": "c9d0caa327df79723b9ec3be7daffa49134ec2d61b59580fb7f786fe05afaa4e",
-  "archive_bytes": 89207,
+  "bundle_id": "barrot-bundle-20261229T120850Z",
+  "created_at": "2026-12-29T12:08:50.001864+00:00",
+  "git_head": "7c3c5c14",
+  "archive_file": "memory-bundles/barrot-bundle-20261229T120850Z-7c3c5c14.tar.gz",
+  "archive_sha256": "1e9d68f7205e576a44ab10f9ea0712a995ff79439c8dbf3fb18e8d36d070e34f",
+  "archive_bytes": 104090,
   "files_included": 8,
   "cognition_summary": {
     "supported_count": 7,
@@ -25,18 +25,18 @@
     },
     {
       "path": ".barrot/mmi/execution_ledger.jsonl",
-      "bytes": 278267,
-      "sha256": "5eb9015a0a59916eb8477c1b1a9e9516e5da1b21581ed69ad2e77f361fe8cc34"
+      "bytes": 405144,
+      "sha256": "4a39785fc6e3406febee0de4dae7cac815602182f7660914a0e96b886aba777c"
+    },
+    {
+      "path": ".barrot/mmi/capability_gaps.jsonl",
+      "bytes": 837,
+      "sha256": "8da70736f36b747c0047377c204ded278592282b5b535971f31fa391e2790e1b"
     },
     {
       "path": ".barrot/science/synthesis_manifest.json",
-      "bytes": 9476,
-      "sha256": "a60273d597f36b53ae0b0891afb670cb9c05484961806f4e650e17d6e5ef0fec"
-    },
-    {
-      "path": ".barrot/science/termux_sync_status.json",
-      "bytes": 278,
-      "sha256": "51bca77cb444cb175ae289c7d4d24447cab90d75e1e7ab255b715d435ef9b264"
+      "bytes": 9268,
+      "sha256": "6af8f84458596dffa1bf76232920ff30e7f293296ab001307bcd7d256fe44f1a"
     },
     {
       "path": "MEMORY.md",
@@ -55,8 +55,8 @@
     },
     {
       "path": "barrot_agent/cognition/relativistic_perception.py",
-      "bytes": 2660,
-      "sha256": "ca39b311ef09608fe5cad63f8f96ab5a55d9dec29a3ef6320873cbdae229a239"
+      "bytes": 2764,
+      "sha256": "dd8113e61dd868a290b3caa304c88f0f4edc6cd136d218ee2adb8e93adb492f7"
     }
   ]
 }
