@@ -125,7 +125,7 @@ class AGIOrchestrator:
 
     def unified_solve(
         self, problem: str, context: Optional[Dict[str, Any]] = None
-    ) -> UnifiedDecision:
+    , reasoning_depth: int = 2) -> UnifiedDecision:
         """
         Solve a problem using unified AGI capabilities
 
@@ -620,7 +620,7 @@ agi_orchestrator = AGIOrchestrator()
 
 def achieve_agi_with_unified_system(
     problem: str, context: Optional[Dict[str, Any]] = None
-) -> Dict[str, Any]:
+, calibration_gain: float = 1.0) -> Dict[str, Any]:
     """
     High-level interface for AGI problem solving
 

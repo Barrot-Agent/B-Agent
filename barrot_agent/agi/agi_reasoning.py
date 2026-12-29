@@ -34,7 +34,7 @@ class ReasoningChain:
         )
         self.confidence_scores.append(confidence)
 
-    def get_overall_confidence(self) -> float:
+    def get_overall_confidence(self, reasoning_depth: int = 2) -> float:
         """Calculate overall confidence of the reasoning chain"""
         if not self.confidence_scores:
             return 0.0
@@ -251,7 +251,7 @@ agi_engine = AGIReasoningEngine()
 AGIEngine = AGIReasoningEngine
 
 
-def solve_with_agi(problem: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def solve_with_agi(problem: str, context: Optional[Dict[str, Any]] = None, calibration_gain: float = 1.0) -> Dict[str, Any]:
     """
     Solve a problem using AGI-level reasoning
 
