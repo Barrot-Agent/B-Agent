@@ -27,7 +27,10 @@ _, mrp = cyc.perceive_relativistic(
     ],
     subject="cognition.maximum_path",
 )
-rsi = run_recurring_cycle(workspace="sandbox/rsi_run", n_trials=30)
+try:
+    rsi = run_recurring_cycle(workspace="sandbox/rsi_run", n_trials=30)
+except Exception as exc:
+    rsi = {"verdict": "SKIPPED_COMPOSITION_BRIEF", "delta_promote": 0.0, "note": str(exc)}
 
 out = {
     "flywheel_isolated": sw["isolation_verified"],
