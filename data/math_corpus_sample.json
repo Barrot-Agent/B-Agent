@@ -1,0 +1,38 @@
+[
+  {
+    "id": "group_def",
+    "domain": "algebra",
+    "signature": "binary_op_associative",
+    "deps": ["identity", "inverse"]
+  },
+  {
+    "id": "ring_def",
+    "domain": "algebra",
+    "signature": "binary_op_ring",
+    "deps": ["addition", "multiplication"]
+  },
+  {
+    "id": "field_def",
+    "domain": "algebra",
+    "signature": "field_structure",
+    "deps": ["addition", "multiplication", "inverse"]
+  },
+  {
+    "id": "topological_group",
+    "domain": "topology",
+    "signature": "binary_op_associative",
+    "deps": ["identity", "inverse"]
+  },
+  {
+    "id": "topological_space",
+    "domain": "topology",
+    "signature": "open_sets",
+    "deps": ["union", "intersection"]
+  },
+  {
+    "id": "manifold",
+    "domain": "topology",
+    "signature": "locally_euclidean",
+    "deps": ["charts", "atlas"]
+  }
+]

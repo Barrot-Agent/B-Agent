@@ -68,6 +68,36 @@ class KnowledgeStore:
 
         return records
 
+    def search(self, query: str, *, limit: int = 5, kinds: set[str] | None = None) -> list[dict[str, Any]]:
+        """Return provenance-preserving knowledge records ranked by lexical overlap."""
+        if not isinstance(query, str) or not query.strip():
+            return []
+        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+            raise ValueError("limit must be a positive integer")
+
+        import re
+
+        terms = {term for term in re.findall(r"[a-z0-9_]{3,}", query.lower())}
+        if not terms:
+            return []
+        ranked = []
+        for record in self.read_all():
+            if kinds is not None and record.get("kind") not in kinds:
+                continue
+            required = (record.get("kind"), record.get("subject"), record.get("content"), record.get("source"))
+            if not all(isinstance(value, str) and value.strip() for value in required):
+                continue
+            expected = self.fingerprint(kind=required[0], subject=required[1], content=required[2], source=required[3])
+            if record.get("fingerprint") != expected:
+                continue
+            words = set(re.findall(r"[a-z0-9_]{3,}", " ".join(required).lower()))
+            overlap = terms & words
+            if not overlap:
+                continue
+            ranked.append((len(overlap) / len(terms), len(overlap), record.get("recorded_at", ""), record))
+        ranked.sort(key=lambda item: (-item[0], -item[1], item[2], item[3]["fingerprint"]))
+        return [item[3] for item in ranked[:limit]]
+
     def add(
         self,
         *,

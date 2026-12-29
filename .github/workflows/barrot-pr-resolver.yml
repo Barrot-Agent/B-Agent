@@ -1,0 +1,130 @@
+name: Barrot Pull Request Resolver
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: barrot-pr-resolver-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  propose-repair:
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref != 'automation/pr-auto-resolution-v1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      proposed: ${{ steps.propose_check.outputs.proposed }}
+    steps:
+      - name: Check whether GROQ_API_KEY is configured
+        id: propose_check
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [[ -n "${GROQ_API_KEY:-}" ]]; then
+            echo "proposed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GROQ_API_KEY is not configured in repository Actions secrets; skipping optional PR repair proposal."
+            echo "proposed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout trusted base revision only
+        if: steps.propose_check.outputs.proposed == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Generate bounded repair proposal
+        if: steps.propose_check.outputs.proposed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/barrot_pr_resolver.py propose
+      - name: Upload proposed changeset
+        if: steps.propose_check.outputs.proposed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: barrot-pr-proposal-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+          path: .barrot-pr/proposal.json
+          if-no-files-found: error
+          retention-days: 1
+
+  validate-repair:
+    needs: propose-repair
+    if: needs.propose-repair.outputs.proposed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout exact pull request head without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Download proposed changeset
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: barrot-pr-proposal-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+          path: .barrot-pr
+      - name: Apply proposal in isolated validation workspace
+        env:
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/barrot_pr_resolver.py validate
+      - name: Install repository test dependencies without credentials
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install "mido>=1.2.10" "pretty_midi>=0.2.10"
+      - name: Run repository test suite without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t test_files < <(
+            git ls-files |
+              grep -E '(^|/)test_[^/]+[.]py$' |
+              grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/'
+          )
+          test "${#test_files[@]}" -gt 0
+          python -m pytest "${test_files[@]}" -q --no-cov
+      - name: Upload validated changeset
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: barrot-pr-validated-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+          path: .barrot-pr/validated.json
+          if-no-files-found: error
+          retention-days: 1
+
+  apply-repair:
+    needs: validate-repair
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout trusted base revision only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Download validated changeset
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: barrot-pr-validated-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+          path: .barrot-pr
+      - name: Apply only validated file replacements to the exact PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/barrot_pr_resolver.py apply

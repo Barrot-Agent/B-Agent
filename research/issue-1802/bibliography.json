@@ -1,0 +1,1388 @@
+{
+  "generated_at": "2026-12-24T00:27:05.848354+00:00",
+  "scope": "OpenAlex Works search and arXiv API query results for 12 issue-1802 capability areas; metadata/abstract-level discovery only.",
+  "method": "Scripted read-only GET requests; raw responses stored under /tmp/opencode/bib_raw with SHA-256 recorded in source ledger.",
+  "topics": {
+    "recursive_self_improvement": {
+      "query": "recursive self-improvement artificial intelligence",
+      "relevance": "RSI loop design, bounded self-modification, evidence/evaluation gates"
+    },
+    "ai_timelines_forecasting": {
+      "query": "forecasting artificial intelligence timelines superintelligence",
+      "relevance": "Forecast issuance gate, calibrated probability tracking, uncertainty labels"
+    },
+    "ai_existential_risk": {
+      "query": "artificial intelligence existential risk extinction",
+      "relevance": "Risk framing and governance boundaries; no guarantee claims"
+    },
+    "ai_safety_oversight": {
+      "query": "scalable oversight AI safety",
+      "relevance": "Proposer/evaluator/approver separation, independent verification"
+    },
+    "ai_capability_evaluation": {
+      "query": "AI agent benchmark evaluation",
+      "relevance": "RSI evaluation metrics, held-out tasks, regression checks"
+    },
+    "automated_theorem_proving": {
+      "query": "automated theorem proving large language models",
+      "relevance": "Math pattern mining formalization and non-tautological assertion checks"
+    },
+    "formal_verification_lean": {
+      "query": "Lean theorem proving formal verification mathematics",
+      "relevance": "Hypothesis formalizer Lean skeleton and independent proof checking"
+    },
+    "ai_scientific_discovery": {
+      "query": "AI for scientific discovery autonomous experimentation",
+      "relevance": "Scientific discovery controller, experimental design and executors"
+    },
+    "evidence_provenance_corroboration": {
+      "query": "claim verification provenance evidence tracing",
+      "relevance": "MMI provenance hashes, source independence, corroboration"
+    },
+    "skill_synthesis_agents": {
+      "query": "LLM agent skill acquisition transfer learning",
+      "relevance": "B-ACES skill factory and transmutation validation tests"
+    },
+    "ai_biomedical_longevity": {
+      "query": "artificial intelligence biomedical discovery aging longevity",
+      "relevance": "Long-horizon continuity and health-related claims in video"
+    },
+    "ai_economic_labor_impact": {
+      "query": "artificial intelligence labor market automation impact",
+      "relevance": "Economic/labor claims verification and uncertainty preservation"
+    }
+  },
+  "entry_count": 35,
+  "entries": [
+    {
+      "entry_id": "openalex:https://openalex.org/W7253810491",
+      "title": "Recursive Self-Improvement in Artificial Intelligence and Its Legal Implications",
+      "authors": [
+        "Julio Alejandro T\u00e9llez Vald\u00e9s"
+      ],
+      "author_count": 1,
+      "published_date": "2026-01-01",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.2139/ssrn.7806298",
+      "url": "https://doi.org/10.2139/ssrn.7806298",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": null,
+      "type": "preprint",
+      "cited_by_count": 0,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=recursive+self-improvement+artificial+intelligence&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "recursive self-improvement artificial intelligence",
+      "topic": "recursive_self_improvement",
+      "abstract_excerpt": "",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "RSI loop design, bounded self-modification, evidence/evaluation gates"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7225726454",
+      "title": "The Intelligence Explosion: Anatomy of Recursive Self-Improvement in Artificial Superintelligence (ASI)",
+      "authors": [
+        "Yoesoep Edhie Rachmad"
+      ],
+      "author_count": 1,
+      "published_date": "2026-11-10",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.17605/osf.io/jq8bp",
+      "url": "https://doi.org/10.17605/osf.io/jq8bp",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": null,
+      "type": "preprint",
+      "cited_by_count": 0,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=recursive+self-improvement+artificial+intelligence&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "recursive self-improvement artificial intelligence",
+      "topic": "recursive_self_improvement",
+      "abstract_excerpt": "Rachmad, Yoesoep Edhie. 2027. The Intelligence Explosion: Anatomy of Recursive Self-Improvement in Artificial Superintelligence (ASI). Recursive Intelligence Press.",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "RSI loop design, bounded self-modification, evidence/evaluation gates"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7225760495",
+      "title": "The Intelligence Explosion: Anatomy of Recursive Self-Improvement in Artificial Superintelligence (ASI).",
+      "authors": [
+        "Yoesoep Edhie Rachmad"
+      ],
+      "author_count": 1,
+      "published_date": "2026-11-10",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.17605/osf.io/qf2wx",
+      "url": "https://doi.org/10.17605/osf.io/qf2wx",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": null,
+      "type": "preprint",
+      "cited_by_count": 0,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=recursive+self-improvement+artificial+intelligence&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "recursive self-improvement artificial intelligence",
+      "topic": "recursive_self_improvement",
+      "abstract_excerpt": "Rachmad, Yoesoep Edhie. 2027. The Intelligence Explosion: Anatomy of Recursive Self-Improvement in Artificial Superintelligence (ASI). Recursive Systems International Press.",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "RSI loop design, bounded self-modification, evidence/evaluation gates"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W2782508819",
+      "title": "Artificial Intelligence in Life Extension: from Deep Learning to Superintelligence",
+      "authors": [
+        "Mikhail Batin",
+        "Alexey Turchin",
+        "Sergei Markov",
+        "Alisa Zhila",
+        "David Denkenberger"
+      ],
+      "author_count": 5,
+      "published_date": "2017-12-27",
+      "publication_year": 2017,
+      "doi": null,
+      "url": "https://www.informatica.si/index.php/informatica/article/view/1797",
+      "pdf_url": "https://www.informatica.si/index.php/informatica/article/download/1797/1104",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 70,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=forecasting+artificial+intelligence+timelines+superintelligence&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "forecasting artificial intelligence timelines superintelligence",
+      "topic": "ai_timelines_forecasting",
+      "abstract_excerpt": "Abstract: In this paper we focus on the most efficacious AI applications for life extension and anti-aging at three expected stages of AI development: narrow AI, AGI and superintelligence. First, we overview the existing research and commercial work performed by a select number of startups and academic projects. We find that at the current stage of \u201cnarrow\u201d AI, the most promising areas for life extension are geroprotector-combination discovery, detection of aging biomarkers, and personalized anti-aging therapy. These advances could help currently living people reach longevity escape velocity a",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Forecast issuance gate, calibrated probability tracking, uncertainty labels"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4413316317",
+      "title": "The ethics of creating artificial superintelligence: a global risk perspective",
+      "authors": [
+        "Jean-S\u00e9bastien Dessureault",
+        "Robert Lamontagne",
+        "Pierre-Olivier Paris\u00e9"
+      ],
+      "author_count": 3,
+      "published_date": "2025-08-19",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1007/s43681-025-00793-7",
+      "url": "https://doi.org/10.1007/s43681-025-00793-7",
+      "pdf_url": "https://link.springer.com/content/pdf/10.1007/s43681-025-00793-7.pdf",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 48,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=forecasting+artificial+intelligence+timelines+superintelligence&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "forecasting artificial intelligence timelines superintelligence",
+      "topic": "ai_timelines_forecasting",
+      "abstract_excerpt": "As artificial intelligence (AI) continues its exponential growth and nears the threshold of artificial general intelligence (AGI), it is timely and urgent to initiate reflections on artificial superintelligence (ASI), which may emerge rapidly after AGI. While ASI remains hypothetical, its potential emergence could be abrupt and profoundly transformative, necessitating proactive ethical and strategic inquiry. This paper proposes a multidimensional reflection on ASI, not only in its technical form but also in relation to humanity and the planetary context. It seeks to answer the question: \u201cShoul",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Forecast issuance gate, calibrated probability tracking, uncertainty labels"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7250717882",
+      "title": "AGI & Superintelligence: Definitions, Timelines, Risks & Future Scenarios",
+      "authors": [
+        "Prep4Uni.Online"
+      ],
+      "author_count": 1,
+      "published_date": "2026-12-12",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.25118615",
+      "url": "https://doi.org/10.5281/zenodo.25118615",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "other",
+      "cited_by_count": 0,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=forecasting+artificial+intelligence+timelines+superintelligence&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "forecasting artificial intelligence timelines superintelligence",
+      "topic": "ai_timelines_forecasting",
+      "abstract_excerpt": "An open educational resource (Frontier AI, Module 4) on artificial general intelligence (AGI) and superintelligence. It distinguishes narrow AI, general-purpose AI, AGI and superintelligence, and compares influential definitions. It explains how AI progress is measured with benchmarks and METR's task time horizons, and why AGI forecasts range from around 2030 to the second half of the century. It sets out the arguments of those who expect AGI soon and of sceptics who believe new breakthroughs are needed. Risks and safeguards are discussed using the International AI Safety Report 2026, alongsid",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Forecast issuance gate, calibrated probability tracking, uncertainty labels"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7131101422",
+      "title": "Artificial Intelligence and Existential Risk",
+      "authors": [
+        "Matthew J. Tokson",
+        "Yonathan A. Arbel"
+      ],
+      "author_count": 2,
+      "published_date": "2026-01-01",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.2139/ssrn.6288138",
+      "url": "https://doi.org/10.2139/ssrn.6288138",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": null,
+      "type": "preprint",
+      "cited_by_count": 1,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+existential+risk+extinction&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence existential risk extinction",
+      "topic": "ai_existential_risk",
+      "abstract_excerpt": "",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Risk framing and governance boundaries; no guarantee claims"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4388747975",
+      "title": "Artificial General Intelligence, Existential Risk, and Human Risk Perception",
+      "authors": [
+        "David R. Mandel"
+      ],
+      "author_count": 1,
+      "published_date": "2023-11-15",
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.48550/arxiv.2311.08698",
+      "url": "http://arxiv.org/abs/2311.08698",
+      "pdf_url": "https://arxiv.org/pdf/2311.08698",
+      "access": "open_access",
+      "license": "cc-by-nc-nd",
+      "type": "preprint",
+      "cited_by_count": 6,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+existential+risk+extinction&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence existential risk extinction",
+      "topic": "ai_existential_risk",
+      "abstract_excerpt": "Artificial general intelligence (AGI) does not yet exist, but given the pace of technological development in artificial intelligence, it is projected to reach human-level intelligence within roughly the next two decades. After that, many experts expect it to far surpass human intelligence and to do so rapidly. The prospect of superintelligent AGI poses an existential risk to humans because there is no reliable method for ensuring that AGI goals stay aligned with human goals. Drawing on publicly available forecaster and opinion data, the author examines how experts and non-experts perceive risk",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Risk framing and governance boundaries; no guarantee claims"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7201865538",
+      "title": "Existential Risk from Artificial Intelligence and the Limits of Insurability",
+      "authors": [
+        "Ilker Aslan"
+      ],
+      "author_count": 1,
+      "published_date": "2026-01-01",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.2139/ssrn.7198561",
+      "url": "https://doi.org/10.2139/ssrn.7198561",
+      "pdf_url": "https://doi.org/10.2139/ssrn.7198561",
+      "access": "open_access",
+      "license": "cc-by-nc",
+      "type": "preprint",
+      "cited_by_count": 0,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+existential+risk+extinction&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence existential risk extinction",
+      "topic": "ai_existential_risk",
+      "abstract_excerpt": "",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Risk framing and governance boundaries; no guarantee claims"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4417477586",
+      "title": "SORT-AI: A Projection-Based Structural Framework for AI Safety Alignment Stability, Drift Detection, and Scalable Oversight",
+      "authors": [
+        "Gregor Herbert Wegener"
+      ],
+      "author_count": 1,
+      "published_date": "2025-12-15",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.20944/preprints202512.1334.v4",
+      "url": "https://doi.org/10.20944/preprints202512.1334.v4",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "preprint",
+      "cited_by_count": 11,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=scalable+oversight+AI+safety&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "scalable oversight AI safety",
+      "topic": "ai_safety_oversight",
+      "abstract_excerpt": "Advanced artificial intelligence systems increasingly exhibit behaviors that are not adequately captured by component-local metrics, benchmark scores, or layer-specific monitoring. These behaviors arise across coupling surfaces, control regimes, deployment boundaries, and emergent interaction patterns, indicating that the relevant analytical object is the composed system rather than the isolated component. This article introduces SORT-AI as a canonical domain architecture for the structural diagnosis of advanced AI systems. The framework organizes the AI domain along four axes: Domain as the p",
+      "found_via": [
+        "OpenAlex",
+        "OpenAlex"
+      ],
+      "alternate_ids": [
+        "openalex:https://openalex.org/W7128083958"
+      ],
+      "alternate_urls": [
+        "https://doi.org/10.2139/ssrn.6095046"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Proposer/evaluator/approver separation, independent verification"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4405356889",
+      "title": "Is human oversight to AI systems still possible?",
+      "authors": [
+        "Andreas Holzinger",
+        "Kurt Zatloukal",
+        "Heimo M\u00fcller"
+      ],
+      "author_count": 3,
+      "published_date": "2024-12-13",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1016/j.nbt.2024.12.003",
+      "url": "https://doi.org/10.1016/j.nbt.2024.12.003",
+      "pdf_url": "https://www.sciencedirect.com/science/article/pii/S1871678424005636/pdf",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "editorial",
+      "cited_by_count": 254,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=scalable+oversight+AI+safety&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "scalable oversight AI safety",
+      "topic": "ai_safety_oversight",
+      "abstract_excerpt": "The rapid proliferation of artificial intelligence (AI) systems across diverse domains raises critical questions about the feasibility of meaningful human oversight, particularly in high-stakes domains such as new biotechnology. As AI systems grow increasingly complex, opaque, and autonomous, ensuring responsible use becomes a formidable challenge. During our editorial work for the special issue \"Artificial Intelligence for Life Sciences\", we placed increasing emphasis on the topic of \"human oversight\". Consequently, in this editorial we briefly discuss the evolving role of human oversight in ",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Proposer/evaluator/approver separation, independent verification"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7155521098",
+      "title": "Cross-Session Threats in AI Agents: Benchmark, Evaluation, and Algorithms",
+      "authors": [
+        "Ari Azarafrooz"
+      ],
+      "author_count": 1,
+      "published_date": "2026-04-22",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2604.21131",
+      "url": "https://arxiv.org/abs/2604.21131",
+      "pdf_url": "https://arxiv.org/pdf/2604.21131",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "preprint",
+      "cited_by_count": 7,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=AI+agent+benchmark+evaluation&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "AI agent benchmark evaluation",
+      "topic": "ai_capability_evaluation",
+      "abstract_excerpt": "AI-agent guardrails are memoryless: each message is judged in isolation, so an adversary who spreads a single attack across dozens of sessions slips past every session-bound detector because only the aggregate carries the payload. We make three contributions to cross-session threat detection. (1) Dataset. CSTM-Bench is 26 executable attack taxonomies classified by kill-chain stage and cross-session operation (accumulate, compose, launder, inject_on_reader), each bound to one of seven identity anchors that ground-truth \"violation\" as a policy predicate, plus matched Benign-pristine and Benign-h",
+      "found_via": [
+        "OpenAlex",
+        "arXiv API"
+      ],
+      "alternate_ids": [
+        "arxiv:http://arxiv.org/abs/2604.21131v1"
+      ],
+      "alternate_urls": [
+        "http://arxiv.org/abs/2604.21131v1"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "RSI evaluation metrics, held-out tasks, regression checks"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4408167800",
+      "title": "Generative AI and LLMs for Critical Infrastructure Protection: Evaluation Benchmarks, Agentic AI, Challenges, and Opportunities",
+      "authors": [
+        "Yagmur Yigit",
+        "Mohamed Amine Ferrag",
+        "Mohamed Chahine Ghanem",
+        "Iqbal Hasan Sarker",
+        "Leandros A. Maglaras",
+        "Christos Chrysoulas",
+        "Naghmeh Moradpoor",
+        "Norbert Tihanyi",
+        "Helge Janicke"
+      ],
+      "author_count": 9,
+      "published_date": "2025-03-07",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.3390/s25061666",
+      "url": "https://doi.org/10.3390/s25061666",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 136,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=AI+agent+benchmark+evaluation&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "AI agent benchmark evaluation",
+      "topic": "ai_capability_evaluation",
+      "abstract_excerpt": "Critical National Infrastructures (CNIs)-including energy grids, water systems, transportation networks, and communication frameworks-are essential to modern society yet face escalating cybersecurity threats. This review paper comprehensively analyzes AI-driven approaches for Critical Infrastructure Protection (CIP). We begin by examining the reliability of CNIs and introduce established benchmarks for evaluating Large Language Models (LLMs) within cybersecurity contexts. Next, we explore core cybersecurity issues, focusing on trust, privacy, resilience, and securability in these vital systems",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "RSI evaluation metrics, held-out tasks, regression checks"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4414918422",
+      "title": "Geak: Introducing Triton Kernel AI Agent & Evaluation Benchmarks",
+      "authors": [
+        "Jianghui Wang",
+        "Vinay Joshi",
+        "Saptarshi Majumder",
+        "Chao Xu",
+        "Bin Ding",
+        "Ziqiong Liu",
+        "Pratik Prabhanjan Brahma",
+        "Dong Li",
+        "Zicheng Liu",
+        "Emad Barsoum"
+      ],
+      "author_count": 10,
+      "published_date": "2025-07-31",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2507.23194",
+      "url": "http://arxiv.org/abs/2507.23194",
+      "pdf_url": "https://arxiv.org/pdf/2507.23194",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "preprint",
+      "cited_by_count": 64,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=AI+agent+benchmark+evaluation&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "AI agent benchmark evaluation",
+      "topic": "ai_capability_evaluation",
+      "abstract_excerpt": "The demand for AI-generated GPU kernels is rapidly growing, influenced by the need for scalable, hardware-optimized solutions in both industry and academia. As deep learning workloads grow in complexity and diversity, it is imperative to automate low-level kernel development to meet performance and productivity demands. Major cloud providers, semiconductor companies, and research institutions are now investing heavily in AI-driven code generation for GPUs, aiming to reduce manual optimization efforts while achieving near-expert performance on hardware like AMD MI300X. The Triton language, a Py",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "RSI evaluation metrics, held-out tasks, regression checks"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4404781441",
+      "title": "Benchmarking Automated Theorem Proving with Large Language Models",
+      "authors": [
+        "Vanessa Lama",
+        "Chaohong Ma",
+        "Tirthankar Ghosal"
+      ],
+      "author_count": 3,
+      "published_date": "2024-01-01",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.18653/v1/2024.nlp4science-1.18",
+      "url": "http://dx.doi.org/10.18653/v1/2024.nlp4science-1.18",
+      "pdf_url": "https://aclanthology.org/2024.nlp4science-1.18.pdf",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "conference-paper",
+      "cited_by_count": 8,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=automated+theorem+proving+large+language+models&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "automated theorem proving large language models",
+      "topic": "automated_theorem_proving",
+      "abstract_excerpt": "Theorem proving presents a significant challenge for large language models (LLMs) due to the requirement for formal proofs to be rigorously checked by proof assistants, such as Lean, eliminating any margin for error or hallucination. While existing LLM-based theorem provers attempt to operate autonomously, they often struggle with novel and complex theorems where human insights are essential. Lean Copilot is a novel framework that integrates LLM inference into the Lean proof assistant environment. In this work, we benchmark performance of several LLMs including general and math-specific models",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Math pattern mining formalization and non-tautological assertion checks"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4399037068",
+      "title": "Automated Theorem Provers Help Improve Large Language Model Reasoning",
+      "authors": [
+        "Lachlan P. McGinness",
+        "Peter Baumgartner"
+      ],
+      "author_count": 2,
+      "published_date": "2024-05-27",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.29007/2n9m",
+      "url": "http://arxiv.org/abs/2408.03492",
+      "pdf_url": "https://arxiv.org/pdf/2408.03492",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "conference-paper",
+      "cited_by_count": 14,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=automated+theorem+proving+large+language+models&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "automated theorem proving large language models",
+      "topic": "automated_theorem_proving",
+      "abstract_excerpt": "In this paper we demonstrate how logic programming systems and Automated first- order logic Theorem Provers (ATPs) can improve the accuracy of Large Language Models (LLMs) for logical reasoning tasks where the baseline performance is given by direct LLM solutions. We first evaluate LLM reasoning on steamroller problems using the PRON- TOQA benchmark. We show how accuracy can be improved with a neuro-symbolic architecture where the LLM acts solely as a front-end for translating a given problem into a formal logic language and an automated reasoning engine is called for solving it. However, this",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Math pattern mining formalization and non-tautological assertion checks"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7214635712",
+      "title": "Automated Theorem Proving in Lean 4 with Large Language Models",
+      "authors": [
+        "Tzimas Vyron",
+        "Dionisios N. Sotiropoulos"
+      ],
+      "author_count": 2,
+      "published_date": "2026-07-01",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.1109/iisa71656.2026.11705596",
+      "url": "https://doi.org/10.1109/iisa71656.2026.11705596",
+      "pdf_url": null,
+      "access": "metadata_visible_full_text_unverified",
+      "license": null,
+      "type": "conference-paper",
+      "cited_by_count": 0,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=automated+theorem+proving+large+language+models&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "automated theorem proving large language models",
+      "topic": "automated_theorem_proving",
+      "abstract_excerpt": "This work presents an end-to-end automated theorem proving system for Lean 4 that integrates dense premises retrieval, neural reranking, large language models (LLMs), and the LeanDojo execution engine into a unified proof-generation pipeline. At each proof step, the system retrieves the relevant Mathlib premises, refines them with a reranker, prompts an LLM to produce a single Lean tactic, and executes the tactic in LeanDojo to obtain formally verified feedback for the next step. We evaluate the complete pipeline on the Algebra subset of LeanDojo Benchmark 4 and observe higher proof success th",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Math pattern mining formalization and non-tautological assertion checks"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4395021983",
+      "title": "Lean Copilot: Large Language Models as Copilots for Theorem Proving in Lean",
+      "authors": [
+        "Peiyang Song",
+        "Kaiyu Yang",
+        "Animashree Anandkumar"
+      ],
+      "author_count": 3,
+      "published_date": "2025-07-08",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2404.12534",
+      "url": "https://proceedings.mlr.press/v288/song25a.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v288/main/assets/song25a/song25a.pdf",
+      "access": "open_access",
+      "license": null,
+      "type": "conference-paper",
+      "cited_by_count": 179,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=Lean+theorem+proving+formal+verification+mathematics&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "Lean theorem proving formal verification mathematics",
+      "topic": "formal_verification_lean",
+      "abstract_excerpt": "Neural theorem proving combines large language models (LLMs) with proof assistants such as Lean, where the correctness of formal proofs can be rigorously verified, leaving no room for hallucination. With existing neural theorem provers pretrained on a fixed collection of data and offering valuable suggestions at times, it is challenging for them to continually prove novel theorems in a fully autonomous mode, where human insights may be critical. In this paper, we explore LLMs as copilots that assist humans in proving theorems. We introduce Lean Copilot, a general framework for running LLM infe",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Hypothesis formalizer Lean skeleton and independent proof checking"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W1464569014",
+      "title": "The Lean Theorem Prover (System Description)",
+      "authors": [
+        "Leonardo de Moura",
+        "Soonho Kong",
+        "Jeremy D. Avigad",
+        "Floris van Doorn",
+        "Jakob von Raumer"
+      ],
+      "author_count": 5,
+      "published_date": "2015-07-25",
+      "publication_year": 2015,
+      "doi": "https://doi.org/10.1007/978-3-319-21401-6_26",
+      "url": "https://doi.org/10.1184/r1/6492815",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": null,
+      "type": "conference-paper",
+      "cited_by_count": 1095,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=Lean+theorem+proving+formal+verification+mathematics&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "Lean theorem proving formal verification mathematics",
+      "topic": "formal_verification_lean",
+      "abstract_excerpt": "",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Hypothesis formalizer Lean skeleton and independent proof checking"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4414815946",
+      "title": "Aristotle: IMO-level Automated Theorem Proving",
+      "authors": [
+        "Tudor Achim",
+        "Alex J. Best",
+        "Alberto Bietti",
+        "Kevin Der",
+        "Math\u00efs F\u00e9d\u00e9rico",
+        "Sergei Gukov",
+        "Daniel Halpern-Leistner",
+        "Kirsten Henningsgard",
+        "Yury Kudryashov",
+        "Alexander Meiburg"
+      ],
+      "author_count": 23,
+      "published_date": "2026-09-25",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.70777/si.v3i3.18745",
+      "url": "https://doi.org/10.70777/si.v3i3.18745",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 196,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=Lean+theorem+proving+formal+verification+mathematics&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "Lean theorem proving formal verification mathematics",
+      "topic": "formal_verification_lean",
+      "abstract_excerpt": "We introduce Aristotle, an AI system that combines formal verification with informal reasoning, achieving gold-medal-equivalent performance on the 2025 International Mathematical Olympiad problems. Aristotle integrates three main components: a Lean proof search system, an informal reasoning system that generates and formalizes lemmas, and a dedicated geometry solver. Our system demonstrates state-of-the-art performance with favorable scaling properties for automated theorem proving.",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Hypothesis formalizer Lean skeleton and independent proof checking"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7238659388",
+      "title": "Autonomous Scientific Experimentation Powered by Generative AI",
+      "authors": [],
+      "author_count": 0,
+      "published_date": "2025-09-17",
+      "publication_year": 2025,
+      "doi": null,
+      "url": "https://openreview.net/forum?id=fACySEnG2z",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "preprint",
+      "cited_by_count": 0,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=AI+for+scientific+discovery+autonomous+experimentation&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "AI for scientific discovery autonomous experimentation",
+      "topic": "ai_scientific_discovery",
+      "abstract_excerpt": "This paper introduces a generative AI-powered framework for autonomous scientific experimentation, covering the full cycle from hypothesis generation to experiment execution and analysis. Building upon previous efforts in automated science, the proposed approach uniquely integrates large language models (LLMs), generative adversarial networks (GANs), and simulation-based models in a closed research loop. Unlike previous theoretical work, we present a conceptual case study that demonstrates how LLM-generated hypotheses can be preliminarily validated against an existing data set. The framework a",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Scientific discovery controller, experimental design and executors"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4409381867",
+      "title": "Towards Scientific Discovery with Generative AI: Progress, Opportunities, and Challenges",
+      "authors": [
+        "Chandan K. A. Reddy",
+        "Parshin Shojaee"
+      ],
+      "author_count": 2,
+      "published_date": "2025-04-11",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1609/aaai.v39i27.35084",
+      "url": "https://doi.org/10.1609/aaai.v39i27.35084",
+      "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/35084/37239",
+      "access": "open_access",
+      "license": null,
+      "type": "conference-paper",
+      "cited_by_count": 151,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=AI+for+scientific+discovery+autonomous+experimentation&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "AI for scientific discovery autonomous experimentation",
+      "topic": "ai_scientific_discovery",
+      "abstract_excerpt": "Scientific discovery is a complex cognitive process that has driven human knowledge and technological progress for centuries. While artificial intelligence (AI) has made significant advances in automating aspects of scientific reasoning, simulation, and experimentation, we still lack integrated AI systems capable of performing autonomous long-term scientific research and discovery. This paper examines the current state of AI for scientific discovery, highlighting recent progress in large language models and other AI techniques applied to scientific tasks. We then outline key challenges and pro",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Scientific discovery controller, experimental design and executors"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W2921963218",
+      "title": "Next-Generation Experimentation with Self-Driving Laboratories",
+      "authors": [
+        "Florian H\u00e4se",
+        "Lo\u00efc M. Roch",
+        "Al\u00e1n Aspuru\u2010Guzik"
+      ],
+      "author_count": 3,
+      "published_date": "2019-03-06",
+      "publication_year": 2019,
+      "doi": "https://doi.org/10.1016/j.trechm.2019.02.007",
+      "url": "https://doi.org/10.1016/j.trechm.2019.02.007",
+      "pdf_url": null,
+      "access": "metadata_visible_full_text_unverified",
+      "license": null,
+      "type": "review",
+      "cited_by_count": 596,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=AI+for+scientific+discovery+autonomous+experimentation&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "AI for scientific discovery autonomous experimentation",
+      "topic": "ai_scientific_discovery",
+      "abstract_excerpt": "",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Scientific discovery controller, experimental design and executors"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7163565702",
+      "title": "From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents",
+      "authors": [
+        "Yiqi Wang",
+        "Jiaqi Zhang",
+        "Zhangkai Wu",
+        "Taotao Cai",
+        "Zirui Liu",
+        "Zequn Sun",
+        "Mingkai Zheng",
+        "Manqing Dong",
+        "Yu-Xuan Qiu",
+        "Xuefei Yin"
+      ],
+      "author_count": 11,
+      "published_date": "2026-11-01",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2606.04990",
+      "url": "https://openreview.net/pdf?id=iwYk6keMAM",
+      "pdf_url": "https://openreview.net/pdf?id=iwYk6keMAM",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 135,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=claim+verification+provenance+evidence+tracing&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "claim verification provenance evidence tracing",
+      "topic": "evidence_provenance_corroboration",
+      "abstract_excerpt": "Large language model (LLM)-based agents are moving beyond text generation to planning, tool use, retrieval, memory access, environmental interaction, and multi-agent collaboration. Because their outputs depend on information and execution steps across an agent run, their execution processes are difficult to verify, debug, and audit. Even a correct final answer does not reveal which evidence supported its claims, whether tool calls were justified, how memory shaped decisions, or where execution failures originated. Relevant research addresses these questions across evidence attribution, tool-us",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "MMI provenance hashes, source independence, corroboration"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7204074564",
+      "title": "Verification Allocation in Inherited Agent Memory: Provenance Availability Is Not Provenance Use",
+      "authors": [
+        "Kazuki Nakayashiki"
+      ],
+      "author_count": 1,
+      "published_date": "2026-08-24",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.22084498",
+      "url": "https://doi.org/10.5281/zenodo.22084498",
+      "pdf_url": "https://zenodo.org/records/22102676/files/zenodo-v2.pdf",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "preprint",
+      "cited_by_count": 4,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=claim+verification+provenance+evidence+tracing&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "claim verification provenance evidence tracing",
+      "topic": "evidence_provenance_corroboration",
+      "abstract_excerpt": "A memory system that gives every record a provenance link does not thereby ensure the corrective record is consulted. An agent inheriting more consolidated beliefs than it can re-derive must choose a few links to follow before it acts, so the reliability question is not whether provenance exists but which links get followed. We study that allocation directly, across ten experiments whose confirmatory contrasts were prospectively pre-specified before their first model call, 16 models from 11 organizations, and one prospectively specified replication run on disjoint seeds, opened only after the ",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "MMI provenance hashes, source independence, corroboration"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W2907338990",
+      "title": "Lprov: Practical Library-aware Provenance Tracing",
+      "authors": [
+        "Fei Wang",
+        "Yonghwi Kwon",
+        "Shiqing Ma",
+        "Xiangyu Zhang",
+        "Dongyan Xu"
+      ],
+      "author_count": 5,
+      "published_date": "2018-12-03",
+      "publication_year": 2018,
+      "doi": "https://doi.org/10.1145/3274694.3274751",
+      "url": "https://doi.org/10.1145/3274694.3274751",
+      "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3274694.3274751?download=true",
+      "access": "open_access",
+      "license": null,
+      "type": "conference-paper",
+      "cited_by_count": 21,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=claim+verification+provenance+evidence+tracing&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "claim verification provenance evidence tracing",
+      "topic": "evidence_provenance_corroboration",
+      "abstract_excerpt": "With the continuing evolution of sophisticated APT attacks, provenance tracking is becoming an important technique for efficient attack investigation in enterprise networks. Most of existing provenance techniques are operating on system event auditing that discloses dependence relationships by scrutinizing syscall traces. Unfortunately, such auditing-based provenance is not able to track the causality of another important dimension in provenance, the shared libraries. Different from other data-only system entities like files and sockets, dynamic libraries are linked at runtime and may get exec",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "MMI provenance hashes, source independence, corroboration"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4393160747",
+      "title": "ExpeL: LLM Agents Are Experiential Learners",
+      "authors": [
+        "Andrew Zhao",
+        "Daniel T. Huang",
+        "Quentin Xu",
+        "Matthieu Gaetan Lin",
+        "Yong\u2010Jin Liu",
+        "Gao Ming Huang"
+      ],
+      "author_count": 6,
+      "published_date": "2024-03-24",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.1609/aaai.v38i17.29936",
+      "url": "https://doi.org/10.1609/aaai.v38i17.29936",
+      "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/29936/31635",
+      "access": "open_access",
+      "license": null,
+      "type": "conference-paper",
+      "cited_by_count": 1855,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=LLM+agent+skill+acquisition+transfer+learning&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "LLM agent skill acquisition transfer learning",
+      "topic": "skill_synthesis_agents",
+      "abstract_excerpt": "The recent surge in research interest in applying large language models (LLMs) to decision-making tasks has flourished by leveraging the extensive world knowledge embedded in LLMs. While there is a growing demand to tailor LLMs for custom decision-making tasks, finetuning them for specific tasks is resource-intensive and may diminish the model's generalization capabilities. Moreover, state-of-the-art language models like GPT-4 and Claude are primarily accessible through API calls, with their parametric weights remaining proprietary and unavailable to the public. This scenario emphasizes the gr",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "B-ACES skill factory and transmutation validation tests"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4416711932",
+      "title": "The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+      "authors": [
+        "Guibin Zhang",
+        "Hejia Geng",
+        "Xiaohang Yu",
+        "Zhenfei Yin",
+        "Zhang, Zaibin",
+        "Tan, Zelin",
+        "Heng Zhou",
+        "Zhongzhi Li",
+        "Xiangyuan Xue",
+        "Yijiang Li"
+      ],
+      "author_count": 25,
+      "published_date": "2026-01-01",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2509.02547",
+      "url": "https://openreview.net/forum?id=RY19y2RI1O",
+      "pdf_url": null,
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 338,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=LLM+agent+skill+acquisition+transfer+learning&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "LLM agent skill acquisition transfer learning",
+      "topic": "skill_synthesis_agents",
+      "abstract_excerpt": "The emergence of agentic reinforcement learning (Agentic RL) marks a paradigm shift from conventional reinforcement learning applied to large language models (LLM RL), reframing LLMs from passive sequence generators into autonomous, decision-making agents embedded in complex, dynamic worlds. This survey formalizes this conceptual shift by contrasting the degenerate single-step Markov Decision Processes (MDPs) of LLM-RL with the temporally extended, partially observable Markov decision processes (POMDPs) that define Agentic RL. Building on this foundation, we propose a comprehensive twofold tax",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "B-ACES skill factory and transmutation validation tests"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7131435728",
+      "title": "SoK: Agentic Skills -- Beyond Tool Use in LLM Agents",
+      "authors": [
+        "Yanna Jiang",
+        "Delong Li",
+        "Haiyu Deng",
+        "Baihe Ma",
+        "Xu Wang",
+        "Qin Wang",
+        "Guangsheng Yu"
+      ],
+      "author_count": 7,
+      "published_date": "2026-02-24",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2602.20867",
+      "url": "http://arxiv.org/abs/2602.20867",
+      "pdf_url": "https://arxiv.org/pdf/2602.20867",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "preprint",
+      "cited_by_count": 206,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=LLM+agent+skill+acquisition+transfer+learning&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "LLM agent skill acquisition transfer learning",
+      "topic": "skill_synthesis_agents",
+      "abstract_excerpt": "Agentic systems increasingly rely on reusable procedural capabilities, \\textit{a.k.a., agentic skills}, to execute long-horizon workflows reliably. These capabilities are callable modules that package procedural knowledge with explicit applicability conditions, execution policies, termination criteria, and reusable interfaces. Unlike one-off plans or atomic tool calls, skills operate (and often do well) across tasks. This paper maps the skill layer across the full lifecycle (discovery, practice, distillation, storage, composition, evaluation, and update) and introduces two complementary taxono",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "B-ACES skill factory and transmutation validation tests"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W2900972799",
+      "title": "Artificial intelligence for aging and longevity research: Recent advances and perspectives",
+      "authors": [
+        "Alex A. Zhavoronkov",
+        "Polina Mamoshina",
+        "Quentin Vanhaelen",
+        "Morten Scheibye\u2010Knudsen",
+        "Alexey Moskalev",
+        "Alex Aliper"
+      ],
+      "author_count": 6,
+      "published_date": "2018-11-22",
+      "publication_year": 2018,
+      "doi": "https://doi.org/10.1016/j.arr.2018.11.003",
+      "url": "https://doi.org/10.1016/j.arr.2018.11.003",
+      "pdf_url": "https://www.sciencedirect.com/science/article/pii/S156816371830240X/pdf",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "review",
+      "cited_by_count": 293,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+biomedical+discovery+aging+longevity&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence biomedical discovery aging longevity",
+      "topic": "ai_biomedical_longevity",
+      "abstract_excerpt": "The applications of modern artificial intelligence (AI) algorithms within the field of aging research offer tremendous opportunities. Aging is an almost universal unifying feature possessed by all living organisms, tissues, and cells. Modern deep learning techniques used to develop age predictors offer new possibilities for formerly incompatible dynamic and static data types. AI biomarkers of aging enable a holistic view of biological processes and allow for novel methods for building causal models-extracting the most important features and identifying biological targets and mechanisms. Recent",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Long-horizon continuity and health-related claims in video"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4406444782",
+      "title": "Deep learning and generative artificial intelligence in aging research and healthy longevity medicine",
+      "authors": [
+        "Dominika Wilczok"
+      ],
+      "author_count": 1,
+      "published_date": "2025-01-16",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.18632/aging.206190",
+      "url": "https://doi.org/10.18632/aging.206190",
+      "pdf_url": "https://www.aging-us.com/article/206190/pdf",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "review",
+      "cited_by_count": 45,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+biomedical+discovery+aging+longevity&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence biomedical discovery aging longevity",
+      "topic": "ai_biomedical_longevity",
+      "abstract_excerpt": "With the global population aging at an unprecedented rate, there is a need to extend healthy productive life span. This review examines how Deep Learning (DL) and Generative Artificial Intelligence (GenAI) are used in biomarker discovery, deep aging clock development, geroprotector identification and generation of dual-purpose therapeutics targeting aging and disease. The paper explores the emergence of multimodal, multitasking research systems highlighting promising future directions for GenAI in human and animal aging research, as well as clinical application in healthy longevity medicine.",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Long-horizon continuity and health-related claims in video"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W2767307339",
+      "title": "Converging blockchain and next-generation artificial intelligence technologies to decentralize and accelerate biomedical research and healthcare",
+      "authors": [
+        "Polina Mamoshina",
+        "Lucy O. Ojomoko",
+        "Yury Yanovich",
+        "Alex Ostrovski",
+        "Alex Botezatu",
+        "Pavel Prikhodko",
+        "Eugene Izumchenko",
+        "Alexander M. Aliper",
+        "Konstantin Romantsov",
+        "Alexander Zhebrak"
+      ],
+      "author_count": 12,
+      "published_date": "2017-11-09",
+      "publication_year": 2017,
+      "doi": "https://doi.org/10.18632/oncotarget.22345",
+      "url": "https://doi.org/10.18632/oncotarget.22345",
+      "pdf_url": "https://www.oncotarget.com/index.php?journal=oncotarget&page=article&op=download&path%5B%5D=22345&path%5B%5D=70700",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 554,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+biomedical+discovery+aging+longevity&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence biomedical discovery aging longevity",
+      "topic": "ai_biomedical_longevity",
+      "abstract_excerpt": "// Polina Mamoshina 1,2 , Lucy Ojomoko 1 , Yury Yanovich 3 , Alex Ostrovski 3 , Alex Botezatu 3 , Pavel Prikhodko 3 , Eugene Izumchenko 4 , Alexander Aliper 1 , Konstantin Romantsov 1 , Alexander Zhebrak 1 , Iraneus Obioma Ogu 5 and Alex Zhavoronkov 1,6 1 Pharmaceutical Artificial Intelligence Department, Insilico Medicine, Inc., Emerging Technology Centers, Johns Hopkins University at Eastern, Baltimore, Maryland, USA 2 Department of Computer Science, University of Oxford, Oxford, United Kingdom 3 The Bitfury Group, Amsterdam, Netherlands 4 Department of Otolaryngology-Head & Neck Surgery, Jo",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Long-horizon continuity and health-related claims in video"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W4401419350",
+      "title": "THE IMPACT OF AUTOMATION AND ARTIFICIAL INTELLIGENCE ON THE INTERNATIONAL LABOR MARKET IN THE CONTEXT OF DIGITALIZATION",
+      "authors": [
+        "Aibek M. Tashenov"
+      ],
+      "author_count": 1,
+      "published_date": "2024-08-08",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.55186/2413046x_2024_9_7_325",
+      "url": "https://cyberleninka.ru/article/n/vliyanie-avtomatizatsii-i-iskusstvennogo-intellekta-na-mezhdunarodnyy-rynok-truda-v-usloviyah-tsifrovizatsii",
+      "pdf_url": "https://cyberleninka.ru/article/n/vliyanie-avtomatizatsii-i-iskusstvennogo-intellekta-na-mezhdunarodnyy-rynok-truda-v-usloviyah-tsifrovizatsii/pdf",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 6,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+labor+market+automation+impact&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence labor market automation impact",
+      "topic": "ai_economic_labor_impact",
+      "abstract_excerpt": "The article is devoted to the analysis of the impact of automation and artificial intelligence (AI) on the international labor market in the context of digitalization. The work examines key aspects of changes caused by the introduction of new technologies, including the transformation of the structure of the labor market, changes in qualification requirements and the emergence of new professions. The study is based on an analysis of literature sources, comparative analysis of data from different countries, as well as case studies of successful practices and expert assessments. The article's ma",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Economic/labor claims verification and uncertainty preservation"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7165007437",
+      "title": "TRANSFORMATION OF REGIONAL LABOR MARKETS UNDER THE IMPACT OF AUTOMATION AND ARTIFICIAL INTELLIGENCE TECHNOLOGIES",
+      "authors": [
+        "Zarema Z. Tikova",
+        "Inna V. Moreva",
+        "\u0410\u0442\u0430\u0431\u0438\u0435\u0432\u0430 \u0417\u0430\u0440\u0435\u043c\u0430 \u0410\u043b\u0438\u0445\u0430\u043d\u043e\u0432\u043d\u0430"
+      ],
+      "author_count": 3,
+      "published_date": "2026-01-01",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.36871/ek.up.p.r.2026.05.08.020",
+      "url": "https://doi.org/10.36871/ek.up.p.r.2026.05.08.020",
+      "pdf_url": null,
+      "access": "metadata_visible_full_text_unverified",
+      "license": null,
+      "type": "article",
+      "cited_by_count": 1,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+labor+market+automation+impact&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence labor market automation impact",
+      "topic": "ai_economic_labor_impact",
+      "abstract_excerpt": "This article examines the impact of automation and artificial intelligence technologies on the transformation of regional labor markets. It is argued that modern technological changes are not limited to the displacement of workers by machines and algorithms, but rather form a more complex system of changes: a redistribution of demand between professions, the growing importance of digital and analytical competencies, a changing employment structure, increased interregional differentiation, and the need for continuous skills development. Particular attention is paid to the regional aspect of the",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Economic/labor claims verification and uncertainty preservation"
+    },
+    {
+      "entry_id": "openalex:https://openalex.org/W7164889639",
+      "title": "THE IMPACT OF ARTIFICIAL INTELLIGENCE AND AUTOMATION ON THE LABOR MARKET: THE LOSS OF OCCUPATIONS AND THE EVOLUTION OF NEW SKILLS",
+      "authors": [
+        "Kuyliyev"
+      ],
+      "author_count": 1,
+      "published_date": "2026-06-16",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.20722124",
+      "url": "https://doi.org/10.5281/zenodo.20722124",
+      "pdf_url": "https://zenodo.org/records/20722126/files/320-327.pdf",
+      "access": "open_access",
+      "license": "cc-by",
+      "type": "article",
+      "cited_by_count": 0,
+      "source_api": "OpenAlex",
+      "retrieved_at": "2026-12-24T00:27:05.848354+00:00",
+      "endpoint": "https://api.openalex.org/works?search=artificial+intelligence+labor+market+automation+impact&per-page=3&select=id%2Ctitle%2Cpublication_year%2Cpublication_date%2Cdoi%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Copen_access%2Ccited_by_count%2Ctype%2Cabstract_inverted_index&mailto=barrot%40example.invalid",
+      "query": "artificial intelligence labor market automation impact",
+      "topic": "ai_economic_labor_impact",
+      "abstract_excerpt": "The article presents a comprehensive analysis of the systemic impact of artificial intelligence and automation processes on the modern labor market. In particular, on the basis of philosophical, sociological and economic approaches, the processes of reduction and transformation of professions, the formation of new professional competencies and the restructuring of human capital are studied. The study compares the approaches of technological determinism and social constructivism, revealing new forms of labor arising as a result of automation and their impact on the human subject. The article al",
+      "found_via": [
+        "OpenAlex"
+      ],
+      "central_finding": "Abstract-only claim recorded for discovery; full text not independently reviewed and not treated as validated evidence.",
+      "limitations": "Metadata and abstract excerpt only; no full-text review, replication, or independent corroboration in this run.",
+      "reproducibility_status": "not_assessed_beyond_metadata",
+      "relevance_to_barrot": "Economic/labor claims verification and uncertainty preservation"
+    }
+  ],
+  "primary_sources_video_cited": [
+    {
+      "key": "futura_hinton_risk",
+      "title": "Why top AI researchers keep warning about a 10% risk of human extinction",
+      "publisher": "Futura-Sciences",
+      "authors_or_speakers": null,
+      "published_date": null,
+      "url": "https://futura-sciences.com/en/10-is-not-unreasonable-an-ai-pioneer-warns-of-extinction-risk_39612",
+      "source_type": "secondary_news_article",
+      "access_status": "fetched_http_200",
+      "artifact_sha256": "b93f2721cb78382207fda7d98b417e26dd579aac7561057207308c0e580c56a1",
+      "recorded_claims": [
+        "Reports Geoffrey Hinton (September 2026) saying a 10% chance AI wipes out humans within 10 years seems a not unreasonable estimate.",
+        "Reports an Anthropic alignment researcher putting catastrophe risk above 10% and an Anthropic August 2026 report."
+      ],
+      "central_finding": "Secondary reporting of named researchers' subjective risk estimates; not a measured probability or independent validation.",
+      "limitations": "News summary of interviews/reports; exact quotes and methodology not verified against primary video or report.",
+      "reproducibility_status": "not_applicable_secondary_report"
+    },
+    {
+      "key": "aifutures_q35",
+      "title": "Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All",
+      "publisher": "AI Futures Project",
+      "authors_or_speakers": [
+        "Eli Lifland",
+        "Brendan Halstead",
+        "Daniel Kokotajlo",
+        "and 3 others"
+      ],
+      "published_date": "2026-11-10",
+      "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+      "source_type": "forecast_update_blog",
+      "access_status": "fetched_http_200",
+      "artifact_sha256": "71cddcc5620bbc2301c47ea0ce6d4236ec7619170165d3728ce7a0d9b667fed0",
+      "recorded_claims": [
+        "Shortens timelines and argues the intelligence explosion will likely happen in 2027.",
+        "Cites an METR report estimating a ~2x research-progress speedup with a large AI contribution.",
+        "Cites an earlier 2023 survey of ~2,800 AI researchers giving low probability of full task automation by 2027.",
+        "Reports 35-65% probability of AI automating all office work before 2028 in the update's framing."
+      ],
+      "central_finding": "Scenario forecast update used as the video's central 2027 claim source.",
+      "limitations": "Self-reported forecast; scenarios not demonstrated capabilities; cited METR report and survey not independently retrieved in this run.",
+      "reproducibility_status": "not_applicable_forecast"
+    },
+    {
+      "key": "fortune_suleyman",
+      "title": "No, you can't make Claude or ChatGPT 'suffer': Microsoft's AI chief on the consciousness debate",
+      "publisher": "Fortune",
+      "authors_or_speakers": [
+        "Mustafa Suleyman"
+      ],
+      "published_date": "2026-12-07",
+      "url": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/",
+      "source_type": "secondary_conference_report",
+      "access_status": "fetched_http_200",
+      "artifact_sha256": "7470f7b18cf83439bb95723af61df6c9ad3dfdc917cd28972ae77911c3c65e21",
+      "recorded_claims": [
+        "Suleyman: AI will reach or exceed human-level performance on many, if not most, digital knowledge work tasks, likely in 2027 and certainly by 2028.",
+        "Suleyman argues an AI cannot suffer, calling it matrix multiplication in abstract bit space."
+      ],
+      "central_finding": "Reported executive forecast and opinion.",
+      "limitations": "Conference reporting/quotes, not a capability benchmark or primary recording; earlier February 2026 '12-18 months' claim not independently fetched.",
+      "reproducibility_status": "not_applicable_opinion_report"
+    },
+    {
+      "key": "amodei_loving_grace",
+      "title": "Machines of Loving Grace",
+      "publisher": "darioamodei.com",
+      "authors_or_speakers": [
+        "Dario Amodei"
+      ],
+      "published_date": "2024-10",
+      "url": "https://www.darioamodei.com/essay/machines-of-loving-grace",
+      "source_type": "essay",
+      "access_status": "fetched_http_200",
+      "artifact_sha256": "672f9e1712c32e62eaf91d195354c2f010b5cbd2d4ea7d271efc619abddc5174",
+      "recorded_claims": [
+        "Introduces the 'compressed 21st century': compressing 50-100 years of biological progress into 5-10 years.",
+        "Notes 20th-century life expectancy increased from about 40 to about 75 and calls doubling again to 150 'on trend' as an extrapolation."
+      ],
+      "central_finding": "Speculative acceleration essay with explicit numeric extrapolations.",
+      "limitations": "Essay forecast, not peer-reviewed or demonstrated; 'on trend' is an extrapolation, not a biological feasibility result.",
+      "reproducibility_status": "not_applicable_essay"
+    },
+    {
+      "key": "openai_oversight_study",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "publisher": "OpenAI",
+      "authors_or_speakers": [
+        "OpenAI"
+      ],
+      "published_date": "2026-12-18",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source_type": "internal_research_publication",
+      "access_status": "fetched_http_200",
+      "artifact_sha256": "16b1b52a04c755f1192f910f8b25aa776eea1729424a48c02148371bb63c6879",
+      "recorded_claims": [
+        "94 OpenAI researchers answered 540 comprehension questions about decisions made by their Codex agent.",
+        "Researchers reported being unsure 43% of the time; on decisions they rated most important, 51% of attempted answers were correct, versus a 33% random baseline with three options.",
+        "The agent only disclosed 60% of decisions in its final answer."
+      ],
+      "central_finding": "Single-organisation survey measuring human comprehension of agent actions; confirms the statistics quoted by the video.",
+      "limitations": "Internal OpenAI survey; no independent replication; comprehension quiz does not measure capability or safety outcomes.",
+      "reproducibility_status": "method_public_not_independently_replicated"
+    },
+    {
+      "key": "ai2027",
+      "title": "AI 2027",
+      "publisher": "AI Futures Project",
+      "authors_or_speakers": [
+        "Daniel Kokotajlo",
+        "Scott Alexander",
+        "Thomas Larsen",
+        "Eli Lifland",
+        "Romeo Dean"
+      ],
+      "published_date": "2025-04-03",
+      "url": "https://ai-2027.com/",
+      "source_type": "scenario_forecast",
+      "access_status": "fetched_http_200",
+      "artifact_sha256": "20d06d25f19da77119d94798702455590d9650c68fefe4d1331361b222c4b0da",
+      "recorded_claims": [
+        "Month-by-month scenario including superhuman AI researcher in 2027 and branching race/slowdown endings.",
+        "The site is explicitly a forecast scenario, not a record of demonstrated events."
+      ],
+      "central_finding": "Detailed scenario used by the video as forecast and narrative source.",
+      "limitations": "Forecast/fiction-like scenario; not empirical evidence of actual capabilities.",
+      "reproducibility_status": "not_applicable_scenario"
+    },
+    {
+      "key": "ai2040",
+      "title": "AI 2040: Plan A",
+      "publisher": "AI Futures Project",
+      "authors_or_speakers": [
+        "AI Futures Project"
+      ],
+      "published_date": null,
+      "url": "https://ai-2040.com/",
+      "source_type": "plan_and_scenario",
+      "access_status": "fetched_http_200",
+      "artifact_sha256": "e66a119f0818cb8c44613b3e997419eca76319e9bf8371788d7d4f8ef4154be9",
+      "recorded_claims": [
+        "Presents Plan A with a pause at human-expert level until 2040 and citizen's dividend modelling.",
+        "Explicitly frames the plan as primarily a recommendation, not a prediction; default path differs."
+      ],
+      "central_finding": "Policy/scenario proposal supporting video's 2035-2040 claims.",
+      "limitations": "Authors state the economic model likely has bugs; scenario not empirical forecast.",
+      "reproducibility_status": "not_applicable_scenario"
+    },
+    {
+      "key": "piers_morgan_kokotajlo",
+      "title": "Daniel Kokotajlo interview on Piers Morgan's show",
+      "publisher": "YouTube",
+      "authors_or_speakers": [
+        "Daniel Kokotajlo",
+        "Piers Morgan"
+      ],
+      "published_date": null,
+      "url": "https://www.youtube.com/watch?v=5Hb9GhlDNN8",
+      "source_type": "video_interview",
+      "access_status": "retrieval_blocked_http_429_rate_limit",
+      "artifact_sha256": null,
+      "recorded_claims": [
+        "Claimed quotes about having booked nothing after 2030, agent swarm behavior, and banning recursive self-improvement."
+      ],
+      "central_finding": "Primary interview cited by the video; not retrieved in this run.",
+      "limitations": "HTTP 429 rate limit from yt-dlp; quotes remain unverified against primary interview.",
+      "reproducibility_status": "retrieval_attempted_failed"
+    }
+  ],
+  "independence_note": "All entries are discovery/provenance records. No entry is independently corroborated by Barrot; abstract-only entries were not read in full; primary video sources are mostly forecasts, essays, news reports, or single-lab publications."
+}

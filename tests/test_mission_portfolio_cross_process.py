@@ -58,34 +58,32 @@ def test_mission_round_robin_cursor_recovers_across_fresh_processes(
 ) -> None:
     selected_topics = [
         _topic_id(_select_goal_in_fresh_process(tmp_path))
-        for _ in range(6)
+        for _ in range(10)
     ]
 
     assert selected_topics == [
         "xrp_source_provenance",
         "audio_capability_inventory",
         "continuity_versioned_state_model",
-        "xrp_source_provenance",
-        "audio_capability_inventory",
-        "continuity_versioned_state_model",
-    ]
+        "rsi_capability_inventory",
+        "transmutation_capability_inventory",
+    ] * 2
 
     cursor_path = (
         tmp_path / ".barrot" / "autonomous_tasks" / "mission_portfolio.json"
     )
     cursor = json.loads(cursor_path.read_text(encoding="utf-8"))
-    assert cursor["selection_count"] == 6
-    assert cursor["last_selected_mission_id"] == "long_horizon_continuity_capability_development"
+    assert cursor["selection_count"] == 10
+    assert cursor["last_selected_mission_id"] == "transmutation_skill_synthesis"
     assert [
-        item["mission_id"] for item in cursor["history"][-6:]
+        item["mission_id"] for item in cursor["history"][-10:]
     ] == [
         "xrp_intelligence_prediction_engine",
         "professional_audio_production",
         "long_horizon_continuity_capability_development",
-        "xrp_intelligence_prediction_engine",
-        "professional_audio_production",
-        "long_horizon_continuity_capability_development",
-    ]
+        "recursive_self_improvement",
+        "transmutation_skill_synthesis",
+    ] * 2
 
 
 

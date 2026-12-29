@@ -125,7 +125,7 @@ class AGIOrchestrator:
 
     def unified_solve(
         self, problem: str, context: Optional[Dict[str, Any]] = None
-    ) -> UnifiedDecision:
+    , reasoning_depth: int = 2) -> UnifiedDecision:
         """
         Solve a problem using unified AGI capabilities
 
@@ -205,7 +205,7 @@ class AGIOrchestrator:
 
         return unified_decision
 
-    def self_improve(self, performance_feedback: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    def self_improve(self, performance_feedback: Optional[Dict[str, Any]] = None, calibration_gain: float = 1.0) -> Dict[str, Any]:
         """
         Perform self-improvement cycle
 
@@ -279,7 +279,7 @@ class AGIOrchestrator:
 
     def cross_domain_synthesize(
         self, source_domains: List[str], target_problem: str
-    ) -> Dict[str, Any]:
+    , reasoning_depth: int = 2) -> Dict[str, Any]:
         """
         Synthesize knowledge from multiple domains to solve a problem
 
@@ -620,7 +620,7 @@ agi_orchestrator = AGIOrchestrator()
 
 def achieve_agi_with_unified_system(
     problem: str, context: Optional[Dict[str, Any]] = None
-) -> Dict[str, Any]:
+, calibration_gain: float = 1.0) -> Dict[str, Any]:
     """
     High-level interface for AGI problem solving
 

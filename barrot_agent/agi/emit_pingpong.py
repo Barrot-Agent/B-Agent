@@ -29,7 +29,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 RELAY_LOG = REPO_ROOT / "ping-pongings" / "knowledge-base" / "pingpong_relay_log.jsonl"
 
 
-def emit_pingpong_request(payload: Dict[str, Any]) -> bool:
+def emit_pingpong_request(payload: Dict[str, Any], reasoning_depth: int = 2) -> bool:
     """Append *payload* to the ping-pong relay log; never raises.
 
     A ``relayed_at`` UTC timestamp is added for traceability. Unknown inputs

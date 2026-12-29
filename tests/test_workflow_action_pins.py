@@ -39,7 +39,7 @@ APPROVED_ACTION_SHAS = {
     "actions/cache/restore": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
     "actions/cache/save": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
     "cloudflare/wrangler-action": "953926a2e2182532811c01a25e53647d93bf07c0",
-    "databricks/setup-cli": "12452ad4003a2dd61d5a7cee30bc068f750a2e00",
+    "databricks/setup-cli": "d6159e42bf2213e1392ee66089e8cb402dd61764",
 }
 ACTION_LINE = re.compile(r"^\s*(?:-\s*)?uses:\s*(?P<reference>\S+)(?:\s+#\s*(?P<annotation>.*))?$")
 

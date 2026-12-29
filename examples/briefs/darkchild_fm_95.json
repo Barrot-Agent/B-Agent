@@ -12,10 +12,14 @@
     {"name": "outro", "bars": 4}
   ],
   "parts": [
-    {"name": "drums", "kind": "drums", "sample": "tracks/kits/pd/kick_808.wav"},
-    {"name": "bass", "kind": "bass", "sample": "tracks/kits/pd/squelch_F1.wav"},
-    {"name": "keys", "kind": "keys", "sample": "tracks/kits/pd/harp_F4.wav"},
-    {"name": "lead", "kind": "lead", "sample": "tracks/kits/pd/steelpan_C5.wav"},
+    {"name": "drums", "kind": "drums", "sample": {
+      "kick": "tracks/kits/pd/kick_808.wav",
+      "snare": "tracks/kits/pd/snare_808.wav",
+      "hihat": "tracks/kits/pd/hihat_closed_808.wav"
+    }},
+    {"name": "bass", "kind": "bass", "sample": "tracks/kits/pd/squelch_F1.wav", "sample_root_note": 29},
+    {"name": "keys", "kind": "keys", "sample": "tracks/kits/pd/harp_F4.wav", "sample_root_note": 65},
+    {"name": "lead", "kind": "lead", "sample": "tracks/kits/pd/steelpan_C5.wav", "sample_root_note": 72},
     {"name": "fx", "kind": "fx", "sample": "tracks/kits/pd/logdrum_C.wav"}
   ],
   "reference_family": "darkchild-90s-rnb",

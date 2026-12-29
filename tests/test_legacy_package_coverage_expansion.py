@@ -243,7 +243,7 @@ def test_monetization_legacy_scripts_are_exercised_in_temporary_working_director
 ) -> None:
     package_dir = Path(__file__).resolve().parents[1] / "barrot_agent" / "monetization"
 
-    runpy.run_path(str(package_dir / "grant_generator.py"))
+    runpy.run_path(str(package_dir / "grant_generator.py"), run_name="__main__")
     output = capsys.readouterr().out
     assert "BARROT-Ω GRANT NARRATIVE" in output
     assert "Quantum-Resilient Triad" in output

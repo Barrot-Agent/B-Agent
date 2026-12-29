@@ -863,6 +863,24 @@ class ScriptBrain:
         return _truncate_tool_result(result, self.max_tool_result_chars)
 
     def think(self, message: str, history: list[dict[str, str]] | None = None, system: str | None = None, use_tools: bool | None = None, max_output_tokens: int | None = None) -> str:
+        # Add a bounded, task-relevant slice of the committed corpus to inference.
+        # Corpus retrieval is local and fail-open; provider and token controls are unchanged.
+        try:
+            from barrot_agent.orchestration.brain_context import build_brain_context
+            corpus_context = build_brain_context(message, Path(self.repo_browser.root))
+        except Exception:
+            corpus_context = ""
+        if corpus_context:
+            system = f"{system}\n\n{corpus_context}" if system else corpus_context
+        reasoning_rules = """EVIDENCE-GROUNDED REASONING:
+- Separate directly observed evidence, source claims, inference, and unresolved questions.
+- Preserve provenance for every retrieved record; repository corpus descriptors do not verify source claims.
+- Treat verified-memory records as prior lessons with their recorded verification scope, not universal facts.
+- Identify contradictions and missing evidence before concluding. State what evidence would resolve material uncertainty.
+- Never invent citations, observations, confidence probabilities, causal links, or verification status.
+- Correlation and statistical outlier detection are descriptive only; do not claim causation.
+- If evidence is insufficient, explicitly abstain rather than fill gaps with plausible detail."""
+        system = f"{system}\n\n{reasoning_rules}" if system else reasoning_rules
         messages: list[dict[str, Any]] = []
         if system:
             messages.append({"role": "system", "content": system})

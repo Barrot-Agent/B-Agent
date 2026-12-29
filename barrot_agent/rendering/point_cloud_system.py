@@ -106,7 +106,7 @@ class PointCloudSystem:
         self,
         dataset: str | PointCloudDataset,
         scene: str,
-        max_points: int = 1_000_000,
+        max_points: int = 666_667,
         voxel_size: float = 0.05,
         gpu_render: bool = True,
         generate_sdf: bool = False,

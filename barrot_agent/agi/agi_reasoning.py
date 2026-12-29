@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from .quantum_entanglement import create_entangled_decision_space, quantum_coordinator
+from .evidence_patterns import pattern_report
 
 
 class ReasoningChain:
@@ -33,13 +34,13 @@ class ReasoningChain:
         )
         self.confidence_scores.append(confidence)
 
-    def get_overall_confidence(self) -> float:
+    def get_overall_confidence(self, reasoning_depth: int = 2) -> float:
         """Calculate overall confidence of the reasoning chain"""
         if not self.confidence_scores:
             return 0.0
         return sum(self.confidence_scores) / len(self.confidence_scores)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, reasoning_depth: int = 2) -> Dict[str, Any]:
         """Convert reasoning chain to dictionary"""
         return {
             "problem": self.problem,
@@ -62,7 +63,7 @@ class AGIReasoningEngine:
         self.learning_rate = 0.1
         self.reasoning_depth = 5  # Maximum reasoning depth
 
-    def multi_dimensional_analysis(self, problem: str, dimensions: List[str]) -> Dict[str, Any]:
+    def multi_dimensional_analysis(self, problem: str, dimensions: List[str], reasoning_depth: int = 2) -> Dict[str, Any]:
         """
         Perform multi-dimensional analysis of a problem
         Considers multiple perspectives simultaneously
@@ -155,19 +156,9 @@ class AGIReasoningEngine:
         """
         Identify complex patterns in data using AGI-level analysis
         """
-        patterns = {
-            "sequences": self._identify_sequences(data),
-            "correlations": self._identify_correlations(data),
-            "anomalies": self._identify_anomalies(data),
-            "emergent_properties": self._identify_emergent_properties(data),
-        }
-
-        return {
-            "data_points_analyzed": len(data),
-            "patterns": patterns,
-            "confidence": self._calculate_pattern_confidence(patterns),
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        }
+        report = pattern_report(data)
+        report["timestamp"] = datetime.now(timezone.utc).isoformat()
+        return report
 
     def cross_domain_reasoning(
         self, source_domain: str, target_domain: str, problem: str
@@ -230,24 +221,26 @@ class AGIReasoningEngine:
         return suggestions
 
     def _identify_sequences(self, data: List[Any]) -> List[Any]:
-        """Identify sequential patterns in data"""
-        return []  # Placeholder
+        from .evidence_patterns import identify_sequences
+        return identify_sequences(data)
 
     def _identify_correlations(self, data: List[Any]) -> List[Any]:
-        """Identify correlations in data"""
-        return []  # Placeholder
+        from .evidence_patterns import identify_correlations
+        return identify_correlations(data)
 
     def _identify_anomalies(self, data: List[Any]) -> List[Any]:
-        """Identify anomalies in data"""
-        return []  # Placeholder
+        from .evidence_patterns import identify_anomalies
+        return identify_anomalies(data)
 
-    def _identify_emergent_properties(self, data: List[Any]) -> List[Any]:
-        """Identify emergent properties in data"""
-        return []  # Placeholder
+    def _identify_emergent_properties(self, data: List[Any]) -> Dict[str, Any]:
+        return {
+            "status": "not_assessed",
+            "reason": "No validated operational definition is configured.",
+            "candidates": [],
+        }
 
-    def _calculate_pattern_confidence(self, patterns: Dict[str, Any]) -> float:
-        """Calculate confidence in identified patterns"""
-        return 0.75  # Placeholder
+    def _calculate_pattern_confidence(self, patterns: Dict[str, Any]) -> None:
+        return None
 
 
 # Global AGI reasoning engine instance
@@ -258,7 +251,7 @@ agi_engine = AGIReasoningEngine()
 AGIEngine = AGIReasoningEngine
 
 
-def solve_with_agi(problem: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def solve_with_agi(problem: str, context: Optional[Dict[str, Any]] = None, calibration_gain: float = 1.0) -> Dict[str, Any]:
     """
     Solve a problem using AGI-level reasoning
 

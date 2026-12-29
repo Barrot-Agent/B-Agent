@@ -36,10 +36,17 @@ jobs:
           if [[ -z "$pr_number" ]]; then
             owner="${REPOSITORY%%/*}"
             pr_list="$(gh api "repos/${REPOSITORY}/pulls?state=open&head=${owner}:${REF_NAME}&per_page=100")"
-            if [[ "$(jq 'length' <<< "$pr_list")" == "1" ]]; then
+            pr_count="$(jq 'length' <<< "$pr_list")"
+            if [[ "$pr_count" == "1" ]]; then
               pr_number="$(jq -r '.[0].number' <<< "$pr_list")"
+            elif [[ "$pr_count" == "0" && "${GITHUB_EVENT_NAME:-}" == "push" ]]; then
+              # A branch-creation push can arrive before its pull request exists.
+              # The pull_request event performs the authoritative readiness check.
+              echo "READINESS=NOT_APPLICABLE"
+              echo "No open PR is associated with this integration-branch push; awaiting the pull_request event."
+              exit 0
             else
-              add_blocker "could not resolve exactly one open PR for this branch"
+              add_blocker "expected exactly one open PR for this branch; found ${pr_count}"
             fi
           fi
 
