@@ -58,6 +58,6 @@ jobs:
           mkdir -p results/remote/latest
           kaggle kernels output "$KAGGLE_USERNAME/barrot-worker" -p results/remote/latest || true
           ls -laR results/remote/latest | head -60
-          for f in results/remote/latest/job_done.json results/remote/latest/code/results/*/*.json; do
+          for f in results/remote/latest/job_done.json results/remote/latest/code/.barrot/science/barrett/last_cycle.json results/remote/latest/code/results/*/*.json; do
             [ -f "$f" ] && echo "=== $f ===" && head -c 3000 "$f" && echo
           done || true
