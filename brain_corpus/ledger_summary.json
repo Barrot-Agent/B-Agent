@@ -1,0 +1,30 @@
+{
+  "total_entries": 616,
+  "by_event": {
+    "EXPERIMENT_PROPOSED": 308,
+    "EXPERIMENT_OUTCOME": 308
+  },
+  "by_verdict_or_status": {
+    "PROPOSED": 308,
+    "INCONCLUSIVE": 292,
+    "SUPPORTED": 10,
+    "REJECTED": 6
+  },
+  "top_modules": {
+    "barrot_agent/mcp_sync.py": 40,
+    "barrot_agent/science/sandbox_refiner.py": 32,
+    "barrot_agent/agi/advanced_algorithms.py": 24,
+    "experiments/math_discovery/run_joint_audio_rsi_trial.py": 24,
+    "barrot_agent/agi/agi_orchestrator.py": 22,
+    "barrot_agent/science/barrett_ingest.py": 22,
+    "barrot_agent/ingestion/biomarker_analyzer.py": 20,
+    "barrot_agent/tools/free_image_gen.py": 20,
+    "barrot_agent/agi/agi_reasoning.py": 20,
+    "barrot_agent/rendering/point_cloud_system.py": 20,
+    "barrot_agent/agi/transformative_insights.py": 20,
+    "barrot_agent/agi/evidence_patterns.py": 20,
+    "barrot_agent/rendering/quality_metrics.py": 18,
+    "barrot_agent/agi/quantum_entanglement.py": 18,
+    "barrot_agent/rendering/asset_loader.py": 16
+  }
+}
