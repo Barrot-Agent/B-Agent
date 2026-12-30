@@ -9,11 +9,19 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 def stage1():
-    from barrot_agent.science.barrot_ingest import run_cycle
-    return run_cycle(
-        queries=["feedback loop stability", "contagion network", "threshold transition",
-                 "multi-agent coordination", "recursive self-improvement"],
-        per_page=5, min_isi=0.15, top_n=5, sandbox=False)
+    import json
+    from barrot_agent.science.barrot_ingest import run_cycle, next_queries
+    last = Path(".barrot/science/barrot/last_cycle.json")
+    seed = ["feedback loop stability", "contagion network", "threshold transition",
+            "multi-agent coordination", "recursive self-improvement"]
+    queries = seed
+    if last.exists():
+        try:
+            prev = json.loads(last.read_text())
+            queries = next_queries(prev.get("queries", seed), prev.get("top_pairs", []))
+        except Exception:
+            pass
+    return run_cycle(queries=queries, per_page=5, min_isi=0.15, top_n=5, sandbox=False)
 
 def stage2():
     from barrot_agent.science.sandbox_refiner import SandboxMathRefiner

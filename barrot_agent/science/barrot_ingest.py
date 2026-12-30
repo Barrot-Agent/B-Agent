@@ -229,7 +229,7 @@ def run_cycle(queries, per_page=5, min_isi=0.25, top_n=5, sandbox=False) -> dict
     return summary
 
 def next_queries(queries, pairs):
-    extra = [f"{p['mechanism']} {p['a']['domain']} {p['b']['domain']}" for p in pairs[:5]]
+    extra = [f"{p['mechanism'].replace('_', ' ')} {p['a']['domain']} {p['b']['domain']}" for p in pairs[:5]]
     out = []
     for q in extra + list(queries):
         if q not in out: out.append(q)
