@@ -21,7 +21,7 @@ def stage1():
             queries = next_queries(prev.get("queries", seed), prev.get("top_pairs", []))
         except Exception:
             pass
-    return run_cycle(queries=queries, per_page=5, min_isi=0.15, top_n=5, sandbox=False)
+    return run_cycle(queries=queries, per_page=5, min_isi=0.15, top_n=20, sandbox=False)
 
 def stage2():
     from barrot_agent.science.sandbox_refiner import SandboxMathRefiner
