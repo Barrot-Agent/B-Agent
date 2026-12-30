@@ -1,4 +1,4 @@
-"""Barrett infinite ingest: papers -> claim triples -> ISI cross-domain -> MMI ledger."""
+"""Barrot infinite ingest: papers -> claim triples -> ISI cross-domain -> MMI ledger."""
 from __future__ import annotations
 import argparse, hashlib, json, re, sys, time, urllib.parse, urllib.request
 from dataclasses import dataclass, asdict
@@ -7,8 +7,8 @@ from typing import Any
 from barrot_agent.ingestion.mmi_ledger import MMILedger
 
 ROOT = Path(".")
-BARRETT = ROOT / ".barrot" / "science" / "barrett"
-BARRETT.mkdir(parents=True, exist_ok=True)
+BARROT = ROOT / ".barrot" / "science" / "barrot"
+BARROT.mkdir(parents=True, exist_ok=True)
 LEDGER = ROOT / ".barrot" / "mmi" / "execution_ledger.jsonl"
 
 MECH: dict[str, tuple[str, ...]] = {
@@ -125,7 +125,7 @@ def _abstract(inv) -> str:
 def _openalex(query: str, per_page: int = 5) -> list[dict[str, Any]]:
     params = {"search": query, "per-page": per_page, "mailto": "barrot@localhost"}
     url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "barrot-barrett/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "barrot-barrot/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
@@ -149,7 +149,7 @@ def _openalex(query: str, per_page: int = 5) -> list[dict[str, Any]]:
 def ingest_query(query: str, per_page: int = 5) -> list[Claim]:
     records = _openalex(query, per_page)
     claims: list[Claim] = []
-    with (BARRETT / "corpus.jsonl").open("a", encoding="utf-8") as fh:
+    with (BARROT / "corpus.jsonl").open("a", encoding="utf-8") as fh:
         for rec in records:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             claims.extend(extract_claims(f"{rec['title']}. {rec['abstract']}", rec["domain"], rec["source_id"]))
@@ -176,7 +176,7 @@ def make_hypothesis(pair: dict[str, Any]) -> dict[str, Any]:
     payload = {
         "hypothesis_signature": sig, "hypothesis": text,
         "iv": {"name": "cross_domain", "levels": [a["domain"], b["domain"]]},
-        "domain": "science", "source": "barrett_infinite_ingest",
+        "domain": "science", "source": "barrot_infinite_ingest",
         "mechanism": mech, "isi": pair["isi"], "mas": pair["mas"],
         "semantic_distance": pair["semantic_distance"],
         "provenance": [a["source_id"], b["source_id"]],
@@ -189,7 +189,7 @@ def make_hypothesis(pair: dict[str, Any]) -> dict[str, Any]:
     return payload
 
 def _append_proposal(payload: dict[str, Any]) -> str:
-    for ledger, tag in ((LEDGER, "main"), (BARRETT / "barrett_mmi.jsonl", "barrett")):
+    for ledger, tag in ((LEDGER, "main"), (BARROT / "barrot_mmi.jsonl", "barrot")):
         try:
             MMILedger(ledger).append("EXPERIMENT_PROPOSED", payload)
             return tag
@@ -213,7 +213,7 @@ def run_cycle(queries, per_page=5, min_isi=0.25, top_n=5, sandbox=False) -> dict
         if len(deduped) >= top_n:
             break
     proposals = [make_hypothesis(p) for p in deduped]
-    with (BARRETT / "proposals.jsonl").open("a", encoding="utf-8") as fh:
+    with (BARROT / "proposals.jsonl").open("a", encoding="utf-8") as fh:
         for p in proposals:
             fh.write(json.dumps(p, ensure_ascii=False) + "\n")
             _append_proposal(p)
@@ -225,7 +225,7 @@ def run_cycle(queries, per_page=5, min_isi=0.25, top_n=5, sandbox=False) -> dict
             summary["sandbox"] = run_sandboxed_flywheel(workspace=str(ROOT), max_cycles=1, base_trials=5, promote=False)
         except Exception as exc:
             summary["sandbox_error"] = str(exc)
-    (BARRETT / "last_cycle.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
+    (BARROT / "last_cycle.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     return summary
 
 def next_queries(queries, pairs):
@@ -236,7 +236,7 @@ def next_queries(queries, pairs):
     return out[:12]
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Barrett infinite ingest / cross-domain loop")
+    ap = argparse.ArgumentParser(description="Barrot infinite ingest / cross-domain loop")
     ap.add_argument("--queries", default="feedback loop stability, contagion network, threshold transition")
     ap.add_argument("--cycles", type=int, default=1, help="0 = infinite")
     ap.add_argument("--per-page", type=int, default=5)
