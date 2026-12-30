@@ -22,12 +22,12 @@ def _fetch_arxiv_signals(max_results: int = 12) -> list[dict]:
         "(cat:math.NT OR cat:math.AP OR cat:physics.gen-ph OR cat:cs.AI) AND "
         "(Riemann OR \"Navier-Stokes\" OR \"Millennium\" OR \"breakthrough\" OR \"reasoning\")"
     )
-    url = f"https://arxiv.org{query}&sortBy=submittedDate&sortOrder=descending&max_results={max_results}"
+    url = f"https://export.arxiv.org/api/query?search_query={query}&sortBy=submittedDate&sortOrder=descending&max_results={max_results}"
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BarrotAgent/3.0"}), timeout=15) as resp:
             xml_data = resp.read()
         root = ET.fromstring(xml_data)
-        ns = {"atom": "http://w3.org"}
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
         items = []
         for entry in root.findall("atom:entry", ns):
             title = " ".join((entry.findtext("atom:title", default="", namespaces=ns)).split())
