@@ -1,35 +1,35 @@
 # Barrot — Repository State
 
-> **Current reconciliation — 2026-12-28; main HEAD `7e0ca8975f8ea016a6225b187b75e7fd1dc20d24`.**
+> **Current reconciliation — 2026-12-30; main HEAD `4b5a45c72b414be3adb2656abb61192f9f681e18`.**
 >
-> This current section supersedes the historical inventory below wherever it conflicts. The remainder was last substantively audited on 2026-11-27 and is not a current-main inventory.
+> This section is authoritative for current status. The historical inventory below is retained unchanged and must not be treated as current where it conflicts with this reconciliation.
 >
-> **Canonical contract:** Current `AGENTS.md` defines exactly five co-equal priority-1 missions: XRP intelligence/prediction, professional audio, long-horizon continuity, RSI/AGI, and transmutation. V3, MMI and CAC-001 are shared foundations, not additional missions.
+> **Canonical contract:** `AGENTS.md` defines exactly five co-equal primary missions: XRP intelligence/prediction, professional audio, long-horizon continuity, RSI/AGI, and transmutation. Barrot V3, MMI and CAC-001 are shared foundations, not additional missions.
 >
 > **Verified current-main evidence**
 >
-> - Latest commit visible in main history: `7e0ca8975f8ea016a6225b187b75e7fd1dc20d24` (2026-12-27, feat(qc-receipt): WAV quality receipt with hash-chained ledger).
-> - Prior visible main evidence at `0bdb04cb8630d37b2383535cb920f7a25bd528c7` (2026-12-25, Barrett infinite ingest).
-> - New `barrot_agent/science/barrett_ingest.py`: OpenAlex retrieval, claim extraction, mechanism classification, cross-domain scoring and MMI proposal registration. Treat as initial implementation, not validated scientific discovery or generalizable transfer.
-> - Open PR listing as of 2026-12-28: #1787 (large draft/non-mergeable research, evidence-ledger and transmutation work) and #1727 (audio sample rendering and rights receipts; explicitly superseded source). Preserve; do not merge wholesale. #1806 (prior docs reconcile) is closed in favor of this clean recreation.
-> - PR #1785 merged 2026-12-23, then commit `52cc39911e3b4cfc281d8f1258210574c96aebd9` reverted it. Current main again contains scheduled workflows with write-capable behavior. Effective branch protection was not inspected; do not claim it was bypassed.
-> - `docs/WORKFLOW_AUDIT_2026-12-23.md` is stale where it describes PR #1785 as pending/awaiting merge. Re-audit workflow counts before relying on them.
+> - Main HEAD: `4b5a45c72b414be3adb2656abb61192f9f681e18`, commit dated 2026-12-29 23:17:54 UTC: `fix(cognition): use HTTPS and User-Agent for live arXiv API fetch (#1822)`.
+> - PR #1821 merged 2026-12-29 13:32:23 UTC, merge commit `720bb396b165916863d92271baa08f034b99854d`. Scheduled PR auto-merge is quarantined with no permissions and an inert job. Scheduled discovery is read-only, disables checkout credential persistence, runs with `promote=False`, and retains outputs as workflow artifacts. The force-push, scheduled release publication, and branch persistence were removed.
+> - PR #1821 exact PR-head checks recorded: CI #8889 passed; Dependency Audit #6331 passed; Money audit #1908 passed; Conflict Integrity #1680 passed; Gated Merge #13819 passed. Pull Request Resolver #161 failed; the merge commit was nevertheless recorded by GitHub. No review records were returned. Do not describe the resolver as passed.
+> - PR #1822 merged with main HEAD `4b5a45c72b414be3adb2656abb61192f9f681e18`. CI #8894 passed and Barrot Auto PR #649 passed. Dependency Audit #6336 failed because `bleach 6.4.0` was reported vulnerable under `GHSA-g75f-g53v-794x` in `requirements-integrations.txt`, `legacy/requirements_legacy.txt`, and the `integrations` optional dependency group. Root runtime, development, Hugging Face Space, and base PEP 621 dependency audits passed; other manifest audits shown in the run passed. This is the current dependency-security blocker.
+> - Current scheduled workflow source was re-fetched from main: `barrot-pr-automerge.yml` has no schedule, `permissions: {}`, and an inert job; `continuous-discovery-flywheel.yml` has `contents: read`, `persist-credentials: false`, `promote=False`, artifact output, and no repository push or release step.
+> - Current open PR search returned #1787 (large evidence-ledger/research/transmutation work; preserve and do not merge wholesale) and #1727 (draft, explicitly superseded by audio successor #1728; preserve until successor reconciliation).
 >
 > **Five-mission status and next milestones**
 >
-> 1. **XRP intelligence:** components and scheduled ingestion exist; no current forecast calibration or shadow-evaluation acceptance was established in this run. Next: inspect latest ingestion receipts, source independence and chronological evaluation artifacts. Cost: repository/data inspection; no external spend.
-> 2. **Professional audio:** production/QC implementation exists; #1727 remains open as superseded source for brief-declared WAV samples and rights receipts. No complete owner-accepted deliverable verified. Next: inspect against current engine, rights provenance, aligned exports and listening acceptance. Cost: render/analysis compute.
-> 3. **Continuity:** current operating contract exists; repository inventory is being reconciled by this document. Next: prove fresh-process recovery using existing tests. Cost: test compute.
-> 4. **RSI / AGI:** bounded experiment/verification infrastructure exists; no independent held-out generalization result verified. Next: frozen baseline plus adversarial evaluation. Cost: test compute.
-> 5. **Transmutation:** `barrett_ingest.py` is implemented and committed; its first dry run disclosed weak fragment claims. Next: claim-completeness checks, source-level deduplication and unfamiliar-domain transfer tests. Cost: public OpenAlex retrieval and local test compute.
+> 1. **XRP intelligence:** ingestion and forecast infrastructure exist; no current calibration or shadow-evaluation acceptance established in this reconciliation. Next: inspect latest source receipts, independence and chronological evaluation artifacts. Cost: repository/data inspection; no external spend.
+> 2. **Professional audio:** production and QC implementation exists; no owner-accepted complete deliverable established here. PR #1727 remains a preserved superseded source record. Next: reconcile audio successor artifacts, sample rights, aligned exports and listening acceptance. Cost: render/analysis compute.
+> 3. **Continuity:** canonical `AGENTS.md` exists and this current-state section is reconciled to main. Next: prove fresh-process recovery and conflict-safe state restoration. Cost: test compute.
+> 4. **RSI / AGI:** bounded experiment and verification infrastructure exists; no independent held-out generalization result established here. Next: frozen baseline plus adversarial evaluation. Cost: test compute.
+> 5. **Transmutation:** `barrot_agent/science/barrett_ingest.py` is implemented and committed; claim extraction and cross-domain scoring remain provisional. Next: claim completeness, source-level deduplication and unfamiliar-domain transfer tests. Cost: public-source retrieval and local test compute.
 >
-> **Shared foundation map:** V3 = execution/orchestration/safety/provenance/verification/governance; MMI = shared ingestion/provenance method; CAC-001 = shared cognitive architecture. No sixth mission.
+> **Shared foundation map:** V3 = execution/orchestration/safety/provenance/verification/governance; MMI = shared ingestion/provenance methodology; CAC-001 = shared cognitive architecture. No sixth mission.
 >
-> **Platform map:** `AGENTS.md` states GitHub, Docling and SearXNG declarations do not prove live connectivity; Barrot's own GitHub MCP authentication is unverified; Docling and local SearXNG are not documented as launched/tested. External inference providers are not declared in `opencode.json`.
+> **Platform map:** `AGENTS.md` distinguishes configured declarations from verified connectivity. GitHub connector access was exercised in this run; this does not prove Barrot's own OpenCode GitHub MCP authentication. Docling, local SearXNG and external inference-provider connections remain unverified unless separately tested.
 >
-> **Next executable task:** isolate a security correction on a branch: quarantine scheduled auto-merge; make scheduled discovery read-only/artifact-backed; eliminate force-push persistence; retain regression tests. Inspect effective rules and exact-head checks before merge. No direct main edits or shared-history rewrites.
+> **Next executable task:** resolve the current `bleach 6.4.0` advisory in the affected integration and legacy manifests and the `pyproject.toml` integrations extra. First inspect the dependency constraints and compatibility, choose the smallest patched compatible version, update all affected declarations/lock records if present, run focused dependency resolution and the complete dependency audit, then commit and push on an isolated branch. Do not suppress or ignore `GHSA-g75f-g53v-794x` to manufacture a pass.
 >
-> **Completed investigation ledger:** five-mission contract present in current `AGENTS.md`; #1785 merged then reverted; current scheduled workflows retain write-capable behavior; open PRs #1787/#1727; this PR is a clean recreation of the #1806 docs reconcile against current main.
+> **Completed investigation ledger:** five-mission contract confirmed in `AGENTS.md`; PR #1821 security correction merged and current workflow files reverified; PR #1822 merged with HTTPS/User-Agent arXiv fetch correction; latest dependency audit failure isolated to vulnerable Bleach 6.4.0 in integration/legacy manifests and integrations extra; open PRs #1787 and #1727 preserved.
 >
 > ---
 >
