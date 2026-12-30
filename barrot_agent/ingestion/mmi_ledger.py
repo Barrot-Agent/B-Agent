@@ -2,12 +2,28 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from hashlib import sha256
+import fcntl
 import json
 from pathlib import Path
 from typing import Any
 
 
 GENESIS_HASH = "0" * 64
+
+
+
+def _locked(method):
+    import functools
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        lock_path = self.path.parent / (self.path.name + ".lock")
+        with lock_path.open("w") as lf:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+            try:
+                return method(self, *args, **kwargs)
+            finally:
+                fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+    return wrapper
 
 
 class MMILedger:
@@ -60,6 +76,7 @@ class MMILedger:
 
         return True
 
+    @_locked
     def append(
         self,
         event: str,
