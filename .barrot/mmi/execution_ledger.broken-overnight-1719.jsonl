@@ -1,0 +1,1 @@
+{"event": "RESET", "payload": {"note": "reset after re-corruption 2026-12-30"}, "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000", "record_hash": "6138a68e45144d5c47133bdaaf70eb6dd5324b489702f1170cfe0c4c3efdec87", "result_hash": null, "source_id": null, "timestamp": "2026-12-30T22:17:28.550464+00:00"}
