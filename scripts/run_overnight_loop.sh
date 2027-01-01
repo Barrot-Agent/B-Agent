@@ -22,5 +22,8 @@ while true; do
         --out brain_corpus/bds_batch_synthesis.json >> "$LOG" 2>&1 || true
     fi
   fi
+  if [ "${BARROT_BRIDGESYNC_ENABLED:-1}" = "1" ] && [ -f "scripts/bridge_sync_watcher.py" ]; then
+    python3 scripts/bridge_sync_watcher.py --once >> "$LOG" 2>&1 || true
+  fi
   sleep 1800
 done
