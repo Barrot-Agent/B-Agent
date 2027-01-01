@@ -12,6 +12,8 @@ ROOT_DIR = str(Path(__file__).resolve().parents[1])
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
+from barrot_agent.inbound.gate import Source
+from barrot_agent.inbound.intake import admit
 from barrot_agent.repo_state_corroborator import RepoStateCorroborator
 
 GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
@@ -741,6 +743,19 @@ def main():
         or os.getenv("ASK_BARROT_QUESTION", "").strip()
         or DEFAULT_QUESTION
     )
+
+    admission = admit(
+        question,
+        source=Source.OPERATOR,
+        received_from="scripts/ask_barrot.py",
+        record_dir=Path(ROOT_DIR) / "results" / "transmutation",
+        repo_root=Path(ROOT_DIR),
+        allow_duplicate=True,
+    )
+    if not admission.allowed:
+        print(admission.refusal())
+        raise SystemExit(2)
+    print(f"Transmutation {admission.request_id} recorded: {admission.record_path}")
 
     memory_entries = load_recent_memory()
     system = (
