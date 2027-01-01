@@ -251,7 +251,11 @@ def run_convergence(bundle: Mapping[str, Any]) -> dict[str, Any]:
         verified = True
         error = ""
         try:
-            exec(hypothesis["python_assertion"], {"__builtins__": {}}, dict(by_node))  # noqa: S102 - generated assertion over local node objects
+            exec(
+                hypothesis["python_assertion"],
+                {"__builtins__": {"set": set, "__import__": __import__, "locals": locals}},
+                dict(by_node),
+            )  # noqa: S102 - generated assertion over local node objects
         except Exception as exc:  # noqa: BLE001 - report, never crash the run
             verified = False
             error = type(exc).__name__
