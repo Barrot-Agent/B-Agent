@@ -122,9 +122,18 @@
       "HypothesisFormalizer.formalize(candidate_link, source_a_node, source_b_node)"
     ],
     "barrot_agent/analysis/math_pattern_miner.py": [
-      "wl_hash(node, all_nodes, depth=3)",
+      "_sha(text)",
+      "_initial_hashes(all_nodes)",
+      "wl_hash(node, all_nodes, depth)",
+      "_jaccard(left, right)",
+      "_structural_tokens(type_signature)",
+      "_dependency_hashes(node, all_nodes, hash_cache)",
+      "_similarity(node_a, node_b, all_nodes, hash_cache)",
       "structural_similarity(node_a, node_b, all_nodes)",
-      "mine_patterns(nodes, threshold=SIMILARITY_THRESHOLD)"
+      "_shared_structure(shared_deps, shared_tokens)",
+      "_candidate_pairs(graph, ordered_ids)",
+      "mine_patterns(nodes, threshold)",
+      "adaptive_wl_hash(nodes, fast_depth, deep_depth)"
     ],
     "barrot_agent/analysis/news_sentiment.py": [
       "SentimentResult.available()",
@@ -337,8 +346,9 @@
       "holding(relations)"
     ],
     "barrot_agent/cognition/relativistic_perception.py": [
-      "MultiSynchronousRelativisticPerceptionEngine.lorentz_dilation(latency_seconds, scale_seconds, max_beta=0.99)",
-      "MultiSynchronousRelativisticPerceptionEngine.synchronize(observations, synchrony_scale=1.0)"
+      "MultiSynchronousRelativisticPerceptionEngine.lorentz_dilation(latency_seconds, scale_seconds, max_beta)",
+      "MultiSynchronousRelativisticPerceptionEngine.synchronize(observations, synchrony_scale)",
+      "synchronize_with_consensus_feedback(engine, observations, micro_scale_cutoff, synchrony_scale)"
     ],
     "barrot_agent/cognition/repo_scan.py": [
       "ScanFinding.to_dict()",
@@ -1911,9 +1921,10 @@
       "run_continuous_discovery_cycle(workspace='.', n_trials=30)"
     ],
     "barrot_agent/science/sandbox_refiner.py": [
-      "SandboxMathRefiner.refine_policy(base_trials=25, target_moe=0.12)",
-      "SandboxMathRefiner.execute(max_cycles=2, base_trials=25, promote=True)",
-      "run_sandboxed_flywheel(workspace='.', max_cycles=3, base_trials=25, promote=True)"
+      "_tree_digest(root, ignore_prefixes)",
+      "SandboxMathRefiner.refine_policy(base_trials, target_moe)",
+      "SandboxMathRefiner.execute(max_cycles, base_trials, promote)",
+      "run_sandboxed_flywheel(workspace, max_cycles, base_trials, promote)"
     ],
     "barrot_agent/smart_agent.py": [
       "PlanStep.to_dict()",
