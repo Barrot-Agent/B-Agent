@@ -132,3 +132,8 @@ memory-bundles/*.tar.gz
 
 kaggle/worker/build/
 results/remote/
+.barrot/mmi/execution_ledger.jsonl
+sandbox/rsi_run/
+
+.barrot/mmi/
+sandbox/polyglot_python/polyglot-benchmark/

@@ -1,0 +1,2131 @@
+{
+  "domain": "Live Repository File Tree & Verified Signatures",
+  "description": "Exact verified Python modules, classes, methods, and default arguments in barrot_agent.",
+  "module_count": 307,
+  "modules": {
+    "barrot_agent/agi/advanced_algorithms.py": [
+      "AlgorithmicOptimizer.register_algorithm(name, func, complexity='O(n)', calibration_gain=1.0)",
+      "AlgorithmicOptimizer.optimize_execution(algorithm_name, calibration_gain=1.0)",
+      "AlgorithmicOptimizer.parallel_optimization(tasks, max_workers=4)",
+      "AlgorithmicOptimizer.adaptive_complexity_analysis(algorithm, input_sizes, reasoning_depth=2)",
+      "AlgorithmicOptimizer.dynamic_algorithm_selection(problem_type, data_characteristics)",
+      "AlgorithmicOptimizer.computational_efficiency_score(algorithm_name)",
+      "AlgorithmicOptimizer.resource_allocation_optimizer(tasks, available_resources)",
+      "AlgorithmicOptimizer.get_optimization_report()",
+      "PerformanceMonitor.track_metric(metric_name, value)",
+      "PerformanceMonitor.get_performance_summary()",
+      "optimize_algorithm(name, complexity='O(n)', calibration_gain=1.0)"
+    ],
+    "barrot_agent/agi/agi_orchestrator.py": [
+      "AGIOrchestrator.unified_solve(problem, context=None, reasoning_depth=2)",
+      "AGIOrchestrator.self_improve(performance_feedback=None, calibration_gain=1.0)",
+      "AGIOrchestrator.cross_domain_synthesize(source_domains, target_problem, reasoning_depth=2)",
+      "AGIOrchestrator.autonomous_enhance(capability)",
+      "AGIOrchestrator.integrate_new_knowledge(knowledge)",
+      "AGIOrchestrator.get_agi_status()",
+      "AGIOrchestrator.get_agi_capabilities_report()",
+      "AGIOrchestrator.continuous_improvement_cycle(iterations=1)",
+      "achieve_agi_with_unified_system(problem, context=None, calibration_gain=1.0)"
+    ],
+    "barrot_agent/agi/agi_reasoning.py": [
+      "ReasoningChain.add_step(reasoning, confidence=0.8)",
+      "ReasoningChain.get_overall_confidence(reasoning_depth=2)",
+      "ReasoningChain.to_dict(reasoning_depth=2)",
+      "AGIReasoningEngine.multi_dimensional_analysis(problem, dimensions, reasoning_depth=2)",
+      "AGIReasoningEngine.recursive_problem_decomposition(problem, depth=0)",
+      "AGIReasoningEngine.adaptive_learning(experience, outcome)",
+      "AGIReasoningEngine.meta_cognitive_reflection(reasoning_chain)",
+      "AGIReasoningEngine.advanced_pattern_recognition(data)",
+      "AGIReasoningEngine.cross_domain_reasoning(source_domain, target_domain, problem)",
+      "solve_with_agi(problem, context=None, calibration_gain=1.0)"
+    ],
+    "barrot_agent/agi/emit_pingpong.py": [
+      "emit_pingpong_request(payload, reasoning_depth=2)"
+    ],
+    "barrot_agent/agi/evidence_patterns.py": [
+      "identify_sequences(data, reasoning_depth=2)",
+      "identify_correlations(data, reasoning_depth=3)",
+      "identify_anomalies(data, reasoning_depth=2)",
+      "pattern_report(data, reasoning_depth=2)"
+    ],
+    "barrot_agent/agi/quantum_entanglement.py": [
+      "QuantumState.entangle(other_state, calibration_gain=1.0)",
+      "QuantumState.collapse()",
+      "QuantumEntanglementCoordinator.create_quantum_state(state_id, possibilities)",
+      "QuantumEntanglementCoordinator.entangle_states(state_id1, state_id2)",
+      "QuantumEntanglementCoordinator.collapse_state(state_id)",
+      "QuantumEntanglementCoordinator.ping_pong_quantum_process(task, quantum_states)",
+      "QuantumEntanglementCoordinator.get_system_status()",
+      "initialize_quantum_entanglement(calibration_gain=1.0)",
+      "create_entangled_decision_space(decision_id, options, calibration_gain=1.0)",
+      "quantum_optimize(problem, solution_space, calibration_gain=1.0)"
+    ],
+    "barrot_agent/agi/transformative_insights.py": [
+      "TransformativeInsightsEngine.acquire_data(content, source, category, metadata=None, reasoning_depth=2)",
+      "TransformativeInsightsEngine.acquire_bulk_data(data_items, calibration_gain=1.0)",
+      "TransformativeInsightsEngine.identify_patterns(fragment_ids=None)",
+      "TransformativeInsightsEngine.detect_convergence(fragment_ids=None)",
+      "TransformativeInsightsEngine.track_evolution(fragment_id, new_state)",
+      "TransformativeInsightsEngine.detect_transcendence(insight_ids=None)",
+      "TransformativeInsightsEngine.generate_epiphany(context=None)",
+      "TransformativeInsightsEngine.synthesize_insights(fragment_ids=None)",
+      "TransformativeInsightsEngine.realize_insights(insight_ids=None)",
+      "TransformativeInsightsEngine.comprehensive_analysis()",
+      "TransformativeInsightsEngine.export_analysis(filepath='transformative_insights_analysis.json')",
+      "acquire_transformative_data(content, source, category, metadata=None, calibration_gain=1.0)"
+    ],
+    "barrot_agent/analysis/character_capability_analyzer.py": [
+      "Character.to_dict()",
+      "sanitize_name(name, separator='_')",
+      "CharacterCapabilityAnalyzer.add_character(character)",
+      "CharacterCapabilityAnalyzer.analyze_capability_transformations(character)",
+      "CharacterCapabilityAnalyzer.suggest_similar_characters(character)",
+      "CharacterCapabilityAnalyzer.generate_markdown_profile(character)",
+      "CharacterCapabilityAnalyzer.save_character_profile(character)",
+      "CharacterCapabilityAnalyzer.generate_summary_report()",
+      "CharacterCapabilityAnalyzer.export_to_json(output_file)",
+      "create_character_database()",
+      "main()"
+    ],
+    "barrot_agent/analysis/character_figure_search.py": [
+      "CharacterFigureDatabase.search(query='', genre=None, capability_type=None)",
+      "CharacterFigureDatabase.get_all_genres()",
+      "CharacterFigureDatabase.get_all_capability_types()",
+      "CharacterFigureDatabase.export_character(character)",
+      "CharacterFigureDatabase.export_all()",
+      "CapabilityTransformer.transform_capability(capability)",
+      "CapabilityPermutator.combine_capabilities(cap1, cap2)",
+      "CapabilityPermutator.augment_for_research(capability, research_domain)",
+      "CapabilityPermutator.generate_capability_matrix(characters)",
+      "main()"
+    ],
+    "barrot_agent/analysis/email_analyzer.py": [
+      "EmailAnalyzer.analyze_email(email_data)",
+      "EmailAnalyzer.analyze_batch(emails)",
+      "EmailAnalyzer.get_analysis_history()",
+      "EmailAnalyzer.export_analysis_report(filepath='email_analysis_report.json')",
+      "analyze_email(email_data)",
+      "analyze_emails(emails)"
+    ],
+    "barrot_agent/analysis/epigenetic_reprogramming_engine.py": [
+      "FactorInteractionMatrix.synergy(factors)",
+      "SafetyAnalyzer.assess(protocol, factors)",
+      "CellTypeOptimizer.score_factor_set(cell_type, factors)",
+      "EpigeneticReprogrammingEngine.optimize_protocol(target_cell_type, max_risk=5.0)"
+    ],
+    "barrot_agent/analysis/math_corpus_parser.py": [
+      "is_boilerplate_dependency(dependency)",
+      "filter_boilerplate_dependencies(dependencies)",
+      "load_math_nodes(file_path)"
+    ],
+    "barrot_agent/analysis/math_hypothesis_formalizer.py": [
+      "HypothesisFormalizer.formalize(candidate_link, source_a_node, source_b_node)"
+    ],
+    "barrot_agent/analysis/math_pattern_miner.py": [
+      "_sha(text)",
+      "_initial_hashes(all_nodes)",
+      "wl_hash(node, all_nodes, depth)",
+      "_jaccard(left, right)",
+      "_structural_tokens(type_signature)",
+      "_dependency_hashes(node, all_nodes, hash_cache)",
+      "_similarity(node_a, node_b, all_nodes, hash_cache)",
+      "structural_similarity(node_a, node_b, all_nodes)",
+      "_shared_structure(shared_deps, shared_tokens)",
+      "_candidate_pairs(graph, ordered_ids)",
+      "mine_patterns(nodes, threshold)",
+      "adaptive_wl_hash(nodes, fast_depth, deep_depth)"
+    ],
+    "barrot_agent/analysis/news_sentiment.py": [
+      "SentimentResult.available()",
+      "signal_from_score(score)",
+      "fetch_headlines(url=RSS_FEEDS[0])",
+      "parse_headlines(xml_text)",
+      "classify_headlines(headlines)",
+      "classify_xrp_sentiment()"
+    ],
+    "barrot_agent/analysis/score_to_signal.py": [
+      "score_to_unit(score)"
+    ],
+    "barrot_agent/analysis/sindy_video_pipeline.py": [
+      "EpisodeState.to_dict()",
+      "EpisodeState.from_dict(cls, d)",
+      "SindyVideoPipeline.get_state(episode_number)",
+      "SindyVideoPipeline.queue_episode(episode_number)",
+      "SindyVideoPipeline.render_episode(episode_number)",
+      "SindyVideoPipeline.get_video_path(episode_number)",
+      "SindyVideoPipeline.all_states()",
+      "SindyVideoPipeline.reset_episode(episode_number)"
+    ],
+    "barrot_agent/analysis/vision_pipeline.py": [
+      "GraniteVisionPipeline.load()",
+      "GraniteVisionPipeline.run(prompt, images=None, max_new_tokens=INFERENCE_CONFIG['max_new_tokens'], do_sample=INFERENCE_CONFIG['do_sample'])",
+      "GraniteVisionPipeline.extract_features(prompt, images=None)",
+      "GraniteVisionPipeline.chat(conversation, images=None, max_new_tokens=INFERENCE_CONFIG['max_new_tokens'])",
+      "GraniteVisionPipeline.model_info()"
+    ],
+    "barrot_agent/analysis/xrp_telemetry_matrix.py": [],
+    "barrot_agent/audio_evaluation.py": [
+      "create_level_matched_comparison(baseline_mix_path, candidate_mix_path, destination_dir)"
+    ],
+    "barrot_agent/barrot_brain.py": [
+      "GitHubAppAuth.get_token()",
+      "GitHubAppAuth.ready()",
+      "BarrotBrain.think(message, history=None, system=None)",
+      "BarrotBrain.backend_name()",
+      "main()"
+    ],
+    "barrot_agent/capability_synthesis/catalog.py": [
+      "CatalogEntry.to_dict()",
+      "DependencyProbe.to_dict()",
+      "CapabilityCatalog.register(spec)",
+      "CapabilityCatalog.register_many(specs)",
+      "CapabilityCatalog.spec(capability_id)",
+      "CapabilityCatalog.refresh()",
+      "CapabilityCatalog.lookup(capability_id)",
+      "CapabilityCatalog.entries()",
+      "CapabilityCatalog.classify_dependency(dependency_id)",
+      "CapabilityCatalog.probe_dependency(dependency_id)"
+    ],
+    "barrot_agent/capability_synthesis/engine.py": [
+      "AcquisitionResult.to_dict()",
+      "CapabilitySynthesizer.synthesize(requirement)"
+    ],
+    "barrot_agent/capability_synthesis/learning.py": [
+      "SynthesisLearningLedger.read_all()",
+      "SynthesisLearningLedger.history(capability_id)",
+      "SynthesisLearningLedger.append_report(report)",
+      "SynthesisLearningLedger.preferred_strategy(capability_id, candidates)",
+      "SynthesisLearningLedger.improvement_for(capability_id)",
+      "SynthesisLearningLedger.record_verified_lesson(report)"
+    ],
+    "barrot_agent/capability_synthesis/models.py": [
+      "TestCommand.display()",
+      "TestCommand.to_dict()",
+      "CommandEvidence.sandbox_enforced()",
+      "CommandEvidence.to_dict()",
+      "CapabilityRecipe.to_dict()",
+      "CapabilityRequirement.to_dict()",
+      "DependencyResolution.to_dict()",
+      "CapabilityResolution.verified()",
+      "CapabilityResolution.to_dict()",
+      "SynthesisReport.resolved()",
+      "SynthesisReport.verified()",
+      "SynthesisReport.canonical()"
+    ],
+    "barrot_agent/capability_synthesis/sandbox.py": [
+      "SandboxCapabilities.missing_controls()",
+      "SandboxCapabilities.to_dict()",
+      "ResolvedCommand.to_dict()",
+      "resolve_executable(name)",
+      "validate_test_command(command)",
+      "clean_environment(home, tmpdir)",
+      "bounded_run(argv)",
+      "SandboxBackend.probe()",
+      "SandboxBackend.run_test(command)",
+      "default_sandbox()",
+      "reset_default_sandbox()"
+    ],
+    "barrot_agent/capability_synthesis/security.py": [
+      "SecurityFinding.to_dict()",
+      "SecurityAudit.passed()",
+      "SecurityAudit.failures()",
+      "SecurityAudit.with_finding(finding)",
+      "SecurityAudit.to_dict()",
+      "audit_verification()"
+    ],
+    "barrot_agent/capability_synthesis/skills.py": [
+      "SkillInstallation.to_dict()",
+      "SkillInstaller.install()"
+    ],
+    "barrot_agent/cinematic/asset_registry.py": [
+      "AssetRegistry.register(name, asset_type, source, metadata=None)",
+      "AssetRegistry.approve(asset_id)",
+      "AssetRegistry.find(asset_type=None)"
+    ],
+    "barrot_agent/cinematic/character_registry.py": [
+      "CharacterRegistry.register(name, attributes=None)",
+      "CharacterRegistry.get(name)",
+      "CharacterRegistry.update_attribute(name, attribute, value, scene_id=None)",
+      "CharacterRegistry.validate(name, proposed_attributes)",
+      "CharacterRegistry.all_characters()"
+    ],
+    "barrot_agent/cinematic/continuity_engine.py": [
+      "ContinuityEngine.record(scene_id, subject, attribute, value)",
+      "ContinuityEngine.check(scene_id, subject, attribute, proposed_value, allow_change=False)",
+      "ContinuityEngine.validate_scene(scene_id, assertions)",
+      "ContinuityEngine.ledger()",
+      "ContinuityEngine.verify_integrity()"
+    ],
+    "barrot_agent/cinematic/production_pipeline.py": [
+      "ProductionPipeline.start_project(name, premise, metadata=None)",
+      "ProductionPipeline.add_scene()",
+      "ProductionPipeline.add_shot()",
+      "ProductionPipeline.production_status()",
+      "ProductionPipeline.export_plan()",
+      "ProductionPipeline.save_plan(path=None)"
+    ],
+    "barrot_agent/cinematic/project_manager.py": [
+      "CinematicProject.to_dict()",
+      "ProjectManager.create_project(name, premise, metadata=None)",
+      "ProjectManager.project_path(name)",
+      "ProjectManager.save_project(project)",
+      "ProjectManager.load_project(name)"
+    ],
+    "barrot_agent/cinematic/scene_planner.py": [
+      "ScenePlanner.create_scene(number, title, location, time_of_day, purpose, characters=None, action='', dialogue_summary='', continuity_assertions=None)",
+      "ScenePlanner.get(number)",
+      "ScenePlanner.timeline()"
+    ],
+    "barrot_agent/cinematic/shot_director.py": [
+      "ShotDirector.create_shot(scene_id, number, framing, camera_movement, action, lighting='', audio='', visual_effects='', generation_notes=None)",
+      "ShotDirector.for_scene(scene_id)",
+      "ShotDirector.generation_prompt(shot)"
+    ],
+    "barrot_agent/cinematic/story_bible.py": [
+      "StoryBible.set_fact(key, value, source='creative-development', locked=False, override=False)",
+      "StoryBible.get_fact(key, default=None)",
+      "StoryBible.facts()",
+      "StoryBible.contradictions(proposed)"
+    ],
+    "barrot_agent/cognition/ambiguity.py": [
+      "Interpretation.to_dict()",
+      "MissingInformation.to_dict()",
+      "Conflict.to_dict()",
+      "AmbiguityAssessment.is_blocking()",
+      "AmbiguityAssessment.to_dict()",
+      "assess_ambiguity(instruction)",
+      "record_ambiguity(state, assessment)",
+      "CompoundRecord.blocking_missions()",
+      "CompoundRecord.to_dict()",
+      "compound_assessments(pairs)",
+      "record_compound(state, record)"
+    ],
+    "barrot_agent/cognition/calibration.py": [
+      "CalibrationModel.fitted()",
+      "CalibrationModel.predict(confidence)",
+      "CalibrationModel.fit(pairs)",
+      "CalibrationModel.score(pairs)",
+      "CalibrationModel.to_dict()",
+      "CalibrationModel.from_dict(cls, payload)",
+      "CalibrationModel.save(path)",
+      "CalibrationModel.load(cls, path)"
+    ],
+    "barrot_agent/cognition/cycle.py": [
+      "CognitiveCycle.observe()",
+      "CognitiveCycle.infer()",
+      "CognitiveCycle.predict()",
+      "CognitiveCycle.remember(text, source)",
+      "CognitiveCycle.consider_ambiguity(instruction)",
+      "CognitiveCycle.compound_ambiguities(pairs)",
+      "CognitiveCycle.retrieve(query)",
+      "CognitiveCycle.check()",
+      "CognitiveCycle.act(name)",
+      "CognitiveCycle.resolve(prediction_id, value, provenance)",
+      "CognitiveCycle.fit_calibration()",
+      "CognitiveCycle.step()"
+    ],
+    "barrot_agent/cognition/metacognition.py": [
+      "Finding.to_dict()",
+      "check_state(state)",
+      "blocking(findings)",
+      "summary(findings)"
+    ],
+    "barrot_agent/cognition/mission_bridge.py": [
+      "MissionRun.to_dict()",
+      "get_mission(mission_id)",
+      "resolve_execution(profile)",
+      "assess_mission(mission_id, instruction)",
+      "guarded_run(mission_id, instruction, action)",
+      "run_mission(mission_id, instruction)",
+      "compound_runs(cycle, runs)"
+    ],
+    "barrot_agent/cognition/relations.py": [
+      "Observation.evidence_id()",
+      "Relation.to_dict()",
+      "discover(observations)",
+      "holding(relations)"
+    ],
+    "barrot_agent/cognition/relativistic_perception.py": [
+      "MultiSynchronousRelativisticPerceptionEngine.lorentz_dilation(latency_seconds, scale_seconds, max_beta)",
+      "MultiSynchronousRelativisticPerceptionEngine.synchronize(observations, synchrony_scale)",
+      "synchronize_with_consensus_feedback(engine, observations, micro_scale_cutoff, synchrony_scale)"
+    ],
+    "barrot_agent/cognition/repo_scan.py": [
+      "ScanFinding.to_dict()",
+      "InstructionCheck.to_dict()",
+      "ScanReport.counts_by_category()",
+      "ScanReport.counts_by_severity()",
+      "ScanReport.top_files(limit=10)",
+      "ScanReport.patterns(limit=20)",
+      "ScanReport.signature()",
+      "ScanReport.to_dict()",
+      "scan_text(relative, text)",
+      "scan_repository(root=REPO_ROOT)",
+      "scan_to_assessment(report)",
+      "scan_and_record(root=REPO_ROOT)"
+    ],
+    "barrot_agent/cognition/state.py": [
+      "Claim.to_dict()",
+      "Claim.canonical_value()",
+      "CognitiveState.add()",
+      "CognitiveState.extend(items)",
+      "CognitiveState.by_kind(kind)",
+      "CognitiveState.by_subject(subject)",
+      "CognitiveState.get(claim_id)",
+      "CognitiveState.outcome_for(prediction_id)",
+      "CognitiveState.digest()",
+      "CognitiveState.to_dict()",
+      "CognitiveState.from_dict(cls, payload)",
+      "new_state()"
+    ],
+    "barrot_agent/collaboration/dual_agent_deliberation.py": [
+      "EvidencePacket.fingerprint()",
+      "DeliberationRecord.fingerprint()",
+      "DualAgentDeliberation.create_case(case_id, relevant_files=None, issue='', repo_root=None, ref=None, commit=None)",
+      "DualAgentDeliberation.add_report(case_id, report)",
+      "DualAgentDeliberation.can_execute(case_id)",
+      "DualAgentDeliberation.record_validation(case_id, evidence, success)",
+      "DualAgentDeliberation.export_chatgpt_packet(case_id)",
+      "DualAgentDeliberation.import_chatgpt_packet(case_id, packet_path)",
+      "DualAgentDeliberation.save(record)",
+      "DualAgentDeliberation.load(case_id)"
+    ],
+    "barrot_agent/collaboration/ping_pong.py": [
+      "PingPongSession.save()",
+      "PingPongSession.load(cls, session_id)",
+      "PingPongOrchestrator.next_prompt()",
+      "PingPongOrchestrator.ingest_output(output)"
+    ],
+    "barrot_agent/config.py": [
+      "read_env_file(path)",
+      "get_config()"
+    ],
+    "barrot_agent/context_budget.py": [
+      "estimate_messages_tokens(messages)",
+      "exceeds_context_budget(messages)",
+      "context_budget_marker(estimated_input_tokens)"
+    ],
+    "barrot_agent/core.py": [
+      "BAgent.get_version()",
+      "BAgent.get_model_id()",
+      "BAgent.is_debug()"
+    ],
+    "barrot_agent/creative/audio_adapter.py": [
+      "analyze_audio(audio_path)"
+    ],
+    "barrot_agent/creative/audio_bundle.py": [
+      "render_production_bundle(manifest, destination_dir)"
+    ],
+    "barrot_agent/creative/audio_render.py": [
+      "render_audio(manifest, destination)"
+    ],
+    "barrot_agent/creative/composer.py": [
+      "SongForm.total_bars()",
+      "compose_original(template, settings=CompositionSettings())",
+      "compose_full_song(template)",
+      "evaluate_composition(manifest)",
+      "RecursiveCompositionEngine.create(template, settings=None)",
+      "RecursiveCompositionEngine.record_feedback(run)"
+    ],
+    "barrot_agent/creative/midi_export.py": [
+      "export_midi(manifest, destination)"
+    ],
+    "barrot_agent/creative/mix_master.py": [
+      "mix_and_master(stems)"
+    ],
+    "barrot_agent/creative/musical_dna.py": [
+      "MusicalManifest.to_dict()",
+      "MusicalManifest.fingerprint()",
+      "transmute(manifest, settings)",
+      "evaluate_transmutation(source, candidate)",
+      "RecursiveCreativeMemory.read_all()",
+      "RecursiveCreativeMemory.record_attempt()",
+      "RecursiveCreativeMemory.verified_lessons()",
+      "RecursiveCreativeMemory.recommend_settings()",
+      "RecursiveCreativeMemory.record_composition_attempt()",
+      "RecursiveCreativeMemory.record_composition_feedback(attempt_id)",
+      "RecursiveCreativeMemory.recommend_composition_settings()",
+      "RecursiveCreativeMemory.verified_composition_lessons()"
+    ],
+    "barrot_agent/creative/production.py": [
+      "ArtistBible.to_dict()",
+      "SongBlueprint.to_dict()",
+      "ProductionAsset.to_dict()",
+      "CreativeProductionRecord.to_dict()",
+      "PerformanceEngine.generate(production)",
+      "LipSyncEngine.generate(production)",
+      "DanceEngine.generate(production)",
+      "AnimationEngine.generate(production)",
+      "VideoEngine.generate(production)",
+      "PendingEngine.generate(production)",
+      "ProductionDirector.run()",
+      "load_latest_creative_record(workspace)"
+    ],
+    "barrot_agent/creative/production_brief.py": [
+      "load_brief(path)"
+    ],
+    "barrot_agent/creative/production_pipeline.py": [
+      "produce(brief_path, output_dir)",
+      "main(argv=None)",
+      "produce_variant(brief_path, output_dir)"
+    ],
+    "barrot_agent/creative/production_qc.py": [
+      "read_wav(path)",
+      "measure_audio(audio, sample_rate)",
+      "analyze_wav(path)",
+      "vocalist_ready_check(qc)"
+    ],
+    "barrot_agent/directives.py": [
+      "transmute(raw, source, ledger_path=None)",
+      "verify_ledger(ledger_path=None)",
+      "render_for_agent(d)"
+    ],
+    "barrot_agent/environment.py": [
+      "Environment.lightweight()",
+      "Environment.enter_safe()",
+      "Environment.summary()",
+      "detect()",
+      "save(env, path=None)",
+      "load(path=None)",
+      "describe(env=None)",
+      "startup_banner()"
+    ],
+    "barrot_agent/evolution/calibration_audit.py": [
+      "CalibrationAudit.to_dict()",
+      "audit(records)",
+      "audit_file(path=None)"
+    ],
+    "barrot_agent/evolution/cftc_legacy.py": [
+      "parse_cftc_legacy_futures_only_report(html_text, contract_status_html=None)"
+    ],
+    "barrot_agent/evolution/cftc_tff.py": [
+      "parse_cftc_contract_status(html_text)",
+      "parse_cftc_tff_report(html_text, contract_status_html=None)"
+    ],
+    "barrot_agent/evolution/claim_integrity.py": [
+      "ClaimIntegrityEngine.normalize(claim)",
+      "ClaimIntegrityEngine.compare(claim_a, claim_b)"
+    ],
+    "barrot_agent/evolution/claim_lifecycle.py": [
+      "ClaimLifecycleEngine.determine(supporting_sources, conflicting_sources, confidence)"
+    ],
+    "barrot_agent/evolution/cognitive_integrity.py": [
+      "CognitiveIntegrityLoop.load_ledger()",
+      "CognitiveIntegrityLoop.record_outcome(operation, outcome, sources=None, confidence=0.5)",
+      "CognitiveIntegrityLoop.evaluate_integrity()"
+    ],
+    "barrot_agent/evolution/confidence_calibration.py": [
+      "ConfidenceCalibrationEngine.load()",
+      "ConfidenceCalibrationEngine.save(records)",
+      "ConfidenceCalibrationEngine.record(claim_id, confidence, status)",
+      "ConfidenceCalibrationEngine.resolve(claim_id, outcome)",
+      "ConfidenceCalibrationEngine.summary()"
+    ],
+    "barrot_agent/evolution/corroboration.py": [
+      "CrossCorroborationEngine.corroborate(claim, sources=None)"
+    ],
+    "barrot_agent/evolution/event_bus.py": [
+      "CognitiveEventBus.subscribe(event_type, handler)",
+      "CognitiveEventBus.publish(event)"
+    ],
+    "barrot_agent/evolution/event_discovery.py": [
+      "fetch_public_xml(source_id, url)",
+      "capture_event_discovery(output_dir)",
+      "main()"
+    ],
+    "barrot_agent/evolution/event_timeline.py": [
+      "build_event_timeline()"
+    ],
+    "barrot_agent/evolution/evidence_normalization.py": [
+      "EvidenceNormalizationEngine.normalize(content, source, source_url='', content_hash='')"
+    ],
+    "barrot_agent/evolution/evidence_quality.py": [
+      "EvidenceQualityEngine.score(evidence)"
+    ],
+    "barrot_agent/evolution/evidence_store.py": [
+      "EvidenceStore.load()",
+      "EvidenceStore.save(records)",
+      "EvidenceStore.add(evidence)",
+      "EvidenceStore.get(claim_id)",
+      "EvidenceStore.by_source(source)",
+      "EvidenceStore.summary()"
+    ],
+    "barrot_agent/evolution/evolution_engine.py": [
+      "EvolutionEngine.load_corpus()",
+      "EvolutionEngine.ingest(source, content, domain, confidence=0.5)",
+      "EvolutionEngine.synthesize()",
+      "EvolutionEngine.improvement_targets()"
+    ],
+    "barrot_agent/evolution/feature_drift.py": [
+      "monitor_feature_drift(records)"
+    ],
+    "barrot_agent/evolution/feature_store.py": [
+      "HistoricalFeatureStore.append_snapshot(snapshot)",
+      "HistoricalFeatureStore.verified_snapshot(snapshot_id)",
+      "HistoricalFeatureStore.snapshot_as_of(asset, as_of_utc)",
+      "HistoricalFeatureStore.records_through(asset, as_of_utc)",
+      "HistoricalFeatureStore.features_as_of(asset, as_of_utc)",
+      "HistoricalFeatureStore.verify_all_snapshots()",
+      "HistoricalFeatureStore.checkpoint()",
+      "HistoricalFeatureStore.snapshot_count()",
+      "HistoricalFeatureStore.source_lineage(snapshot_id)",
+      "HistoricalFeatureStore.verify_snapshot(snapshot_id)"
+    ],
+    "barrot_agent/evolution/forecast_ledger.py": [
+      "ForecastLedger.register_readiness_report(report_bytes)",
+      "ForecastLedger.record_forecast(record)",
+      "ForecastLedger.resolve_forecast(forecast_id)",
+      "ForecastLedger.get_forecast(forecast_id)",
+      "ForecastLedger.events(forecast_id=None)",
+      "ForecastLedger.summary()"
+    ],
+    "barrot_agent/evolution/intelligence_pipeline.py": [
+      "IntelligencePipeline.acquire()",
+      "IntelligencePipeline.score(item)",
+      "IntelligencePipeline.load_corpus()",
+      "IntelligencePipeline.synthesize(items)",
+      "IntelligencePipeline.run_cycle()"
+    ],
+    "barrot_agent/evolution/ledger_maintenance.py": [
+      "compact_ledger(max_records=MAX_RECORDS)"
+    ],
+    "barrot_agent/evolution/paired_block_bootstrap.py": [
+      "evaluate_paired_block_bootstrap(observations)",
+      "evaluate_candidate_readiness_uncertainty(out_of_sample_observations, shadow_observations)"
+    ],
+    "barrot_agent/evolution/point_in_time_features.py": [
+      "validate_feature_record(record, cutoff_utc)",
+      "independent_source_groups(record)",
+      "build_feature_snapshot(records)"
+    ],
+    "barrot_agent/evolution/probability_calibration.py": [
+      "apply_temporal_temperature_calibration(history, probabilities)"
+    ],
+    "barrot_agent/evolution/reactive_observers.py": [
+      "ReactiveCorroborationObserver.observe(event)",
+      "ReactiveCorroborationObserver.register(bus)"
+    ],
+    "barrot_agent/evolution/readiness_evaluator.py": [
+      "produce_signed_readiness_report(walk_forward_result)"
+    ],
+    "barrot_agent/evolution/research_artifact_clock.py": [
+      "validate_capture_before_commit(captured_at_utc, commit_created_at_utc)"
+    ],
+    "barrot_agent/evolution/research_eligibility.py": [
+      "git_blob_sha1(content)",
+      "build_feature_snapshot_with_research_overlay(records)"
+    ],
+    "barrot_agent/evolution/research_timestamp_audit.py": [
+      "build_audit_payload(repository_root)",
+      "main(argv=None)"
+    ],
+    "barrot_agent/evolution/research_timestamp_corrections.py": [
+      "apply_source_timestamp_correction_overlay()",
+      "apply_capture_time_interval_correction_overlay()",
+      "apply_research_timestamp_correction_overlays(repository_root)"
+    ],
+    "barrot_agent/evolution/rlusd_cross_chain_research.py": [
+      "build_research_snapshot(input_dir)",
+      "main()"
+    ],
+    "barrot_agent/evolution/scenario_hypotheses.py": [
+      "build_scenario_hypotheses()"
+    ],
+    "barrot_agent/evolution/sec_edgar.py": [
+      "_RejectRedirectHandler.redirect_request(req, fp, code, msg, headers, newurl)",
+      "fetch_sec_json(source_id, url)",
+      "fetch_sec_document(source_id, url)",
+      "parse_submissions(payload, issuer)",
+      "parse_companyfacts(payload, issuer, filings_by_accession)",
+      "capture_sec_edgar()"
+    ],
+    "barrot_agent/evolution/source_independence.py": [
+      "canonical_publisher_group(source_url)",
+      "canonical_independence_groups(sources)",
+      "SourceIndependenceEngine.source_identity(source, source_url='')",
+      "SourceIndependenceEngine.independent_sources(evidence_records)"
+    ],
+    "barrot_agent/evolution/walk_forward.py": [
+      "evaluate_chronological_walk_forward(records)"
+    ],
+    "barrot_agent/evolution/xrp_feature_store_backfill.py": [
+      "verify_existing_reconciliation(target_database, receipt_path)",
+      "reconcile_historical_snapshot()",
+      "main()"
+    ],
+    "barrot_agent/evolution/xrp_public_ingestion.py": [
+      "_RejectPublicRedirectHandler.redirect_request(req, fp, code, msg, headers, newurl)",
+      "fetch_public_json(source_id, url)",
+      "fetch_public_csv(source_id, url)",
+      "fetch_public_html(source_id, url)",
+      "fetch_public_rpc(source_id, url)",
+      "_VisibleHTMLTextParser.handle_starttag(tag, attrs)",
+      "_VisibleHTMLTextParser.handle_endtag(tag)",
+      "_VisibleHTMLTextParser.handle_data(data)",
+      "run_ingestion(output_dir)",
+      "main()"
+    ],
+    "barrot_agent/evolution/xrp_receipt_archive.py": [
+      "RawReceiptArchive.verify()",
+      "RawReceiptArchive.write_manifest(path)",
+      "RawReceiptArchive.store()"
+    ],
+    "barrot_agent/flight_recorder.py": [
+      "mission_of(record)",
+      "version_of(record)",
+      "validate_record(record)",
+      "load_records(directory=None)",
+      "missions(records)"
+    ],
+    "barrot_agent/geometry/object.py": [
+      "GeomObject.from_mesh(cls, vertices, faces)",
+      "GeomObject.topology()"
+    ],
+    "barrot_agent/geometry/relations.py": [
+      "Relation.to_dict()",
+      "RelationGraph.add(relation, source, target)",
+      "RelationGraph.relations(relation=None)",
+      "RelationGraph.neighbours(node, relation=None)",
+      "RelationGraph.validate()"
+    ],
+    "barrot_agent/geometry/signature.py": [
+      "Signature.to_dict()",
+      "canonical_form(object_, tolerance)",
+      "structural_signature(object_)"
+    ],
+    "barrot_agent/geometry/states.py": [
+      "combine()",
+      "evaluate_constraint()",
+      "from_mmi_evidence(value)",
+      "from_parse_state(value)",
+      "from_stage_status(value)",
+      "verified_evidence(record)",
+      "refuted_evidence(evidence)"
+    ],
+    "barrot_agent/gist_memory.py": [
+      "GistResult.words()",
+      "GistResult.compression_ratio()",
+      "GistResult.carries_exact_facts()",
+      "GistResult.expand(token)",
+      "GistResult.render()",
+      "GistResult.to_prompt()",
+      "GistResult.as_dict()",
+      "GistMemory.compress(documents, query)",
+      "content_terms(text)",
+      "compress_documents(documents, query, num_memories=DEFAULT_NUM_MEMORIES, words_per_token=DEFAULT_WORDS_PER_TOKEN)"
+    ],
+    "barrot_agent/github_client.py": [
+      "GitHubClient.get(path)",
+      "GitHubClient.post(path, body)"
+    ],
+    "barrot_agent/github_service.py": [
+      "GitHubService.list_issues(owner, repo, state='open', per_page=30, page=1)",
+      "GitHubService.get_issue(owner, repo, issue_number)",
+      "GitHubService.create_issue(owner, repo, title, body='', labels=None)",
+      "GitHubService.add_comment(owner, repo, issue_number, body)",
+      "make_service(token)"
+    ],
+    "barrot_agent/gpt_api.py": [
+      "handle_post(path, params, body, svc, default_owner='', default_repo='')",
+      "run_server(config=None)"
+    ],
+    "barrot_agent/gpt_api_auth.py": [
+      "presented_key(headers)",
+      "check_auth(headers, expected)",
+      "parse_body(raw, content_type, limit=MAX_BODY_BYTES)",
+      "SlidingWindowLimiter.allow(key, now=None)",
+      "tls_context(certfile, keyfile)"
+    ],
+    "barrot_agent/hype_filter.py": [
+      "HypeCheck.failed()",
+      "HypeCheck.as_dict()",
+      "HypeVerdict.failures()",
+      "HypeVerdict.applicable()",
+      "HypeVerdict.is_hype()",
+      "HypeVerdict.tag()",
+      "HypeVerdict.failed_names()",
+      "HypeVerdict.refinement_blocked()",
+      "HypeVerdict.get(name)",
+      "HypeVerdict.summary()",
+      "HypeVerdict.to_dict()",
+      "check_benchmark_caveat(text)"
+    ],
+    "barrot_agent/inbound/gate.py": [
+      "Command.digest()",
+      "GapFinding.to_dict()",
+      "Verdict.summary()",
+      "scan(text)",
+      "worst(hits)",
+      "discover_gaps(text)",
+      "transmute(text, pass_number=1, base=None)",
+      "refine(text, max_passes=DEFAULT_PASSES)",
+      "gate(command, max_passes=DEFAULT_PASSES)",
+      "render(verdict)"
+    ],
+    "barrot_agent/inbound/intake.py": [
+      "Admission.as_dict()",
+      "Admission.refusal()",
+      "resolve_record_dir(record_dir=None)",
+      "admit(text)"
+    ],
+    "barrot_agent/inbound/skill_factory.py": [
+      "SkillDraft.validate()",
+      "stage_candidate(draft, repo_root)",
+      "validate_candidate(candidate_path, repo_root)",
+      "check_promotion_eligibility(candidate_path, repo_root, evidence)"
+    ],
+    "barrot_agent/inbound/transmutation.py": [
+      "Budget.validated()",
+      "Budget.as_dict()",
+      "Domain.score(text)",
+      "HypothesisTemplate.score()",
+      "request_id_for(text)",
+      "classify_domains(text)",
+      "discover_capabilities(domains)",
+      "rank_hypotheses(domains)",
+      "load_record(request_id, record_dir=DEFAULT_RECORD_DIR)",
+      "resume(request_id, record_dir=DEFAULT_RECORD_DIR)",
+      "transmute_request(text)",
+      "main(argv=None)"
+    ],
+    "barrot_agent/inference.py": [
+      "InferencePipeline.run(prompt, image=None, max_new_tokens=512)",
+      "InferencePipeline.run_batch(prompts, images=None, max_new_tokens=512)"
+    ],
+    "barrot_agent/infinite_ingest/cli.py": [
+      "cmd_status(args)",
+      "cmd_seed(args)",
+      "cmd_ingest(args)",
+      "cmd_discover(args)",
+      "cmd_connect(args)",
+      "cmd_refine(args)",
+      "cmd_continuous(args)",
+      "build_parser()",
+      "main(argv=None)"
+    ],
+    "barrot_agent/infinite_ingest/continuous.py": [
+      "CycleReport.as_dict()",
+      "ContinuousReport.ingested()",
+      "ContinuousReport.memory_added()",
+      "ContinuousReport.summary()",
+      "ContinuousReport.as_dict()",
+      "ContinuousRunner.run()"
+    ],
+    "barrot_agent/infinite_ingest/cross_analyzer.py": [
+      "CrossAnalyzer.build(records=None)"
+    ],
+    "barrot_agent/infinite_ingest/ingestor.py": [
+      "IngestReport.ingested()",
+      "IngestReport.hype_blocked()",
+      "IngestReport.summary()",
+      "Ingestor.reset_run()",
+      "Ingestor.ingest_item(item, report=None)",
+      "Ingestor.ingest_items(items, report=None)",
+      "Ingestor.ingest_queue(capability='', limit=None)"
+    ],
+    "barrot_agent/infinite_ingest/models.py": [
+      "utc_now()",
+      "sha256_text(text)",
+      "normalise(text)",
+      "clip(text, limit=MAX_STATEMENT_CHARS)",
+      "slugify(text, max_length=60)",
+      "read_text(path)",
+      "IngestItem.with_failure(error)",
+      "IngestItem.as_dict()",
+      "IngestItem.from_dict(cls, data)",
+      "Document.sha256()",
+      "RawRecord.is_hype()",
+      "RawRecord.as_dict()"
+    ],
+    "barrot_agent/infinite_ingest/refiner.py": [
+      "QuestionResult.as_dict()",
+      "ScoreResult.summary()",
+      "ScoreResult.as_dict()",
+      "RefinementResult.improved()",
+      "RefinementResult.summary()",
+      "RefinementResult.as_dict()",
+      "score_capability(capability, records, num_memories=16, words_per_token=10)",
+      "Refiner.run_once(capability_name, run_id=None, reset_ingest_budget=True)",
+      "load_json(path)"
+    ],
+    "barrot_agent/infinite_ingest/sources.py": [
+      "RateLimiter.wait(url)",
+      "strip_html(markup)",
+      "infer_kind(url)",
+      "SourceFetcher.fetch(item)",
+      "searxng_search(query)",
+      "seed_local(item, path)"
+    ],
+    "barrot_agent/infinite_ingest/storage.py": [
+      "Store.ensure()",
+      "Store.ledger()",
+      "Store.is_known_url(url)",
+      "Store.is_known_hash(sha256)",
+      "Store.register(record)",
+      "Store.write_raw(record)",
+      "Store.raw_bytes()",
+      "Store.prune_raw(cap_bytes=None)",
+      "Store.load_memory()",
+      "Store.append_memory(records)",
+      "Store.capability_path(name)",
+      "Store.load_capability(name)"
+    ],
+    "barrot_agent/infinite_ingest/transmuter.py": [
+      "Transmuter.transmute(record, capability='')"
+    ],
+    "barrot_agent/ingestion/academic_harvest.py": [],
+    "barrot_agent/ingestion/barrot_polymath_ingestion.py": [
+      "BarrotPolymathIngestion.ingest_entry(entry_dict)",
+      "BarrotPolymathIngestion.register_topic(topic_line)",
+      "BarrotPolymathIngestion.run(catalogue=None)",
+      "run_polymath_ingestion()"
+    ],
+    "barrot_agent/ingestion/biomarker_analyzer.py": [
+      "BiomarkerTracker.record(biomarker, timestamp, value)",
+      "BiomarkerTracker.trajectory(biomarker)",
+      "BiomarkerTracker.detect_plateau(biomarker, window=3, tolerance=0.05)",
+      "AgingClockCalculator.compute_epigenetic_age(methylation_data)",
+      "TrialProgressMonitor.add_outcome(treatment_arm, baseline_epigenetic_age, followup_epigenetic_age)",
+      "TrialProgressMonitor.reversal_by_arm()",
+      "TrialProgressMonitor.estimate_time_to_reversal(target_reversal_years=10.0, outcome_interval_years=1.0)",
+      "BiomarkerVisualizer.trend_series(points)",
+      "BiomarkerVisualizer.comparison_table(rows)",
+      "BiomarkerVisualizer.heatmap_matrix(series)"
+    ],
+    "barrot_agent/ingestion/build_riemann_a2a_corpus.py": [
+      "main()"
+    ],
+    "barrot_agent/ingestion/conflict_resolution_policy.py": [
+      "recommend_resolution(evidence)",
+      "decision_as_dict(evidence)"
+    ],
+    "barrot_agent/ingestion/corroborate_riemann_research.py": [
+      "utcnow()",
+      "normalize_title(title)",
+      "main()"
+    ],
+    "barrot_agent/ingestion/council_ingest_node.py": [
+      "CouncilIngestionEngine.parse_physical_artifact()",
+      "CouncilIngestionEngine.calculate_and_inject(metrics=None)",
+      "main()"
+    ],
+    "barrot_agent/ingestion/dependency_micro_ingestion.py": [
+      "DocHTMLParser.handle_starttag(tag, attrs)",
+      "DocHTMLParser.handle_endtag(tag)",
+      "DocHTMLParser.handle_data(data)",
+      "DocHTMLParser.get_text()",
+      "DocHTMLParser.get_code_blocks()",
+      "DependencyMicroIngestion.ingest_package(package_name, package_config)",
+      "DependencyMicroIngestion.ingest_all()",
+      "main()"
+    ],
+    "barrot_agent/ingestion/docs_ingestion.py": [
+      "DocParser.handle_starttag(tag, attrs)",
+      "DocParser.handle_endtag(tag)",
+      "DocParser.handle_data(data)",
+      "DocParser.get_text()",
+      "DocsIngestionSystem.fetch_page(url, max_retries=3)",
+      "DocsIngestionSystem.parse_content(html_content)",
+      "DocsIngestionSystem.ingest_platform(platform_key)",
+      "DocsIngestionSystem.ingest_all()",
+      "main()"
+    ],
+    "barrot_agent/ingestion/longevity_micro_ingestion.py": [
+      "LongevityMicroIngestion.extract_aging_mechanisms(text)",
+      "LongevityMicroIngestion.parse_trial_data(records)",
+      "LongevityMicroIngestion.generate_epigenetic_pattern_matrix(methylation_samples)",
+      "LongevityMicroIngestion.track_biomarker_progression(participant_id, biomarker, measurements)",
+      "LongevityMicroIngestion.build_unified_payload(paper_text, trial_records, methylation_samples, biomarker_measurements)",
+      "LongevityMicroIngestion.extract_breakthroughs_for_mmi(payload)"
+    ],
+    "barrot_agent/ingestion/merge_conflict_micro_ingestion.py": [
+      "MergeConflictMicroIngestion.initialize_knowledge_base()",
+      "MergeConflictMicroIngestion.record_learning_outcome(outcome)",
+      "MergeConflictMicroIngestion.get_recommended_strategy(conflict_type, file_path, evidence=None)",
+      "MergeConflictMicroIngestion.analyze_conflict(conflict_content, file_path, evidence=None)",
+      "MergeConflictMicroIngestion.export_to_json(output_dir='.')",
+      "MergeConflictMicroIngestion.generate_report()",
+      "main()"
+    ],
+    "barrot_agent/ingestion/millennium_problems_micro_ingestion.py": [
+      "MillenniumProblemsMicroIngestion.load_document()",
+      "MillenniumProblemsMicroIngestion.extract_executive_summary()",
+      "MillenniumProblemsMicroIngestion.extract_problems_overview_table()",
+      "MillenniumProblemsMicroIngestion.extract_problem_details()",
+      "MillenniumProblemsMicroIngestion.extract_progress_metrics()",
+      "MillenniumProblemsMicroIngestion.extract_strategic_priorities()",
+      "MillenniumProblemsMicroIngestion.extract_activity_log()",
+      "MillenniumProblemsMicroIngestion.generate_search_summaries()",
+      "MillenniumProblemsMicroIngestion.create_taxonomy()",
+      "MillenniumProblemsMicroIngestion.execute_ingestion()",
+      "MillenniumProblemsMicroIngestion.save_outputs(output, output_dir='.')",
+      "main()"
+    ],
+    "barrot_agent/ingestion/mmi_contract.py": [
+      "MMISource.canonical()",
+      "MMIComponent.validate(max_depth=MMI_MAX_DEPTH)",
+      "MMIEvidence.validate()",
+      "MMIResult.canonical()",
+      "MMIResult.content_hash()",
+      "clamp_depth(depth, maximum=MMI_MAX_DEPTH)",
+      "assess_representation(value)",
+      "build_stage_map(stages)"
+    ],
+    "barrot_agent/ingestion/mmi_execution.py": [
+      "MMIExecutionInput.content_hash()",
+      "MMIExecutionInput.source_id()",
+      "MMIExecutionEngine.execute(execution_input)",
+      "execute_bytes(request, content)"
+    ],
+    "barrot_agent/ingestion/mmi_ledger.py": [
+      "MMILedger.verify()",
+      "MMILedger.append(event, payload)"
+    ],
+    "barrot_agent/ingestion/riemann_harvest.py": [
+      "utcnow()",
+      "classify_evidence(title, summary)",
+      "clean(value)",
+      "parse_arxiv_atom(xml)",
+      "harvest_arxiv()",
+      "load_existing()",
+      "merge_records(existing, incoming)",
+      "run()"
+    ],
+    "barrot_agent/ingestion/score_riemann_research.py": [
+      "utcnow()",
+      "quality_score(record)",
+      "main()"
+    ],
+    "barrot_agent/ingestion/validate_riemann_research.py": [
+      "utcnow()",
+      "main()"
+    ],
+    "barrot_agent/kimi_integration.py": [
+      "KimiClient.is_available()",
+      "KimiClient.generate(prompt, system_prompt=None, max_tokens=None, temperature=None)",
+      "KimiClient.analyze_feedback(current_state, previous_outputs, improvement_goals)",
+      "KimiClient.refine_strategy(strategy, execution_results, constraints)"
+    ],
+    "barrot_agent/knowledge/knowledge_store.py": [
+      "KnowledgeStore.fingerprint()",
+      "KnowledgeStore.read_all()",
+      "KnowledgeStore.search(query)",
+      "KnowledgeStore.add()"
+    ],
+    "barrot_agent/logger.py": [
+      "JSONFormatter.format(record)",
+      "get_logger(name, level='INFO', log_file=None, json_format=False)",
+      "setup_logging(level='INFO', log_file=None, json_format=False)"
+    ],
+    "barrot_agent/mcp_adapters.py": [
+      "BaseMCPAdapter.server_id()",
+      "BaseMCPAdapter.supported_tools()",
+      "BaseMCPAdapter.call_tool(tool_name)",
+      "BaseMCPAdapter.validate_tool(tool_name)",
+      "GitMCPAdapter.supported_tools()",
+      "GitMCPAdapter.call_tool(tool_name)",
+      "FilesystemMCPAdapter.supported_tools()",
+      "FilesystemMCPAdapter.call_tool(tool_name)",
+      "build_adapter(inventory)"
+    ],
+    "barrot_agent/mcp_approval.py": [
+      "MCPApprovalGate.request_approval(req)",
+      "MCPApprovalGate.get_decisions()"
+    ],
+    "barrot_agent/mcp_discovery.py": [
+      "MCPDiscovery.discover_all()",
+      "MCPDiscovery.get_inventory(server_id)",
+      "MCPDiscovery.to_json()"
+    ],
+    "barrot_agent/mcp_github.py": [
+      "run_server(config=None)"
+    ],
+    "barrot_agent/mcp_integration.py": [
+      "MCPIntegration.run_pipeline()",
+      "MCPIntegration.build_scheduler(config=None)",
+      "MCPIntegration.registry()",
+      "MCPIntegration.provenance()",
+      "MCPIntegration.build_reconfiguration_report()"
+    ],
+    "barrot_agent/mcp_pingpong.py": [
+      "MCPProposal.compute_hash()",
+      "MCPProposal.verify_hash()",
+      "ExchangeRecord.to_dict()",
+      "MCPPingPong.run(proposal)",
+      "MCPPingPong.run_batch(proposals)"
+    ],
+    "barrot_agent/mcp_provenance.py": [
+      "ProvenanceRecord.to_jsonl()",
+      "MCPProvenanceRecorder.record_integration(server_id, license, test_results, metadata=None)",
+      "MCPProvenanceRecorder.record_rejection(server_id, reason, alternatives=None)",
+      "MCPProvenanceRecorder.record_rollback(server_id, rollback_ref, reason)",
+      "MCPProvenanceRecorder.record_discovery(server_id, schema_hash, tool_count)",
+      "MCPProvenanceRecorder.read_all()",
+      "MCPProvenanceRecorder.read_for_server(server_id)",
+      "MCPProvenanceRecorder.get_last_rollback_ref(server_id)"
+    ],
+    "barrot_agent/mcp_registry.py": [
+      "MCPRegistry.promote(entry)",
+      "MCPRegistry.deregister(server_id, reason='')",
+      "MCPRegistry.get(server_id)",
+      "MCPRegistry.list_active()",
+      "MCPRegistry.list_all()",
+      "MCPRegistry.is_registered(server_id)",
+      "MCPRegistry.to_json()"
+    ],
+    "barrot_agent/mcp_sandbox.py": [
+      "SandboxReport.failed_checks()",
+      "SandboxReport.summary()",
+      "MCPSandbox.run(server_id, proposed_files, declared_deps=None)"
+    ],
+    "barrot_agent/mcp_scheduler.py": [
+      "MCPScheduler.run_once()",
+      "MCPScheduler.run_loop()",
+      "MCPScheduler.get_history()",
+      "MCPScheduler.runs_remaining()"
+    ],
+    "barrot_agent/mcp_scorer.py": [
+      "ComponentScore.total()",
+      "ComponentScore.grade()",
+      "ComponentScore.to_dict()",
+      "MCPScorer.score(inventory, targets=None)",
+      "MCPScorer.score_all(inventories)",
+      "MCPScorer.rank(scores)"
+    ],
+    "barrot_agent/mcp_sync.py": [
+      "load_configs(repo_root)",
+      "infer_categories(text)",
+      "compute_gaps(targets, tools)",
+      "fill_gaps(gaps, specs=SUPPORTED_MCP_SERVERS)",
+      "probe_remote(cfg, timeout=20.0, retries=1)",
+      "probe_stdio(cfg, timeout=20.0, allow_exec=False)",
+      "probe_server(cfg, timeout=20.0, retries=1, include_local_exec=False)",
+      "probe_all(servers, mode='threads', timeout=20.0, retries=1, include_local_exec=False)",
+      "load_cache(cache_path)",
+      "merge_cached(probes, cached)",
+      "build_snapshot(probes, elapsed_ms, mode)",
+      "write_outputs(snapshot, out_dir)"
+    ],
+    "barrot_agent/mcp_targets.py": [
+      "get_targets_by_priority(priority)",
+      "get_server_by_id(server_id)"
+    ],
+    "barrot_agent/mem_palace.py": [
+      "initialize_palace(root=None)",
+      "store_memory(wing, room, hall, content, root=None)"
+    ],
+    "barrot_agent/mmi_adapter.py": [
+      "MMIExistingSystemsAdapter.acquire()",
+      "MMIExistingSystemsAdapter.normalize(content, source, source_url='', content_hash='')",
+      "MMIExistingSystemsAdapter.corroborate(claim, sources=None)",
+      "MMIExistingSystemsAdapter.independent_sources(evidence_records)",
+      "MMIExistingSystemsAdapter.source_record()",
+      "MMIExistingSystemsAdapter.evidence_record()",
+      "MMIExistingSystemsAdapter.create_record(ingestion_id, dataset, provenance)"
+    ],
+    "barrot_agent/mmi_v1.py": [
+      "canonical_claim_id(claim)",
+      "EvidenceRecord.lineage_key()",
+      "MMIRecord.validate()",
+      "MMIRecord.corroboration_complete()",
+      "MMIStateMachine.evaluate(cls, record)",
+      "BoundedTraversal.walk(roots, children)",
+      "FreshnessPolicy.classify(observed_at, now=None)",
+      "classify_idempotency(previous_hash, current_hash)",
+      "MMIExecutionLedger.append(event)",
+      "MMIExecutionLedger.verify()",
+      "MMICompletenessReport.build(cls, record)",
+      "MMIEngine.create_record(ingestion_id, dataset, provenance)"
+    ],
+    "barrot_agent/models.py": [
+      "ModelManager.is_loaded()",
+      "ModelManager.get_metadata()",
+      "ModelManager.load()",
+      "ModelManager.unload()"
+    ],
+    "barrot_agent/monetization/grant_generator.py": [
+      "render_grant_narrative()",
+      "main()"
+    ],
+    "barrot_agent/monetization/mmi_compiler.py": [],
+    "barrot_agent/monetization/mmi_data_analyzer.py": [
+      "MMIDataAnalyzer.analyze_high_impact_datasets()",
+      "MMIDataAnalyzer.generate_prioritized_recommendations()",
+      "MMIDataAnalyzer.export_recommendations_to_json(filename='mmi_recommendations.json')",
+      "MMIDataAnalyzer.generate_markdown_report(filename='MMI_ANALYSIS_REPORT.md')",
+      "main()"
+    ],
+    "barrot_agent/monetization/monetization_engine.py": [
+      "MonetizationEngine.analyze_revolutionary_opportunities()",
+      "MonetizationEngine.generate_implementation_protocols()",
+      "MonetizationEngine.export_to_json(filename='monetization_protocols.json')",
+      "MonetizationEngine.generate_markdown_report(filename='ADVANCED_MONETIZATION_PROTOCOLS.md')",
+      "main()"
+    ],
+    "barrot_agent/monetization/trial_tracker.py": [
+      "ParticipantCohort.add_participant_outcome(participant_id, treatment_arm, age_reversal)",
+      "ParticipantCohort.calculate_mean_age_reversal()",
+      "ParticipantCohort.identify_responders(threshold_years=5.0)",
+      "ParticipantCohort.compare_treatment_arms()",
+      "EfficacyAnalyzer.estimate_success_probability(efficacy_threshold=3.0)",
+      "SafetyMonitor.log_adverse_event(participant_id, treatment_arm, severity, description)",
+      "SafetyMonitor.calculate_safety_score()",
+      "SafetyMonitor.events_by_arm()",
+      "DiscoveryExtractor.surface_high_impact_discoveries()",
+      "DiscoveryExtractor.to_mmi_payload()"
+    ],
+    "barrot_agent/network_guard.py": [
+      "GuardResult.as_dict()",
+      "host_of(url)",
+      "is_allowed(url)",
+      "detect_live_keys()",
+      "key_values_look_live()",
+      "recent_calls(state, now)",
+      "check_rate_limit(now=None, state=None)",
+      "record_call(now=None)",
+      "log_event(method, host, status, size, verdict, purpose)",
+      "_AllowlistRedirect.redirect_request(req, fp, code, msg, headers, newurl)",
+      "guarded_get(url, purpose='', method='GET')"
+    ],
+    "barrot_agent/orchestration/action_executor.py": [
+      "BarrotActionExecutor.execute(action)"
+    ],
+    "barrot_agent/orchestration/actions.py": [
+      "parse_actions(payload)"
+    ],
+    "barrot_agent/orchestration/autonomous_actions.py": [
+      "deliver_autonomous_bundle(executor)",
+      "BarrotActionLoop.run(goal)",
+      "BarrotActionLoop.run_next_learning_goal()"
+    ],
+    "barrot_agent/orchestration/autonomous_loop.py": [
+      "BarrotAutonomousLoop.record_project_state(record)",
+      "BarrotAutonomousLoop.export_project_state()",
+      "BarrotAutonomousLoop.reconcile_project_state(bundle)",
+      "BarrotAutonomousLoop.run(goal)"
+    ],
+    "barrot_agent/orchestration/autonomous_state.py": [
+      "AutonomousTaskStore.path_for(task_id)",
+      "AutonomousTaskStore.load(task_id)",
+      "AutonomousTaskStore.quarantine(task_id, reason='corrupt')",
+      "AutonomousTaskStore.save(task_id, state)"
+    ],
+    "barrot_agent/orchestration/barrot_integration.py": [
+      "BarrotIntegratedSystem.process_complex_task(task, context=None)",
+      "BarrotIntegratedSystem.enhanced_decision_making(decision_context)",
+      "BarrotIntegratedSystem.optimize_computational_workflow(workflow)",
+      "BarrotIntegratedSystem.quantum_enhanced_learning(learning_data)",
+      "BarrotIntegratedSystem.analyze_emails_with_intelligence(emails)",
+      "BarrotIntegratedSystem.acquire_and_transform_data(data_items)",
+      "BarrotIntegratedSystem.continuous_insight_discovery()",
+      "BarrotIntegratedSystem.get_system_status()",
+      "BarrotIntegratedSystem.unified_agi_solve(problem, context=None)",
+      "BarrotIntegratedSystem.autonomous_self_improvement()",
+      "BarrotIntegratedSystem.integrate_knowledge(knowledge)",
+      "BarrotIntegratedSystem.export_integration_report(filepath='integration_report.json')"
+    ],
+    "barrot_agent/orchestration/brain_context.py": [
+      "build_brain_context(task, repo_root)"
+    ],
+    "barrot_agent/orchestration/bundle_delivery.py": [
+      "deliver_bundle(executor, bundle)",
+      "deliver_bundle_file(executor)",
+      "verify_delivery(result, path)"
+    ],
+    "barrot_agent/orchestration/bundle_engineering.py": [
+      "BundleReview.to_dict()",
+      "bundle_fingerprint(bundle)",
+      "review_work_bundle(bundle)",
+      "normalize_bundle_shapes(bundle)",
+      "extract_authorization_boundaries(task_body)",
+      "build_bundle_authoring_prompt()",
+      "build_bundle_improvement_prompt(bundle, review)",
+      "validate_bundle_revision(original, revised)",
+      "BundleEngineeringResult.to_dict()",
+      "BundleEngineeringController.run()"
+    ],
+    "barrot_agent/orchestration/bundle_evidence.py": [
+      "content_sha256(content)",
+      "file_sha256(path)",
+      "verify_bundle_delivery()"
+    ],
+    "barrot_agent/orchestration/bundle_lifecycle.py": [
+      "BundleLifecycleStore.save_plan(work_id, result)",
+      "BundleLifecycleStore.record_task_execution(work_id, task_id, evidence)",
+      "BundleLifecycleStore.latest_task_states(work_id)",
+      "BundleLifecycleStore.record_execution(work_id, evidence)",
+      "BundleLifecycleStore.record_provider_events(work_id, records)",
+      "BundleLifecycleStore.load_provider_events(work_id)",
+      "BundleLifecycleStore.load(work_id)",
+      "dispatch_bundle_tasks()"
+    ],
+    "barrot_agent/orchestration/bundle_validation.py": [
+      "validate_python_bundle()"
+    ],
+    "barrot_agent/orchestration/capability_cycle.py": [
+      "CapabilityCycleLedger.read_events()",
+      "CapabilityCycleLedger.append(cycle_id, event_type, payload)",
+      "CapabilityCycleLedger.start_cycle(cycle_id, payload)",
+      "CapabilityCycleController.run(request)"
+    ],
+    "barrot_agent/orchestration/cursor_store.py": [
+      "MissionPortfolioCursorStore.default_config(cls)",
+      "MissionPortfolioCursorStore.path()",
+      "MissionPortfolioCursorStore.recovery_task_id()",
+      "MissionPortfolioCursorStore.recovery_path()",
+      "MissionPortfolioCursorStore.empty_state()",
+      "MissionPortfolioCursorStore.load()",
+      "MissionPortfolioCursorStore.save(state)",
+      "MissionPortfolioCursorStore.append_selection(state, mission_id)",
+      "MissionPortfolioCursorStore.load_or_recover()",
+      "MissionPortfolioCursorStore.migrate()",
+      "MissionPortfolioCursorStore.status()"
+    ],
+    "barrot_agent/orchestration/deploy_databricks.py": [
+      "main()"
+    ],
+    "barrot_agent/orchestration/deploy_huggingface.py": [
+      "main()"
+    ],
+    "barrot_agent/orchestration/executor.py": [
+      "BarrotExecutor.run(command)",
+      "BarrotExecutor.read_file(path)",
+      "BarrotExecutor.write_file(path, content)",
+      "BarrotExecutor.delete_file(path)",
+      "BarrotExecutor.restore_file(path, original_content)"
+    ],
+    "barrot_agent/orchestration/gemini_client.py": [
+      "api_key()",
+      "is_configured()",
+      "model_name(model=None)",
+      "resolve_thinking_level(thinking_level=None)",
+      "extract_text(data)",
+      "parse_json_object(text)",
+      "chat(messages)",
+      "generate(prompt)"
+    ],
+    "barrot_agent/orchestration/inference_node.py": [
+      "handle_request()"
+    ],
+    "barrot_agent/orchestration/inference_provider.py": [
+      "infer(prompt, images=None, max_new_tokens=1024, do_sample=False)",
+      "chat(conversation, images=None, max_new_tokens=1024)",
+      "extract_features(prompt, images=None)",
+      "get_model_info()",
+      "list_capabilities()"
+    ],
+    "barrot_agent/orchestration/learning_curriculum.py": [
+      "LearningCurriculum.next_goal()"
+    ],
+    "barrot_agent/orchestration/learning_filter.py": [
+      "LearningFilter.filter()"
+    ],
+    "barrot_agent/orchestration/mcp_databricks.py": [
+      "RenderJobState.elapsed()",
+      "RenderJobState.is_terminal()",
+      "DatabricksMCP.is_configured()",
+      "DatabricksMCP.cluster_list()",
+      "DatabricksMCP.submit_render_job(episode_number)",
+      "DatabricksMCP.poll_run(run_id)",
+      "DatabricksMCP.wait_for_run(run_id, poll_interval=_DEFAULT_POLL_INTERVAL, timeout=3600)",
+      "DatabricksMCP.cancel_run(run_id)",
+      "DatabricksMCP.get_job_state(episode_number)",
+      "DatabricksMCP.all_job_states()"
+    ],
+    "barrot_agent/orchestration/mcp_github.py": [
+      "GitHubMCP.is_configured()",
+      "GitHubMCP.token_ok()",
+      "GitHubMCP.commit_file(local_path, repo_path, commit_message)",
+      "GitHubMCP.commit_episode_video(episode_number, video_path)",
+      "GitHubMCP.commit_episode_metadata(episode_number, metadata)",
+      "GitHubMCP.trigger_cicd(workflow_id='sindy-mcp-cicd.yml', episode_number=None, extra_inputs=None)",
+      "GitHubMCP.commit_history()",
+      "GitHubMCP.latest_workflow_runs(workflow_id='sindy-mcp-cicd.yml', per_page=5)"
+    ],
+    "barrot_agent/orchestration/mcp_huggingface.py": [
+      "ModelDownloadState.elapsed()",
+      "HuggingFaceMCP.model_info(model_id)",
+      "HuggingFaceMCP.is_cached(model_id)",
+      "HuggingFaceMCP.ensure_model(model_id)",
+      "HuggingFaceMCP.ensure_sindy_models()",
+      "HuggingFaceMCP.get_download_status(model_id)",
+      "HuggingFaceMCP.all_states()",
+      "HuggingFaceMCP.token_ok()"
+    ],
+    "barrot_agent/orchestration/mcp_orchestrator.py": [
+      "OrchestratorConfig.from_env(cls)",
+      "OrchestratorEvent.is_error()",
+      "OrchestratorEvent.is_complete()",
+      "EpisodeRunRecord.elapsed()",
+      "MCPOrchestrator.validate_config()",
+      "MCPOrchestrator.run_episode(episode_number)",
+      "MCPOrchestrator.run_history()",
+      "MCPOrchestrator.latest_run(episode_number)"
+    ],
+    "barrot_agent/orchestration/mission_registry.py": [
+      "MissionRegistry.mission_id()",
+      "MissionRegistry.workstreams()",
+      "MissionRegistry.portfolio_missions()",
+      "MissionRegistry.primary_missions()",
+      "MissionRegistry.supporting_missions()",
+      "MissionRegistry.portfolio_cursor_config()",
+      "MissionRegistry.sync_project_state(ledger)",
+      "MissionRegistry.goal_for_mission(mission_id, known_text='')",
+      "MissionRegistry.next_goal(known_text='')"
+    ],
+    "barrot_agent/orchestration/orchestrator_bridge.py": [
+      "apply_council_weights(state_path='council_weights.json')",
+      "main()"
+    ],
+    "barrot_agent/orchestration/outcome_evaluator.py": [
+      "OutcomeEvaluator.evaluate()"
+    ],
+    "barrot_agent/orchestration/project_state.py": [
+      "generate_transfer_keypair()",
+      "ProjectStateTransferGuard.next_outgoing_sequence(sender_id)",
+      "ProjectStateTransferGuard.accept_incoming(sender_id, sequence, transfer_id)",
+      "ProjectStateTransferGuard.summary()",
+      "ProjectStateLedger.load()",
+      "ProjectStateLedger.add_record(raw)",
+      "ProjectStateLedger.export_bundle()",
+      "ProjectStateLedger.export_signed_bundle(private_key_b64)",
+      "ProjectStateLedger.reconcile_signed_bundle(envelope)",
+      "ProjectStateLedger.reconcile_bundle(bundle)",
+      "ProjectStateLedger.stale_record_ids()",
+      "ProjectStateLedger.select_ready_tasks()"
+    ],
+    "barrot_agent/orchestration/repair_loop.py": [
+      "BarrotRepairLoop.run(goal, verification_command)"
+    ],
+    "barrot_agent/orchestration/repository_repair.py": [
+      "StructuredCommand.from_dict(cls, data)",
+      "StructuredCommand.argv()",
+      "StructuredCommand.to_dict()",
+      "StructuredCommand.display()",
+      "PatchOperation.from_dict(cls, data)",
+      "PatchOperation.to_dict()",
+      "RepairCycleEvidence.transition(state)",
+      "RepairCycleEvidence.can_complete()",
+      "RepairCycleEvidence.to_dict()",
+      "safe_checkout_branch(workspace, branch)",
+      "DurableCycleStore.write(cycle)",
+      "DurableCycleStore.load_latest()"
+    ],
+    "barrot_agent/orchestration/repository_repair_loop.py": [
+      "assert_clean_feature_worktree(workspace)",
+      "run_command(command, cwd)",
+      "repository_checks(workspace)",
+      "build_repair_report(checks)",
+      "call_llm_with_retry(llm, messages, max_retries=6)",
+      "run_repository_repair_loop(workspace=None, llm=None, max_attempts=3)"
+    ],
+    "barrot_agent/orchestration/self_bundle.py": [
+      "redact_secrets(value)",
+      "is_sensitive_path(path)",
+      "checkpoint_fingerprint(checkpoint)",
+      "BundleArtifact.to_dict()",
+      "BundleTestEvidence.to_dict()",
+      "MissionBundle.to_dict()",
+      "MissionBundle.serialized()",
+      "IntegrityResult.to_dict()",
+      "DropReceipt.to_dict()",
+      "RecoveryResult.to_dict()",
+      "SelfDropResult.to_dict()",
+      "SelfBundler.collect_artifact(path)"
+    ],
+    "barrot_agent/orchestration/shared_inference.py": [
+      "get_provider()",
+      "chat(messages)",
+      "ask(prompt)"
+    ],
+    "barrot_agent/orchestration/shared_runtime.py": [
+      "Fingerprint.create()",
+      "Provenance.to_dict()",
+      "Failure.to_dict()",
+      "RetryPolicy.delay_for(attempt)",
+      "Checkpoint.to_dict()",
+      "Artifact.to_dict()",
+      "ToolRequest.to_dict()",
+      "ToolResult.to_dict()",
+      "ValidationResult.to_dict()",
+      "ExecutionRecord.to_dict()",
+      "CompletionGate.to_dict()",
+      "AuthorizationDecision.to_dict()"
+    ],
+    "barrot_agent/orchestration/sync_manager.py": [
+      "AuditTrail.record(step, status, detail='')",
+      "run_huggingface()",
+      "run_databricks()",
+      "run_kaggle()",
+      "validate_credentials(run_hf, run_db, run_kg)",
+      "main()"
+    ],
+    "barrot_agent/orchestration/validated_publisher.py": [
+      "ValidatedPublisher.publish()"
+    ],
+    "barrot_agent/orchestration/verified_bundle_delivery.py": [
+      "deliver_verified_bundle(executor)"
+    ],
+    "barrot_agent/orchestration/verified_learning_store.py": [
+      "VerifiedLearningStore.read_all()",
+      "VerifiedLearningStore.read_verified()",
+      "VerifiedLearningStore.retrieve_relevant(query)",
+      "VerifiedLearningStore.contains(lesson)",
+      "VerifiedLearningStore.append(record)"
+    ],
+    "barrot_agent/orchestration/verifier.py": [
+      "BarrotVerifier.verify_python()",
+      "BarrotVerifier.git_status()"
+    ],
+    "barrot_agent/phoenix.py": [
+      "level_spec(level)",
+      "Phoenix.load()",
+      "Phoenix.save(state)",
+      "Phoenix.level()",
+      "Phoenix.status()",
+      "Phoenix.require(level)",
+      "Phoenix.unlock(level, evidence)",
+      "Phoenix.log_power(name)",
+      "Phoenix.run_experiment(hypothesis)",
+      "Phoenix.promote_from_sandbox(result)",
+      "Phoenix.combine(name, capability_a, capability_b)",
+      "Phoenix.record_continuous(payload)"
+    ],
+    "barrot_agent/reasoning/hrm.py": [
+      "Ternary.resolve()",
+      "Ternary.label(t)",
+      "hrm2_resolve(signals, weights=None)",
+      "resolve_with_trace(signals, weights=None)"
+    ],
+    "barrot_agent/reconfiguration.py": [
+      "ReconfigurationReport.summary_lines()",
+      "ReconfigurationReport.to_dict()",
+      "build_reconfiguration_report(dry_run=True, registry_path=None)"
+    ],
+    "barrot_agent/recursive_feedback.py": [
+      "FeedbackIteration.to_dict()",
+      "RecursiveFeedbackReport.to_dict()",
+      "RecursiveFeedbackReport.save(path)",
+      "RecursiveFeedbackLoop.run(improvement_goals=None, max_iterations=None)"
+    ],
+    "barrot_agent/refinement/engine.py": [
+      "RoundRecord.to_dict()",
+      "RefinementReport.to_dict()",
+      "PingPongRefiner.run(data, context='')",
+      "refine_data(data, refiners=None, context='', ledger=DEFAULT_LEDGER)",
+      "refine_json_file(path, out_path=None, refiners=None, ledger=DEFAULT_LEDGER)"
+    ],
+    "barrot_agent/refinement/patches.py": [
+      "Patch.to_dict()",
+      "make_replace(path, old, new, source='', note='')",
+      "make_set(parent_path, key, new, source='', note='')",
+      "make_delete(path, old, source='', note='')",
+      "make_splice(path, text, start, end, new_text, source='', note='')",
+      "diff_values(old, new, path, source, max_patches=400)",
+      "validate_patch(doc, patch)",
+      "detect_conflicts(patches)",
+      "apply_patches(doc, patches, validate=True)",
+      "rollback(doc, undo)",
+      "VerificationReport.to_dict()",
+      "verify_against_original(original, final, applied)"
+    ],
+    "barrot_agent/refinement/paths.py": [
+      "ptr_join(parts)",
+      "ptr_child(prefix, key)",
+      "ptr_concat(base, sub)",
+      "ptr_split(pointer)",
+      "ptr_parent(pointer)",
+      "ptr_is_ancestor(a, b)",
+      "resolve(doc, pointer)",
+      "set_at(doc, pointer, value)",
+      "delete_at(doc, pointer)",
+      "canonical(value)",
+      "value_hash(value)",
+      "walk_leaves(node, path='')"
+    ],
+    "barrot_agent/refinement/pipeline.py": [
+      "SectionState.to_dict()",
+      "RunState.to_dict()",
+      "RunState.from_dict(cls, d)",
+      "load_run(run_id, runs_dir=DEFAULT_RUNS_DIR)",
+      "find_completed(source_hash, objective, history=DEFAULT_HISTORY, data_classification='unknown')",
+      "RefinementPipeline.run(data, objective='', run_id=None, source_identity='', force=False)",
+      "RefinementPipeline.resume(run_id)",
+      "refine_document(data, objective='', refiners=None, judge=None, source_identity='', force=False, ledger=None, max_rounds=None, data_classification='unknown', allow_external=False)"
+    ],
+    "barrot_agent/refinement/refiners.py": [
+      "Refiner.refine(data, critique)",
+      "Refiner.critique(data)",
+      "HeuristicRefiner.refine(data, critique)",
+      "HeuristicRefiner.critique(data)",
+      "make_model_refiners()"
+    ],
+    "barrot_agent/refinement/scoring.py": [
+      "canonical_local(v)",
+      "completeness(data)",
+      "consistency(data)",
+      "specificity(data)",
+      "redundancy(data)",
+      "score(data)",
+      "breakdown(data)"
+    ],
+    "barrot_agent/refinement/segmentation.py": [
+      "DocumentAudit.to_dict()",
+      "Slot.path_label()",
+      "Slot.absolute_leaf_path(local_path)",
+      "audit_document(data)",
+      "segment_document(data, max_chars=DEFAULT_MAX_SLOT_CHARS)"
+    ],
+    "barrot_agent/refinement/semantics.py": [
+      "SemanticVerdict.to_dict()",
+      "heuristic_semantic_eval(original, refined, objective='')",
+      "LLMSemanticJudge.ensure_calibrated()",
+      "LLMSemanticJudge.evaluate(original, refined, objective='')",
+      "calibrate(evaluator)",
+      "evaluate(original, refined, judge=None, objective='', mechanical_before=None)"
+    ],
+    "barrot_agent/rendering/asset_loader.py": [
+      "AssetMetadata.memory_mb()",
+      "AssetMetadata.summary()",
+      "AssetLoader.load(source, format=AssetFormat.AUTO, target_lod=None, max_memory_mb=512.0, gpu_optimise=None, stream_from_cloud=False)",
+      "AssetLoader.load_batch(sources, target_lod=1, max_memory_mb=512.0)",
+      "AssetLoader.preload(sources, target_lod=1)",
+      "AssetLoader.clear_cache()"
+    ],
+    "barrot_agent/rendering/dataset_analytics.py": [
+      "DatasetUsageRecord.average_quality()",
+      "AnalyticsSummary.to_dict()",
+      "DatasetAnalytics.record_access(dataset_name, load_ms=0.0, bytes_transferred=0, quality_rating=None)",
+      "DatasetAnalytics.get_summary()",
+      "DatasetAnalytics.generate_build_report()"
+    ],
+    "barrot_agent/rendering/dataset_cache.py": [
+      "CacheConfig.gpu_bytes()",
+      "CacheConfig.cpu_bytes()",
+      "CacheStats.hit_rate()",
+      "CacheStats.summary()",
+      "DatasetCache.configure(gpu_memory_gb=8.0, cpu_memory_gb=64.0, cache_dir='/fast_ssd/barrot_cache', cloud_storage='', prefetch_count=5, eviction_policy=EvictionPolicy.LRU)",
+      "DatasetCache.get(key)",
+      "DatasetCache.put(key, data, size_bytes, priority=0)",
+      "DatasetCache.evict(key)",
+      "DatasetCache.prefetch(keys)",
+      "DatasetCache.clear()",
+      "DatasetCache.stats()",
+      "DatasetCache.config()"
+    ],
+    "barrot_agent/rendering/dataset_indexing.py": [
+      "DatasetIndexing.build(entries=None)",
+      "DatasetIndexing.add_entry(entry)",
+      "DatasetIndexing.search(query, limit=10, sort_by='quality')",
+      "DatasetIndexing.get_facets()"
+    ],
+    "barrot_agent/rendering/dataset_manager.py": [
+      "DatasetRecord.to_dict()",
+      "DatasetManager.register_dataset(name, source, asset_count, formats, category, license, lod_levels=None, tags=None, version='1.0', quality_score=0.0, size_gb=0.0, description='')",
+      "DatasetManager.query(category=None, asset_type=None, lod=None, max_triangles=None, pbr_materials=None, tags=None)",
+      "DatasetManager.get(name)",
+      "DatasetManager.list_all()",
+      "DatasetManager.total_assets()",
+      "DatasetManager.total_size_gb()"
+    ],
+    "barrot_agent/rendering/dataset_renderer.py": [
+      "RenderConfig.resolution_label()",
+      "RenderSession.average_fps()",
+      "RenderSession.summary()",
+      "DatasetRenderer.begin_session(scene_name, render_target=RenderTarget.REAL_TIME, quality=RenderQuality.HIGH, fps=60.0, resolution='1080p', enable_shadows=True)",
+      "DatasetRenderer.render_frame(session)",
+      "DatasetRenderer.render_scene(scene, render_target='real_time', quality='high', fps=60.0, resolution='1080p')",
+      "DatasetRenderer.end_session(session)"
+    ],
+    "barrot_agent/rendering/format_converter.py": [
+      "ConversionResult.compression_ratio()",
+      "ConversionResult.summary()",
+      "FormatConverter.convert(input_file, output_format, output_file=None, optimise_for_realtime=True, compress_textures=False, generate_lods=False, preserve_materials=True, target_triangles=None)",
+      "FormatConverter.convert_batch(input_files, output_format)",
+      "FormatConverter.supported_conversions()",
+      "FormatConverter.can_convert(from_fmt, to_fmt)"
+    ],
+    "barrot_agent/rendering/material_integration.py": [
+      "PBRMaps.available_maps()",
+      "PBRMaterial.summary()",
+      "MaterialIntegration.load_pbr(source, material_id, resolution=TextureResolution.R_2K, image_format='png')",
+      "MaterialIntegration.load_batch(source, material_ids, resolution=TextureResolution.R_2K)",
+      "MaterialIntegration.set_tiling(material, tiling)",
+      "MaterialIntegration.set_roughness(material, value)",
+      "MaterialIntegration.set_metallic(material, value)",
+      "MaterialIntegration.convert_to_format(material, target_format)",
+      "MaterialIntegration.list_loaded()"
+    ],
+    "barrot_agent/rendering/mesh_topology.py": [
+      "analyze_mesh_topology(vertices, faces)"
+    ],
+    "barrot_agent/rendering/nerf_integration.py": [
+      "NeRFScene.summary()",
+      "NeRFScene.render_novel_view(pose)",
+      "NeRFIntegration.load_scene(dataset, scene, mode=NeRFMode.REAL_TIME, inference_backend=InferenceBackend.CUDA, frame_rate=30.0)",
+      "NeRFIntegration.estimate_poses(image_paths)",
+      "NeRFIntegration.render_video(scene, num_frames=120, trajectory='spiral')"
+    ],
+    "barrot_agent/rendering/obj_mesh_loader.py": [
+      "load_obj_mesh(source)"
+    ],
+    "barrot_agent/rendering/photogrammetry_pipeline.py": [
+      "ProcessedModel.summary()",
+      "PhotogrammetryPipeline.process(images_path, auto_calibration=True, mesh_optimisation=True, generate_lods=True, target_triangles=50000, texture_resolution='4k')",
+      "PhotogrammetryPipeline.calibrate(images_path)",
+      "PhotogrammetryPipeline.dense_only(sparse)"
+    ],
+    "barrot_agent/rendering/point_cloud_system.py": [
+      "PointCloudStats.summary()",
+      "PointCloudSystem.load(dataset, scene, max_points=666667, voxel_size=0.05, gpu_render=True, generate_sdf=False)",
+      "PointCloudSystem.voxelise(cloud, voxel_size)",
+      "PointCloudSystem.generate_sdf(cloud, resolution=0.05)",
+      "PointCloudSystem.export(cloud, output_path, fmt='ply')"
+    ],
+    "barrot_agent/rendering/polygon_triangulation.py": [
+      "triangulate_polygon(vertices, polygon)"
+    ],
+    "barrot_agent/rendering/quality_metrics.py": [
+      "GeometryReport.issues()",
+      "TextureReport.issues()",
+      "MaterialReport.issues()",
+      "PerformanceReport.issues()",
+      "ValidationReport.has_errors()",
+      "ValidationReport.summary()",
+      "QualityMetrics.validate(asset_name, triangle_count=50000, texture_count=4, is_pbr=True, performance_target_fps=60.0, check_geometry=True, check_textures=True, check_materials=True, texture_resolution='2k', mesh_vertices=None, mesh_faces=None)",
+      "QualityMetrics.validate_scene(scene_name, object_count, total_triangles, performance_target_fps=60.0)"
+    ],
+    "barrot_agent/rendering/scene_database.py": [
+      "LoadedScene.summary()",
+      "SceneDatabase.load_scene(dataset, scene_id, include_physics=False, semantic_labels=True, generate_lightmaps=False)",
+      "SceneDatabase.list_scenes(dataset)",
+      "SceneDatabase.scene_count(dataset)"
+    ],
+    "barrot_agent/rendering/streaming_loader.py": [
+      "StreamStats.progress()",
+      "StreamStats.summary()",
+      "StreamHandle.pause()",
+      "StreamHandle.resume()",
+      "StreamHandle.is_active()",
+      "StreamingLoader.create_stream(dataset, region_size, stream_lod=2, prefetch_radius=200.0, network_bandwidth='auto', quality=StreamQuality.HIGH)",
+      "StreamingLoader.next_chunk(handle, chunk_size_bytes=65536)",
+      "StreamingLoader.cancel_stream(handle)",
+      "StreamingLoader.get_stream(stream_id)",
+      "StreamingLoader.active_streams()"
+    ],
+    "barrot_agent/rendering/world_mapping.py": [
+      "GeoRegion.lat_min()",
+      "GeoRegion.lat_max()",
+      "GeoRegion.lon_min()",
+      "GeoRegion.lon_max()",
+      "WorldRegion.summary()",
+      "WorldMapping.load_region(source, latitude, longitude, radius_km=1.0, lod=2, stream_mode=True)",
+      "WorldMapping.list_available_cities(source)",
+      "WorldMapping.convert_to_cesium_tiles(region)"
+    ],
+    "barrot_agent/repair/executor.py": [
+      "generate_repair(llm, subsystem_name, context, plan)"
+    ],
+    "barrot_agent/repair/planner.py": [
+      "build_repair_plan(llm, subsystem_name, audit, dependencies)"
+    ],
+    "barrot_agent/repair/rollback.py": [
+      "rollback_worktree(cwd='.')"
+    ],
+    "barrot_agent/repair/validator.py": [
+      "run_command(command, cwd='.')",
+      "validate_python_files(paths, cwd='.')",
+      "validation_passed(results)"
+    ],
+    "barrot_agent/repo_state_corroborator.py": [
+      "RepoStateCorroborator.load_manifest()",
+      "RepoStateCorroborator.corroborate()",
+      "extract_path_references(text)"
+    ],
+    "barrot_agent/repository/causality.py": [
+      "RepositoryImpact.to_dict()",
+      "RepositoryCausality.analyze(target)",
+      "RepositoryCausality.analyze_many(targets)"
+    ],
+    "barrot_agent/repository/dependencies.py": [
+      "find_python_imports(content)",
+      "analyze_dependencies(repo, paths)"
+    ],
+    "barrot_agent/repository/inspector.py": [
+      "should_read(path)",
+      "build_subsystem_context(repo, subsystem_name, paths, max_file_chars=6000, max_total_chars=30000)"
+    ],
+    "barrot_agent/repository/mapper.py": [
+      "is_excluded(path)",
+      "classify_path(path)",
+      "build_subsystem_map(tree)"
+    ],
+    "barrot_agent/research/formal_benchmarks.py": [
+      "ExternalLeanProjectImporter.build_bundle(project_root, config)",
+      "ExternalLeanProjectImporter.parse_theorem_target(root, target)",
+      "ExternalLeanProjectImporter.parse_proof_path(text)",
+      "ExternalLeanProjectImporter.audit_project(root)",
+      "ExternalLeanProjectImporter.materialize_bundle(project_root, config, output_path)",
+      "ExternalLeanProjectImporter.download_archive(archive_url, destination_dir)",
+      "select_scientific_problem_adapter(title, body)",
+      "materialize_anthropic_flt_bundle(output_path, project_root)",
+      "prepare_anthropic_flt_bundle_from_archive(output_path, archive_url=DEFAULT_ANTHROPIC_FLT_ARCHIVE)"
+    ],
+    "barrot_agent/research/millennium_claim_registry.py": [
+      "ClaimRecord.validate()",
+      "ClaimRecord.to_dict()",
+      "ClaimLedger.list_claims()",
+      "ClaimLedger.record(claim)"
+    ],
+    "barrot_agent/research/scientific_discovery.py": [
+      "ResearchSource.from_dict(cls, data)",
+      "ResearchSource.to_dict()",
+      "ResearchEvidence.from_dict(cls, data)",
+      "ResearchEvidence.to_dict()",
+      "ResearchClaim.from_dict(cls, data)",
+      "ResearchClaim.to_dict()",
+      "ResearchTrack.from_dict(cls, data)",
+      "ResearchTrack.to_dict()",
+      "CrossPollinationRecord.from_dict(cls, data)",
+      "CrossPollinationRecord.to_dict()",
+      "FormalVerificationRecord.from_dict(cls, data)",
+      "FormalVerificationRecord.to_dict()"
+    ],
+    "barrot_agent/reverse_engineering/curriculum.py": [
+      "seed_reverse_engineering_curriculum(planner)"
+    ],
+    "barrot_agent/rsi/budget.py": [
+      "Budget.seconds_used()",
+      "Budget.charge_tokens(n)",
+      "Budget.charge_compute(units)",
+      "Budget.check_time()",
+      "Budget.remaining()"
+    ],
+    "barrot_agent/rsi/evaluator.py": [
+      "evaluate(baseline, current)"
+    ],
+    "barrot_agent/rsi/evidence.py": [
+      "ImprovementAssessment.to_dict()",
+      "assess_improvement(baseline, candidate)"
+    ],
+    "barrot_agent/rsi/gap_ledger.py": [
+      "record_gap()",
+      "read_gaps()"
+    ],
+    "barrot_agent/rsi/integration.py": [
+      "maybe_run_rsi_cycle()",
+      "propose_experiment(hypothesis)",
+      "run_recurring_cycle(workspace='.', n_trials=30)",
+      "resolved_signatures(ledger_path)",
+      "find_pending_hypothesis(ledger_path)",
+      "run_pending_hypothesis(pending, n_trials, root)"
+    ],
+    "barrot_agent/rsi/loop.py": [
+      "RSILoop.propose(deficiency_key)",
+      "RSILoop.charge_budget(tokens=0, compute=0)",
+      "RSILoop.run_cycle(deficiency_key, current)",
+      "RSILoop.run_cycle_best(current)",
+      "build_proposal(key)"
+    ],
+    "barrot_agent/rsi/real_proposals.py": [
+      "propose_gain_offset(current_qc, delta_db, brief_path, workspace)",
+      "latest_brief_path(root)"
+    ],
+    "barrot_agent/sandbox/runner.py": [
+      "SandboxResult.summary()",
+      "SandboxResult.as_dict()",
+      "SandboxRunner.run()"
+    ],
+    "barrot_agent/science/audio_adapter.py": [
+      "GeneratorAdapter.render_candidate(base_wav, transform, out_wav)",
+      "LocalWavAdapter.render_candidate(base_wav, transform, out_wav)",
+      "evaluate_pcm_wav(wav_path, min_phase=0.5, rms_band=(-24.0, -8.0))",
+      "propose_dsp_candidates(base_wav, work_dir, transforms=None, adapter=None)",
+      "BriefGeneratorAdapter.render_from_brief(brief_path, out_dir, mutation_key=None)",
+      "BriefGeneratorAdapter.render_candidate(base_wav, transform, out_wav)"
+    ],
+    "barrot_agent/science/audio_ledger.py": [
+      "AudioQualityLedger.append(event)",
+      "AudioQualityLedger.read_stream(stream)",
+      "AudioQualityLedger.can_promote_candidate(proposal_hash)"
+    ],
+    "barrot_agent/science/audio_quality.py": [
+      "read_wav(path)",
+      "write_wav(path, samples, sr)",
+      "analyze_samples(samples, sr)",
+      "analyze_wav(path)",
+      "apply_transform(samples, sr, transform=None)",
+      "assess_audio_improvement(before, after, min_phase_correlation=0.5, target_rms_band_db=(-24.0, -8.0))",
+      "run_segment_sweep(wav_path, n_segments=20, transform=None)",
+      "main()",
+      "novelty_score(wav_a, wav_b)",
+      "musicality_score(wav_a, wav_b)"
+    ],
+    "barrot_agent/science/barrett_ingest.py": [
+      "Claim.to_dict()",
+      "semantic_distance(a, b)",
+      "classify_mechanism(text)",
+      "extract_claims(text, domain, source_id)",
+      "mechanism_alignment(a, b)",
+      "isi_score(a, b)",
+      "ingest_query(query, per_page=5)",
+      "rank_pairs(claims, min_isi=0.25)",
+      "make_hypothesis(pair)",
+      "run_cycle(queries, per_page=5, min_isi=0.25, top_n=5, sandbox=False)",
+      "next_queries(queries, pairs)",
+      "main()"
+    ],
+    "barrot_agent/science/experiment_executor.py": [
+      "ExecutionReport.to_dict()",
+      "ExperimentExecutor.verify_proposal_hash(proposal)",
+      "ExperimentExecutor.execute(proposal)",
+      "ExperimentExecutor.log_outcome(proposal, report)"
+    ],
+    "barrot_agent/science/experimental_design.py": [
+      "ExperimentProposal.to_dict()",
+      "ExperimentalDesigner.propose(hypothesis)",
+      "ExperimentalDesigner.query_prior(hypothesis, domain=None)",
+      "ExperimentalDesigner.log_proposal(proposal)",
+      "ExperimentalDesigner.record_outcome(proposal_id, outcome)"
+    ],
+    "barrot_agent/science/hypothesis_generator.py": [
+      "Hypothesis.to_dict()",
+      "generate_from_failures(trial_history)",
+      "generate_from_mutations(proposals=None)",
+      "score_hypothesis(h, prior_evidence)",
+      "generate_from_audio_mutations()",
+      "generate_all(trial_history=None, proposals=None, prior_evidence=None, exclude_signatures=None)",
+      "generate_from_composition_mutations()"
+    ],
+    "barrot_agent/science/patch_proposals.py": [
+      "PatchCandidate.unified_diff(original_content)",
+      "PatchCandidate.patch_hash(original_content)",
+      "PatchEvaluationResult.to_dict()",
+      "PatchProposalRunner.evaluate(candidate)"
+    ],
+    "barrot_agent/science/qc_receipt.py": [
+      "make_receipt(wav_path, target='streaming', ledger_path='.barrot/qc_receipts/chain.jsonl')",
+      "verify_chain(ledger_path='.barrot/qc_receipts/chain.jsonl')"
+    ],
+    "barrot_agent/science/repo_analyzer.py": [
+      "ModuleFinding.to_dict()",
+      "RepoAnalysisReport.to_dict()",
+      "RepoAnalyzer.analyze()",
+      "RepoAnalyzer.to_hypotheses()"
+    ],
+    "barrot_agent/science/repo_evaluator.py": [
+      "RepoDiscoveryEvaluator.resolved_signatures()",
+      "RepoDiscoveryEvaluator.discover_experiments(exclude_resolved=True)",
+      "RepoDiscoveryEvaluator.cross_corroborate(experiments)",
+      "RepoDiscoveryEvaluator.run_cycle(n_trials=30)",
+      "run_continuous_discovery_cycle(workspace='.', n_trials=30)"
+    ],
+    "barrot_agent/science/sandbox_refiner.py": [
+      "_tree_digest(root, ignore_prefixes)",
+      "SandboxMathRefiner.refine_policy(base_trials, target_moe)",
+      "SandboxMathRefiner.execute(max_cycles, base_trials, promote)",
+      "run_sandboxed_flywheel(workspace, max_cycles, base_trials, promote)"
+    ],
+    "barrot_agent/smart_agent.py": [
+      "PlanStep.to_dict()",
+      "AgentEvent.is_final()",
+      "_BuiltinTools.analyze()",
+      "_BuiltinTools.search()",
+      "_BuiltinTools.reason()",
+      "_BuiltinTools.code()",
+      "_BuiltinTools.repo_hunt()",
+      "_BuiltinTools.summarize()",
+      "_BuiltinTools.reconfigure_infra()",
+      "SmartAgent.run(goal)"
+    ],
+    "barrot_agent/sources/huggingface_mmi.py": [
+      "ingest_huggingface_model_info(info)"
+    ],
+    "barrot_agent/sources/mmi_adapter.py": [
+      "MMIIngestionRequest.canonical()",
+      "MMIIngestionRequest.content_hash()",
+      "PlannerMMIAdapter.build_request(target)",
+      "PlannerMMIAdapter.build_request_by_id(target_id)",
+      "PlannerMMIAdapter.export_request(request, directory='.barrot/mmi/requests')"
+    ],
+    "barrot_agent/sources/source_acquisition.py": [
+      "utc_now()",
+      "stable_hash(value)",
+      "AcquisitionTarget.content_hash()",
+      "AcquisitionPlan.to_dict()",
+      "SourceAcquisitionPlanner.add_need(need)",
+      "SourceAcquisitionPlanner.add_target(target)",
+      "SourceAcquisitionPlanner.get_need(need_id)",
+      "SourceAcquisitionPlanner.get_target(target_id)",
+      "SourceAcquisitionPlanner.list_needs()",
+      "SourceAcquisitionPlanner.list_targets()",
+      "SourceAcquisitionPlanner.update_target_status(target_id, status)",
+      "SourceAcquisitionPlanner.gaps()"
+    ],
+    "barrot_agent/sources/source_registry.py": [
+      "utc_now()",
+      "sha256_bytes(data)",
+      "SourceRecord.to_dict()",
+      "SourceRecord.from_dict(cls, data)",
+      "SourceRegistry.register(record)",
+      "SourceRegistry.get(source_id)",
+      "SourceRegistry.require(source_id)",
+      "SourceRegistry.remove(source_id)",
+      "SourceRegistry.update(source_id)",
+      "SourceRegistry.list_sources()",
+      "SourceRegistry.find_by_type(source_type)",
+      "SourceRegistry.find_gaps()"
+    ],
+    "barrot_agent/specialist_role_engine.py": [
+      "load_specialist_role(role_name)",
+      "list_roles()",
+      "get_role_context(role_name)",
+      "register_custom_role(role)"
+    ],
+    "barrot_agent/structural_analysis/core.py": [
+      "StructuralSignature.to_dict()",
+      "StructuralAnalyzer.analyze(obj)",
+      "StructuralAnalyzer.compare_invariants(a, b)"
+    ],
+    "barrot_agent/telegram/__main__.py": [],
+    "barrot_agent/telegram/bot.py": [
+      "redact(text)",
+      "mask_chat(chat_id)",
+      "Executor.run(command)",
+      "CommandLog.append(record)",
+      "TelegramCommander.handle(update)",
+      "TelegramClient.get_updates(offset)",
+      "TelegramClient.send_message(chat_id, text)",
+      "TelegramBridge.poll_once()",
+      "TelegramBridge.run_forever()",
+      "main(argv=None)"
+    ],
+    "barrot_agent/telegram/report.py": [
+      "gh_get(path, token)",
+      "build_report(repo, gh_token, command)",
+      "tg_api(method, token, params=None)",
+      "send_telegram(text, token, chat_id)",
+      "resolve_chat_id(token)"
+    ],
+    "barrot_agent/termux/bridge.py": [
+      "TermuxBridge.drop_text()",
+      "TermuxBridge.read_text()",
+      "TermuxBridge.drop_bytes()"
+    ],
+    "barrot_agent/ternary.py": [
+      "Ternary.resolve()",
+      "Ternary.label(t)",
+      "Ternary.color(t)",
+      "Ternary.gate(value, threshold=ANCHOR)",
+      "Ternary.confidence()"
+    ],
+    "barrot_agent/tools/drop_router.py": [
+      "DropRouter.drop(source, destination, overwrite=False)"
+    ],
+    "barrot_agent/tools/file_drop_tool.py": [
+      "FileDropTool.execute(source, destination, overwrite=False)",
+      "FileDropTool.describe()"
+    ],
+    "barrot_agent/tools/free_image_gen.py": [
+      "call_gradio(prompt, seed=0, randomize_seed=True, width=1024, height=1024, guidance_scale=3.5, steps=28)",
+      "main()"
+    ],
+    "barrot_agent/tools/granite_model_config.py": [],
+    "barrot_agent/tools/grant_generator.py": [],
+    "barrot_agent/tools/hash_maker.py": [
+      "make_hash(text)"
+    ],
+    "barrot_agent/tools/kaggle_competitions_automation.py": [
+      "main()"
+    ],
+    "barrot_agent/tools/patch_preservation.py": [],
+    "barrot_agent/tools/patch_report_mode.py": [],
+    "barrot_agent/tools/repo_command_tool.py": [
+      "RepoCommandTool.execute(command, timeout=120)"
+    ],
+    "barrot_agent/tools/repo_inspect_tool.py": [
+      "RepoInspectTool.execute(target='.', max_files=250, include_content=True)"
+    ],
+    "barrot_agent/tools/stupid_sindy_series_generator.py": [
+      "Episode.full_script()",
+      "get_episode(episode_number)",
+      "get_all_episodes()",
+      "get_character(name)",
+      "get_all_characters()",
+      "episode_summary_card(episode)"
+    ],
+    "barrot_agent/tools/trial_tracker.py": [],
+    "barrot_agent/tools/upgrade_bundle.py": [
+      "main()"
+    ],
+    "barrot_agent/trading/coinbase_trader.py": [
+      "CoinbaseTrader.price(product_id='BTC-USD')",
+      "CoinbaseTrader.buy(product_id, quote_size)",
+      "CoinbaseTrader.sell(product_id, base_size)"
+    ],
+    "barrot_agent/trading/paper_sandbox.py": [
+      "live_credentials_present(env=None)",
+      "evaluate(setup, balance=STARTING_BALANCE, risk_pct=1.0, trades_today=0)",
+      "to_row(verdict, balance_before=STARTING_BALANCE, exit_price=None, realised_r=None, mistake_tag='')",
+      "write_csv(rows, path)",
+      "read_csv(path)",
+      "summarise(rows, starting_balance=STARTING_BALANCE)"
+    ],
+    "barrot_agent/trading/risk_manager.py": [
+      "RiskManager.approve_buy(quote_size)",
+      "RiskManager.require_buy_approval(quote_size)"
+    ],
+    "barrot_agent/trading/xrp_batch.py": [
+      "MarketSnapshot.from_json(cls, path)",
+      "MarketSnapshot.ratio(asset)",
+      "MarketSnapshot.relative_pct(asset)",
+      "MarketSnapshot.ratio_change_pct(asset, window='7d')",
+      "MarketSnapshot.counterfactual_pct(asset, window='7d')",
+      "MarketSnapshot.trend(asset)",
+      "MarketSnapshot.ratio_signal(asset)",
+      "MarketSnapshot.volume_signal(asset)",
+      "MarketSnapshot.defensive_trigger()",
+      "MarketSnapshot.xrp_dominance_pct()",
+      "build_plan(snapshot, candidate, trend=None, ratio_signal=None, volume_signal=None)",
+      "batch_rows(snapshot, candidates, stack_xrp, config=None)"
+    ],
+    "barrot_agent/trading/xrp_cycle.py": [
+      "focus_for(cycle)",
+      "rotation_return_pct(entry_ratio, mark_ratio)",
+      "candidates_for(snapshot, focus, cycle)",
+      "open_positions(snapshot, cycle, stack, available, config)",
+      "mark_row(row, snapshot)",
+      "review(rows, snapshot, cycle)",
+      "rule_from(report)",
+      "patterns(review_row, snapshot)",
+      "confidence_score(closed_count, provenance, stack_delta, drawdown_pct, recent_expectancy, violations)",
+      "read_ledger(path)",
+      "write_ledger(rows, path)",
+      "next_cycle(rows)"
+    ],
+    "barrot_agent/trading/xrp_rotation.py": [
+      "evaluate(plan, stack_xrp=STARTING_XRP, config=None, trades_today=0, available_xrp=None)",
+      "settle(verdict, exit_ratio, xrp_usd_entry, xrp_usd_exit, exit_reason='TARGET', mistake_tag='', rule_violations=0)",
+      "auto_lesson(outcomes, window=10)",
+      "apply_lesson(config, lesson)",
+      "load_config(lessons_path, provenance, base=None)",
+      "max_drawdown_pct(equity)",
+      "confidence(outcomes, provenance)",
+      "to_row(outcome)",
+      "from_row(row)",
+      "write_csv(rows, path)",
+      "read_csv(path)"
+    ],
+    "barrot_agent/upgrade_flywheel.py": [
+      "FlywheelCycleResult.summary()",
+      "FlywheelCycleResult.to_dict()",
+      "FlywheelReport.to_dict()",
+      "UpgradeFlywheel.close()",
+      "UpgradeFlywheel.run(max_cycles=3)"
+    ],
+    "barrot_agent/weight_space/safetensors_lab.py": [
+      "TensorInventory.to_dict()",
+      "inspect_safetensors(path)"
+    ]
+  }
+}

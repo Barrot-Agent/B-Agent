@@ -80,3 +80,46 @@ __all__ = [
     "RelativisticPerceptionState",
     "MultiSynchronousRelativisticPerceptionEngine",
 ]
+
+
+def synchronize_with_consensus_feedback(
+    engine: MultiSynchronousRelativisticPerceptionEngine,
+    observations: Sequence[FrameObservation],
+    micro_scale_cutoff: float = 0.25,
+    synchrony_scale: float = 1.0,
+) -> RelativisticPerceptionState:
+    """Two-pass synchronization feeding global consensus back into high-latency micro frames."""
+    initial = engine.synchronize(observations, synchrony_scale=synchrony_scale)
+    refined = [
+        FrameObservation(
+            frame_id=obs.frame_id,
+            scale_seconds=obs.scale_seconds,
+            signal=obs.signal,
+            prediction=initial.consensus_signal if obs.scale_seconds <= micro_scale_cutoff else obs.prediction,
+            latency_seconds=obs.latency_seconds,
+            confidence=obs.confidence,
+        )
+        for obs in observations
+    ]
+    return engine.synchronize(refined, synchrony_scale=synchrony_scale)
+
+
+def replay_buffered_frames(
+    engine: MultiSynchronousRelativisticPerceptionEngine,
+    observations: Sequence[FrameObservation],
+    replay_offset_seconds: float = 0.010,
+    synchrony_scale: float = 1.0,
+) -> RelativisticPerceptionState:
+    """Buffer incoming frames and replay with a deterministic 10ms causal offset for BridgeSync alignment."""
+    shifted = [
+        FrameObservation(
+            frame_id=obs.frame_id,
+            scale_seconds=obs.scale_seconds,
+            signal=obs.signal,
+            prediction=obs.prediction,
+            latency_seconds=max(0.0, obs.latency_seconds + replay_offset_seconds),
+            confidence=obs.confidence,
+        )
+        for obs in observations
+    ]
+    return synchronize_with_consensus_feedback(engine, shifted, synchrony_scale=synchrony_scale)

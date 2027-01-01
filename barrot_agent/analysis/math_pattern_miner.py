@@ -246,3 +246,17 @@ def mine_patterns(
         )
     )
     return links
+
+
+def adaptive_wl_hash(nodes: dict[str, MathNode], fast_depth: int = 2, deep_depth: int = 3) -> dict[str, str]:
+    """Two-tier WL cascade: run fast_depth first, escalating only colliding buckets to deep_depth."""
+    coarse = {nid: wl_hash(node, nodes, depth=fast_depth) for nid, node in nodes.items()}
+    buckets: dict[str, list[str]] = defaultdict(list)
+    for nid, digest in coarse.items():
+        buckets[digest].append(nid)
+    resolved = dict(coarse)
+    for colliding_ids in buckets.values():
+        if len(colliding_ids) > 1:
+            for nid in colliding_ids:
+                resolved[nid] = wl_hash(nodes[nid], nodes, depth=deep_depth)
+    return resolved

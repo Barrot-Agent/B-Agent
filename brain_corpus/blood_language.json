@@ -1,0 +1,16 @@
+{
+  "domain": "Programming Languages & Compilers",
+  "subdomain": "Blood Programming Language",
+  "description": "Knowledge module for the Blood programming language, covering syntax, type system, memory model, compiler toolchain, standard library, and idiomatic code patterns.",
+  "key_concepts": [
+    "Syntax & lexical grammar: keywords, operators, declarations, control flow, and module imports",
+    "Type system & semantics: static/dynamic typing, algebraic data types, generics, traits/interfaces, and error handling",
+    "Memory & execution model: ownership/borrowing, garbage collection or manual allocation, concurrency primitives, and compilation target (LLVM, native, bytecode, or transpiled)",
+    "Tooling & ecosystem: compiler CLI, package manager, build configuration, and standard library modules"
+  ],
+  "frameworks": [
+    "Lexing, parsing, and AST representation",
+    "Type checking and semantic analysis",
+    "Code generation and runtime execution"
+  ]
+}
