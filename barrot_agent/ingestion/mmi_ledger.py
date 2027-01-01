@@ -14,7 +14,7 @@ def _compute_record_hash(body):
 
 
 class MMILedger:
-    def __init__(self, path):
+    def __init__(self, path=".barrot/mmi/execution_ledger.jsonl"):
         self.path = Path(path)
         self._ckpt_path = self.path.parent / (self.path.name + ".ckpt")
 
@@ -98,42 +98,15 @@ class MMILedger:
             return ok
 
     def _verify_incremental_unlocked(self):
-        ckpt = self._load_valid_checkpoint_unlocked()
-        if ckpt is None:
-            return self._verify_full_unlocked()
-        if not self.path.exists():
-            if ckpt["record_count"] == 0 and ckpt["byte_offset"] == 0 and ckpt["terminal_record_hash"] == GENESIS_HASH:
-                return True, 0, 0, GENESIS_HASH, 0
-            return False, 0, 0, GENESIS_HASH, 0
-        fs = self.path.stat().st_size
-        co = ckpt["byte_offset"]
-        cc = ckpt["record_count"]
-        ch = ckpt["terminal_record_hash"]
-        cls = ckpt["terminal_line_start"]
-        if fs < co:
-            return False, cc, fs, ch, cls
-        with self.path.open("rb") as fh:
-            if cc == 0:
-                if co != 0 or ch != GENESIS_HASH:
-                    return False, 0, 0, GENESIS_HASH, 0
-                fh.seek(0)
-            else:
-                if cls >= co or co > fs:
-                    return False, cc, co, ch, cls
-                fh.seek(cls)
-                ab = fh.read(co - cls)
-                if fh.tell() != co or not ab.endswith(b"\n"):
-                    return False, cc, co, ch, cls
-                try:
-                    anchor = json.loads(ab.strip().decode("utf-8"))
-                except (UnicodeDecodeError, json.JSONDecodeError):
-                    return False, cc, co, ch, cls
-                if not isinstance(anchor, dict) or anchor.get("record_hash") != ch:
-                    return False, cc, co, ch, cls
-                body = {k: v for k, v in anchor.items() if k != "record_hash"}
-                if _compute_record_hash(body) != ch:
-                    return False, cc, co, ch, cls
-            return self._scan_from_fh(fh, ch, cc, co, cls)
+        """Fail closed until checkpoints are authenticated and prefix-anchored.
+
+        The legacy checkpoint format contains no authenticated digest of the
+        complete prefix. Trusting its terminal record can therefore skip
+        tampering in earlier records. Full-chain verification preserves the
+        append-only integrity contract; an authenticated incremental format
+        can be restored separately with compatibility tests.
+        """
+        return self._verify_full_unlocked()
 
     def verify_incremental(self):
         with self._locked():
@@ -142,7 +115,7 @@ class MMILedger:
 
     def append(self, event, payload, *, source_id=None, result_hash=None):
         with self._locked():
-            ok, count, byte_offset, prev, _ = self._verify_incremental_unlocked()
+            ok, count, byte_offset, prev, _ = self._verify_full_unlocked()
             if not ok:
                 raise RuntimeError("MMI ledger chain verification failed; append denied")
             body = {
