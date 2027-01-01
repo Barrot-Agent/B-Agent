@@ -1,9 +1,9 @@
 # 🦜 Barrot Autonomous Takeover Bundle
 
-- **Generated:** `2026-12-30T21:15:26.911625+00:00`
-- **Repository HEAD:** `6540ca22c`
-- **Archive:** `memory-bundles/barrot-bundle-20261230T211526Z-6540ca22c.tar.gz`
-- **Archive SHA-256:** `ae33238ab2e62a715865ae0278e488f0f131b764f35a46c5b40af3bdde74acbf`
+- **Generated:** `2027-01-01T02:54:40.444739+00:00`
+- **Repository HEAD:** `3f6792c83`
+- **Archive:** `memory-bundles/barrot-bundle-20270101T025440Z-3f6792c83.tar.gz`
+- **Archive SHA-256:** `1ad2a76184b4fec968a006bf51b902fd3673326b4ed6f4b3a255fdf69dfb0796`
 - **Verified SUPPORTED Discoveries:** `10` across `19` subsystems
 
 ## Promoted Cognition Optimizations
@@ -14,12 +14,12 @@
 - Perturbing barrot_agent/science/sandbox_refiner.py:execute parameter max_cycles from 2 to 1 improves stability and output quality
 
 ## Bundled Artifacts
-- `brain_corpus/sandbox_cognition_discoveries.json` (`12361` B, `19d15120337e`)
-- `.barrot/mmi/execution_ledger.jsonl` (`333` B, `4ccc2299ee68`)
+- `brain_corpus/sandbox_cognition_discoveries.json` (`12361` B, `27f4ecbfe7db`)
+- `.barrot/mmi/execution_ledger.jsonl` (`406428` B, `05842255ba25`)
 - `.barrot/mmi/capability_gaps.jsonl` (`837` B, `8da70736f36b`)
-- `.barrot/science/synthesis_manifest.json` (`9070` B, `d1e5836b2239`)
-- `.barrot/science/termux_sync_status.json` (`277` B, `cd6d2bd082d6`)
+- `.barrot/science/synthesis_manifest.json` (`9545` B, `19353467f014`)
+- `.barrot/science/termux_sync_status.json` (`277` B, `ae778f8e078e`)
 - `MEMORY.md` (`87941` B, `7d6622559d38`)
 - `AGENTS.md` (`17301` B, `ca1165f3b6ca`)
 - `build_manifest.yaml` (`13054` B, `5b1254437c67`)
-- `barrot_agent/cognition/relativistic_perception.py` (`2764` B, `dd8113e61dd8`)
+- `barrot_agent/cognition/relativistic_perception.py` (`3667` B, `f3c4ecea4794`)

@@ -1,10 +1,10 @@
 {
-  "bundle_id": "barrot-bundle-20261230T211526Z",
-  "created_at": "2026-12-30T21:15:26.911625+00:00",
-  "git_head": "6540ca22c",
-  "archive_file": "memory-bundles/barrot-bundle-20261230T211526Z-6540ca22c.tar.gz",
-  "archive_sha256": "ae33238ab2e62a715865ae0278e488f0f131b764f35a46c5b40af3bdde74acbf",
-  "archive_bytes": 54017,
+  "bundle_id": "barrot-bundle-20270101T025440Z",
+  "created_at": "2027-01-01T02:54:40.444739+00:00",
+  "git_head": "3f6792c83",
+  "archive_file": "memory-bundles/barrot-bundle-20270101T025440Z-3f6792c83.tar.gz",
+  "archive_sha256": "1ad2a76184b4fec968a006bf51b902fd3673326b4ed6f4b3a255fdf69dfb0796",
+  "archive_bytes": 105364,
   "files_included": 9,
   "cognition_summary": {
     "supported_count": 10,
@@ -21,12 +21,12 @@
     {
       "path": "brain_corpus/sandbox_cognition_discoveries.json",
       "bytes": 12361,
-      "sha256": "19d15120337e97d6256412ddfa3bc90028b8cceeaaba7e5f97c53ca189a2ebf9"
+      "sha256": "27f4ecbfe7db29198d17c443125b3ff13c1369b686fba720b971196a715c26d1"
     },
     {
       "path": ".barrot/mmi/execution_ledger.jsonl",
-      "bytes": 333,
-      "sha256": "4ccc2299ee68772ca91990e6f9b744a26bccab3791b99244b635e39e1ce2045c"
+      "bytes": 406428,
+      "sha256": "05842255ba25abe52c2b338a8fbee3f6586d64a5647f802c2b0aaae7afd0cfd5"
     },
     {
       "path": ".barrot/mmi/capability_gaps.jsonl",
@@ -35,13 +35,13 @@
     },
     {
       "path": ".barrot/science/synthesis_manifest.json",
-      "bytes": 9070,
-      "sha256": "d1e5836b22393627425102a429a90454875aec1dcb7cc6b5fe5d277c390aff2d"
+      "bytes": 9545,
+      "sha256": "19353467f014c7fd06e23eb3272f92578875166eaea29f8b8be45ad304be2bf3"
     },
     {
       "path": ".barrot/science/termux_sync_status.json",
       "bytes": 277,
-      "sha256": "cd6d2bd082d661ef3c12454a2beb92efe180eb2381f7bcac9f1240dad879bfd6"
+      "sha256": "ae778f8e078ec6b5a5e4d106608630786911a4c25b02c7775583973eccd2064e"
     },
     {
       "path": "MEMORY.md",
@@ -60,8 +60,8 @@
     },
     {
       "path": "barrot_agent/cognition/relativistic_perception.py",
-      "bytes": 2764,
-      "sha256": "dd8113e61dd868a290b3caa304c88f0f4edc6cd136d218ee2adb8e93adb492f7"
+      "bytes": 3667,
+      "sha256": "f3c4ecea47940405b161c0c995cdad6edd134f785b84334ed6ef1d710a80c74d"
     }
   ]
 }
