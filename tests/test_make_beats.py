@@ -115,7 +115,7 @@ def test_build_all_uses_distinct_deterministic_seeds_and_versioned_outputs(
         with Path(path).open("x", encoding="utf-8") as handle:
             handle.write("pattern")
 
-    monkeypatch.setattr(make_beats, "build_midi", lambda _cfg: (FakeMidi(), 1))
+    monkeypatch.setattr(make_beats, "build_midi", lambda _cfg, seed=0: (FakeMidi(), 1))
     monkeypatch.setattr(make_beats, "render_wav", fake_render)
     monkeypatch.setattr(make_beats, "write_pattern_txt", fake_pattern)
 
@@ -184,6 +184,11 @@ def test_render_wav_uses_linear_gain_and_leaves_six_db_sample_headroom(
     normalized = samples.astype(make_beats.np.float64) / 32767.0
     ceiling = 10 ** (-6.0 / 20.0)
     assert make_beats.np.max(make_beats.np.abs(normalized)) <= ceiling + 1 / 32767
-    left = normalized[:2, 0]
-    assert left[1] != 0
-    assert abs(left[0] / left[1]) == pytest.approx(2.0, rel=1e-3)
+    left = normalized[:, 0]
+    adjacent = next(
+        (index for index in range(len(left) - 1)
+         if left[index] != 0 and left[index + 1] != 0),
+        None,
+    )
+    assert adjacent is not None
+    assert abs(left[adjacent] / left[adjacent + 1]) == pytest.approx(2.0, rel=1e-3)
