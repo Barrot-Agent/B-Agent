@@ -28,8 +28,14 @@ def _fetch_arxiv_signals(max_results: int = 12) -> list[dict]:
             xml_data = resp.read()
         root = ET.fromstring(xml_data)
         ns = {"atom": "http://www.w3.org/2005/Atom"}
+        entries = root.findall("atom:entry", ns)
+        if not entries:
+            fb_q = urllib.parse.quote("cat:cs.LG OR cat:cs.MA OR cat:cs.AI")
+            fb_url = f"https://export.arxiv.org/api/query?search_query={fb_q}&sortBy=submittedDate&sortOrder=descending&max_results={max_results}"
+            with urllib.request.urlopen(urllib.request.Request(fb_url, headers={"User-Agent": "BarrotAgent/3.0"}), timeout=15) as resp:
+                entries = ET.fromstring(resp.read()).findall("atom:entry", ns)
         items = []
-        for entry in root.findall("atom:entry", ns):
+        for entry in entries:
             title = " ".join((entry.findtext("atom:title", default="", namespaces=ns)).split())
             summary = " ".join((entry.findtext("atom:summary", default="", namespaces=ns)).split())
             published = entry.findtext("atom:published", default="", namespaces=ns)
