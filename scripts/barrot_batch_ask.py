@@ -8,8 +8,8 @@ import json
 import subprocess
 from pathlib import Path
 
-MAX_INPUT_TOKENS = 4200  # Leaves 600-token headroom below daemon's 4,800 limit
-CHARS_PER_TOKEN = 3.5    # Conservative character-to-token estimate
+MAX_INPUT_TOKENS = 3800  # Leaves 600-token headroom below daemon's 4,800 limit
+CHARS_PER_TOKEN = 2.0    # Conservative character-to-token estimate
 
 
 def estimate_tokens(text: str) -> int:
@@ -45,9 +45,17 @@ def pack_batches(items: list[dict], prompt_overhead_tokens: int = 350) -> list[l
 
 
 def ask_barrot(prompt: str, dry_run: bool = False) -> str:
+    import os, shutil, sys
     if dry_run:
         return f"[DRY_RUN tokens={estimate_tokens(prompt)}] {prompt[:160]}..."
-    res = subprocess.run(["barrot-ask", prompt], text=True, capture_output=True)
+    exe = shutil.which("barrot-ask")
+    if exe:
+        cmd = [exe, prompt]
+    elif Path("scripts/barrot_ask.py").exists():
+        cmd = [sys.executable, "scripts/barrot_ask.py", prompt]
+    else:
+        cmd = ["bash", "-ic", 'barrot-ask "$1"', "_", prompt]
+    res = subprocess.run(cmd, text=True, capture_output=True, env=os.environ)
     if res.returncode != 0:
         raise RuntimeError(res.stderr.strip() or res.stdout.strip())
     return res.stdout.strip()
@@ -63,7 +71,19 @@ def main() -> None:
     args = parser.parse_args()
 
     raw = json.loads(Path(args.input_json).read_text())
-    items = raw if isinstance(raw, list) else raw.get("preprints") or raw.get("items") or [raw]
+    if isinstance(raw, list):
+        items = raw
+    elif "preprints" in raw or "items" in raw:
+        items = raw.get("preprints") or raw.get("items") or []
+    else:
+        items = []
+        for k, v in raw.items():
+            if isinstance(v, list):
+                items.extend({"section": k, "entry": entry} for entry in v)
+            elif isinstance(v, dict):
+                items.extend({"section": k, "key": sk, "value": sv} for sk, sv in v.items())
+            else:
+                items.append({"section": k, "value": v})
     batches = pack_batches(items)
 
     map_outputs = []
@@ -74,8 +94,9 @@ def main() -> None:
     if len(map_outputs) == 1:
         final_output = map_outputs[0]
     else:
-        combined = "\n\n".join(f"--- Batch {i + 1} ---\n{out}" for i, out in enumerate(map_outputs))
-        reduce_prompt = f"{args.reduce_instruction}\n\n{combined[:int(MAX_INPUT_TOKENS * CHARS_PER_TOKEN)]}"
+        per_slice = max(600, int((MAX_INPUT_TOKENS * CHARS_PER_TOKEN - 600) / max(1, len(map_outputs))))
+        combined = "\n\n".join(f"--- Batch {i + 1} ---\n{out[:per_slice]}" for i, out in enumerate(map_outputs))
+        reduce_prompt = f"{args.reduce_instruction}\n\n{combined}"
         final_output = ask_barrot(reduce_prompt, dry_run=args.dry_run)
 
     payload = {

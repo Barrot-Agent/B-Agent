@@ -1,0 +1,312 @@
+{
+  "audited_at": "2027-01-01T05:20:16.173974+00:00",
+  "repo_counts": {
+    "total_python_files": 1468,
+    "test_files": 643,
+    "local_data_assets": 409
+  },
+  "target_engines": {
+    "sandbox_math_discovery": {
+      "path": "barrot_agent/science/sandbox_refiner.py",
+      "lines": 217,
+      "symbols": [
+        "_tree_digest",
+        "SandboxPolicy()",
+        "SandboxRunResult()",
+        "SandboxMathRefiner(__init__, _discover_math_models, refine_policy, _stage_sandbox, _prune_old_runs, execute)",
+        "run_sandboxed_flywheel"
+      ]
+    },
+    "math_pattern_miner": {
+      "path": "barrot_agent/analysis/math_pattern_miner.py",
+      "lines": 262,
+      "symbols": [
+        "MathNode()",
+        "_sha",
+        "_initial_hashes",
+        "wl_hash",
+        "_jaccard",
+        "_structural_tokens",
+        "_dependency_hashes",
+        "_similarity",
+        "structural_similarity",
+        "_shared_structure",
+        "_candidate_pairs",
+        "mine_patterns",
+        "adaptive_wl_hash"
+      ]
+    },
+    "relativistic_perception": {
+      "path": "barrot_agent/cognition/relativistic_perception.py",
+      "lines": 104,
+      "symbols": [
+        "FrameObservation()",
+        "RelativisticPerceptionState()",
+        "MultiSynchronousRelativisticPerceptionEngine(__init__, lorentz_dilation, synchronize)",
+        "synchronize_with_consensus_feedback"
+      ]
+    },
+    "upgrade_flywheel": {
+      "path": "barrot_agent/upgrade_flywheel.py",
+      "lines": 296,
+      "symbols": [
+        "ObservationResult()",
+        "ReasoningResult()",
+        "ActionResult()",
+        "VerificationResult()",
+        "FlywheelCycleResult(summary, to_dict)",
+        "FlywheelReport(to_dict)",
+        "UpgradeFlywheel(__init__, __enter__, __exit__, close, run, _discover_and_synthesize, _observe, _reason, _act, _verify)"
+      ]
+    }
+  },
+  "external_resources": [
+    {
+      "resource": "GitHub (Barrot-Agent org via gh CLI)",
+      "status": "ACCESSIBLE",
+      "items": [
+        "B-Agent",
+        "bds",
+        "barrot-dance-studio",
+        "stupid-sindy",
+        "Chameleon-Chain",
+        "webmcp-tools",
+        "skitbits",
+        "Barrot-Agent",
+        "Barrot-Humanities-Ace",
+        "Barrot-Uncensored"
+      ],
+      "converges_with": [
+        "UpgradeFlywheel",
+        "SandboxMathRefiner",
+        "MultiSynchronousRelativisticPerceptionEngine"
+      ]
+    },
+    {
+      "resource": "Local Sibling Repo (~/barrot-dance-studio / bds)",
+      "status": "ACCESSIBLE",
+      "converges_with": [
+        "MultiSynchronousRelativisticPerceptionEngine",
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "resource": "opencode.json MCP declarations",
+      "status": "CONFIGURED",
+      "servers": [
+        "servers"
+      ],
+      "converges_with": [
+        "UpgradeFlywheel",
+        "MathPatternMiner"
+      ]
+    },
+    {
+      "resource": "Active Environment Credentials (names only)",
+      "status": "DETECTED",
+      "keys": [
+        "HF_TOKEN",
+        "TELEGRAM_BOT_TOKEN",
+        "GROQ_API_KEY"
+      ],
+      "converges_with": [
+        "UpgradeFlywheel",
+        "SandboxMathRefiner"
+      ]
+    }
+  ],
+  "top_convergeable_local_assets": [
+    {
+      "path": ".barrot/hf_math_components/microsoft__Phi-4-mini-reasoning/tokenizer.json",
+      "size_kb": 15160.35,
+      "converges_with": [
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "path": ".barrot/hf_math_components/deepseek-ai__DeepSeek-Math-V2/tokenizer.json",
+      "size_kb": 7663.65,
+      "converges_with": [
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "path": ".barrot/hf_math_components/microsoft__Phi-4-reasoning-plus/tokenizer.json",
+      "size_kb": 6985.42,
+      "converges_with": [
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "path": ".barrot/hf_math_components/Qwen__Qwen2.5-Math-1.5B/tokenizer.json",
+      "size_kb": 6866.84,
+      "converges_with": [
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "path": ".barrot/hf_math_components/Qwen__Qwen2.5-Math-7B-Instruct/tokenizer.json",
+      "size_kb": 6866.84,
+      "converges_with": [
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "path": ".barrot/hf_math_components/deepseek-ai__deepseek-math-7b-instruct/tokenizer.json",
+      "size_kb": 4499.46,
+      "converges_with": [
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "path": ".barrot/repo_state_manifest.json",
+      "size_kb": 3431.5,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": ".barrot/science/barrot/corpus.jsonl",
+      "size_kb": 1341.86,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": "data/xrp_intelligence/snapshots/2026-10-28T2312Z-correction.json",
+      "size_kb": 594.92,
+      "converges_with": [
+        "MultiSynchronousRelativisticPerceptionEngine"
+      ]
+    },
+    {
+      "path": ".barrot/experiment_rsi_selection/trials.jsonl",
+      "size_kb": 506.77,
+      "converges_with": [
+        "SandboxMathRefiner",
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": ".barrot/mmi/execution_ledger.jsonl",
+      "size_kb": 399.56,
+      "converges_with": [
+        "SandboxMathRefiner",
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": ".barrot/mmi/execution_ledger.broken-20261230.jsonl",
+      "size_kb": 399.42,
+      "converges_with": [
+        "SandboxMathRefiner",
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": ".barrot/mmi/execution_ledger.broken2-20261230.jsonl",
+      "size_kb": 396.9,
+      "converges_with": [
+        "SandboxMathRefiner",
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": ".barrot/mmi/execution_ledger.broken3-202612301717.jsonl",
+      "size_kb": 396.9,
+      "converges_with": [
+        "SandboxMathRefiner",
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": "data/evolution/outcome_ledger.json",
+      "size_kb": 391.37,
+      "converges_with": [
+        "MultiSynchronousRelativisticPerceptionEngine",
+        "SandboxMathRefiner",
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": ".barrot/science/barrot/barrot_mmi.jsonl",
+      "size_kb": 381.44,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": "brain_corpus/dump.json",
+      "size_kb": 345.65,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": ".barrot/science/barrot/proposals.jsonl",
+      "size_kb": 323.59,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": "brain_corpus/dump.md",
+      "size_kb": 289.58,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": ".barrot/mmi.pre-merge-20261218T193218/execution_ledger.jsonl",
+      "size_kb": 171.97,
+      "converges_with": [
+        "SandboxMathRefiner",
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": "data/math_corpus_converged.json",
+      "size_kb": 107.14,
+      "converges_with": [
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "path": "data/math_corpus_real_sample.json",
+      "size_kb": 107.14,
+      "converges_with": [
+        "MathPatternMiner",
+        "SandboxMathRefiner"
+      ]
+    },
+    {
+      "path": "results/mcp_sync/snapshot.json",
+      "size_kb": 105.18,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": "results/mcp_sync/last_good.json",
+      "size_kb": 98.34,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    },
+    {
+      "path": "data/money/bounties.json",
+      "size_kb": 93.97,
+      "converges_with": [
+        "UpgradeFlywheel"
+      ]
+    }
+  ]
+}
