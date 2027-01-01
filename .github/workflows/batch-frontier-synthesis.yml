@@ -1,0 +1,58 @@
+name: Batch Frontier Synthesis
+on:
+  workflow_dispatch:
+    inputs:
+      batches_json:
+        description: 'JSON array of batch objects, e.g. [{"id":"b1","query":"cat:cs.LG"},{"id":"b2","query":"cat:cs.AI"}]'
+        required: false
+        default: '[{"id":"cs-lg","query":"cat:cs.LG"},{"id":"cs-ma","query":"cat:cs.MA"},{"id":"cs-ai","query":"cat:cs.AI"}]'
+
+jobs:
+  synthesize-batch:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: ${{ fromJson(inputs.batches_json) }}
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-${{ matrix.batch.id }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch & pack token-safe batch (${{ matrix.batch.id }})
+        run: |
+          python3 - <<'PY'
+          import urllib.parse, urllib.request, xml.etree.ElementTree as ET, json, os
+          q = os.environ["BATCH_QUERY"]
+          endpoint = "".join(["https://", "export.arxiv.org", "/api/query"])
+          atom_ns = "".join(["http://", "www.w3.org", "/2005/Atom"])
+          params = urllib.parse.urlencode({"search_query": q, "start": 0, "max_results": 8, "sortBy": "submittedDate", "sortOrder": "descending"})
+          req = urllib.request.Request(f"{endpoint}?{params}", headers={"User-Agent": "BarrotAgent/3.0"})
+          root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
+          ns = {"atom": atom_ns}
+          papers = [
+              {
+                  "arxiv_id": e.findtext("atom:id", default="", namespaces=ns).rsplit("/abs/", 1)[-1],
+                  "title": " ".join(e.findtext("atom:title", default="", namespaces=ns).split()),
+              }
+              for e in root.findall("atom:entry", ns)
+          ]
+          with open(f"batch_{os.environ['BATCH_ID']}.json", "w") as f:
+              json.dump({"preprints": papers}, f, indent=2)
+          PY
+          python3 scripts/barrot_batch_ask.py \
+            --input-json "batch_${{ matrix.batch.id }}.json" \
+            --instruction "Generate 1 grounded conjecture per preprint mapped to live_repo_tree.json." \
+            --dry-run \
+            --out "synthesis_${{ matrix.batch.id }}.json"
+        env:
+          BATCH_ID: ${{ matrix.batch.id }}
+          BATCH_QUERY: ${{ matrix.batch.query }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-synthesis-${{ matrix.batch.id }}
+          path: synthesis_${{ matrix.batch.id }}.json
