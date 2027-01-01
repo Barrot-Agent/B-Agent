@@ -49,6 +49,19 @@ class MCPProposal:
     mitigations: List[str] = field(default_factory=list)
     proposal_id: str = field(default_factory=lambda: str(uuid.uuid4()))
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    proposal_hash: str = ""
+
+    def compute_hash(self) -> str:
+        import hashlib, json
+        payload = {"server_id": self.server_id, "description": getattr(self, "description", ""), "score": self.score, "adapter_class": self.adapter_class, "rationale": self.rationale, "risks": list(self.risks), "mitigations": list(self.mitigations), "proposal_id": self.proposal_id}
+        return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+    def __post_init__(self) -> None:
+        if not self.proposal_hash:
+            self.proposal_hash = self.compute_hash()
+
+    def verify_hash(self) -> bool:
+        return bool(self.proposal_hash) and self.proposal_hash == self.compute_hash()
 
 
 @dataclass
@@ -191,6 +204,8 @@ class MCPPingPong:
         Returns an :class:`ExchangeRecord` with ``final_phase`` set to
         :attr:`Phase.ACCEPTANCE` or :attr:`Phase.REJECTION`.
         """
+        if not proposal.verify_hash():
+            raise ValueError(f"proposal_hash mismatch for proposal_id={proposal.proposal_id}")
         record = ExchangeRecord(proposal=proposal)
         current_proposal = proposal
 

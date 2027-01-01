@@ -1,0 +1,76 @@
+name: Barrot Five-Mission Launch Readiness (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_main_sha:
+        description: "Exact current main commit SHA to validate."
+        required: true
+        type: string
+      confirm:
+        description: "Type YES to validate and prepare all five mission dispatches."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: barrot-five-mission-readonly-launch
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.confirm == 'YES' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.expected_main_sha }}
+          persist-credentials: false
+      - name: Verify exact current main SHA
+        shell: bash
+        env:
+          EXPECTED_MAIN_SHA: ${{ inputs.expected_main_sha }}
+        run: |
+          [[ "$GITHUB_REF" == "refs/heads/main" ]] || { echo "::error::Dispatch must originate from main"; exit 1; }
+          [[ "$EXPECTED_MAIN_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Expected SHA must be 40 lowercase hexadecimal characters"; exit 1; }
+          current_main="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          checked_out="$(git rev-parse HEAD)"
+          [[ "$current_main" == "$EXPECTED_MAIN_SHA" && "$checked_out" == "$EXPECTED_MAIN_SHA" ]] || {
+            echo "::error::main or checkout changed; refusing stale dispatch"
+            exit 1
+          }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.11"
+      - name: Validate all five co-equal missions
+        run: |
+          python -m pip install --no-deps -e .
+          python scripts/barrot_five_mission_dispatch.py > barrot_five_mission_dispatch.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          packet = json.loads(Path("barrot_five_mission_dispatch.json").read_text())
+          assert packet["status"] == "READY_FOR_AGENT_EXECUTION_REVIEW"
+          assert packet["mission_count"] == 5
+          assert len({item["mission_id"] for item in packet["missions"]}) == 5
+          print("Validated all five co-equal mission dispatches.")
+          PY
+      - name: Publish readiness artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: barrot-five-mission-readiness-${{ github.run_id }}
+          path: barrot_five_mission_dispatch.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: State execution boundary
+        run: |
+          {
+            echo "Five mission definitions and dispatch goals were validated."
+            echo "This is a read-only readiness run, not autonomous mission execution."
+            echo "No provider credentials, repository write permissions, branches, pull requests, deployments, or financial actions were used."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -63,6 +63,7 @@ class FlywheelCycleResult:
     reasoning: ReasoningResult = field(default_factory=ReasoningResult)
     action: ActionResult = field(default_factory=ActionResult)
     verification: VerificationResult = field(default_factory=VerificationResult)
+    discovery_synthesis: dict | None = None
 
     def summary(self) -> str:
         verdict = "passed" if self.verification.passed else "needs follow-up"
@@ -100,6 +101,8 @@ class UpgradeFlywheel:
         platform_dir: str | Path | None = None,
         dry_run: bool = True,
         agent_ids: list[str] | None = None,
+        workspace: str | Path = ".",
+        discovery_trials: int = 20,
     ) -> None:
         if platform_dir is None:
             self._tmp_dir: str | None = tempfile.mkdtemp(prefix="flywheel_platform_")
@@ -110,6 +113,8 @@ class UpgradeFlywheel:
 
         self._goal = goal
         self._dry_run = dry_run
+        self._workspace = Path(workspace)
+        self._discovery_trials = discovery_trials
         self._agent_ids = (
             agent_ids
             if agent_ids is not None
@@ -142,6 +147,7 @@ class UpgradeFlywheel:
             cycle.observation = self._observe()
             cycle.reasoning = self._reason(cycle.observation, cycle_number)
             cycle.action = self._act(cycle.reasoning)
+            cycle.discovery_synthesis = self._discover_and_synthesize()
             cycle.verification = self._verify(cycle.observation, cycle.action)
             cycle.ended_at = time.time()
             report.cycles.append(cycle)
@@ -156,6 +162,29 @@ class UpgradeFlywheel:
                 break
 
         return report
+
+    def _discover_and_synthesize(self) -> dict:
+        from barrot_agent.science.repo_evaluator import (
+            RepoDiscoveryEvaluator,
+            run_continuous_discovery_cycle,
+        )
+
+        if self._dry_run:
+            evaluator = RepoDiscoveryEvaluator(workspace=self._workspace)
+            experiments, scanned = evaluator.discover_experiments(exclude_resolved=True)
+            score, topics = evaluator.cross_corroborate(experiments)
+            return {
+                "mode": "dry_run_scan",
+                "modules_scanned": scanned,
+                "experiments_discovered": len(experiments),
+                "corroboration_score": score,
+                "cross_corroborated_topics": topics,
+                "next_queued_signature": experiments[0].signature if experiments else None,
+            }
+        return run_continuous_discovery_cycle(
+            workspace=self._workspace,
+            n_trials=self._discovery_trials,
+        )
 
     def _observe(self) -> ObservationResult:
         # The flywheel re-runs the same observation each cycle. That is an

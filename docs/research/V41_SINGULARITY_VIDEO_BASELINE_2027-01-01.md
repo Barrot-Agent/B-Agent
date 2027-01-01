@@ -79,7 +79,7 @@
 ## 4. B-ACES Skill Qualification (Milestone E)
 
 - Packaged **`barrot_agent/skills/video-evidence-intake/`** (`SKILL.md`, `metadata.json`, `CHANGELOG.md`, `tests/test_01.md`).
-- `SKILL.md` SHA-256: `1eaa1c9eb6457b57f617e13ca64c95afbc73177626c074b0a48a55a49bbcb29d`.
+- `SKILL.md` SHA-256: `ea08f438306e5f4db3d827ee78f99ae9b272e113aba3e767ade5784a2f3c4631`.
 - Registered in `barrot_agent/skills/SKILL-INDEX.md` as **`verified`** (NOT `promoted`, which requires independent owner review and approval per repository rules).
 
 ---

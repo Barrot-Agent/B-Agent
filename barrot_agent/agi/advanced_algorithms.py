@@ -21,7 +21,7 @@ class AlgorithmicOptimizer:
         self.optimization_cache = {}
         self.algorithm_registry = {}
 
-    def register_algorithm(self, name: str, func: Callable, complexity: str = "O(n)"):
+    def register_algorithm(self, name: str, func: Callable, complexity: str = "O(n)", calibration_gain: float = 1.0):
         """Register an algorithm for optimization tracking"""
         self.algorithm_registry[name] = {
             "function": func,
@@ -31,7 +31,7 @@ class AlgorithmicOptimizer:
             "optimizations_applied": 0,
         }
 
-    def optimize_execution(self, algorithm_name: str) -> Callable:
+    def optimize_execution(self, algorithm_name: str, calibration_gain: float = 1.0) -> Callable:
         """
         Decorator to optimize algorithm execution
         Applies memoization, lazy evaluation, and performance tracking
@@ -83,7 +83,7 @@ class AlgorithmicOptimizer:
 
     def adaptive_complexity_analysis(
         self, algorithm: Callable, input_sizes: List[int]
-    ) -> Dict[str, Any]:
+    , reasoning_depth: int = 2) -> Dict[str, Any]:
         """
         Analyze algorithm complexity by testing with different input sizes
         """
@@ -332,7 +332,7 @@ algorithmic_optimizer = AlgorithmicOptimizer()
 performance_monitor = PerformanceMonitor()
 
 
-def optimize_algorithm(name: str, complexity: str = "O(n)"):
+def optimize_algorithm(name: str, complexity: str = "O(n)", calibration_gain: float = 1.0):
     """
     Decorator to register and optimize an algorithm
 

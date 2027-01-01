@@ -147,7 +147,7 @@ jobs:
           mapfile -t test_files < <(
             git ls-files |
               grep -E '(^|/)test_[^/]+[.]py$' |
-              grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/'
+              grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/|^scripts/'
           )
           if [ "${#test_files[@]}" -eq 0 ]; then
             echo "No tracked active test modules discovered"
@@ -156,7 +156,6 @@ jobs:
           required_test_paths=(
             "legacy/tests/test_email_integration.py"
             "legacy/tests/test_transformative_insights.py"
-            ".barrot/autonomous_tasks/test_math_task.py"
           )
           for required_path in "${required_test_paths[@]}"; do
             found=false

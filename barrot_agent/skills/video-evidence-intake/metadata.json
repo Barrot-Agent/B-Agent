@@ -1,1 +1,1 @@
-{"name":"video-evidence-intake","version":"1.0.0","status":"verified","created_date":"2027-01-01","promotion_note":"Verified by automated tests; owner review required before promotion."}
+{"name":"video-evidence-intake","version":"1.0.0","status":"draft","created_date":"2027-01-01","promotion_note":"Direct unit and test_01 checks passed; runtime trigger validation and owner review required before verified/promoted."}

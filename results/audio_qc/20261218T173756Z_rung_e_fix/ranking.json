@@ -1,0 +1,60 @@
+{
+  "baseline": {
+    "rms_db": -16.497,
+    "peak_db": -1.5,
+    "crest_db": 14.997,
+    "phase_correlation": 0.832978,
+    "clipping_fraction": 0.0,
+    "clipping_count": 0,
+    "duration_seconds": 80.8421,
+    "sample_rate": 44100,
+    "channels": 2
+  },
+  "ranked": [
+    {
+      "wav": "candidate_00.wav",
+      "rms_db": -14.962,
+      "peak_db": -1.0,
+      "phase": 0.817509,
+      "improvement": {
+        "passed": true,
+        "reasons": [],
+        "deltas": {
+          "rms_db": 1.535,
+          "crest_db": -1.035,
+          "phase_correlation": -0.015469
+        }
+      }
+    },
+    {
+      "wav": "candidate_01.wav",
+      "rms_db": -13.93,
+      "peak_db": -1.0,
+      "phase": 0.801727,
+      "improvement": {
+        "passed": true,
+        "reasons": [],
+        "deltas": {
+          "rms_db": 2.567,
+          "crest_db": -2.067,
+          "phase_correlation": -0.031251
+        }
+      }
+    },
+    {
+      "wav": "candidate_02.wav",
+      "rms_db": -15.997,
+      "peak_db": -1.2,
+      "phase": 0.832986,
+      "improvement": {
+        "passed": true,
+        "reasons": [],
+        "deltas": {
+          "rms_db": 0.5,
+          "crest_db": -0.2,
+          "phase_correlation": 8e-06
+        }
+      }
+    }
+  ]
+}

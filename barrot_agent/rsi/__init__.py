@@ -1,3 +1,5 @@
-"""Evidence-gated recursive self-improvement primitives."""
-from .evidence import EvaluationSnapshot, ImprovementAssessment, assess_improvement
-__all__ = ["EvaluationSnapshot", "ImprovementAssessment", "assess_improvement"]
+"""RSI — Mission 4. Bounded self-improvement loop."""
+
+from barrot_agent.rsi.evidence import EvaluationSnapshot, assess_improvement
+
+__all__ = ["EvaluationSnapshot", "assess_improvement"]

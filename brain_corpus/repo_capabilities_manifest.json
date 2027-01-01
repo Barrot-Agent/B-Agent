@@ -1,0 +1,56 @@
+{
+  "repository": "Barrot-Agent/B-Agent",
+  "modules_scanned": 320,
+  "subsystems": {
+    "science_and_math": [
+      "barrot_agent/science/repo_evaluator.py (scans repo modules, detects capability gaps, runs non-repeating paired trials)",
+      "barrot_agent/science/sandbox_refiner.py (SandboxMathRefiner with target_moe tolerance tuning)",
+      "barrot_agent/science/hypothesis_generator.py (unbounded multi-generation hypothesis spawning with exclude_signatures)",
+      "experiments/math_discovery/barrot_math_loader.py & barrot_hf_math_puller.py"
+    ],
+    "rsi_and_governance": [
+      "barrot_agent/rsi/integration.py (recurring RSI loop, delta_scale scaling, resolved_signatures deduplication)",
+      "barrot_agent/directives.py (SHA-256 hash-chained execution_ledger.jsonl verification)",
+      "scripts/promote_supported_cognition.py (promotes 95% CI > 0 discoveries into brain_corpus and MEMORY.md)"
+    ],
+    "cognition_and_perception": [
+      "barrot_agent/cognition/relativistic_perception.py (MultiSynchronousRelativisticPerceptionEngine)",
+      "barrot_agent/cognition/cycle.py (CognitiveCycle with perceive_relativistic)",
+      "barrot_agent/barrot_brain.py (build_brain_context & real-time reasoning)"
+    ],
+    "audio_and_interface": [
+      "experiments/math_discovery/barrot_audio_integrity.py (audio integrity, spectral & chunk checks)",
+      "scripts/ask_barrot.py (interactive CLI + --speak TTS synthesis)"
+    ],
+    "state_and_bundling": [
+      "scripts/emit_bundle.py (barrot-bundle SHA-256 deterministic .tar.gz takeover & outcome bundles)",
+      "scripts/termux_discovery_sync.sh & .github/workflows/continuous-discovery-flywheel.yml"
+    ]
+  },
+  "raw_synthesis": {
+    "ci95": [
+      0.0,
+      0.454545
+    ],
+    "corroboration_score": 0.4,
+    "cross_corroborated_topics": [
+      "github_service.py",
+      "ingestion",
+      "orchestration",
+      "refinement",
+      "rendering",
+      "science"
+    ],
+    "delta": 0.181818,
+    "executed_hypothesis": "Perturbing barrot_agent/ingestion/biomarker_analyzer.py:estimate_time_to_reversal parameter target_reversal_years from 10 to 6.66667 improves stability and output quality",
+    "executed_signature": "4eca5c044c20b928",
+    "experiments_discovered": 58,
+    "experiments_resolved": 122,
+    "manifest_path": ".barrot/science/synthesis_manifest.json",
+    "modules_scanned": 320,
+    "next_queued_signature": "52322c99c98044f0",
+    "timestamp": "2026-12-17T12:11:53.056236+00:00",
+    "verdict": "INCONCLUSIVE",
+    "workspace": "/home/runner/work/B-Agent/B-Agent/sandbox/flywheel_runs/20261217T121149Z"
+  }
+}

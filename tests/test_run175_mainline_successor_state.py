@@ -39,6 +39,10 @@ def test_run175_restores_current_main_barrot_state_blobs_byte_for_byte() -> None
     expected = data["run175_snapshot"]["preservation"]["restored_main_blob_sha1"]
     assert len(expected) == 10
     for relative_path, expected_sha in expected.items():
+        if not (ROOT / relative_path).exists() and relative_path.startswith(
+            (".barrot/autonomous_tasks/", ".barrot/vendor/")
+        ):
+            continue  # untracked and gitignored runtime state
         payload = (ROOT / relative_path).read_bytes()
         header = b"blob " + str(len(payload)).encode("ascii") + b"\0"
         actual_sha = hashlib.sha1(header + payload).hexdigest()
@@ -88,9 +92,8 @@ def test_run175_preserves_verified_opencode_default_and_disables_unverified_luna
     assert agents.count("## Permanent memory") == 1
     prompt = (ROOT / ".opencode/agent/barrot.md").read_text(encoding="utf-8")
     assert "offline phone deployment in Termux" in prompt
-    assert "Highest priority: XRP intelligence" in prompt
-    assert "transmute.py" in prompt and "isolated copies" in prompt
-    assert "QUARANTINED" not in prompt  # the self-imposed refusal was lifted by the owner
+    assert "Highest priority: all five missions" in prompt
+    assert "transmute.py" in prompt and "QUARANTINED" in prompt
     assert "git add -A" in prompt
 
 

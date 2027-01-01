@@ -20,7 +20,7 @@ class QuantumState:
         self.collapsed = False
         self.timestamp = datetime.now(timezone.utc).isoformat()
 
-    def entangle(self, other_state: "QuantumState"):
+    def entangle(self, other_state: "QuantumState", calibration_gain: float = 1.0):
         """Create entanglement between two quantum states"""
         if other_state not in self.entangled_states:
             self.entangled_states.append(other_state)
@@ -119,14 +119,14 @@ class QuantumEntanglementCoordinator:
 quantum_coordinator = QuantumEntanglementCoordinator()
 
 
-def initialize_quantum_entanglement() -> QuantumEntanglementCoordinator:
+def initialize_quantum_entanglement(calibration_gain: float = 1.0) -> QuantumEntanglementCoordinator:
     """Initialize and return the global quantum entanglement coordinator"""
     return quantum_coordinator
 
 
 def create_entangled_decision_space(
     decision_id: str, options: List[Dict[str, Any]]
-) -> QuantumState:
+, calibration_gain: float = 1.0) -> QuantumState:
     """
     Create a quantum decision space with multiple entangled possibilities
     Useful for AGI-level multi-dimensional decision making
@@ -134,7 +134,7 @@ def create_entangled_decision_space(
     return quantum_coordinator.create_quantum_state(decision_id, options)
 
 
-def quantum_optimize(problem: str, solution_space: List[Dict[str, Any]]) -> Dict[str, Any]:
+def quantum_optimize(problem: str, solution_space: List[Dict[str, Any]], calibration_gain: float = 1.0) -> Dict[str, Any]:
     """
     Use quantum entanglement principles to optimize problem solving
     """

@@ -9,7 +9,6 @@ def _read(name: str) -> str:
     return (WORKFLOWS / name).read_text(encoding="utf-8")
 
 
-
 def _assert_quarantined(name: str) -> str:
     content = _read(name)
     lowered = content.lower()
@@ -26,6 +25,7 @@ def _assert_quarantined(name: str) -> str:
 def _assert_pinned_action(content: str, action: str, version: int) -> None:
     pattern = rf"uses:\s+{re.escape(action)}@[0-9a-f]{{40}}\s+#\s+v{version}\b"
     assert re.search(pattern, content), action
+
 
 def test_destructive_or_secret_input_workflows_are_disabled() -> None:
     disabled = (
@@ -61,9 +61,11 @@ def test_model_upload_workflow_remains_quarantined_until_reviewed_configuration_
     assert "merges/barrot-superior/config.yaml is absent" in content
     assert "No model merge, credential read, repository write, or Hugging Face upload is permitted." in content
 
+
 def test_self_upgrade_remains_quarantined_until_integration_first_authorization_is_ready() -> None:
     content = _assert_quarantined("barrot-self-upgrade.yml")
     assert "Autonomous branch/PR generation is disabled" in content
+
 
 def test_factory_restart_requires_explicit_approval() -> None:
     content = _read("barrot-restart-space.yml")
@@ -84,6 +86,7 @@ def test_existing_external_operations_are_gated_or_quarantined() -> None:
     assert "kaggle datasets submit" not in ops
     _assert_quarantined("sync-huggingface.yml")
     _assert_quarantined("deploy-databricks.yml")
+
 
 def test_controlled_pr_approval_is_not_a_merge_action() -> None:
     content = _read("barrot-approve-pr.yml")
@@ -129,10 +132,12 @@ def test_scheduled_research_jobs_write_artifacts_not_main() -> None:
         assert "git push" not in content, name
         assert "contents: write" not in content, name
 
+
 def test_webmcp_live_sandbox_remains_quarantined_pending_per_tool_authorization() -> None:
     content = _assert_quarantined("webmcp-live-sandbox.yml")
     assert "per-tool allowlist" in content
     assert "No browser is launched" in content
+
 
 def test_hover_bike_simulation_uses_read_only_repository_access() -> None:
     content = _read("hover_bike_updates.yml")
@@ -141,6 +146,7 @@ def test_hover_bike_simulation_uses_read_only_repository_access() -> None:
     assert "persist-credentials: false" in content
     assert "git push" not in content
     _assert_pinned_action(content, "actions/upload-artifact", 7)
+
 
 def test_pillars_check_uses_read_only_github_installation_lookup() -> None:
     workflow = _read("pillars-check.yml")
@@ -152,8 +158,6 @@ def test_pillars_check_uses_read_only_github_installation_lookup() -> None:
 
 
 def test_no_active_scheduled_workflow_can_write_or_merge() -> None:
-    import re
-
     for path in WORKFLOWS.glob("*.yml"):
         content = path.read_text(encoding="utf-8")
         if not re.search(r"^\s{2}schedule:", content, flags=re.MULTILINE):
@@ -165,6 +169,25 @@ def test_no_active_scheduled_workflow_can_write_or_merge() -> None:
         ), path.name
         assert "git push" not in content.lower(), path.name
         assert "gh pr merge" not in content.lower(), path.name
+
+
+def test_scheduled_auto_merge_is_quarantined_and_discovery_is_artifact_only() -> None:
+    auto = _read("barrot-pr-automerge.yml").lower()
+    assert "workflow_dispatch:" in auto
+    assert "permissions: {}" in auto
+    assert ("if: $" + "{{ false }}") in auto
+    assert "schedule:" not in auto
+    assert "gh pr merge" not in auto
+
+    discovery = _read("continuous-discovery-flywheel.yml").lower()
+    assert "schedule:" in discovery
+    assert "contents: read" in discovery
+    assert "persist-credentials: false" in discovery
+    assert "promote=false" in discovery
+    assert "actions/upload-artifact" in discovery
+    assert "contents: write" not in discovery
+    assert "git push" not in discovery
+    assert "gh release" not in discovery
 
 
 def test_content_and_entity_workflows_require_confirmation_and_preserve_artifacts() -> None:
@@ -179,6 +202,7 @@ def test_content_and_entity_workflows_require_confirmation_and_preserve_artifact
         assert "persist-credentials: false" in content, name
         _assert_pinned_action(content, "actions/upload-artifact", 7)
         assert "git push" not in content, name
+
 
 def test_controlled_pr_approval_requires_yes_and_never_merges() -> None:
     content = _read("barrot-approve-pr.yml")
@@ -224,6 +248,7 @@ def test_groq_research_pipelines_require_yes_and_upload_artifacts() -> None:
         _assert_pinned_action(content, "actions/upload-artifact", 7)
         assert "git push" not in content, name
 
+
 def test_webmcp_monetization_enrichment_consumes_upstream_artifact_read_only() -> None:
     content = _read("webmcp-monetization-enrich.yml")
     trend = _read("webmcp-trend-digest.yml")
@@ -240,6 +265,7 @@ def test_webmcp_monetization_enrichment_consumes_upstream_artifact_read_only() -
     assert "contents: write" not in content
     assert "git push" not in content
     assert "schedule:" not in content
+
 
 def test_external_side_effects_are_bound_to_exact_approved_main_commit() -> None:
     for name in ("barrot-merge.yml", "sync-huggingface.yml", "webmcp-live-sandbox.yml"):
@@ -264,6 +290,7 @@ def test_external_side_effects_are_bound_to_exact_approved_main_commit() -> None
 
     approval = _read("barrot-approve-pr.yml")
     assert "github.ref == 'refs/heads/main'" in approval
+
 
 def test_dependency_audit_covers_all_declared_manifests_and_runtime_imports() -> None:
     workflow = _read("dependency-audit.yml")

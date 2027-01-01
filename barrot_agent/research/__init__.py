@@ -157,4 +157,21 @@ __all__ = [
     "ModelCandidate",
     "PullFailed",
     "SizeLimitExceeded",
+    "ClaimIntakeError",
+    "GeneralResearchClaim",
+    "ResearchClaimLedger",
+    "evaluate_longevity_dataset",
+    "evaluate_populated_non_math_dataset",
+    "ingest_video_register",
 ]
+
+from .video_claim_intake import (  # noqa: E402
+    ClaimIntakeError,
+    GeneralResearchClaim,
+    ResearchClaimLedger,
+    ingest_video_register,
+)
+from .cross_domain_transfer import (  # noqa: E402
+    evaluate_longevity_dataset,
+    evaluate_populated_non_math_dataset,
+)

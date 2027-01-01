@@ -1,0 +1,87 @@
+{
+  "experiment": "math_discovery_verification_non_vacuity",
+  "baseline_commit": "df887f2d5075cb93fa34a2163f2eb00ca20113ac",
+  "candidate_revision_note": "candidate_revision is the uncommitted working tree at experiment time; the tested candidate code is recorded on branch research/issue-1802-video-rsi and its exact commit SHA is in handoff.md/PR #1803.",
+  "corpora": [
+    "data/math_corpus_sample.json",
+    "data/math_corpus_real_sample.json",
+    "data/mathlib_slice.json",
+    "data/math_corpus_converged.json"
+  ],
+  "corpus_results": {
+    "data/math_corpus_sample.json": {
+      "nodes": 6,
+      "links": 1,
+      "baseline_exec_true": 1,
+      "baseline_name_error": 0,
+      "baseline_corrupted_accept": 1,
+      "candidate_exec_true": 1,
+      "candidate_name_error": 0,
+      "candidate_corrupted_accept": 0,
+      "candidate_failures": []
+    },
+    "data/math_corpus_real_sample.json": {
+      "nodes": 185,
+      "links": 0,
+      "baseline_exec_true": 0,
+      "baseline_name_error": 0,
+      "baseline_corrupted_accept": 0,
+      "candidate_exec_true": 0,
+      "candidate_name_error": 0,
+      "candidate_corrupted_accept": 0,
+      "candidate_failures": []
+    },
+    "data/mathlib_slice.json": {
+      "nodes": 8,
+      "links": 3,
+      "baseline_exec_true": 0,
+      "baseline_name_error": 3,
+      "baseline_corrupted_accept": 0,
+      "candidate_exec_true": 3,
+      "candidate_name_error": 0,
+      "candidate_corrupted_accept": 0,
+      "candidate_failures": []
+    },
+    "data/math_corpus_converged.json": {
+      "nodes": 372,
+      "links": 2,
+      "baseline_exec_true": 0,
+      "baseline_name_error": 2,
+      "baseline_corrupted_accept": 0,
+      "candidate_exec_true": 2,
+      "candidate_name_error": 0,
+      "candidate_corrupted_accept": 0,
+      "candidate_failures": []
+    }
+  },
+  "totals": {
+    "links": 6,
+    "baseline_exec_true": 1,
+    "baseline_name_error": 5,
+    "baseline_corrupted_accept": 1,
+    "candidate_exec_true": 6,
+    "candidate_name_error": 0,
+    "candidate_corrupted_accept": 0
+  },
+  "evidence_assessment": {
+    "eligible": true,
+    "improved": true,
+    "score": 2.3333333333333335,
+    "baseline_run_id": "baseline-df887f2d5",
+    "candidate_run_id": "candidate-working-tree",
+    "baseline_revision": "df887f2d5075cb93fa34a2163f2eb00ca20113ac",
+    "candidate_revision": "uncommitted-candidate",
+    "metric_deltas": {
+      "corrupted_evidence_accept_count": 1.0,
+      "executable_link_count": 5.0,
+      "qualified_id_name_error_count": 5.0
+    },
+    "regressions": [],
+    "reason": "candidate improved aggregate measured metrics without a tolerance breach"
+  },
+  "limitations": [
+    "Corpora are repository fixtures, not held-out external benchmarks.",
+    "Passing the consistency assertion is not a formal proof or independent corroboration.",
+    "RSI outcome label change is verified by unit tests, not by this metric comparison."
+  ]
+}

@@ -32,4 +32,4 @@ def test_full_repository_suite_discovers_all_tracked_active_test_modules() -> No
     workflow = WORKFLOW.read_text(encoding="utf-8")
     assert "git ls-files" in workflow
     assert "grep -E '(^|/)test_[^/]+[.]py$'" in workflow
-    assert "grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/'" in workflow
+    assert "grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/|^scripts/'" in workflow

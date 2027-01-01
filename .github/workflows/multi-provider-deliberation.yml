@@ -1,0 +1,89 @@
+name: Multi-provider deliberation (manual artifact only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Deliberation topic / question"
+        required: true
+        type: string
+      context:
+        description: "Optional extra context (paste sources or constraints)"
+        required: false
+        default: ""
+        type: string
+      providers:
+        description: "Comma list from {groq,deepseek}. Empty = use whichever keys exist."
+        required: false
+        default: ""
+        type: string
+      confirm:
+        description: "Type YES to send the topic to the selected provider APIs."
+        required: true
+        default: "NO"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: multi-provider-deliberation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deliberate:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.confirm == 'YES' && inputs.topic != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.11"
+
+      - name: Run deliberation with existing secrets only
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          BARROT_LLM_API_KEY: ${{ secrets.BARROT_LLM_API_KEY }}
+          DELIBERATION_TOPIC: ${{ inputs.topic }}
+          DELIBERATION_CONTEXT: ${{ inputs.context }}
+          DELIBERATION_PROVIDERS: ${{ inputs.providers }}
+        run: python3 scripts/multi_provider_deliberation.py
+
+      - name: Summarize run
+        if: always()
+        run: |
+          {
+            echo "## Multi-provider deliberation"
+            echo
+            echo "- Topic was sent only to providers whose existing secrets were present."
+            echo "- Missing keys are skipped; failures are not fabricated."
+            echo "- Artifact is deliberation text only — not a forecast or trade signal."
+            echo "- No repository files were committed or pushed."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f web/deliberation_latest.json ]]; then
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("web/deliberation_latest.json").read_text())
+          print(f"ok={data.get('ok')} providers_used={data.get('providers_used')}")
+          for stance in data.get("stances") or []:
+              print(f"- {stance.get('provider')}: {stance.get('status')} {stance.get('reason','')}")
+          synth = data.get("synthesis") or {}
+          print(f"synthesis: {synth.get('status')} {synth.get('reason','')}")
+          PY
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: deliberation-${{ github.run_id }}
+          path: web/deliberation_latest.json
+          if-no-files-found: warn
+          retention-days: 14

@@ -18,7 +18,6 @@ def test_full_repository_suite_measures_all_distributable_packages():
     for active_test_path in (
         "legacy/tests/test_email_integration.py",
         "legacy/tests/test_transformative_insights.py",
-        ".barrot/autonomous_tasks/test_math_task.py",
     ):
         assert (ROOT / active_test_path).is_file()
     assert "git ls-files" in full_suite

@@ -1,0 +1,554 @@
+[
+  {
+    "id": "creative.audio_adapter.analyze_audio",
+    "domain": "audio",
+    "signature": "(audio_path: str | Path, instrument_label: str) -> MusicalManifest",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_bundle._dbfs",
+    "domain": "audio",
+    "signature": "(value: float) -> float",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_bundle._remove_dc_offset",
+    "domain": "audio",
+    "signature": "()",
+    "deps": [
+      "creative.audio_bundle._dbfs"
+    ]
+  },
+  {
+    "id": "creative.audio_bundle._safe_slug",
+    "domain": "audio",
+    "signature": "(value: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_bundle._sha256_file",
+    "domain": "audio",
+    "signature": "(path: Path) -> str",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_bundle._write_float32_wav",
+    "domain": "audio",
+    "signature": "(path: Path, audio, sample_rate: int, wavfile) -> None",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_bundle.render_production_bundle",
+    "domain": "audio",
+    "signature": "(manifest: MusicalManifest, destination_dir: str | Path, soundfont_path: str | Path, sample_rate: int, headroom_dbfs: float, soundfont_source: str | None, soundfont_license: str | None, soundfont_map: Mapping[str, str | Path] | None, soundfont_map_metadata: Mapping[str, Mapping[str, str]] | None, program_map: Mapping[str, int] | None) -> AudioProductionBundleResult",
+    "deps": [
+      "creative.audio_bundle._dbfs",
+      "creative.audio_bundle._remove_dc_offset",
+      "creative.audio_bundle._safe_slug",
+      "creative.audio_bundle._sha256_file",
+      "creative.audio_bundle._write_float32_wav",
+      "creative.audio_render._headroom_gain",
+      "creative.audio_render._limit_stereo_side_for_mono_compatibility",
+      "creative.audio_render._measure_audio_levels",
+      "creative.audio_render._measure_loudness",
+      "creative.audio_render._measure_stereo_integrity",
+      "creative.audio_render._render_midi_stereo",
+      "creative.midi_export.export_midi"
+    ]
+  },
+  {
+    "id": "creative.audio_render._headroom_gain",
+    "domain": "audio",
+    "signature": "(peak_level: float, ceiling_dbfs: float) -> float",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_render._limit_stereo_side_for_mono_compatibility",
+    "domain": "audio",
+    "signature": "(audio, mono_fold_down_warning_db: float, safety_margin: float)",
+    "deps": [
+      "creative.audio_render._measure_stereo_integrity"
+    ]
+  },
+  {
+    "id": "creative.audio_render._measure_audio_levels",
+    "domain": "audio",
+    "signature": "(audio, resample_poly, oversample: int)",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_render._measure_loudness",
+    "domain": "audio",
+    "signature": "(audio, sample_rate: int) -> dict[str, object]",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_render._measure_stereo_integrity",
+    "domain": "audio",
+    "signature": "(audio, dc_offset_warning_dbfs: float, mono_fold_down_warning_db: float, chunk_frames: int) -> dict[str, object]",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_render._render_midi_stereo",
+    "domain": "audio",
+    "signature": "(midi, soundfont_path: str | Path | Mapping[str, str | Path], sample_rate: int, render_duration_seconds: float | None)",
+    "deps": []
+  },
+  {
+    "id": "creative.audio_render.render_audio",
+    "domain": "audio",
+    "signature": "(manifest: MusicalManifest, destination: str | Path, soundfont_path: str | Path, sample_rate: int, headroom_dbfs: float, program_map: Mapping[str, int] | None) -> AudioRenderResult",
+    "deps": [
+      "creative.audio_render._headroom_gain",
+      "creative.audio_render._measure_audio_levels",
+      "creative.audio_render._measure_loudness",
+      "creative.audio_render._measure_stereo_integrity",
+      "creative.audio_render._render_midi_stereo",
+      "creative.midi_export.export_midi"
+    ]
+  },
+  {
+    "id": "creative.composer._scale_info",
+    "domain": "audio",
+    "signature": "(scale: str) -> tuple[int, tuple[int, ...], bool]",
+    "deps": []
+  },
+  {
+    "id": "creative.composer.compose_full_song",
+    "domain": "audio",
+    "signature": "(template: MusicalManifest, seed: int, form: SongForm, melody_density: float, swing: float, instruments: tuple[str, ...]) -> MusicalManifest",
+    "deps": [
+      "creative.composer._scale_info"
+    ]
+  },
+  {
+    "id": "creative.composer.compose_original",
+    "domain": "audio",
+    "signature": "(template: MusicalManifest, settings: CompositionSettings) -> MusicalManifest",
+    "deps": [
+      "creative.composer._scale_info"
+    ]
+  },
+  {
+    "id": "creative.composer.evaluate_composition",
+    "domain": "audio",
+    "signature": "(manifest: MusicalManifest) -> Evaluation",
+    "deps": [
+      "creative.composer._scale_info"
+    ]
+  },
+  {
+    "id": "creative.midi_export.export_midi",
+    "domain": "audio",
+    "signature": "(manifest: MusicalManifest, destination: str | Path, program_map: Mapping[str, int] | None) -> Path",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._compress",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._hp",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._limiter",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._lp",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._measure_lufs",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._ms_corr",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._ms_widen",
+    "domain": "audio",
+    "signature": "()",
+    "deps": [
+      "creative.mix_master._hp",
+      "creative.mix_master._lp",
+      "creative.mix_master._ms_corr",
+      "creative.mix_master._quadrature"
+    ]
+  },
+  {
+    "id": "creative.mix_master._normalize_loudness",
+    "domain": "audio",
+    "signature": "()",
+    "deps": [
+      "creative.mix_master._measure_lufs"
+    ]
+  },
+  {
+    "id": "creative.mix_master._phase_corr",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._quadrature",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master._to_stereo",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.mix_master.mix_and_master",
+    "domain": "audio",
+    "signature": "(stems: dict[str, np.ndarray], sr: int, target_lufs: float, target_true_peak_dbtp: float, gain_offset_db: float)",
+    "deps": [
+      "creative.mix_master._compress",
+      "creative.mix_master._hp",
+      "creative.mix_master._limiter",
+      "creative.mix_master._measure_lufs",
+      "creative.mix_master._ms_widen",
+      "creative.mix_master._normalize_loudness",
+      "creative.mix_master._phase_corr",
+      "creative.mix_master._to_stereo"
+    ]
+  },
+  {
+    "id": "creative.musical_dna.evaluate_transmutation",
+    "domain": "audio",
+    "signature": "(source: MusicalManifest, candidate: MusicalManifest, minimum_novelty: float) -> Evaluation",
+    "deps": []
+  },
+  {
+    "id": "creative.musical_dna.transmute",
+    "domain": "audio",
+    "signature": "(manifest: MusicalManifest, settings: Transmutation) -> MusicalManifest",
+    "deps": []
+  },
+  {
+    "id": "creative.production.load_latest_creative_record",
+    "domain": "audio",
+    "signature": "(workspace: str | Path) -> dict[str, Any] | None",
+    "deps": []
+  },
+  {
+    "id": "creative.production_brief._exact",
+    "domain": "audio",
+    "signature": "(obj: dict, allowed: set[str], where: str) -> None",
+    "deps": []
+  },
+  {
+    "id": "creative.production_brief._int",
+    "domain": "audio",
+    "signature": "(value, where: str, low: int, high: int) -> int",
+    "deps": []
+  },
+  {
+    "id": "creative.production_brief._num",
+    "domain": "audio",
+    "signature": "(value, where: str, low: float, high: float) -> float",
+    "deps": []
+  },
+  {
+    "id": "creative.production_brief._resolve_sample",
+    "domain": "audio",
+    "signature": "(value, root: Path, where: str) -> str | None",
+    "deps": [
+      "creative.production_brief._text"
+    ]
+  },
+  {
+    "id": "creative.production_brief._text",
+    "domain": "audio",
+    "signature": "(value, where: str) -> str",
+    "deps": []
+  },
+  {
+    "id": "creative.production_brief.load_brief",
+    "domain": "audio",
+    "signature": "(path: str | Path, root: str | Path | None) -> dict",
+    "deps": [
+      "creative.production_brief._exact",
+      "creative.production_brief._int",
+      "creative.production_brief._num",
+      "creative.production_brief._resolve_sample",
+      "creative.production_brief._text"
+    ]
+  },
+  {
+    "id": "creative.production_pipeline._compress",
+    "domain": "audio",
+    "signature": "(audio: np.ndarray, threshold: float, ratio: float, release_blocks: int) -> np.ndarray",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._drum_events",
+    "domain": "audio",
+    "signature": "(sections: list[dict]) -> list[dict]",
+    "deps": [
+      "creative.production_pipeline._ev"
+    ]
+  },
+  {
+    "id": "creative.production_pipeline._drum_kit_source",
+    "domain": "audio",
+    "signature": "() -> dict",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._energy",
+    "domain": "audio",
+    "signature": "(name: str) -> float",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._engine",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._ev",
+    "domain": "audio",
+    "signature": "(instrument: str, role: str, beat: float, duration: float, velocity: int, pitch: int) -> dict",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._gm_to_role",
+    "domain": "audio",
+    "signature": "(gm: int) -> str | None",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._import_soundfile",
+    "domain": "audio",
+    "signature": "()",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._load_drum_kit",
+    "domain": "audio",
+    "signature": "() -> dict[str, np.ndarray] | None",
+    "deps": [
+      "creative.production_pipeline._import_soundfile"
+    ]
+  },
+  {
+    "id": "creative.production_pipeline._manifest",
+    "domain": "audio",
+    "signature": "(brief: dict, part: dict, events: list[dict], sections: list[dict]) -> MusicalManifest",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._pan",
+    "domain": "audio",
+    "signature": "(kind: str, pitch: int, engine) -> float",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._pitched_events",
+    "domain": "audio",
+    "signature": "(brief: dict, engine, sections: list[dict], kind: str, rng) -> list[dict]",
+    "deps": [
+      "creative.production_pipeline._ev"
+    ]
+  },
+  {
+    "id": "creative.production_pipeline._readme",
+    "domain": "audio",
+    "signature": "(brief: dict, arrangement: dict, qc: dict) -> str",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline._render",
+    "domain": "audio",
+    "signature": "(kind: str, events: list[dict], frames: int, bpm: float, engine) -> np.ndarray",
+    "deps": [
+      "creative.production_pipeline._gm_to_role",
+      "creative.production_pipeline._load_drum_kit",
+      "creative.production_pipeline._pan"
+    ]
+  },
+  {
+    "id": "creative.production_pipeline._sections",
+    "domain": "audio",
+    "signature": "(brief: dict) -> list[dict]",
+    "deps": [
+      "creative.production_pipeline._energy"
+    ]
+  },
+  {
+    "id": "creative.production_pipeline._write_wav",
+    "domain": "audio",
+    "signature": "(path: Path, audio: np.ndarray) -> None",
+    "deps": []
+  },
+  {
+    "id": "creative.production_pipeline.main",
+    "domain": "audio",
+    "signature": "(argv: list[str] | None) -> int",
+    "deps": [
+      "creative.production_pipeline.produce"
+    ]
+  },
+  {
+    "id": "creative.production_pipeline.produce",
+    "domain": "audio",
+    "signature": "(brief_path: str | Path, output_dir: str | Path, gain_offset_db: float) -> dict",
+    "deps": [
+      "creative.midi_export.export_midi",
+      "creative.mix_master.mix_and_master",
+      "creative.production_brief.load_brief",
+      "creative.production_pipeline._compress",
+      "creative.production_pipeline._drum_events",
+      "creative.production_pipeline._drum_kit_source",
+      "creative.production_pipeline._engine",
+      "creative.production_pipeline._ev",
+      "creative.production_pipeline._manifest",
+      "creative.production_pipeline._pitched_events",
+      "creative.production_pipeline._readme",
+      "creative.production_pipeline._render",
+      "creative.production_pipeline._sections",
+      "creative.production_pipeline._write_wav",
+      "creative.production_qc.analyze_wav",
+      "creative.production_qc.vocalist_ready_check"
+    ]
+  },
+  {
+    "id": "creative.production_qc._db",
+    "domain": "audio",
+    "signature": "(level: float) -> float",
+    "deps": []
+  },
+  {
+    "id": "creative.production_qc._decode",
+    "domain": "audio",
+    "signature": "(raw: bytes, width: int) -> np.ndarray",
+    "deps": []
+  },
+  {
+    "id": "creative.production_qc._phase_correlation",
+    "domain": "audio",
+    "signature": "(audio: np.ndarray) -> float",
+    "deps": []
+  },
+  {
+    "id": "creative.production_qc._true_peak",
+    "domain": "audio",
+    "signature": "(audio: np.ndarray) -> float",
+    "deps": []
+  },
+  {
+    "id": "creative.production_qc.analyze_wav",
+    "domain": "audio",
+    "signature": "(path: str | Path) -> dict",
+    "deps": [
+      "creative.production_qc.measure_audio",
+      "creative.production_qc.read_wav"
+    ]
+  },
+  {
+    "id": "creative.production_qc.measure_audio",
+    "domain": "audio",
+    "signature": "(audio: np.ndarray, sample_rate: int) -> dict",
+    "deps": [
+      "creative.production_qc._db",
+      "creative.production_qc._phase_correlation",
+      "creative.production_qc._true_peak"
+    ]
+  },
+  {
+    "id": "creative.production_qc.read_wav",
+    "domain": "audio",
+    "signature": "(path: str | Path) -> tuple[np.ndarray, int, int]",
+    "deps": [
+      "creative.production_qc._decode"
+    ]
+  },
+  {
+    "id": "creative.production_qc.vocalist_ready_check",
+    "domain": "audio",
+    "signature": "(qc: dict) -> tuple[bool, list[str]]",
+    "deps": []
+  },
+  {
+    "id": "scipy_signal.butter",
+    "domain": "scipy_signal",
+    "signature": "(N, Wn, btype, analog, output, fs)",
+    "deps": [
+      "N",
+      "Wn",
+      "analog",
+      "btype",
+      "fs",
+      "output"
+    ]
+  },
+  {
+    "id": "scipy_signal.convolve",
+    "domain": "scipy_signal",
+    "signature": "(in1, in2, mode, method)",
+    "deps": [
+      "in1",
+      "in2",
+      "method",
+      "mode"
+    ]
+  },
+  {
+    "id": "scipy_signal.filtfilt",
+    "domain": "scipy_signal",
+    "signature": "(b, a, x, axis, padtype, padlen, method, irlen)",
+    "deps": [
+      "a",
+      "axis",
+      "b",
+      "irlen",
+      "method",
+      "padlen",
+      "padtype",
+      "x"
+    ]
+  },
+  {
+    "id": "scipy_signal.lfilter",
+    "domain": "scipy_signal",
+    "signature": "(b, a, x, axis, zi)",
+    "deps": [
+      "a",
+      "axis",
+      "b",
+      "x",
+      "zi"
+    ]
+  },
+  {
+    "id": "scipy_signal.sosfilt",
+    "domain": "scipy_signal",
+    "signature": "(sos, x, axis, zi)",
+    "deps": [
+      "axis",
+      "sos",
+      "x",
+      "zi"
+    ]
+  }
+]

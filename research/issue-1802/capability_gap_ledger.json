@@ -1,0 +1,183 @@
+{
+  "generated_at": "2026-12-24T00:43:08.753077+00:00",
+  "prioritization_method": "Impact on evidence integrity and current CI, then dependency/cost/risk. Each gap has an explicit smallest next experiment.",
+  "gaps": [
+    {
+      "gap_id": "GAP-01",
+      "title": "Math discovery verification was vacuous or non-executable",
+      "priority": "P1",
+      "impact": "False rejection of valid qualified-id analogies (NameError) and tautological pass on identical signatures; mislabelled PROMOTED outcome.",
+      "dependencies": [
+        "barrot_agent/analysis/math_hypothesis_formalizer.py",
+        "scripts/rsi_math_discovery.py"
+      ],
+      "cost": "Small: ~80 LOC + tests; addressed in this branch.",
+      "risk": "Medium if unfixed: structural similarity misrepresented as verified/promoted.",
+      "acceptance_criteria": [
+        "Assertion resolves raw/qualified node ids without NameError.",
+        "Assertion checks recorded shared_structure and fails when shared deps/tokens are removed.",
+        "Passing outcome is labelled ANALOGY_CANDIDATE with formal_proof=false and independent_verification=false.",
+        "Focused and relevant suites pass on exact head."
+      ],
+      "smallest_next_experiment": "Run experiment_math_verification.py across four corpora and compare baseline/candidate metrics.",
+      "status": "IMPLEMENTED_AND_FOCUSED_TESTED_IN_BRANCH"
+    },
+    {
+      "gap_id": "GAP-02",
+      "title": "Creative brief null-sample/root-note contract contradiction broke main CI",
+      "priority": "P1",
+      "impact": "Main CI red (1 failed test); null sample silently dropped sample_root_note instead of enforcing documented error.",
+      "dependencies": [
+        "barrot_agent/creative/production_brief.py",
+        "tests/test_creative_coverage_edges.py"
+      ],
+      "cost": "Small: restored strict error + aligned coverage fixture; addressed in this branch.",
+      "risk": "Low; strict validation matches existing test expectation and brief contract.",
+      "acceptance_criteria": [
+        "Brief rejects null sample with sample_root_note (requires a sample path).",
+        "Coverage test clears root notes when setting samples null.",
+        "Production pipeline and creative coverage tests pass."
+      ],
+      "smallest_next_experiment": "Run tests/test_production_pipeline.py and tests/test_creative_coverage_edges.py on exact head; run full suite.",
+      "status": "IMPLEMENTED_AND_FOCUSED_TESTED_IN_BRANCH"
+    },
+    {
+      "gap_id": "GAP-03",
+      "title": "Integrated capability loop has no production adapters",
+      "priority": "P2",
+      "impact": "CapabilityCycleController is abstract; includes bundled self-contained adapters but no production wiring to RSI/MMI/discovery/corroboration; tests use fake adapters only.",
+      "dependencies": [
+        "barrot_agent/orchestration/capability_cycle.py",
+        "barrot_agent/rsi/",
+        "barrot_agent/ingestion/"
+      ],
+      "cost": "Medium: adapters + integration tests + budget/ledger plumbing.",
+      "risk": "Medium: could create parallel ingestion if wiring bypasses MMI; must reuse existing ledgers.",
+      "acceptance_criteria": [
+        "At least one production adapter per stage wired to existing modules (no duplicate subsystem).",
+        "End-to-end run on a harmless read-only task records hash-linked evidence and stops at approval gate.",
+        "Proposer/evaluator/approver remain distinct; no auto-promotion."
+      ],
+      "smallest_next_experiment": "Run one bounded read-only cycle (Cycle 1B) using existing MMILedger and math discovery modules; require independent held-out evaluation before promotion.",
+      "status": "PENDING"
+    },
+    {
+      "gap_id": "GAP-04",
+      "title": "ExperimentExecutor has no production callers",
+      "priority": "P2",
+      "impact": "Scientific discovery designs experiments but execution is only exercised by tests; no loop from hypothesis to measured outcome.",
+      "dependencies": [
+        "barrot_agent/science/experiment_executor.py",
+        "barrot_agent/research/scientific_discovery.py"
+      ],
+      "cost": "Medium: adapter + sandbox/ledger recording.",
+      "risk": "Medium: uncontrolled execution risk; must keep sandbox, budgets, approval gate.",
+      "acceptance_criteria": [
+        "Executor invoked only from an approved experimental design with bounded budget.",
+        "Results recorded through MMI/evidence ledger with source hashes and outcome.",
+        "Failure/rollback path tested."
+      ],
+      "smallest_next_experiment": "Run one read-only experiment descriptor through executor in temp workspace and record outcome.",
+      "status": "PENDING"
+    },
+    {
+      "gap_id": "GAP-05",
+      "title": "Cross-corroboration is not wired into discovery/ingestion pipeline",
+      "priority": "P2",
+      "impact": "Corroboration engine exists and is tested but is only called from reactive observers/tests; ingestion may not group independent sources or preserve contradictions end-to-end.",
+      "dependencies": [
+        "barrot_agent/evolution/corroboration.py",
+        "barrot_agent/evolution/source_independence.py",
+        "barrot_agent/ingestion/"
+      ],
+      "cost": "Medium: integrate existing engine, no new framework.",
+      "risk": "Medium: mis-grouping independence; self-corroboration must stay blocked via generated_by_barrot guard.",
+      "acceptance_criteria": [
+        "MMI ingestion path invokes existing corroboration/independence evaluator for multi-source claims.",
+        "Barrot-generated content cannot count as independent corroboration (tested).",
+        "Contradictions and minority evidence preserved in ledger."
+      ],
+      "smallest_next_experiment": "Extend cycle1_mmi_corroboration_demo from metadata ingest to full claim corroboration using an isolated EvidenceStore path; verify grouping/contradiction/self-corroboration guards.",
+      "status": "PENDING"
+    },
+    {
+      "gap_id": "GAP-06",
+      "title": "Forecast/claim verification lacks timestamped raw-source tracking for many video claims",
+      "priority": "P3",
+      "impact": "Many video claims cite quote/interview/report sources without URLs in description; cannot qualify forecasts without raw receipts.",
+      "dependencies": [
+        "MMI source ledger",
+        "claim_ledger.json"
+      ],
+      "cost": "Low-medium per claim: retrieve primary report/transcript.",
+      "risk": "Low: research-only; no financial action.",
+      "acceptance_criteria": [
+        "Each high-impact cited claim has either a fetched primary artifact with hash or explicit UNVERIFIED label.",
+        "Contradictions/uncertainty retained; no promotion of model inference to evidence."
+      ],
+      "smallest_next_experiment": "Retry Piers Morgan interview with alternate lawful transcript method when rate limit clears; fetch METR report and 2023 survey.",
+      "status": "PARTIAL_RESEARCH_DONE_THIS_RUN"
+    },
+    {
+      "gap_id": "GAP-07",
+      "title": "Tests can mutate tracked data files as side effects",
+      "priority": "P3",
+      "impact": "Running relevant suites appended entries to data/evolution/confidence_calibration.json in a clean worktree, risking dirty-tree confusion.",
+      "dependencies": [
+        "tests touching evolution confidence calibration",
+        "rsi/evidence store"
+      ],
+      "cost": "Small: isolate test data root or tmp_path.",
+      "risk": "Low-medium: could contaminate production evidence store during tests.",
+      "acceptance_criteria": [
+        "Full/relevant test runs leave git status clean for tracked data files.",
+        "Regression test asserts no writes to production data path."
+      ],
+      "smallest_next_experiment": "Identify mutating test via git diff/strace and redirect to tmp_path.",
+      "status": "NEWLY_OBSERVED_UNRESOLVED"
+    },
+    {
+      "gap_id": "GAP-08",
+      "title": "No compounding/transfer evaluation harness for emergent capability discovery",
+      "priority": "P2",
+      "impact": "Current RSI/eval infrastructure measures individual changes but does not test whether a validated change improves Cycle N+1 discovery on held-out tasks across all five missions; coding speed could be mistaken for capability growth.",
+      "dependencies": [
+        "barrot_agent/rsi/evidence.py",
+        "barrot_agent/rsi/loop.py",
+        "barrot_agent/science/",
+        "tests held-out corpus"
+      ],
+      "cost": "Medium: define frozen baseline task set, held-out tasks, cycle artifact manifest, paired snapshot comparisons and transfer metrics; reuse existing evaluation/evidence modules.",
+      "risk": "Medium: self-evaluation or leakage could look like compounding; requires independent evaluator agent/session and disclosed same-model limits.",
+      "acceptance_criteria": [
+        "Cycle N+1 consumes only immutable Cycle N artifacts and is evaluated against a frozen baseline.",
+        "Held-out task metrics, false-candidate rate, cost/latency, and safety/regression metrics are recorded.",
+        "Transfer across at least one unfamiliar task and all five mission areas is reported (including not-tested gaps).",
+        "Improvements require independent evaluator approval before promotion."
+      ],
+      "smallest_next_experiment": "Use existing `data/math_corpus_converged.json` links after the formalizer fix as a read-only structural discovery set; add a nontriviality/concrete-behavior filter and evaluate candidates on a held-out task with a separate evaluator session; record NO_MEANINGFUL_IMPROVEMENT if none survive.",
+      "status": "PENDING_DESIGNED_IN_COMPOUND_DOC"
+    },
+    {
+      "gap_id": "GAP-09",
+      "title": "No validated skill promoted from this cycle into the permanent library",
+      "priority": "P3",
+      "impact": "The math verification fix and MMI independence guard are validated code/tests, but no B-ACES skill candidate has yet been designed, independently reviewed, or promoted.",
+      "dependencies": [
+        "barrot_agent/capability_synthesis/",
+        "barrot_agent/capability_synthesis/skills.py",
+        "tests/test_baces_skill_factory.py"
+      ],
+      "cost": "Low-medium: skill design + activation/exclusion tests + provenance + rollback plan.",
+      "risk": "Low if kept as candidate; medium if promoted without independent review or if it widens permissions.",
+      "acceptance_criteria": [
+        "Skill candidate has B-ACES design, activation/exclusion conditions, failure recovery, dependencies, tests, provenance and rollback.",
+        "Overlap check against existing skills/agents/tools documented.",
+        "False-activation and missed-activation tests pass; independent approval recorded before production promotion."
+      ],
+      "smallest_next_experiment": "Draft a B-ACES candidate for \"non-tautological structural hypothesis verification\" from the tested formalizer fix; run trigger checks in a sandboxed test; do not promote without independent review.",
+      "status": "PENDING_DESIGNED_IN_COMPOUND_DOC"
+    }
+  ],
+  "owner_viewpoint_note": "GAP-08/09 and GAP-03/05 updates incorporate the 2026-12-24 compounding capability-discovery viewpoint."
+}

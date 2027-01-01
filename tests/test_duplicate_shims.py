@@ -44,6 +44,8 @@ SHIMS = [
      "barrot_agent.orchestration.deploy_huggingface"),
     ("barrot_agent.tools.trial_tracker", "barrot_agent/tools/trial_tracker.py",
      "barrot_agent.monetization.trial_tracker"),
+    ("barrot_agent.tools.grant_generator", "barrot_agent/tools/grant_generator.py",
+     "barrot_agent.monetization.grant_generator"),
 ]
 
 
@@ -113,11 +115,12 @@ def test_hrm_ternary_copies_are_byte_identical():
     assert _sha256("core/hrm_ternary.py") == _sha256("hf_space/hrm_ternary.py")
 
 
-def test_grant_generator_copies_are_byte_identical():
-    """5-line print-only script. Shimming would print on import, so the copies
-    stay and are hash-locked instead."""
-    assert _sha256("barrot_agent/monetization/grant_generator.py") == \
-        _sha256("barrot_agent/tools/grant_generator.py")
+def test_grant_generator_import_is_quiet_and_renders_narrative(capsys):
+    module = importlib.reload(importlib.import_module("barrot_agent.monetization.grant_generator"))
+    assert capsys.readouterr().out == ""
+    rendered = module.render_grant_narrative()
+    assert "BARROT-Ω GRANT NARRATIVE" in rendered
+    assert "Quantum-Resilient Triad" in rendered
 
 
 def test_gemini_client_copies_are_byte_identical():

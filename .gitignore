@@ -112,22 +112,28 @@ data/environment.json
 data/telegram/
 .barrot/telegram_inbox.jsonl
 .barrot/telegram_offset.txt
+memory-bundles/*.tar.gz
 
-# Append-only MMI execution ledger (runtime trace, not source)
-.barrot/mmi/
+# Audio QC outputs — JSON summaries committable, WAV renders never
+tracks/builds/
+results/audio_qc/*/*.wav
+sandbox/flywheel_runs/
+results/answers/
+ping-pongings/knowledge-base/groq_usage_log.jsonl
 
-# Generated math-convergence reports (evidence bundles live under data/research/)
-results/math_convergence/
-
-# Generated Hugging Face math component handoffs (snapshots live under .barrot/)
-results/hf_math_handoff/
-
-# Generated Hugging Face reverse-engineering component handoffs
-results/hf_re_handoff/
-
-# Hugging Face component cache (downloaded artifacts, not source)
+# session-branch entries
+*.before_*
+.barrot/autonomous_tasks/
+.barrot/vendor/
 .barrot/hf_math_components/
-.barrot/hf_re_components/
+# Generated track builds (audio/MIDI artifacts, regenerated per run)
+memory-bundles/*.tar.gz
+memory-bundles/*.tar.gz
 
-# Generated audio build artifacts (large binaries; keep out of git)
-tracks/builds/**/*.wav
+kaggle/worker/build/
+results/remote/
+.barrot/mmi/execution_ledger.jsonl
+sandbox/rsi_run/
+
+.barrot/mmi/
+sandbox/polyglot_python/polyglot-benchmark/

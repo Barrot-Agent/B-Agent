@@ -27,6 +27,8 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/CONNEXT_INTEGRATION.md - 🌉 Connext Protocol Integration
 - docs/CONTRIBUTING.md - Contributing to B-Agent
 - docs/COUNCIL_REVIEW.md - BARROT-Ω COUNCIL REVIEW
+- docs/CURRENT_STATE_2026-12-03.md - BARROT — CURRENT STATE OF TRUTH
+- docs/CURSOR_STORE.md - Mission Portfolio Cursor Store
 - docs/DATA_TRANSFORMATION.md - 🔄 Barrot Data Transformation & Resource Discovery Framework
 - docs/DEPENDENCY_MICRO_INGESTION_README.md - 🐍 Dependency Micro-Ingestion System
 - docs/DEVELOPMENT.md - Development Guide
@@ -42,8 +44,10 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/IMPLEMENTATION_SUMMARY.md - Character Capability Expansion - Implementation Summary
 - docs/INFINITE_INGESTION.md - Infinite Ingestion + Transmutation
 - docs/INGESTION_MANIFEST.md - 🧠 Barrot Advanced Ingestion Manifest
+- docs/INGESTION_REACH_AND_EXPERIMENTAL_DESIGN_ASSESSMENT.md - (no heading)
 - docs/INGESTION_RESPONSE_2025-12-30.md - 📋 Ingestion Response: Vibe-Kanban AI Orchestration Platform
 - docs/INGESTION_RESPONSE_2025-12-31.md - 📋 Ingestion Response: Multi-Source Knowledge Base Enhancement
+- docs/MATH_DATA_CONVERGENCE_REPORT.md - Math Data Convergence Report
 - docs/MERGE_CONFLICT_RESOLUTION_GUIDE.md - 🔀 Merge Conflict Resolution Guide
 - docs/MILLENNIUM_PROBLEMS_IMPLEMENTATION_COMPLETE.md - ✅ Millennium Problems Micro-Ingestion - Implementation Complete
 - docs/MILLENNIUM_PROBLEMS_MICRO_INGESTION_README.md - 🧮 Millennium Problems Micro-Ingestion System
@@ -62,6 +66,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/QUANTUM_AGI_INTEGRATION.md - Quantum Entanglement, AGI, and Advanced Algorithmic Logic Integration
 - docs/QUICKSTART_MMI_MONETIZATION.md - 🚀 Quick Start: MMI & Monetization Implementation
 - docs/RSI_HARNESS_WEIGHT_SPACE_FOUNDATION.md - RSI, Harness Engineering, and Weight-Space Foundation
+- docs/RSI_SPEC_2026-12-06.md - RSI SPEC — Mission 4
 - docs/STEP5_BARROT_INITIATIVE.md - STEP 5 — Barrot Initiative: Data Layer Health-Check & Topology Introspection
 - docs/SYSTEM_SEPARATION.md - 🔄 System Separation Architecture
 - docs/TASK_COMPLETION_SUMMARY.md - Task Completion Summary: PR #113 Resolution & Default Branch Transition
@@ -70,11 +75,13 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/UNIFIED_AGI_IMPLEMENTATION.md - 🚀 Unified AGI System Implementation
 - docs/VIDEO_EXTRACTION_2026-11-15.md - Video Extraction — 2026-11-15
 - docs/WEBSITE_FEATURES_TODO.md - Website Terminal and Query Box Features
+- docs/WORKFLOW_AUDIT_2026-12-23.md - GitHub Actions Workflow Audit (2026-12-23)
 - docs/agi.md - AGI Architecture & Implementation
 - docs/barrot-status.md - Barrot status
 - docs/blockchain-infrastructure-cost-analysis.md - Chameleon Chain - Blockchain Infrastructure Cost Analysis & Optimization
 - docs/bundle_engineering_loop.md - Barrot Bundle Engineering Loop
 - docs/character_capabilities.md - Character Capabilities System
+- docs/cross_domain_design.md - Cross-Domain Synthesis Pipeline — Design Spec
 - docs/email.md - Email Processing & Analysis
 - docs/handoff_patch_20261129.md - Handoff Patch — 2026-11-29
 - docs/ingestion.md - Ingestion & Pipeline Documentation
@@ -87,6 +94,17 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 ## docs/architecture
 
 - docs/architecture/PROJECT_STATE_LEDGER.md - Long-horizon project state ledger
+
+## docs/archive
+
+- docs/archive/2026-11-18.md - CHECKPOINT_2026-11-18.md
+- docs/archive/BARROT_MISSION_HANDOFF_CURRENT.md - RUN 21 — AUTHORITATIVE FIVE-MISSION RECONCILIATION — 2026-12-13T18:00Z
+- docs/archive/BARROT_MISSION_HANDOFF_LATEST.md - RUN 34 — Current operational snapshot (2026-11-30 02:58 UTC)
+- docs/archive/BARROT_MUSIC_PRODUCTION_UPGRADE.md - BARROT MUSIC PRODUCTION UPGRADE
+- docs/archive/IBM_BOB_BARROT_AUDIT.md - (no heading)
+- docs/archive/RE_FEED_REQUEST.md - RE FEED REQUEST — what to feed me to make me elite
+- docs/archive/SESSION_NOTES_2026-11-19.md - Session note — 2026-11-19 — local fix-SHA hunt for a Chrome/V8 patch diff
+- docs/archive/TELEGRAM_TWO_WAY_BRIDGE_BUILD.md - BARROT TELEGRAM TWO-WAY BRIDGE — IMPLEMENTATION
 
 ## docs/cognition
 
@@ -107,6 +125,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 
 ## docs/handoffs
 
+- docs/handoffs/2026-12-07-five-mission-portfolio.md - BARROT FIVE-MISSION PORTFOLIO HANDOFF — 2026-12-07
 - docs/handoffs/BARROT_DIRECTIVE_2026-11-30_v3.md - BARROT DIRECTIVE v3 — corrected 2026-11-30
 
 ## docs/handoffs/archive
@@ -144,6 +163,10 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 ## docs/planning
 
 - docs/planning/HOSPITALITY_REVENUE_ACCEPTANCE_PLAN.md - Hospitality Revenue Acceptance Plan
+
+## docs/repository
+
+- docs/repository/REPOSITORY_CONSISTENCY_AUDIT_2026-12-22.md - Repository Consistency Audit — 2026-12-22
 
 ## docs/research
 

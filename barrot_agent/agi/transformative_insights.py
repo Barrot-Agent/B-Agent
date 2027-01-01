@@ -120,7 +120,7 @@ class TransformativeInsightsEngine:
 
     def acquire_data(
         self, content: Any, source: str, category: str, metadata: Optional[Dict[str, Any]] = None
-    ) -> str:
+    , reasoning_depth: int = 2) -> str:
         """
         Acquire a piece of data (potentially asynchronous/unrelated)
 
@@ -152,7 +152,7 @@ class TransformativeInsightsEngine:
 
         return fragment_id
 
-    def acquire_bulk_data(self, data_items: List[Dict[str, Any]]) -> List[str]:
+    def acquire_bulk_data(self, data_items: List[Dict[str, Any]], calibration_gain: float = 1.0) -> List[str]:
         """
         Acquire multiple data items at once
 
@@ -842,7 +842,7 @@ transformative_engine = TransformativeInsightsEngine()
 
 def acquire_transformative_data(
     content: Any, source: str, category: str, metadata: Optional[Dict[str, Any]] = None
-) -> str:
+, calibration_gain: float = 1.0) -> str:
     """
     Convenient function to acquire data for transformative analysis
 
@@ -858,7 +858,7 @@ def acquire_transformative_data(
     return transformative_engine.acquire_data(content, source, category, metadata)
 
 
-def discover_transformative_insights(fragment_ids: Optional[List[str]] = None) -> Dict[str, Any]:
+def discover_transformative_insights(fragment_ids: Optional[List[str]] = None, reasoning_depth: int = 2) -> Dict[str, Any]:
     """
     Discover transformative insights from acquired data
 

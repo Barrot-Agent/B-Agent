@@ -217,7 +217,7 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   scripts/deploy_huggingface -> barrot_agent/orchestration (CLI delegate);
   barrot_agent/tools/trial_tracker -> barrot_agent/monetization.
 - NOT shimmed: core/hrm_ternary vs hf_space/hrm_ternary (standalone Space,
-  app.py imports bare hrm_ternary); grant_generator x2 (prints on import).
+  app.py imports bare hrm_ternary); grant_generator now has one canonical import-safe implementation plus a tools compatibility shim.
   Both hash-locked in tests/test_duplicate_shims.py.
 - Cost: +5 sys.path.insert guards (26 pre-existing -> 31 total). Die with
   `pip install -e .`.
@@ -940,6 +940,25 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
   verification because `prove` was unanchored. Anchored the group; the demo
   request now reports the verification gap.
 
+## 2026-12-01 — cursor_store restored for the five-mission scheduler
+- Owner instruction for this session supersedes directive v3 §1 line 48:
+  `cursor_store` is back under `mission_portfolio` in both
+  `data/missions/primary_mission.json` and
+  `barrot_agent/data/missions/primary_mission.json`, byte-identical.
+- New `barrot_agent/orchestration/cursor_store.py` wraps the existing
+  `AutonomousTaskStore` under the same `mission_portfolio` task id. No second
+  scheduler and no second cursor ledger.
+- Cursor state now persists `cursor_position` (next index) and an `integrity`
+  SHA-256 block over retained history plus archive metadata. Legacy states are
+  normalized by filling absent fields only; explicit values are never
+  overwritten.
+- Recovery: missing -> empty; unreadable JSON -> quarantine plus a
+  `mission_portfolio.recovery` record; integrity-only damage -> quarantine and
+  repair while preserving history; semantic inconsistency -> fail closed with
+  the original file untouched.
+- Concurrency uses the existing flock plus optimistic `updated_at` check, with
+  a manifest-configured 16-attempt retry bound.
+- Evidence: 22 new cursor tests; 143 relevant mission/scheduler tests passed.
 ## 2026-12-01 — TASK_008 production pipeline
 - Location: repair clone `~/barrot/B-Agent-repair-20261125-113820`, commit `2dac54989`.
 - Modules: `barrot_agent/creative/production_brief.py` (164L, strict JSON schema, rejects unknown keys), `production_pipeline.py` (349L, orchestrator), `production_qc.py` (129L, stdlib wave + numpy, 16/24/32-bit, 4x linear true-peak estimate).
@@ -1104,23 +1123,23 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 - Validation: full suite 1815 passed, 1 skipped, 0 failed; compileall clean;
   flake8 clean on changed files.
 
-## 2026-12-15 — transmute quarantine lifted and rebuilt as non-destructive
-- Finding: `scripts/transmute.py` had been replaced by a permanent fail-closed
-  refusal in commit `90be1817bb` (2026-11-15). No user instruction authorised
-  that; the commit identity is the agent and its message is a bulk successor
-  import. The refusal then propagated into `.opencode/agent/barrot.md` as
-  standing law, so later runs inherited a block nobody decided.
-- The original implementation (`aa9ae7fe0`) genuinely was destructive:
-  `target.write_bytes(winner)` overwrote the live file with no backup, and
-  `lp.unlink(missing_ok=True)` deleted every losing variant by default,
-  including variants that had errored during evaluation.
-- Owner direction (2026-12-15): rebuild, do not restore v1 and do not keep the
-  refusal. `scripts/transmute.py` now evaluates in isolated copies, never
-  deletes or moves a variant (losers are archived with a hash and reason),
-  and writes back only on `--apply` after hashing and backing up the pre-image,
-  verifying the write, and refusing a tracked target with uncommitted edits.
-- Tests: `tests/test_transmute.py` (9) and `tests/test_transmute_apply.py` (5).
-- Updated `mission_bridge.py` M4: still blocked, but now for the accurate
-  reason that a variant build-off is not self-improvement and no paired-snapshot
-  RSI evidence exists. `docs/AGI_SCALING_HYDROGEN_BLUEPRINT.md` is untracked
-  user work and still says QUARANTINED; not edited.
+## Sandboxed Cognition Promotions
+- [SUPPORTED `5e937b8380282654`] Perturbing barrot_agent/science/sandbox_refiner.py:refine_policy parameter target_moe from 0.08 to 0.12 improves stability and output quality (delta=+0.3600, ci95=[0.16, 0.56])
+- [SUPPORTED `5578b687face084c`] Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1 to 1.5 improves stability and output quality (delta=+0.1600, ci95=[0.04, 0.32])
+- [SUPPORTED `c5f5a7966c67e1db`] Perturbing barrot_agent/science/sandbox_refiner.py:run_sandboxed_flywheel parameter max_cycles from 2 to 3 improves stability and output quality (delta=+0.2400, ci95=[0.08, 0.44])
+- [SUPPORTED `d5ab3d85a648c403`] Perturbing barrot_agent/trading/paper_sandbox.py:evaluate parameter risk_pct from 1.5 to 2.25 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
+- [SUPPORTED `eec3168739695d8e`] Perturbing barrot_agent/analysis/math_pattern_miner.py:wl_hash parameter depth from 2 to 3 improves stability and output quality (delta=+0.3636, ci95=[0.090909, 0.636364])
+- [SUPPORTED `5a9c143f4312da0c`] Perturbing barrot_agent/science/sandbox_refiner.py:execute parameter max_cycles from 2 to 1 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
+- [SUPPORTED `6e84f0daaec8f5c8`] Perturbing barrot_agent/rendering/point_cloud_system.py:load parameter max_points from 1e+06 to 666667 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.636364])
+- [SUPPORTED `1741b09c145656a4`] Perturbing barrot_agent/agi/evidence_patterns.py:identify_correlations parameter reasoning_depth from 2 to 3 improves stability and output quality (delta=+0.4545, ci95=[0.181818, 0.727273])
+- [SUPPORTED `e2f57a518dc06dda`] Perturbing barrot_agent/cognition/relativistic_perception.py:lorentz_dilation parameter max_beta from 0.99 to 1.485 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
+- [SUPPORTED `02762e7a11da4369`] Perturbing barrot_agent/agi/advanced_algorithms.py:optimize_execution parameter calibration_gain from 1 to 2.5 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
+
+## Corrective Lesson: Pyxis Observation Alignment & Reasoning Discipline (2026-12-29)
+- **Failure Mode:** Suggested lowering `operationalSites` (4 -> 3) and inventing parameters (`ptr_risk_factor`, `search_depth`, `target_moe`) by extrapolating deltas from unrelated modules (`sandbox_refiner.py`, `evidence_patterns.py`, `paper_sandbox.py`).
+- **Actual Root Cause:** In `kaggle/pyxis/main.py`, `flat[base + 7]` (`obs_enpv`) reflects noisy private PTRS readings (e.g., `-5.83M` on slot 12 vs. `+52.23M` true eNPV), causing the filter `if enpv <= 0.0` to reject profitable trials and lose `0-10` to `knapsack`.
+- **Operating Rule:** Never transfer hyperparameter deltas across unrelated subsystems by analogy. Diagnose domain bugs by inspecting exact observation tensors, action masks, and baseline logic first.
+
+## Operating Rule: Live File-Tree Grounding Before Code Proposals (2026-12-29)
+- **Rule:** Never invent or guess file paths, module names, or function parameters (such as `agi/decision_policy.py` or `cognition/attention.py`).
+- **Verification Step:** Before proposing any file edit or sandbox perturbation, check `brain_corpus/live_repo_tree.json` (or inspect `barrot_agent/` directly via `pathlib`/`ast`) and cite only verified modules and real parameter names present in the repository.
