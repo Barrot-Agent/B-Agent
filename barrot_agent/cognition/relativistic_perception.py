@@ -102,3 +102,24 @@ def synchronize_with_consensus_feedback(
         for obs in observations
     ]
     return engine.synchronize(refined, synchrony_scale=synchrony_scale)
+
+
+def replay_buffered_frames(
+    engine: MultiSynchronousRelativisticPerceptionEngine,
+    observations: Sequence[FrameObservation],
+    replay_offset_seconds: float = 0.010,
+    synchrony_scale: float = 1.0,
+) -> RelativisticPerceptionState:
+    """Buffer incoming frames and replay with a deterministic 10ms causal offset for BridgeSync alignment."""
+    shifted = [
+        FrameObservation(
+            frame_id=obs.frame_id,
+            scale_seconds=obs.scale_seconds,
+            signal=obs.signal,
+            prediction=obs.prediction,
+            latency_seconds=max(0.0, obs.latency_seconds + replay_offset_seconds),
+            confidence=obs.confidence,
+        )
+        for obs in observations
+    ]
+    return synchronize_with_consensus_feedback(engine, shifted, synchrony_scale=synchrony_scale)
