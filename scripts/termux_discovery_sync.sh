@@ -19,9 +19,6 @@ fi
 if [ ! -f .barrot/mmi/execution_ledger.jsonl ]; then
   git show origin/science/discovery-state:.barrot/mmi/execution_ledger.jsonl > .barrot/mmi/execution_ledger.jsonl 2>/dev/null || true
 fi
-else
-  rm -f .barrot/mmi/execution_ledger.jsonl.tmp
-fi
 
 python3 - <<'PY'
 import json
