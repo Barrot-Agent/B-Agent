@@ -755,7 +755,7 @@ def main():
     if not admission.allowed:
         print(admission.refusal())
         raise SystemExit(2)
-    print(f"Transmutation {admission.request_id} recorded: {admission.record_path}")
+    print(admission.user_visible_output)
 
     memory_entries = load_recent_memory()
     system = (
