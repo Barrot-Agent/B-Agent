@@ -14,7 +14,7 @@ def _compute_record_hash(body):
 
 
 class MMILedger:
-    def __init__(self, path):
+    def __init__(self, path: str | Path = Path('.barrot/mmi/execution_ledger.jsonl')):
         self.path = Path(path)
         self._ckpt_path = self.path.parent / (self.path.name + ".ckpt")
 
