@@ -136,43 +136,144 @@ def _check_exact_fraction_eq(candidate: TrajectoryCandidate) -> CheckerOutcome:
         )
 
 
+def _claim_matches_expression(candidate: TrajectoryCandidate) -> bool:
+    """Require the human-facing claim to encode the exact checked statement."""
+    try:
+        if candidate.proof_format in {"exact_fraction_eq", "poly_identity"}:
+            if candidate.claim.count("=") != 1:
+                return False
+            claim_lhs, claim_rhs = candidate.claim.split("=", 1)
+            expr_lhs = str(candidate.expression["lhs"])
+            expr_rhs = str(candidate.expression["rhs"])
+            return (
+                ast.dump(ast.parse(claim_lhs.strip(), mode="eval"), include_attributes=False)
+                == ast.dump(ast.parse(expr_lhs, mode="eval"), include_attributes=False)
+                and ast.dump(ast.parse(claim_rhs.strip(), mode="eval"), include_attributes=False)
+                == ast.dump(ast.parse(expr_rhs, mode="eval"), include_attributes=False)
+            )
+        if candidate.proof_format == "prime_check":
+            import re
+            match = re.fullmatch(r"\s*(\d+)\s+is\s+(prime|composite)\s*", candidate.claim, re.IGNORECASE)
+            if not match:
+                return False
+            return (
+                int(match.group(1)) == int(candidate.expression["n"])
+                and (match.group(2).lower() == "prime") == bool(candidate.expression["is_prime"])
+            )
+    except (KeyError, TypeError, ValueError, SyntaxError):
+        return False
+    return False
+
+
+def _poly_add(a: dict[tuple[int, ...], Fraction], b: dict[tuple[int, ...], Fraction], sign: int = 1) -> dict[tuple[int, ...], Fraction]:
+    out = dict(a)
+    for monomial, coefficient in b.items():
+        out[monomial] = out.get(monomial, Fraction(0)) + sign * coefficient
+        if out[monomial] == 0:
+            del out[monomial]
+    if len(out) > 2048:
+        raise ValueError("polynomial term limit exceeded")
+    return out
+
+
+def _poly_mul(a: dict[tuple[int, ...], Fraction], b: dict[tuple[int, ...], Fraction]) -> dict[tuple[int, ...], Fraction]:
+    out: dict[tuple[int, ...], Fraction] = {}
+    for ma, ca in a.items():
+        for mb, cb in b.items():
+            monomial = tuple(x + y for x, y in zip(ma, mb))
+            if sum(monomial) > 12:
+                raise ValueError("polynomial degree limit exceeded")
+            out[monomial] = out.get(monomial, Fraction(0)) + ca * cb
+            if out[monomial] == 0:
+                del out[monomial]
+            if len(out) > 2048:
+                raise ValueError("polynomial term limit exceeded")
+    return out
+
+
+def _parse_polynomial(expr: str, variables: tuple[str, ...]) -> dict[tuple[int, ...], Fraction]:
+    """Normalize a bounded polynomial exactly over Q; unsupported syntax fails closed."""
+    if len(expr) > 4096:
+        raise ValueError("polynomial expression length limit exceeded")
+    tree = ast.parse(expr, mode="eval")
+    if sum(1 for _ in ast.walk(tree)) > 256:
+        raise ValueError("polynomial AST node limit exceeded")
+    zero = (0,) * len(variables)
+    one = {zero: Fraction(1)}
+
+    def visit(node: ast.AST) -> dict[tuple[int, ...], Fraction]:
+        if isinstance(node, ast.Expression):
+            return visit(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            return {zero: Fraction(str(node.value))}
+        if isinstance(node, ast.Name):
+            if node.id not in variables:
+                raise ValueError(f"undeclared polynomial variable: {node.id}")
+            powers = [0] * len(variables)
+            powers[variables.index(node.id)] = 1
+            return {tuple(powers): Fraction(1)}
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+            value = visit(node.operand)
+            return value if isinstance(node.op, ast.UAdd) else {m: -c for m, c in value.items()}
+        if isinstance(node, ast.BinOp):
+            left = visit(node.left)
+            if isinstance(node.op, ast.Add):
+                return _poly_add(left, visit(node.right))
+            if isinstance(node.op, ast.Sub):
+                return _poly_add(left, visit(node.right), -1)
+            if isinstance(node.op, ast.Mult):
+                return _poly_mul(left, visit(node.right))
+            if isinstance(node.op, ast.Div):
+                right = visit(node.right)
+                if set(right) - {zero} or right.get(zero, Fraction(0)) == 0:
+                    raise ValueError("polynomial division requires a nonzero rational constant divisor")
+                divisor = right[zero]
+                return {m: c / divisor for m, c in left.items()}
+            if isinstance(node.op, ast.Pow):
+                exponent_poly = visit(node.right)
+                exponent = exponent_poly.get(zero, Fraction(0))
+                if set(exponent_poly) - {zero} or exponent.denominator != 1 or not 0 <= exponent.numerator <= 12:
+                    raise ValueError("polynomial exponent must be an integer in [0, 12]")
+                result = one
+                for _ in range(exponent.numerator):
+                    result = _poly_mul(result, left)
+                return result
+        raise ValueError(f"unsupported polynomial syntax: {type(node).__name__}")
+
+    return visit(tree)
+
+
 def _check_poly_identity(candidate: TrajectoryCandidate) -> CheckerOutcome:
-    """Deterministically test univariate/multivariate rational identities over prime sample points."""
+    """Prove a supported polynomial identity by exact normalization over Q."""
     t0 = time.perf_counter()
     inp_digest = _digest(candidate.expression)
     try:
-        lhs_expr = str(candidate.expression["lhs"])
-        rhs_expr = str(candidate.expression["rhs"])
-        variables = list(candidate.expression.get("vars", ["x"]))
-        if not variables:
-            raise ValueError("vars must be non-empty")
-        samples = (2, 3, 5, 7, 11, 13, 17)
-        for idx, base in enumerate(samples):
-            env = {var: Fraction(base + j * 19 + idx) for j, var in enumerate(variables)}
-            lhs = _safe_eval_fraction(lhs_expr, env)
-            rhs = _safe_eval_fraction(rhs_expr, env)
-            if lhs != rhs:
-                return CheckerOutcome(
-                    checker_id="poly_identity_exact_rational",
-                    checker_version="1.0",
-                    status="FAIL",
-                    detail=f"counterexample { {k: str(v) for k, v in env.items()} }: lhs={lhs} != rhs={rhs}",
-                    elapsed_ms=round((time.perf_counter() - t0) * 1000, 3),
-                    input_digest=inp_digest,
-                )
+        variables = candidate.expression.get("vars", ["x"])
+        if (
+            not isinstance(variables, list)
+            or not variables
+            or len(variables) > 8
+            or len(set(variables)) != len(variables)
+            or any(not isinstance(v, str) or not v.isidentifier() for v in variables)
+        ):
+            raise ValueError("vars must contain 1-8 unique valid identifiers")
+        variable_tuple = tuple(variables)
+        lhs = _parse_polynomial(str(candidate.expression["lhs"]), variable_tuple)
+        rhs = _parse_polynomial(str(candidate.expression["rhs"]), variable_tuple)
+        ok = lhs == rhs
         return CheckerOutcome(
-            checker_id="poly_identity_exact_rational",
-            checker_version="1.0",
-            status="PASS",
-            detail=f"matched across {len(samples)} exact rational sample points",
+            checker_id="poly_identity_exact_normalization",
+            checker_version="2.0",
+            status="PASS" if ok else "FAIL",
+            detail="exact coefficient normalization over Q" if ok else "normalized polynomial coefficients differ",
             elapsed_ms=round((time.perf_counter() - t0) * 1000, 3),
             input_digest=inp_digest,
         )
-    except Exception as exc:
+    except (ValueError, SyntaxError, KeyError, TypeError, ZeroDivisionError) as exc:
         return CheckerOutcome(
-            checker_id="poly_identity_exact_rational",
-            checker_version="1.0",
-            status="ERROR",
+            checker_id="poly_identity_exact_normalization",
+            checker_version="2.0",
+            status="UNRESOLVED",
             detail=str(exc),
             elapsed_ms=round((time.perf_counter() - t0) * 1000, 3),
             input_digest=inp_digest,
@@ -258,6 +359,19 @@ class DualTrajectoryVerifier:
                 detail=f"no deterministic checker registered for format {candidate.proof_format!r}",
                 elapsed_ms=0.0,
                 input_digest=_digest(candidate.expression),
+            )
+        if not _claim_matches_expression(candidate):
+            return CheckerOutcome(
+                checker_id="claim_binding_guard",
+                checker_version=VERIFIER_VERSION,
+                status="UNRESOLVED",
+                detail="candidate claim is not an exact formal statement matching the checked expression",
+                elapsed_ms=0.0,
+                input_digest=_digest({
+                    "claim": candidate.claim,
+                    "expression": candidate.expression,
+                    "assumptions": candidate.assumptions,
+                }),
             )
         return checker(candidate)
 
