@@ -205,7 +205,8 @@ def _parse_polynomial(expr: str, variables: tuple[str, ...]) -> dict[tuple[int, 
         if isinstance(node, ast.Expression):
             return visit(node.body)
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
-            return {zero: Fraction(str(node.value))}
+            coefficient = Fraction(str(node.value))
+            return {zero: coefficient} if coefficient else {}
         if isinstance(node, ast.Name):
             if node.id not in variables:
                 raise ValueError(f"undeclared polynomial variable: {node.id}")
