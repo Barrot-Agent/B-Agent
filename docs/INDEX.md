@@ -11,6 +11,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/ADVANCED_PROPULSION_RESEARCH.md - 🚀 Barrot Advanced Propulsion & Transportation Research
 - docs/AGI_DEVELOPMENT.md - 🚀 Barrot AGI Development & Benchmark Domination Protocol
 - docs/AGI_IMPLEMENTATION_SUMMARY.md - 🎯 AGI Development - Implementation Summary
+- docs/AGI_SCALING_HYDROGEN_BLUEPRINT.md - Barrot AGI-Scaling Blueprint: Gemini 4 Hydrogen × Barrot V3
 - docs/API.md - API Reference
 - docs/ARCHITECTURE.md - Architecture
 - docs/AUTONOMOUS_CONFLICT_RESOLUTION_POLICY.md - Autonomous conflict-choice policy
@@ -172,6 +173,7 @@ Regenerate after adding a doc: python3 scripts/build_docs_index.py
 - docs/research/CAC-001-CAPABILITY-MAP.md - CAC-001 — Consciousness as computation: capability map, source inventory, gap matrix
 - docs/research/CAC-001-INTEGRATION.md - CAC-001 — Integrated cognitive architecture: implementation and measurement
 - docs/research/CONSCIOUSNESS-BRIDGE.md - Consciousness as a bridge between GR and QM: TRACE-5 verdict
+- docs/research/V41_SINGULARITY_VIDEO_BASELINE_2027-01-01.md - Video-Driven Intelligence Extraction — v2.1 Execution Baseline & Completion Report (2027-01-01)
 - docs/research/forecast_ledger_connection.md - Forecast Ledger Connection — Research
 - docs/research/jev-system-one.md - Jev / System One — research note
 

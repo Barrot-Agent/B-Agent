@@ -194,7 +194,7 @@ def test_m4_quarantined_scoring_path_is_blocked_under_the_bridge(tmp_path):
         reversible_step="delete the temporary variants",
     )
     assert run.executed is False
-    assert "QUARANTINED" in run.reason
+    assert "not self-improvement" in run.reason
     assert run.execution_path.endswith("transmute.py:transmute")
 
 

@@ -1,0 +1,8 @@
+{
+  "batch_count": 1,
+  "input_items": 5,
+  "map_outputs": [
+    "[DRY_RUN tokens=805] Extract 1 falsifiable conjecture per preprint mapped to live_repo_tree.json.\n\n=== BATCH 1/1 ===\n[\n  {\n    \"arxiv_id\": \"2612.45391v1\",\n    \"title\": \"Reelvolve: R..."
+  ],
+  "reduced_synthesis": "[DRY_RUN tokens=805] Extract 1 falsifiable conjecture per preprint mapped to live_repo_tree.json.\n\n=== BATCH 1/1 ===\n[\n  {\n    \"arxiv_id\": \"2612.45391v1\",\n    \"title\": \"Reelvolve: R..."
+}
