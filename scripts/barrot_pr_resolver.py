@@ -220,11 +220,22 @@ def propose() -> None:
     reviewed_paths: list[str] = []
     seen_paths: set[str] = set()
 
+    provider_warnings: list[str] = []
     for index, batch in enumerate(batches, start=1):
         current_files = batch["files"]
         eligible_paths.update(item["path"] for item in current_files)
         reviewed_paths.extend(item["path"] for item in current_files)
-        proposal = groq_proposal(batch["diff"], current_files, feedback)
+        try:
+            proposal = groq_proposal(batch["diff"], current_files, feedback)
+        except ResolverError as exc:
+            # The LLM repair proposal is optional. Authentication/authorization
+            # failures must not turn an otherwise safe PR into a failed CI run.
+            # Fail closed: record the unavailable provider and make no edits.
+            message = str(exc)
+            if message in {"Groq API HTTP 401", "Groq API HTTP 403"}:
+                provider_warnings.append(message)
+                continue
+            raise
         changes = proposal["changes"]
         if not isinstance(changes, list):
             raise ResolverError("Model response changes must be a list")
@@ -266,7 +277,7 @@ def propose() -> None:
             "summary": summary + " " + str(
                 "No concrete source repair was justified." if not normalized
                 else f"Proposed {len(normalized)} minimal source repair(s)."
-            ),
+            ) + (" Optional Groq proposal service unavailable (" + ", ".join(sorted(set(provider_warnings))) + "); no model-generated edits were applied." if provider_warnings else ""),
             "changes": normalized,
         }),
         encoding="utf-8",
