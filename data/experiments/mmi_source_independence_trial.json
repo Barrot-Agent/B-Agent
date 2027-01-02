@@ -1,0 +1,152 @@
+{
+  "experiment": "MMI source-independence filtering",
+  "status": "SYNTHETIC_FIXTURE_TEST_NOT_EXTERNAL_VALIDATION",
+  "hypothesis": "MMI rejects apparent corroboration when multiple articles originate from the same publisher.",
+  "created_at": "2026-12-16T00:54:38.550908+00:00",
+  "trial_count": 12,
+  "metrics": {
+    "baseline_false_positive_rate": 1.0,
+    "mmi_false_positive_rate": 0.0,
+    "mmi_true_positive_rate": 1.0,
+    "mmi_decision_accuracy": 1.0
+  },
+  "acceptance_checks": {
+    "same_publisher_rejected": true,
+    "independent_publishers_accepted": true,
+    "all_decisions_correct": true
+  },
+  "cases": [
+    {
+      "case": 1,
+      "expected_independent": false,
+      "publisher_groups": [
+        "publisher-a.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": false,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 2,
+      "expected_independent": false,
+      "publisher_groups": [
+        "publisher-a.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": false,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 3,
+      "expected_independent": false,
+      "publisher_groups": [
+        "publisher-a.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": false,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 4,
+      "expected_independent": false,
+      "publisher_groups": [
+        "publisher-a.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": false,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 5,
+      "expected_independent": false,
+      "publisher_groups": [
+        "publisher-a.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": false,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 6,
+      "expected_independent": false,
+      "publisher_groups": [
+        "publisher-a.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": false,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 7,
+      "expected_independent": true,
+      "publisher_groups": [
+        "publisher-a.example",
+        "publisher-b.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": true,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 8,
+      "expected_independent": true,
+      "publisher_groups": [
+        "publisher-a.example",
+        "publisher-b.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": true,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 9,
+      "expected_independent": true,
+      "publisher_groups": [
+        "publisher-a.example",
+        "publisher-b.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": true,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 10,
+      "expected_independent": true,
+      "publisher_groups": [
+        "publisher-a.example",
+        "publisher-b.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": true,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 11,
+      "expected_independent": true,
+      "publisher_groups": [
+        "publisher-a.example",
+        "publisher-b.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": true,
+      "correct_mmi_decision": true
+    },
+    {
+      "case": 12,
+      "expected_independent": true,
+      "publisher_groups": [
+        "publisher-a.example",
+        "publisher-b.example"
+      ],
+      "baseline_accepts": true,
+      "mmi_accepts": true,
+      "correct_mmi_decision": true
+    }
+  ],
+  "promotion": "NOT_AUTHORIZED",
+  "limitations": [
+    "Synthetic fixtures only; no external research was acquired.",
+    "This tests MMI validation, not real-world publisher attribution.",
+    "No RSI capability was changed or promoted."
+  ]
+}

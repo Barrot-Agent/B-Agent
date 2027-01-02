@@ -26,6 +26,9 @@ import base64
 import logging
 import argparse
 from pathlib import Path
+
+from barrot_agent.inbound.gate import Source
+from barrot_agent.inbound.intake import admit
 from barrot_agent.orchestration.repository_repair_loop import (
     assert_clean_feature_worktree,
     run_repository_repair_loop,
@@ -43,6 +46,7 @@ console = Console()
 
 GH_TOKEN = os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
 TARGET_REPO = os.getenv("TARGET_REPO", "Barrot-Agent/B-Agent")
+REPO_ROOT = Path(__file__).resolve().parent
 
 if not GH_TOKEN:
     console.print("[red]Missing GH_TOKEN/GITHUB_TOKEN[/red]")
@@ -451,6 +455,28 @@ def main():
     )
 
     args = parser.parse_args()
+
+    # The CLI invocation is the inbound request; admit it before constructing a
+    # repository client or a provider so the run has a durable, traceable origin
+    # and no external call can precede the boundary.
+    raw_request = " ".join(sys.argv[1:]).strip() or "Run the b_agent repository audit."
+    admission = admit(
+        raw_request,
+        source=Source.OPERATOR,
+        received_from="b_agent.main",
+        record_dir=REPO_ROOT / "results" / "transmutation",
+        repo_root=REPO_ROOT,
+        # An explicit operator re-invocation is a new instruction to run, not an
+        # autonomous retry loop. The protocol still journals the duplicate.
+        allow_duplicate=True,
+    )
+    if not admission.allowed:
+        console.print(f"[red]{admission.refusal()}[/red]")
+        raise SystemExit(2)
+    console.print(
+        f"[green]Transmutation {admission.request_id} recorded: "
+        f"{admission.record_path}[/green]"
+    )
 
     repo = GitHubRepo(
         GH_TOKEN,

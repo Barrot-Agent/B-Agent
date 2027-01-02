@@ -1,0 +1,22 @@
+{
+  "COMMAND": "RepositoryRepairController.run(provider unavailable)",
+  "COMPONENTS_TESTED": [
+    "RepairPlanner"
+  ],
+  "DESCRIPTION": "API outage is classified without false completion",
+  "DESIGN_STATUS": "DESIGNED",
+  "EVIDENCE_PATH": "/root/barrot/Barrot-Agent/.barrot/collaboration_records/v3_acceptance_matrix/runs/20261214T141923Z/case-16.json",
+  "EVIDENCE_SCOPE": "LOCAL_LIVE",
+  "EXECUTION_STATUS": "EXECUTED",
+  "EXECUTION_TIMESTAMP": "2026-12-14T14:20:03Z",
+  "LIMITATIONS": [],
+  "NEW_STATUS": "VERIFIED",
+  "PREVIOUS_STATUS": "VERIFIED",
+  "RESULT": {
+    "failure": "LLM_UNAVAILABLE",
+    "status": "failed"
+  },
+  "STATUS": "VERIFIED",
+  "TEST_ID": "case-16",
+  "VERIFICATION_LEVEL": "VERIFIED"
+}
