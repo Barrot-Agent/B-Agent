@@ -127,12 +127,12 @@ def test_experiment_3_single_pass_vs_dual_trajectory_baseline() -> None:
         # (is_actually_true, traj_a, traj_b)
         (True, TrajectoryCandidate("p1a", "m1", "exact_fraction_eq", "1/2+1/3=5/6", {"lhs": "1/2+1/3", "rhs": "5/6"}),
                TrajectoryCandidate("p1b", "m2", "exact_fraction_eq", "1/2+1/3=5/6", {"lhs": "1/2+1/3", "rhs": "5/6"})),
-        (False, TrajectoryCandidate("p2a", "m1", "poly_identity", "freshman dream", {"lhs": "(x+y)**2", "rhs": "x**2+y**2", "vars": ["x", "y"]}),
-                TrajectoryCandidate("p2b", "m2", "poly_identity", "freshman dream", {"lhs": "(x+y)**2", "rhs": "x**2+y**2", "vars": ["x", "y"]})),
-        (False, TrajectoryCandidate("p3a", "m1", "prime_check", "91 prime", {"n": 91, "is_prime": True}),
-                TrajectoryCandidate("p3b", "m2", "prime_check", "91 prime", {"n": 91, "is_prime": True})),
-        (True, TrajectoryCandidate("p4a", "m1", "poly_identity", "diff squares", {"lhs": "(x-y)*(x+y)", "rhs": "x**2-y**2", "vars": ["x", "y"]}),
-               TrajectoryCandidate("p4b", "m2", "poly_identity", "diff squares", {"lhs": "(x-y)*(x+y)", "rhs": "x**2-y**2", "vars": ["x", "y"]})),
+        (False, TrajectoryCandidate("p2a", "m1", "poly_identity", "(x+y)**2 = x**2+y**2", {"lhs": "(x+y)**2", "rhs": "x**2+y**2", "vars": ["x", "y"]}),
+                TrajectoryCandidate("p2b", "m2", "poly_identity", "(x+y)**2 = x**2+y**2", {"lhs": "(x+y)**2", "rhs": "x**2+y**2", "vars": ["x", "y"]})),
+        (False, TrajectoryCandidate("p3a", "m1", "prime_check", "91 is prime", {"n": 91, "is_prime": True}),
+                TrajectoryCandidate("p3b", "m2", "prime_check", "91 is prime", {"n": 91, "is_prime": True})),
+        (True, TrajectoryCandidate("p4a", "m1", "poly_identity", "(x-y)*(x+y) = x**2-y**2", {"lhs": "(x-y)*(x+y)", "rhs": "x**2-y**2", "vars": ["x", "y"]}),
+               TrajectoryCandidate("p4b", "m2", "poly_identity", "(x-y)*(x+y) = x**2-y**2", {"lhs": "(x-y)*(x+y)", "rhs": "x**2-y**2", "vars": ["x", "y"]})),
     ]
 
     # Baseline: naive single-pass unverified acceptance (trusts candidate A without checker)
