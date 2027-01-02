@@ -133,7 +133,7 @@ Databricks, Hugging Face, and Kaggle are intended capability/data platforms, not
 
 ## Cloudflare A2A / OpenCode bridge
 
-The intended design is a durable authenticated task gateway that queues work and is consumed outbound by the existing OpenCode host. It is not a second brain or server. The merged bridge code does not prove deployment or live end-to-end operation.
+The intended design is a durable authenticated task gateway that queues work and is consumed outbound by the existing OpenCode host. It is not a second brain or server. The merged bridge code does not prove deployment or live end-to-end operation. The bridge remains **QUARANTINED** until the authenticated, isolated, end-to-end acceptance test passes.
 
 Do not activate the queue consumer merely because credentials exist. Require explicit enablement, authenticated least-privilege credentials, isolated execution, bounded task authorization, egress restrictions, and verified task lifecycle. Prove the complete flow with a harmless repository-read task: submit → durable queue → existing OpenCode execution → persisted result → retrieval. Keep the bridge quarantined until those gates pass. Cloudflare deployment and secret rotation are separate explicit actions.
 
