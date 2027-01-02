@@ -97,6 +97,22 @@ class MMILedger:
             ok, _, _, _, _ = self._verify_full_unlocked()
             return ok
 
+    def has_record(self, source_id, event):
+        """Return whether a verified ledger contains the requested event.
+
+        A full-chain scan is intentional: callers use this for idempotency,
+        and must not treat a checkpoint as proof that an earlier prefix is
+        authentic.
+        """
+        with self._locked():
+            ok, _, _, _, _ = self._verify_full_unlocked()
+            if not ok:
+                raise RuntimeError("MMI ledger chain verification failed; read denied")
+            return any(
+                record.get("source_id") == source_id and record.get("event") == event
+                for record in self._records()
+            )
+
     def _verify_incremental_unlocked(self):
         ckpt = self._load_valid_checkpoint_unlocked()
         if ckpt is None:
@@ -142,7 +158,10 @@ class MMILedger:
 
     def append(self, event, payload, *, source_id=None, result_hash=None):
         with self._locked():
-            ok, count, byte_offset, prev, _ = self._verify_incremental_unlocked()
+            # Incremental checkpoints only authenticate the terminal anchor;
+            # they cannot detect edits to an earlier prefix. Verify the complete
+            # chain before every append so tampering always fails closed.
+            ok, count, byte_offset, prev, _ = self._verify_full_unlocked()
             if not ok:
                 raise RuntimeError("MMI ledger chain verification failed; append denied")
             body = {
