@@ -112,7 +112,7 @@ class DualVerificationResult:
 
 def _check_exact_fraction_eq(candidate: TrajectoryCandidate) -> CheckerOutcome:
     t0 = time.perf_counter()
-    inp_digest = _digest(candidate.expression)
+    inp_digest = _candidate_digest(candidate)
     try:
         lhs = _safe_eval_fraction(str(candidate.expression["lhs"]), {})
         rhs = _safe_eval_fraction(str(candidate.expression["rhs"]), {})
@@ -134,6 +134,16 @@ def _check_exact_fraction_eq(candidate: TrajectoryCandidate) -> CheckerOutcome:
             elapsed_ms=round((time.perf_counter() - t0) * 1000, 3),
             input_digest=inp_digest,
         )
+
+
+def _candidate_digest(candidate: TrajectoryCandidate) -> str:
+    """Bind the checked expression to its claim and declared assumptions."""
+    return _digest({
+        "proof_format": candidate.proof_format,
+        "claim": candidate.claim,
+        "expression": candidate.expression,
+        "assumptions": list(candidate.assumptions),
+    })
 
 
 def _claim_matches_expression(candidate: TrajectoryCandidate) -> bool:
@@ -247,7 +257,7 @@ def _parse_polynomial(expr: str, variables: tuple[str, ...]) -> dict[tuple[int, 
 def _check_poly_identity(candidate: TrajectoryCandidate) -> CheckerOutcome:
     """Prove a supported polynomial identity by exact normalization over Q."""
     t0 = time.perf_counter()
-    inp_digest = _digest(candidate.expression)
+    inp_digest = _candidate_digest(candidate)
     try:
         variables = candidate.expression.get("vars", ["x"])
         if (
@@ -298,7 +308,7 @@ def _is_prime(n: int) -> bool:
 
 def _check_prime_claim(candidate: TrajectoryCandidate) -> CheckerOutcome:
     t0 = time.perf_counter()
-    inp_digest = _digest(candidate.expression)
+    inp_digest = _candidate_digest(candidate)
     try:
         n = int(candidate.expression["n"])
         claimed = bool(candidate.expression["is_prime"])
