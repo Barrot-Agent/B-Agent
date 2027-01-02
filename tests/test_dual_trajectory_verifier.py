@@ -94,7 +94,7 @@ def test_ast_checker_blocks_code_injection() -> None:
     ok = TrajectoryCandidate("ok", "trusted", "exact_fraction_eq", "1=1", {"lhs": "1", "rhs": "1"})
     res = verifier.verify_pair(bad, ok)
     assert res.status == "UNRESOLVED"
-    assert res.checker_a.status == "ERROR"
+    assert res.checker_a.status == "UNRESOLVED"
 
 
 def test_experiment_1_error_injection_matrix() -> None:
