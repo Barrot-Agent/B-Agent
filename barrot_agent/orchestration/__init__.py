@@ -183,4 +183,15 @@ __all__ = [
     "WorkQueueController",
     "bounded_subprocess",
     "normalize_provider_failure",
+    "ParallelResearchRunner",
+    "ParallelRunReport",
+    "QuorumPolicy",
+    "ResearchShard",
 ]
+
+from .parallel_research import (  # noqa: E402
+    ParallelResearchRunner,
+    ParallelRunReport,
+    QuorumPolicy,
+    ResearchShard,
+)
