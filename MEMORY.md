@@ -1131,3 +1131,15 @@ Barrot's long-term memory. Append durable facts here when the user says "remembe
 - [SUPPORTED `eec3168739695d8e`] Perturbing barrot_agent/analysis/math_pattern_miner.py:wl_hash parameter depth from 2 to 3 improves stability and output quality (delta=+0.3636, ci95=[0.090909, 0.636364])
 - [SUPPORTED `5a9c143f4312da0c`] Perturbing barrot_agent/science/sandbox_refiner.py:execute parameter max_cycles from 2 to 1 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
 - [SUPPORTED `6e84f0daaec8f5c8`] Perturbing barrot_agent/rendering/point_cloud_system.py:load parameter max_points from 1e+06 to 666667 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.636364])
+- [SUPPORTED `1741b09c145656a4`] Perturbing barrot_agent/agi/evidence_patterns.py:identify_correlations parameter reasoning_depth from 2 to 3 improves stability and output quality (delta=+0.4545, ci95=[0.181818, 0.727273])
+- [SUPPORTED `e2f57a518dc06dda`] Perturbing barrot_agent/cognition/relativistic_perception.py:lorentz_dilation parameter max_beta from 0.99 to 1.485 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
+- [SUPPORTED `02762e7a11da4369`] Perturbing barrot_agent/agi/advanced_algorithms.py:optimize_execution parameter calibration_gain from 1 to 2.5 improves stability and output quality (delta=+0.2727, ci95=[0.090909, 0.545455])
+
+## Corrective Lesson: Pyxis Observation Alignment & Reasoning Discipline (2026-12-29)
+- **Failure Mode:** Suggested lowering `operationalSites` (4 -> 3) and inventing parameters (`ptr_risk_factor`, `search_depth`, `target_moe`) by extrapolating deltas from unrelated modules (`sandbox_refiner.py`, `evidence_patterns.py`, `paper_sandbox.py`).
+- **Actual Root Cause:** In `kaggle/pyxis/main.py`, `flat[base + 7]` (`obs_enpv`) reflects noisy private PTRS readings (e.g., `-5.83M` on slot 12 vs. `+52.23M` true eNPV), causing the filter `if enpv <= 0.0` to reject profitable trials and lose `0-10` to `knapsack`.
+- **Operating Rule:** Never transfer hyperparameter deltas across unrelated subsystems by analogy. Diagnose domain bugs by inspecting exact observation tensors, action masks, and baseline logic first.
+
+## Operating Rule: Live File-Tree Grounding Before Code Proposals (2026-12-29)
+- **Rule:** Never invent or guess file paths, module names, or function parameters (such as `agi/decision_policy.py` or `cognition/attention.py`).
+- **Verification Step:** Before proposing any file edit or sandbox perturbation, check `brain_corpus/live_repo_tree.json` (or inspect `barrot_agent/` directly via `pathlib`/`ast`) and cite only verified modules and real parameter names present in the repository.

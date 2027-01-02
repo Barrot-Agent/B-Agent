@@ -9,8 +9,8 @@
 > **Verified current-main evidence**
 >
 > - Latest commit visible in main history: `7e0ca8975f8ea016a6225b187b75e7fd1dc20d24` (2026-12-27, feat(qc-receipt): WAV quality receipt with hash-chained ledger).
-> - Prior visible main evidence at `0bdb04cb8630d37b2383535cb920f7a25bd528c7` (2026-12-25, Barrett infinite ingest).
-> - New `barrot_agent/science/barrett_ingest.py`: OpenAlex retrieval, claim extraction, mechanism classification, cross-domain scoring and MMI proposal registration. Treat as initial implementation, not validated scientific discovery or generalizable transfer.
+> - Prior visible main evidence at `0bdb04cb8630d37b2383535cb920f7a25bd528c7` (2026-12-25, Barrot infinite ingest).
+> - New `barrot_agent/science/barrot_ingest.py`: OpenAlex retrieval, claim extraction, mechanism classification, cross-domain scoring and MMI proposal registration. Treat as initial implementation, not validated scientific discovery or generalizable transfer.
 > - Open PR listing as of 2026-12-28: #1787 (large draft/non-mergeable research, evidence-ledger and transmutation work) and #1727 (audio sample rendering and rights receipts; explicitly superseded source). Preserve; do not merge wholesale. #1806 (prior docs reconcile) is closed in favor of this clean recreation.
 > - PR #1785 merged 2026-12-23, then commit `52cc39911e3b4cfc281d8f1258210574c96aebd9` reverted it. Current main again contains scheduled workflows with write-capable behavior. Effective branch protection was not inspected; do not claim it was bypassed.
 > - `docs/WORKFLOW_AUDIT_2026-12-23.md` is stale where it describes PR #1785 as pending/awaiting merge. Re-audit workflow counts before relying on them.
@@ -21,7 +21,7 @@
 > 2. **Professional audio:** production/QC implementation exists; #1727 remains open as superseded source for brief-declared WAV samples and rights receipts. No complete owner-accepted deliverable verified. Next: inspect against current engine, rights provenance, aligned exports and listening acceptance. Cost: render/analysis compute.
 > 3. **Continuity:** current operating contract exists; repository inventory is being reconciled by this document. Next: prove fresh-process recovery using existing tests. Cost: test compute.
 > 4. **RSI / AGI:** bounded experiment/verification infrastructure exists; no independent held-out generalization result verified. Next: frozen baseline plus adversarial evaluation. Cost: test compute.
-> 5. **Transmutation:** `barrett_ingest.py` is implemented and committed; its first dry run disclosed weak fragment claims. Next: claim-completeness checks, source-level deduplication and unfamiliar-domain transfer tests. Cost: public OpenAlex retrieval and local test compute.
+> 5. **Transmutation:** `barrot_ingest.py` is implemented and committed; its first dry run disclosed weak fragment claims. Next: claim-completeness checks, source-level deduplication and unfamiliar-domain transfer tests. Cost: public OpenAlex retrieval and local test compute.
 >
 > **Shared foundation map:** V3 = execution/orchestration/safety/provenance/verification/governance; MMI = shared ingestion/provenance method; CAC-001 = shared cognitive architecture. No sixth mission.
 >
@@ -60,7 +60,7 @@ If you are about to build something, read this first.
 
 | Module | Lines | Tests | Notes |
 |---|---:|---:|---|
-| `barrot_agent/collaboration/dual_agent_deliberation.py` | 365 | 115 combined | Directional packet keys (`barrett_report` out / `chatgpt_report` in) are intentional. `add_report()` correctly resets derived state on report change. `can_execute()` means *eligible*, not *accepted*. |
+| `barrot_agent/collaboration/dual_agent_deliberation.py` | 365 | 115 combined | Directional packet keys (`barrot_report` out / `chatgpt_report` in) are intentional. `add_report()` correctly resets derived state on report change. `can_execute()` means *eligible*, not *accepted*. |
 | `barrot_agent/evolution/forecast_ledger.py` | 1,449 | 115 | SQLite-backed. Ed25519 evaluator attestations. Requires OOS readiness certificate before issuance. No production caller yet. |
 | `barrot_agent/evolution/confidence_calibration.py` | 94 | 2 | JSON-backed. Wired into `corroboration.py`. |
 | `barrot_agent/evolution/readiness_evaluator.py` | 648 | 13 | Signs walk-forward results into `register_readiness_report` input. Production signing key explicitly deferred. |
