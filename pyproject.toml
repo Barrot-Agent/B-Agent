@@ -47,7 +47,7 @@ integrations = [
     "flask>=3.1.0",
     "huggingface_hub>=0.23.0,<2.9",
     "kaggle>=1.5.12,<1.8",
-    "bleach<6.3.0",  # Kaggle dependency: avoid GHSA-g75f-g53v-794x affected versions
+    "bleach>=6.4.0",  # kaggle transitive; fixes GHSA-gj48-438w-jh9v and GHSA-8rfp-98v4-mmr6
     "pandas>=2.2.0",
     "scikit-learn>=1.5.0",
     "cdp-sdk>=1.0.0",

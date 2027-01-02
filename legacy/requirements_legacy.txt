@@ -8,7 +8,7 @@ bitsandbytes
 huggingface_hub>=2.4.0
 databricks-sdk>=0.158.0
 kaggle>=1.7.4.5
-bleach<6.3.0  # Kaggle dependency: avoid GHSA-g75f-g53v-794x affected versions
+bleach>=6.4.0  # kaggle transitive; fixes GHSA-gj48-438w-jh9v and GHSA-8rfp-98v4-mmr6
 pandas>=2.3.3
 scikit-learn>=1.7.2
 requests>=2.31.0

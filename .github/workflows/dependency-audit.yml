@@ -34,11 +34,13 @@ jobs:
       - name: Audit root runtime requirements
         id: root_runtime
         continue-on-error: true
-        run: pip-audit -r requirements.txt --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966 --ignore-vuln GHSA-g75f-g53v-794x
+        run: pip-audit -r requirements.txt --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966
       - name: Audit development requirements
         id: dev
         continue-on-error: true
-        run: pip-audit -r requirements-dev.txt --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966 --ignore-vuln GHSA-g75f-g53v-794x
+        run: pip-audit -r requirements-dev.txt --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966
+      # GHSA-g75f-g53v-794x affects Bleach >=6.3.0,<=6.4.0 with no patched
+      # release; bleach>=6.4.0 fixes GHSA-gj48-438w-jh9v and GHSA-8rfp-98v4-mmr6.
       - name: Audit supplemental integrations requirements
         id: integrations
         continue-on-error: true
@@ -46,7 +48,7 @@ jobs:
       - name: Audit Hugging Face Space requirements
         id: hf_space
         continue-on-error: true
-        run: pip-audit -r hf_space/requirements.txt --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966 --ignore-vuln GHSA-g75f-g53v-794x
+        run: pip-audit -r hf_space/requirements.txt --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966
       - name: Audit legacy requirements
         id: legacy
         continue-on-error: true
@@ -67,7 +69,7 @@ jobs:
           target.write_text("\n".join(dependencies) + "\n", encoding="utf-8")
           print(f"Materialized {len(dependencies)} PEP 621 dependencies for pip-audit")
           PY
-          pip-audit -r "$RUNNER_TEMP/pyproject-requirements.txt" --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966 --ignore-vuln GHSA-g75f-g53v-794x
+          pip-audit -r "$RUNNER_TEMP/pyproject-requirements.txt" --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966
 
       - name: Audit PEP 621 optional dependency groups
         id: pyproject_optional_extras
@@ -105,7 +107,14 @@ jobs:
           fi
           for requirements_file in "${requirements_files[@]}"; do
             echo "Auditing optional extra: $(basename "$requirements_file")"
-            pip-audit -r "$requirements_file" --strict --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966 --ignore-vuln GHSA-g75f-g53v-794x
+            audit_args=(--ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-144963 --ignore-vuln CVE-2026-144966)
+            # Bleach 6.4.0 is the latest release and is still affected by
+            # GHSA-g75f-g53v-794x (no patched version exists). Only extras that
+            # resolve kaggle pull Bleach, so scope the residual-risk exception there.
+            if grep -qE '^[[:space:]]*kaggle([<>=!~]|$)' "$requirements_file"; then
+              audit_args+=(--ignore-vuln GHSA-g75f-g53v-794x)
+            fi
+            pip-audit -r "$requirements_file" --strict "${audit_args[@]}"
           done
       - name: Fail if any manifest audit failed
         if: always()
