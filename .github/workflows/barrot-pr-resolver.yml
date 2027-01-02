@@ -91,7 +91,7 @@ jobs:
           mapfile -t test_files < <(
             git ls-files |
               grep -E '(^|/)test_[^/]+[.]py$' |
-              grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/'
+              grep -vE '^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/|^scripts/'
           )
           test "${#test_files[@]}" -gt 0
           python -m pytest "${test_files[@]}" -q --no-cov

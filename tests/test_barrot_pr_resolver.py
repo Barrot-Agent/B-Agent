@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("barrot_pr_resolver", ROOT / "scripts" / "barrot_pr_resolver.py")
@@ -85,6 +88,91 @@ def test_pr_resolver_workflow_uses_safe_pull_request_event_and_pinned_actions():
     assert "pull-requests: write" in lowered
     assert "gh pr merge" not in lowered
     assert "pull_request_target" not in lowered
+
+
+@pytest.mark.parametrize("status", [401, 403])
+def test_propose_fails_closed_when_optional_provider_is_unavailable(monkeypatch, tmp_path, status):
+    state = tmp_path / ".barrot-pr"
+    batches = [{
+        "files": [{"path": "barrot_agent/core/example.py", "content": "value = 1\n"}],
+        "diff": "FILE: barrot_agent/core/example.py\n+value = 1",
+    }]
+    monkeypatch.setattr(MODULE, "STATE", state)
+    monkeypatch.setattr(
+        MODULE,
+        "get_context",
+        lambda: (batches, 1, "head-sha", [], []),
+    )
+
+    def unavailable_provider(*args, **kwargs):
+        raise MODULE.ResolverError(f"Groq API HTTP {status}")
+
+    monkeypatch.setattr(MODULE, "groq_proposal", unavailable_provider)
+
+    MODULE.propose()
+
+    proposal = json.loads((state / "proposal.json").read_text(encoding="utf-8"))
+    assert proposal["changes"] == []
+    assert proposal["head_sha"] == "head-sha"
+    assert "Optional Groq proposal service unavailable" in proposal["summary"]
+    assert f"Groq API HTTP {status}" in proposal["summary"]
+    assert "no model-generated edits were applied" in proposal["summary"]
+
+
+def test_propose_still_fails_on_non_authentication_provider_errors(monkeypatch, tmp_path):
+    state = tmp_path / ".barrot-pr"
+    batches = [{
+        "files": [{"path": "barrot_agent/core/example.py", "content": "value = 1\n"}],
+        "diff": "FILE: barrot_agent/core/example.py\n+value = 1",
+    }]
+    monkeypatch.setattr(MODULE, "STATE", state)
+    monkeypatch.setattr(
+        MODULE,
+        "get_context",
+        lambda: (batches, 1, "head-sha", [], []),
+    )
+
+    def rate_limited_provider(*args, **kwargs):
+        raise MODULE.ResolverError("Groq API HTTP 429")
+
+    monkeypatch.setattr(MODULE, "groq_proposal", rate_limited_provider)
+
+    with pytest.raises(MODULE.ResolverError, match="HTTP 429"):
+        MODULE.propose()
+
+
+def test_validate_accepts_fail_closed_no_change_proposal(monkeypatch, tmp_path):
+    state = tmp_path / ".barrot-pr"
+    state.mkdir()
+    monkeypatch.setattr(MODULE, "STATE", state)
+    monkeypatch.setenv("EXPECTED_HEAD_SHA", "head-sha")
+    (state / "proposal.json").write_text(
+        json.dumps({
+            "head_sha": "head-sha",
+            "pr_number": 1,
+            "eligible_paths": [],
+            "reviewed_paths": [],
+            "skipped_oversized_paths": [],
+            "summary": "Optional Groq proposal service unavailable (Groq API HTTP 403).",
+            "changes": [],
+        }),
+        encoding="utf-8",
+    )
+
+    MODULE.validate()
+
+    validated = json.loads((state / "validated.json").read_text(encoding="utf-8"))
+    assert validated["changes"] == []
+    assert validated["head_sha"] == "head-sha"
+
+
+def test_pr_resolver_validation_discovers_same_active_tests_as_ci():
+    resolver = (ROOT / ".github" / "workflows" / "barrot-pr-resolver.yml").read_text()
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    validate = resolver.split("  validate-repair:", 1)[1].split("  apply-repair:", 1)[0]
+    expected_excludes = "^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/|^scripts/"
+    assert expected_excludes in validate
+    assert expected_excludes in ci
 
 
 def test_pr_resolver_workflow_separates_untrusted_test_and_write_jobs():
