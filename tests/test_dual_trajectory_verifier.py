@@ -88,13 +88,13 @@ def test_ast_checker_blocks_code_injection() -> None:
         "inj",
         "untrusted",
         "exact_fraction_eq",
-        "injection test",
+        "__import__('os').system('echo pwned') = 1",
         {"lhs": "__import__('os').system('echo pwned')", "rhs": "1"},
     )
     ok = TrajectoryCandidate("ok", "trusted", "exact_fraction_eq", "1=1", {"lhs": "1", "rhs": "1"})
     res = verifier.verify_pair(bad, ok)
     assert res.status == "UNRESOLVED"
-    assert res.checker_a.status == "UNRESOLVED"
+    assert res.checker_a.status == "ERROR"
 
 
 def test_experiment_1_error_injection_matrix() -> None:
