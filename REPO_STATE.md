@@ -1,35 +1,37 @@
-# Barrot — Repository State
-
-> **Current reconciliation — 2026-12-28; main HEAD `7e0ca8975f8ea016a6225b187b75e7fd1dc20d24`.**
+> **Current reconciliation — 2027-01-02; main HEAD `45785003b274f14dd26d1817ee8f14e71e0c4350`.**
 >
 > This current section supersedes the historical inventory below wherever it conflicts. The remainder was last substantively audited on 2026-11-27 and is not a current-main inventory.
 >
 > **Canonical contract:** Current `AGENTS.md` defines exactly five co-equal priority-1 missions: XRP intelligence/prediction, professional audio, long-horizon continuity, RSI/AGI, and transmutation. V3, MMI and CAC-001 are shared foundations, not additional missions.
 >
-> **Verified current-main evidence**
+> **Verified current-main evidence (OBSERVED in this session)**
 >
-> - Latest commit visible in main history: `7e0ca8975f8ea016a6225b187b75e7fd1dc20d24` (2026-12-27, feat(qc-receipt): WAV quality receipt with hash-chained ledger).
-> - Prior visible main evidence at `0bdb04cb8630d37b2383535cb920f7a25bd528c7` (2026-12-25, Barrot infinite ingest).
-> - New `barrot_agent/science/barrot_ingest.py`: OpenAlex retrieval, claim extraction, mechanism classification, cross-domain scoring and MMI proposal registration. Treat as initial implementation, not validated scientific discovery or generalizable transfer.
-> - Open PR listing as of 2026-12-28: #1787 (large draft/non-mergeable research, evidence-ledger and transmutation work) and #1727 (audio sample rendering and rights receipts; explicitly superseded source). Preserve; do not merge wholesale. #1806 (prior docs reconcile) is closed in favor of this clean recreation.
-> - PR #1785 merged 2026-12-23, then commit `52cc39911e3b4cfc281d8f1258210574c96aebd9` reverted it. Current main again contains scheduled workflows with write-capable behavior. Effective branch protection was not inspected; do not claim it was bypassed.
-> - `docs/WORKFLOW_AUDIT_2026-12-23.md` is stale where it describes PR #1785 as pending/awaiting merge. Re-audit workflow counts before relying on them.
+> - Main history after the 2026-12-30 consolidation: `3829528f2ce8e8a31274406a43c8c9bf767d9c76` (PR #1828 video-driven intelligence upgrade), then merges of #1830 (`51ee2eaa7`), #1824 (`1ac1cd825`), #1826 (`96c25ec4d`), and #1825 (`45785003b`).
+> - #1829 closed as superseded: both changed files were already byte-identical on main (`barrot_agent/ingestion/mmi_ledger.py` blob `a968130822fcff9a8f11f1ae2062d67b42cdf953`, `tests/test_mmi_ledger_v41.py` blob `7dcda3c6a1e0ab33bfb7d4ae0c5f2a2031a9bf84`).
+> - #1787 closed as superseded: 0 files unique vs main, while main has newer fixes; the branch would revert 4,177 lines of newer work. Its evidence-ledger work exists on main as `barrot_agent/evidencelocker.py` with `tests/test_evidencelocker.py`.
+> - #1727 closed as superseded: brief-declared WAV sample rendering and rights receipts are already on main (`_render_sampled`, `_sample_receipts`; tests pass). Sample rights remain `UNVERIFIED_INTERNAL_EVALUATION_ONLY` and commercial use `NOT_CLEARED`; no listening acceptance exists.
+> - #1830: the optional PR repair resolver now fails closed when the Groq proposal service returns 401/403 (no model-generated edits applied; warning recorded in proposal summary; other provider errors still raise), and `validate-repair` test discovery matches active CI discovery by excluding `^scripts/` (standalone `scripts/test_autonomous_*.py` import untracked generated `.barrot/vendor/brain_adapter.py`). Local `tests/test_barrot_pr_resolver.py`: 13 passed.
+> - #1824: `softprops/action-gh-release` pinned to reviewed v3.1.1 commit `4b16ca36ffa01f3b44351ceb81325d21f48602d5` (annotated tag v3.1.1 dereferences to this commit).
+> - #1825: `databricks/setup-cli` pinned to reviewed v1.33.0 commit `29d6ef6fff8633171b332ddf59dcf0989cb3c42f` (upstream tag v1.33.0 resolves to this commit), with workflow step label and pin/deploy-gate tests updated.
+> - #1826: Bleach constraint is now `bleach>=6.4.0` in `requirements-integrations.txt`, `legacy/requirements_legacy.txt`, and the `pyproject.toml` integrations extra, fixing GHSA-gj48-438w-jh9v and GHSA-8rfp-98v4-mmr6. GHSA-g75f-g53v-794x (Bleach >=6.3.0, <=6.4.0; no patched release, latest PyPI 6.4.0) remains a documented residual exception scoped in `.github/workflows/dependency-audit.yml` to audits that resolve `kaggle` (integrations, legacy, and extras containing kaggle); root/dev/HF/base audits no longer suppress it. Repository code has no direct Bleach import.
+> - Open PR listing as of 2027-01-02: only #1823 (this documentation reconciliation). Earlier queue PRs #1829, #1787, #1727 were closed as superseded with evidence comments; #1728 was already closed; #1824, #1825, #1826, #1830 merged.
+> - Local focused verification in this consolidation session: MMI suite 131 passed; B-ACES/five-mission/transmutation/specialist suite 105 passed; forecast/walk-forward/point-in-time/calibration/drift/RSI suite 239 passed; audio suite 69 passed, 4 skipped; evidencelocker/transmute/production-pipeline suite 77 passed; dependency/workflow gate tests 33 passed. Exact-head GitHub Actions results for each PR and main are the authoritative CI record.
+> - Known local test-order dependency (OBSERVED locally): `tests/test_autonomous_memory_continuity.py::test_autonomous_loop_uses_native_script_brain_when_none_is_injected` fails when run alone because `scripts/barrot_agent.py` reads `os.environ["REPO"]` at import; the full suite passes because another test module sets a default. Not changed in this reconciliation.
+> - `video-evidence-intake` B-ACES skill remains status `draft`: `tests/test_01` passes, but runtime trigger validation and owner review are pending, so it is not promoted.
 >
 > **Five-mission status and next milestones**
 >
-> 1. **XRP intelligence:** components and scheduled ingestion exist; no current forecast calibration or shadow-evaluation acceptance was established in this run. Next: inspect latest ingestion receipts, source independence and chronological evaluation artifacts. Cost: repository/data inspection; no external spend.
-> 2. **Professional audio:** production/QC implementation exists; #1727 remains open as superseded source for brief-declared WAV samples and rights receipts. No complete owner-accepted deliverable verified. Next: inspect against current engine, rights provenance, aligned exports and listening acceptance. Cost: render/analysis compute.
-> 3. **Continuity:** current operating contract exists; repository inventory is being reconciled by this document. Next: prove fresh-process recovery using existing tests. Cost: test compute.
-> 4. **RSI / AGI:** bounded experiment/verification infrastructure exists; no independent held-out generalization result verified. Next: frozen baseline plus adversarial evaluation. Cost: test compute.
-> 5. **Transmutation:** `barrot_ingest.py` is implemented and committed; its first dry run disclosed weak fragment claims. Next: claim-completeness checks, source-level deduplication and unfamiliar-domain transfer tests. Cost: public OpenAlex retrieval and local test compute.
+> 1. **XRP intelligence:** forecast ledger, walk-forward, point-in-time feature, calibration and drift components exist and focused tests pass; no production XRP forecast issuance or shadow-outcome acceptance was verified. Next: timestamped raw-source receipts, independent shadow outcomes, and leakage-safe chronological evaluation evidence. Cost: repository/data inspection; no external spend or trading without separate approval.
+> 2. **Professional audio:** production/QC pipeline and sample rights receipts exist on main and focused audio tests pass. No owner listening acceptance was verified; sample rights remain `UNVERIFIED_INTERNAL_EVALUATION_ONLY`. Next: render a complete deliverable with aligned stems, QC, and listening acceptance. Cost: render/QC compute.
+> 3. **Continuity:** durable state/handoff and continuity mechanisms exist and focused persistence tests pass; repository state is reconciled here. Next: verify fresh-process recovery with exact evidence. Cost: test compute.
+> 4. **RSI / AGI:** bounded cycle, budget, evidence and evaluator loops pass focused tests; no independent held-out generalization result was verified. Next: frozen baseline plus adversarial evaluation. Cost: test compute.
+> 5. **Transmutation:** inbound query transmutation and specialist-role shifting are covered by passing focused tests; `video-evidence-intake` remains draft pending runtime trigger tests and owner review. Next: complete trigger checks before promotion. Cost: local test compute.
 >
-> **Shared foundation map:** V3 = execution/orchestration/safety/provenance/verification/governance; MMI = shared ingestion/provenance method; CAC-001 = shared cognitive architecture. No sixth mission.
+> **Shared foundation map:** V3 = execution/orchestration/safety/provenance/verification/governance; MMI = shared ingestion/provenance method (v4.1 authenticated ledger with HMAC-SHA256 checkpoints, prefix anchoring, rollback/truncation detection, locking, full/incremental verification); CAC-001 = shared cognitive architecture. No sixth mission.
 >
-> **Platform map:** `AGENTS.md` states GitHub, Docling and SearXNG declarations do not prove live connectivity; Barrot's own GitHub MCP authentication is unverified; Docling and local SearXNG are not documented as launched/tested. External inference providers are not declared in `opencode.json`.
+> **Platform map:** `AGENTS.md` states GitHub, Docling and SearXNG declarations do not prove live connectivity; Docling and local SearXNG were not launched or tested in this run. No external inference provider is declared or verified in `opencode.json`. No deployment, publication, secret rotation, external message, paper/live trade, Databricks write, or Kaggle submission was performed.
 >
-> **Next executable task:** isolate a security correction on a branch: quarantine scheduled auto-merge; make scheduled discovery read-only/artifact-backed; eliminate force-push persistence; retain regression tests. Inspect effective rules and exact-head checks before merge. No direct main edits or shared-history rewrites.
->
-> **Completed investigation ledger:** five-mission contract present in current `AGENTS.md`; #1785 merged then reverted; current scheduled workflows retain write-capable behavior; open PRs #1787/#1727; this PR is a clean recreation of the #1806 docs reconcile against current main.
+> **Next executable task:** continue exact-head CI on new workstreams; leave the residual Bleach advisory documented unless upstream or the optional `kaggle` dependency path changes; do not promote `video-evidence-intake` until runtime trigger validation and owner acceptance exist.
 >
 > ---
 >
