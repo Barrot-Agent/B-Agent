@@ -1,0 +1,490 @@
+{
+  "repo_root": "/data/data/com.termux/files/home/barrot/Barrot-Agent",
+  "math_stack_baseline": [
+    {
+      "path": "scripts/math_convergence.py",
+      "exists": true,
+      "lines": 531,
+      "classes": [
+        "ConvergenceError"
+      ],
+      "functions": [
+        "_sha256",
+        "_require",
+        "verify_bundle",
+        "_provenance_id",
+        "_publisher_slug",
+        "_observations_for",
+        "run_convergence",
+        "render_markdown",
+        "append_mmi",
+        "main"
+      ]
+    },
+    {
+      "path": "tests/test_math_convergence.py",
+      "exists": true,
+      "lines": 268,
+      "classes": [],
+      "functions": [
+        "_source",
+        "_bundle",
+        "_twin_bundle",
+        "_publisher_bundle",
+        "test_miner_links_cross_domain_twins",
+        "test_same_publisher_pair_is_partial_convergence",
+        "test_changed_excerpt_is_refused",
+        "test_feature_without_quote_is_refused",
+        "test_concept_feature_disagreement_is_refused",
+        "test_main_writes_report_and_appends_verifiable_mmi",
+        "test_main_fails_closed_when_mmi_append_fails"
+      ]
+    },
+    {
+      "path": "barrot_agent/analysis/math_pattern_miner.py",
+      "exists": true,
+      "lines": 68,
+      "classes": [
+        "MathNode"
+      ],
+      "functions": [
+        "_sha",
+        "_initial_hashes",
+        "wl_hash",
+        "mine_patterns"
+      ]
+    },
+    {
+      "path": "barrot_agent/analysis/math_hypothesis_formalizer.py",
+      "exists": true,
+      "lines": 60,
+      "classes": [
+        "HypothesisFormalizer"
+      ],
+      "functions": [
+        "_identifier"
+      ]
+    },
+    {
+      "path": "barrot_agent/research/scientific_discovery.py",
+      "exists": true,
+      "lines": 2190,
+      "classes": [
+        "ResearchState",
+        "ClaimStatus",
+        "FormalVerificationStatus",
+        "EvidenceKind",
+        "VerificationIndependence",
+        "ConvergenceIndependence",
+        "ConvergenceStatus",
+        "ScenarioMaturity",
+        "ScenarioRelationshipType",
+        "ResearchSource",
+        "ResearchEvidence",
+        "ResearchClaim",
+        "ResearchTrack",
+        "CrossPollinationRecord",
+        "FormalVerificationRecord",
+        "ConvergenceObservation",
+        "ConvergencePattern",
+        "ContradictionAnalysis",
+        "ScenarioHypothesis",
+        "ScenarioRelationship",
+        "ScenarioEvidence",
+        "ConvergenceAnalysis",
+        "AdversarialReview",
+        "ResearchProblem",
+        "ResearchFailure",
+        "ResearchCycleRecord",
+        "ResearchLedgerStore",
+        "ResearchSourceIngestor",
+        "LeanVerificationGateway",
+        "CrossPollinationEngine",
+        "IndependenceEvaluator",
+        "ConvergenceScenarioEngine",
+        "ScientificDiscoveryController",
+        "StaticResearchProblemAdapter",
+        "NavierStokesProblemAdapter",
+        "CreativeEngineStatus"
+      ],
+      "functions": [
+        "_timestamp",
+        "is_scientific_discovery_task",
+        "should_route_scientific_discovery"
+      ]
+    },
+    {
+      "path": "barrot_agent/research/hf_math_components.py",
+      "exists": true,
+      "lines": 1312,
+      "classes": [
+        "ComponentIntegrityError",
+        "HandoffError",
+        "HandoffMMIError",
+        "ComponentSnapshot",
+        "BundleProfile"
+      ],
+      "functions": [
+        "_utc_now",
+        "_sha256_bytes",
+        "_sha256_file",
+        "_slug",
+        "_display_path",
+        "_number",
+        "_file_stamp",
+        "_read_json",
+        "_load_manifest",
+        "_verify_files",
+        "_parse_front_matter",
+        "_plain_cell",
+        "_split_table_row",
+        "_is_separator",
+        "_model_aliases",
+        "_match_model_row",
+        "_parse_table_claims",
+        "_normalize_label",
+        "_parse_prose_claims",
+        "_load_optional_json",
+        "load_snapshot",
+        "load_snapshots",
+        "_claim_id",
+        "build_research_bundle",
+        "rank_track_candidates",
+        "write_registry",
+        "render_handoff",
+        "handoff"
+      ]
+    },
+    {
+      "path": "barrot_agent/research/hf_math_puller.py",
+      "exists": true,
+      "lines": 759,
+      "classes": [
+        "HFMathPullerError",
+        "LicenseNotAllowed",
+        "SizeLimitExceeded",
+        "PullFailed",
+        "MMIAppendFailed",
+        "ModelCandidate",
+        "BarrotHFMathPuller"
+      ],
+      "functions": [
+        "_utc_now",
+        "_sha256_file",
+        "_display_path",
+        "_license_slug",
+        "_build_parser",
+        "main"
+      ]
+    },
+    {
+      "path": "barrot_agent/research/hf_component_metadata.py",
+      "exists": true,
+      "lines": 134,
+      "classes": [],
+      "functions": [
+        "extract_component_metadata",
+        "extract_many",
+        "summarize",
+        "_snapshot_payload"
+      ]
+    },
+    {
+      "path": "barrot_agent/research/millennium_claim_registry.py",
+      "exists": true,
+      "lines": 167,
+      "classes": [
+        "EvidenceGrade",
+        "ClaimRecord",
+        "ClaimLedger"
+      ],
+      "functions": []
+    },
+    {
+      "path": "barrot_agent/ingestion/mmi_ledger.py",
+      "exists": true,
+      "lines": 118,
+      "classes": [
+        "MMILedger"
+      ],
+      "functions": []
+    },
+    {
+      "path": "barrot_agent/ingestion/mmi_contract.py",
+      "exists": true,
+      "lines": 231,
+      "classes": [
+        "MMIState",
+        "StageStatus",
+        "EvidenceState",
+        "MMIOutcome",
+        "MMISource",
+        "MMIComponent",
+        "MMIStage",
+        "MMIEvidence",
+        "MMIResult"
+      ],
+      "functions": [
+        "clamp_depth",
+        "assess_representation",
+        "build_stage_map"
+      ]
+    }
+  ],
+  "package_inventory": {
+    "barrot_agent/evolution": {
+      "py_file_count": 37,
+      "files": [
+        "barrot_agent/evolution/__init__.py",
+        "barrot_agent/evolution/calibration_audit.py",
+        "barrot_agent/evolution/cftc_legacy.py",
+        "barrot_agent/evolution/cftc_tff.py",
+        "barrot_agent/evolution/claim_integrity.py",
+        "barrot_agent/evolution/claim_lifecycle.py",
+        "barrot_agent/evolution/cognitive_integrity.py",
+        "barrot_agent/evolution/confidence_calibration.py",
+        "barrot_agent/evolution/corroboration.py",
+        "barrot_agent/evolution/event_bus.py",
+        "barrot_agent/evolution/event_discovery.py",
+        "barrot_agent/evolution/event_timeline.py",
+        "barrot_agent/evolution/evidence_normalization.py",
+        "barrot_agent/evolution/evidence_quality.py",
+        "barrot_agent/evolution/evidence_store.py",
+        "barrot_agent/evolution/evolution_engine.py",
+        "barrot_agent/evolution/feature_drift.py",
+        "barrot_agent/evolution/feature_store.py",
+        "barrot_agent/evolution/forecast_ledger.py",
+        "barrot_agent/evolution/intelligence_pipeline.py",
+        "barrot_agent/evolution/ledger_maintenance.py",
+        "barrot_agent/evolution/paired_block_bootstrap.py",
+        "barrot_agent/evolution/point_in_time_features.py",
+        "barrot_agent/evolution/probability_calibration.py",
+        "barrot_agent/evolution/reactive_observers.py",
+        "barrot_agent/evolution/readiness_evaluator.py",
+        "barrot_agent/evolution/research_artifact_clock.py",
+        "barrot_agent/evolution/research_eligibility.py",
+        "barrot_agent/evolution/research_timestamp_audit.py",
+        "barrot_agent/evolution/research_timestamp_corrections.py",
+        "barrot_agent/evolution/rlusd_cross_chain_research.py",
+        "barrot_agent/evolution/scenario_hypotheses.py",
+        "barrot_agent/evolution/sec_edgar.py",
+        "barrot_agent/evolution/source_independence.py",
+        "barrot_agent/evolution/walk_forward.py",
+        "barrot_agent/evolution/xrp_feature_store_backfill.py",
+        "barrot_agent/evolution/xrp_public_ingestion.py"
+      ],
+      "truncated": false
+    },
+    "barrot_agent/cognition": {
+      "py_file_count": 9,
+      "files": [
+        "barrot_agent/cognition/__init__.py",
+        "barrot_agent/cognition/ambiguity.py",
+        "barrot_agent/cognition/calibration.py",
+        "barrot_agent/cognition/cycle.py",
+        "barrot_agent/cognition/metacognition.py",
+        "barrot_agent/cognition/mission_bridge.py",
+        "barrot_agent/cognition/relations.py",
+        "barrot_agent/cognition/repo_scan.py",
+        "barrot_agent/cognition/state.py"
+      ],
+      "truncated": false
+    },
+    "barrot_agent/orchestration": {
+      "py_file_count": 40,
+      "files": [
+        "barrot_agent/orchestration/__init__.py",
+        "barrot_agent/orchestration/action_executor.py",
+        "barrot_agent/orchestration/actions.py",
+        "barrot_agent/orchestration/autonomous_actions.py",
+        "barrot_agent/orchestration/autonomous_loop.py",
+        "barrot_agent/orchestration/autonomous_state.py",
+        "barrot_agent/orchestration/barrot_integration.py",
+        "barrot_agent/orchestration/bundle_delivery.py",
+        "barrot_agent/orchestration/bundle_engineering.py",
+        "barrot_agent/orchestration/bundle_evidence.py",
+        "barrot_agent/orchestration/bundle_lifecycle.py",
+        "barrot_agent/orchestration/bundle_validation.py",
+        "barrot_agent/orchestration/capability_cycle.py",
+        "barrot_agent/orchestration/deploy_databricks.py",
+        "barrot_agent/orchestration/deploy_huggingface.py",
+        "barrot_agent/orchestration/executor.py",
+        "barrot_agent/orchestration/gemini_client.py",
+        "barrot_agent/orchestration/inference_node.py",
+        "barrot_agent/orchestration/inference_provider.py",
+        "barrot_agent/orchestration/learning_curriculum.py",
+        "barrot_agent/orchestration/learning_filter.py",
+        "barrot_agent/orchestration/mcp_databricks.py",
+        "barrot_agent/orchestration/mcp_github.py",
+        "barrot_agent/orchestration/mcp_huggingface.py",
+        "barrot_agent/orchestration/mcp_orchestrator.py",
+        "barrot_agent/orchestration/mission_registry.py",
+        "barrot_agent/orchestration/orchestrator_bridge.py",
+        "barrot_agent/orchestration/outcome_evaluator.py",
+        "barrot_agent/orchestration/project_state.py",
+        "barrot_agent/orchestration/repair_loop.py",
+        "barrot_agent/orchestration/repository_repair.py",
+        "barrot_agent/orchestration/repository_repair_loop.py",
+        "barrot_agent/orchestration/self_bundle.py",
+        "barrot_agent/orchestration/shared_inference.py",
+        "barrot_agent/orchestration/shared_runtime.py",
+        "barrot_agent/orchestration/sync_manager.py",
+        "barrot_agent/orchestration/validated_publisher.py",
+        "barrot_agent/orchestration/verified_bundle_delivery.py",
+        "barrot_agent/orchestration/verified_learning_store.py",
+        "barrot_agent/orchestration/verifier.py"
+      ],
+      "truncated": false
+    },
+    "barrot_agent/capability_synthesis": {
+      "py_file_count": 8,
+      "files": [
+        "barrot_agent/capability_synthesis/__init__.py",
+        "barrot_agent/capability_synthesis/catalog.py",
+        "barrot_agent/capability_synthesis/engine.py",
+        "barrot_agent/capability_synthesis/learning.py",
+        "barrot_agent/capability_synthesis/models.py",
+        "barrot_agent/capability_synthesis/sandbox.py",
+        "barrot_agent/capability_synthesis/security.py",
+        "barrot_agent/capability_synthesis/skills.py"
+      ],
+      "truncated": false
+    },
+    "barrot_agent/refinement": {
+      "py_file_count": 9,
+      "files": [
+        "barrot_agent/refinement/__init__.py",
+        "barrot_agent/refinement/engine.py",
+        "barrot_agent/refinement/patches.py",
+        "barrot_agent/refinement/paths.py",
+        "barrot_agent/refinement/pipeline.py",
+        "barrot_agent/refinement/refiners.py",
+        "barrot_agent/refinement/scoring.py",
+        "barrot_agent/refinement/segmentation.py",
+        "barrot_agent/refinement/semantics.py"
+      ],
+      "truncated": false
+    },
+    "barrot_agent/creative": {
+      "py_file_count": 11,
+      "files": [
+        "barrot_agent/creative/__init__.py",
+        "barrot_agent/creative/audio_adapter.py",
+        "barrot_agent/creative/audio_bundle.py",
+        "barrot_agent/creative/audio_render.py",
+        "barrot_agent/creative/composer.py",
+        "barrot_agent/creative/midi_export.py",
+        "barrot_agent/creative/musical_dna.py",
+        "barrot_agent/creative/production.py",
+        "barrot_agent/creative/production_brief.py",
+        "barrot_agent/creative/production_pipeline.py",
+        "barrot_agent/creative/production_qc.py"
+      ],
+      "truncated": false
+    },
+    "barrot_agent/rendering": {
+      "py_file_count": 19,
+      "files": [
+        "barrot_agent/rendering/__init__.py",
+        "barrot_agent/rendering/asset_loader.py",
+        "barrot_agent/rendering/dataset_analytics.py",
+        "barrot_agent/rendering/dataset_cache.py",
+        "barrot_agent/rendering/dataset_indexing.py",
+        "barrot_agent/rendering/dataset_manager.py",
+        "barrot_agent/rendering/dataset_renderer.py",
+        "barrot_agent/rendering/format_converter.py",
+        "barrot_agent/rendering/material_integration.py",
+        "barrot_agent/rendering/mesh_topology.py",
+        "barrot_agent/rendering/nerf_integration.py",
+        "barrot_agent/rendering/obj_mesh_loader.py",
+        "barrot_agent/rendering/photogrammetry_pipeline.py",
+        "barrot_agent/rendering/point_cloud_system.py",
+        "barrot_agent/rendering/polygon_triangulation.py",
+        "barrot_agent/rendering/quality_metrics.py",
+        "barrot_agent/rendering/scene_database.py",
+        "barrot_agent/rendering/streaming_loader.py",
+        "barrot_agent/rendering/world_mapping.py"
+      ],
+      "truncated": false
+    },
+    "barrot_agent/trading": {
+      "py_file_count": 7,
+      "files": [
+        "barrot_agent/trading/__init__.py",
+        "barrot_agent/trading/coinbase_trader.py",
+        "barrot_agent/trading/paper_sandbox.py",
+        "barrot_agent/trading/risk_manager.py",
+        "barrot_agent/trading/xrp_batch.py",
+        "barrot_agent/trading/xrp_cycle.py",
+        "barrot_agent/trading/xrp_rotation.py"
+      ],
+      "truncated": false
+    },
+    "barrot_agent/inbound": {
+      "py_file_count": 4,
+      "files": [
+        "barrot_agent/inbound/__init__.py",
+        "barrot_agent/inbound/gate.py",
+        "barrot_agent/inbound/intake.py",
+        "barrot_agent/inbound/transmutation.py"
+      ],
+      "truncated": false
+    },
+    "scripts": {
+      "py_file_count": 164,
+      "files": [
+        "scripts/a2a_server.py",
+        "scripts/ambiguity_scan.py",
+        "scripts/analyze_reference.py",
+        "scripts/apex_audit_summary.py",
+        "scripts/ask_barrot.py",
+        "scripts/audio_ingest.py",
+        "scripts/auto_backend_bootstrap.py",
+        "scripts/autonomous_design_engine.py",
+        "scripts/barrot_a2a_runner.py",
+        "scripts/barrot_agent.py",
+        "scripts/barrot_architecture_context.py",
+        "scripts/barrot_build_knowledge.py",
+        "scripts/barrot_capability_audit.py",
+        "scripts/barrot_code_evolution.py",
+        "scripts/barrot_connectome_memory.py",
+        "scripts/barrot_controlled_repair.py",
+        "scripts/barrot_defensive_self_test.py",
+        "scripts/barrot_evolution_bridge.py",
+        "scripts/barrot_learning_daemon.py",
+        "scripts/barrot_live_code_cycle.py",
+        "scripts/barrot_mcp_server.py",
+        "scripts/barrot_memory_query.py",
+        "scripts/barrot_memory_recall.py",
+        "scripts/barrot_night_cycle.py",
+        "scripts/barrot_publish_validated.py",
+        "scripts/barrot_recursive_coding.py",
+        "scripts/barrot_repo_recall.py",
+        "scripts/barrot_repo_state_manifest.py",
+        "scripts/barrot_repository_guard.py",
+        "scripts/barrot_repository_identity.py",
+        "scripts/barrot_self_upgrade.py",
+        "scripts/barrot_server.py",
+        "scripts/barrot_target_registry.py",
+        "scripts/barrot_target_select.py",
+        "scripts/barrot_task_allocator.py",
+        "scripts/barrot_telegram_inbox.py",
+        "scripts/barrot_telegram_reply.py",
+        "scripts/barrot_telegram_report.py",
+        "scripts/barrot_termux_practice.py",
+        "scripts/barrot_termux_self_repair.py"
+      ],
+      "truncated": true
+    },
+    "experiments": {
+      "py_file_count": 4,
+      "files": [
+        "experiments/cac001/check_determinism.py",
+        "experiments/cac001/run_e1.py",
+        "experiments/long_context_gist_budget.py",
+        "experiments/mmi_source_independence_trial.py"
+      ],
+      "truncated": false
+    }
+  }
+}
