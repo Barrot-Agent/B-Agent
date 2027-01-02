@@ -62,7 +62,7 @@ jobs:
             exit 1
           fi
 
-      - name: Setup Databricks CLI v1.32.0
+      - name: Setup Databricks CLI v1.33.0
         uses: databricks/setup-cli@29d6ef6fff8633171b332ddf59dcf0989cb3c42f # v1.33.0
 
       - name: Verify target absence and create without overwrite
