@@ -166,6 +166,15 @@ def test_validate_accepts_fail_closed_no_change_proposal(monkeypatch, tmp_path):
     assert validated["head_sha"] == "head-sha"
 
 
+def test_pr_resolver_validation_discovers_same_active_tests_as_ci():
+    resolver = (ROOT / ".github" / "workflows" / "barrot-pr-resolver.yml").read_text()
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    validate = resolver.split("  validate-repair:", 1)[1].split("  apply-repair:", 1)[0]
+    expected_excludes = "^[.]barrot/disabled_tests/|^archive/quarantined/|^tests/fixtures/|^scripts/"
+    assert expected_excludes in validate
+    assert expected_excludes in ci
+
+
 def test_pr_resolver_workflow_separates_untrusted_test_and_write_jobs():
     workflow = (ROOT / ".github" / "workflows" / "barrot-pr-resolver.yml").read_text()
     validate = workflow.split("  validate-repair:", 1)[1].split("  apply-repair:", 1)[0]
