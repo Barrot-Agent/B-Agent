@@ -4,10 +4,20 @@ from .dual_agent_deliberation import (
     DualAgentDeliberation,
     EvidencePacket,
 )
+from .dual_trajectory_verifier import (
+    CheckerOutcome,
+    DualTrajectoryVerifier,
+    DualVerificationResult,
+    TrajectoryCandidate,
+)
 
 __all__ = [
     "AgentReport",
+    "CheckerOutcome",
     "DeliberationRecord",
     "DualAgentDeliberation",
+    "DualTrajectoryVerifier",
+    "DualVerificationResult",
     "EvidencePacket",
+    "TrajectoryCandidate",
 ]

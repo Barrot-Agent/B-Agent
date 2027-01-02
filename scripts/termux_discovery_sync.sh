@@ -14,10 +14,10 @@ else
   rm -f .barrot/science/synthesis_manifest.json.tmp
 fi
 
-if git show origin/science/discovery-state:.barrot/mmi/execution_ledger.jsonl > .barrot/mmi/execution_ledger.jsonl.tmp 2>/dev/null; then
-  mv .barrot/mmi/execution_ledger.jsonl.tmp .barrot/mmi/execution_ledger.jsonl
-else
-  rm -f .barrot/mmi/execution_ledger.jsonl.tmp
+# NOTE: local ledger is source of truth (post-2026-12-30). Do NOT overwrite from remote.
+# Remote science/discovery-state carries stale pre-reset ledger. Local append-only.
+if [ ! -f .barrot/mmi/execution_ledger.jsonl ]; then
+  git show origin/science/discovery-state:.barrot/mmi/execution_ledger.jsonl > .barrot/mmi/execution_ledger.jsonl 2>/dev/null || true
 fi
 
 python3 - <<'PY'

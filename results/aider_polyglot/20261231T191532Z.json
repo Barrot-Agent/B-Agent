@@ -1,0 +1,20 @@
+{
+  "ts": "20261231T191532Z",
+  "provider": "GEMINI_API_KEY",
+  "model": "gemini-2.5-flash",
+  "n": 3,
+  "passes": 2,
+  "results": {
+    "affine-cipher": {
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    "beer-song": {
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    "book-store": {
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    }
+  },
+  "pass@1_rate": 0.0,
+  "pass@2_rate": 0.0
+}
