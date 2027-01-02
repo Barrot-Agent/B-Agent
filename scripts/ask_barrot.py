@@ -6,6 +6,8 @@ import subprocess
 import sys
 import time
 import requests
+from barrot_agent.inbound.gate import Source
+from barrot_agent.inbound.intake import admit
 from pathlib import Path
 
 ROOT_DIR = str(Path(__file__).resolve().parents[1])
@@ -741,6 +743,18 @@ def main():
         or os.getenv("ASK_BARROT_QUESTION", "").strip()
         or DEFAULT_QUESTION
     )
+
+    admission = admit(
+        question,
+        source=Source.OPERATOR,
+        received_from="scripts/ask_barrot.py",
+        record_dir=Path("results") / "transmutation",
+        repo_root=Path.cwd(),
+        allow_duplicate=True,
+    )
+    if not admission.allowed:
+        print(admission.user_visible_output)
+        raise SystemExit(2)
 
     memory_entries = load_recent_memory()
     system = (
